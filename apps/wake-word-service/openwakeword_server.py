@@ -892,6 +892,12 @@ class WakeWordState:
         with self.lock:
             was_paused = self.paused
             self.paused = True
+        # While paused NO frames reach the model, so the last inference score is stale.
+        # Reset current_score to 0 so /diagnostics never reports a frozen high "currentScore"
+        # (the 0.977-while-paused illusion the UI showed during a command session);
+        # max_score_last_30s still preserves the recent peak for the max(30s) readout.
+        with self._metrics_lock:
+            self.current_score = 0.0
         if not was_paused:
             logger.info("capture paused")
         return {"status": "PAUSED", "paused": True, "listening": self.is_listening()}

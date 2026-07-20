@@ -67,6 +67,12 @@ object WakeLiveStatus {
         if (!alwaysListening) return "Always Listening: off. Manual Talk still works."
         val phrase = activePhrase(diag)
         if (diag == null) return "Always Listening: $ENGINE_LABEL starting — no sidecar diagnostics yet."
+        // A paused sidecar is NOT broken: it is intentionally suspended while Jarvis records or
+        // handles the current command, then re-arms. Report that honestly instead of the
+        // misleading "NOT ready" (paused implies ready == false because inference is suspended).
+        if (diag.paused == true) {
+            return "Always Listening: $ENGINE_LABEL paused — handling your command; it will re-arm shortly."
+        }
         if (diag.ready == false) {
             return "Always Listening: $ENGINE_LABEL started but NOT ready — say '$phrase' won't work yet."
         }

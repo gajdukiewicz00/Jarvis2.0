@@ -24,7 +24,8 @@ class WakeLiveStatusTest {
         threshold: Double? = null,
         currentRms: Double? = null,
         modelName: String? = null,
-        expectedWakePhrase: String? = null
+        expectedWakePhrase: String? = null,
+        paused: Boolean? = null
     ): SidecarDiagnosticsData = SidecarDiagnosticsData(
         installed = true,
         models = listOf("hey_jarvis"),
@@ -33,6 +34,7 @@ class WakeLiveStatusTest {
         lastWakeScore = null,
         lastWakeDetectedAt = null,
         lastError = null,
+        paused = paused,
         audioSignalPresent = audioSignalPresent,
         ready = ready,
         currentScore = currentScore,
@@ -42,6 +44,21 @@ class WakeLiveStatusTest {
         modelName = modelName,
         expectedWakePhrase = expectedWakePhrase
     )
+
+    // ── paused status (during a command session) ──────────────────────────────
+
+    @Test
+    fun `a paused sidecar reads as paused not NOT-ready`() {
+        // While handling a command the sidecar is paused (ready == false because inference is
+        // suspended). That must read as an intentional pause, not the misleading "NOT ready".
+        val status = WakeLiveStatus.listeningStatus(
+            diag(paused = true, ready = false, audioSignalPresent = true),
+            alwaysListening = true,
+            sseConnected = true
+        )
+        assertTrue(status.contains("paused"), status)
+        assertFalse(status.contains("NOT ready"), status)
+    }
 
     // ── dead-mic warning (the C4K case) ───────────────────────────────────────
 

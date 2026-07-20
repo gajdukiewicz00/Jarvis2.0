@@ -18,11 +18,19 @@ class AudioRecorder {
     @Volatile private var recording = false
     private var recordingThread: Thread? = null
 
+    /**
+     * A resolved real capture microphone: a display name plus the exact [Mixer.Info] to open
+     * the line from. The caller (VoiceTab) resolves this via [org.jarvis.desktop.service.WakeWordInputDevices]
+     * so playback devices ("alsa_playback.java") are never chosen — see [startRecording].
+     */
+    data class CaptureDevice(val name: String, val mixerInfo: Mixer.Info)
+
     /** Returns true if currently recording */
     val isRecording: Boolean get() = recording
 
     fun startRecording(
-        onAudioCaptured: (ByteArray) -> Unit, 
+        captureDevice: CaptureDevice?,
+        onAudioCaptured: (ByteArray) -> Unit,
         onError: (Exception) -> Unit,
         onChunkCaptured: ((ByteArray) -> Unit)? = null
     ) {
@@ -33,18 +41,37 @@ class AudioRecorder {
 
         try {
             val info = DataLine.Info(TargetDataLine::class.java, format)
-            
-            if (!AudioSystem.isLineSupported(info)) {
-                onError(Exception("Audio line not supported"))
+
+            // Open the SPECIFIC selected capture device. We must NOT fall back to
+            // AudioSystem.getLine(info) (the JVM default line): on this host the default
+            // resolves to a PLAYBACK device ("alsa_playback.java [default]") that reads pure
+            // silence. That is exactly the observed failure — a wake fires, recording
+            // "succeeds", STT gets nothing, and the watchdog rolls the session back with no
+            // error. A missing / non-capture device is a hard, LOGGED error instead of a
+            // silent no-signal recording. (command.recording.* keys are grep-able in logs.)
+            if (captureDevice == null) {
+                val msg = "command.recording.rejected reason=NO_CAPTURE_DEVICE " +
+                    "(no real microphone resolved; refusing to record from the default line, which may be playback)"
+                logger.error(msg)
+                onError(IllegalStateException(msg))
                 return
             }
 
-            targetLine = AudioSystem.getLine(info) as TargetDataLine
-            targetLine?.open(format)
-            targetLine?.start()
+            val mixer = AudioSystem.getMixer(captureDevice.mixerInfo)
+            if (!mixer.isLineSupported(info)) {
+                val msg = "command.recording.rejected reason=NOT_A_CAPTURE_LINE device='${captureDevice.name}'"
+                logger.error(msg)
+                onError(IllegalStateException(msg))
+                return
+            }
+
+            val line = mixer.getLine(info) as TargetDataLine
+            targetLine = line
+            line.open(format)
+            line.start()
             recording = true
 
-            logger.info("🎙️ Audio recording started")
+            logger.info("command.recording.started device='{}' capture=true", captureDevice.name)
 
             val audioData = ByteArrayOutputStream()
 

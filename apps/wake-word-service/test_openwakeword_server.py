@@ -244,6 +244,17 @@ def test_start_pause_resume_stop_updates_state(monkeypatch, reset_state):
     assert stream.closed is True
 
 
+def test_pause_clears_stale_current_score(reset_state):
+    # A wake fires (current_score high), then the desktop pauses the sidecar while it records
+    # the command. While paused NO frames reach the model, so reporting a frozen high
+    # "currentScore" is a lie — /diagnostics must read 0 (the 0.977-while-paused illusion the
+    # UI showed during the failed command session). max_score_last_30s still keeps the peak.
+    m.STATE.current_score = 0.977
+    result = m.STATE.pause()
+    assert result["paused"] is True
+    assert m.STATE.current_score == 0.0
+
+
 # ---------------------------------------------------------------------------
 # duplicate-wake cooldown (dedup function tested directly)
 # ---------------------------------------------------------------------------

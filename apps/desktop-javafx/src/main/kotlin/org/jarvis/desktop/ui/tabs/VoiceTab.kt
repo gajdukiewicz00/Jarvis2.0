@@ -9,6 +9,8 @@ import javafx.scene.shape.Circle
 import org.jarvis.desktop.api.ApiClient
 import org.jarvis.desktop.audio.AudioPlayer
 import org.jarvis.desktop.audio.AudioRecorder
+import org.jarvis.desktop.service.CommandCaptureDevices
+import javax.sound.sampled.AudioSystem
 import org.jarvis.desktop.config.PorcupineAccessKeyResolver
 import org.jarvis.desktop.model.VoiceActionAvailability
 import org.jarvis.desktop.model.VoiceEventClassifier
@@ -111,6 +113,10 @@ class VoiceTab(
     private val wakeSignalWarningLabel = Label("")
     
     private val audioRecorder = AudioRecorder()
+
+    /** Last sidecar diagnostics seen by the live poll — used to record the command from the
+     *  SAME physical mic the wake word is listening on (its `selectedDevice`). */
+    @Volatile private var lastSidecarDiag: SidecarDiagnosticsData? = null
     private val audioPlayer = AudioPlayer()
     private lateinit var voiceWebSocketClient: VoiceWebSocketClient
     private lateinit var voiceSession: VoiceSession
@@ -1252,6 +1258,10 @@ class VoiceTab(
 
     /** Apply a diagnostics snapshot to the live panel + honest status (FX thread). */
     private fun applyWakeLiveSnapshot(diag: SidecarDiagnosticsData?, sseConnected: Boolean) {
+        // Cache the sidecar's ground-truth selected device so the wake→command transition can
+        // record from the SAME physical mic the wake word is listening on (see
+        // resolveCommandCaptureDevice). Set before any early return in the UI updates below.
+        if (diag != null) lastSidecarDiag = diag
         wakePhraseLabel.text = WakeLiveStatus.phraseLine(diag)
         wakeModelThresholdLabel.text = WakeLiveStatus.modelThresholdLine(diag)
         wakeLiveScoreLabel.text = WakeLiveStatus.liveScoreLine(diag)
@@ -1602,12 +1612,25 @@ class VoiceTab(
      */
     private fun startRecordingInternal() {
         logger.info("🎙️ Starting audio recording and streaming")
-        
+
+        // Resolve a REAL capture microphone (the same classification wake-word uses, which
+        // rejects "alsa_playback.java" playback devices). Recording from a playback line
+        // captures silence, so the command never transcribes — refuse loudly instead.
+        val captureDevice = resolveCommandCaptureDevice()
+        if (captureDevice == null) {
+            voiceWebSocketClient.isSendingAllowed = false
+            voiceSession.cancelSession(
+                "No real capture microphone available for command recording — pick a live Wake Word Microphone."
+            )
+            return
+        }
+
         // Enable audio sending
         voiceWebSocketClient.isSendingAllowed = true
-        
+
         audioRecorder.startRecording(
-            onAudioCaptured = { 
+            captureDevice = captureDevice,
+            onAudioCaptured = {
                 // Legacy callback, not used in streaming mode
             },
             onError = { error ->
@@ -1621,6 +1644,40 @@ class VoiceTab(
                 }
             }
         )
+    }
+
+    /**
+     * Resolve the microphone to RECORD the command from: the selected wake mic when it is a
+     * real accepted capture device, else the first accepted (preferred) mic. Reuses
+     * [WakeWordInputDevices]' classification so playback/output devices ("alsa_playback.java")
+     * are never chosen. Returns null when the host exposes no real capture device — the caller
+     * then refuses to record rather than silently opening a playback line.
+     */
+    private fun resolveCommandCaptureDevice(): AudioRecorder.CaptureDevice? {
+        val classification = WakeWordInputDevices.listWithClassification()
+        // Prefer the sidecar's ACTUAL selected device (ground truth even when the dropdown says
+        // "Auto"), then the dropdown choice — matched to a Java Sound mixer by ALSA card,device.
+        val wanted = lastSidecarDiag?.selectedDevice?.takeIf { it.isNotBlank() } ?: selectedWakeDeviceName()
+        val chosen = CommandCaptureDevices.choose(classification, wanted)
+        if (chosen == null) {
+            logger.error(
+                "command.recording.no_capture_device accepted=[] rejected={}",
+                classification.rejected.map { it.name }
+            )
+            return null
+        }
+        val mixerInfo = AudioSystem.getMixerInfo().getOrNull(chosen.mixerIndex)
+        if (mixerInfo == null) {
+            logger.error(
+                "command.recording.mixer_missing device='{}' index={}", chosen.name, chosen.mixerIndex
+            )
+            return null
+        }
+        logger.info(
+            "command.recording.device.resolved device='{}' index={} rejected={}",
+            chosen.name, chosen.mixerIndex, classification.rejected.map { it.name }
+        )
+        return AudioRecorder.CaptureDevice(chosen.name, mixerInfo)
     }
 
     /**

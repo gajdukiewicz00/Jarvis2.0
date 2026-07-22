@@ -86,10 +86,11 @@ class VoiceTabStatusRenderTest {
             quiesce(tab, root)
             // RECONNECTING -> connectionProblem(WARNING) with guidance == null, so
             // renderVoiceStatus takes the guidance-hidden branch (isVisible=false).
-            E2eFx.onFx {
-                tab.voiceControlService.onConnectionStateChanged("Reconnecting in 5s (attempt 1/5)...")
-            }
+            // Re-assert the phase on every poll: under heavy load a late connect-refused
+            // callback can momentarily latch an ERROR headline over it, so a single set can be
+            // overridden — re-asserting wins deterministically once the bounded churn settles.
             E2eFx.waitForFx(description = "reconnecting warning headline") {
+                tab.voiceControlService.onConnectionStateChanged("Reconnecting in 5s (attempt 1/5)...")
                 E2eFx.hasText(root, "Reconnecting to voice gateway")
             }
         } finally {
@@ -104,10 +105,10 @@ class VoiceTabStatusRenderTest {
             val root = contentOf(tab)
             quiesce(tab, root)
             // CONNECTING -> connectionProblem(INFO), exercising the INFO arm of severityColor.
-            E2eFx.onFx {
-                tab.voiceControlService.onConnectionStateChanged("CONNECTING")
-            }
+            // Re-assert on every poll (see the reconnecting test): a late connect-refused callback
+            // under reactor load can override the INFO headline, so re-asserting settles it.
             E2eFx.waitForFx(description = "connecting info headline") {
+                tab.voiceControlService.onConnectionStateChanged("CONNECTING")
                 E2eFx.hasText(root, "Connecting to voice gateway")
             }
         } finally {

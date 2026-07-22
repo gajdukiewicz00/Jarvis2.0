@@ -392,4 +392,50 @@ class FinanceControllerTest {
 
         verify(expenseRepository, never()).save(any(Expense.class));
     }
+
+    @Test
+    void summarizeMonthWithInvalidMonthReturnsStructured400NotRaw500() throws Exception {
+        mockMvc.perform(get("/api/v1/life/finance/summary/month")
+                        .header("X-User-Id", "user-1")
+                        .param("month", "not-a-month"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("invalid_payload"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("YYYY-MM")));
+
+        verify(financeService, never()).summarizeMonth(anyString(), any());
+    }
+
+    @Test
+    void addTransactionWithInvalidCurrencyReturnsBadRequest() throws Exception {
+        mockMvc.perform(post("/api/v1/life/finance/transaction")
+                        .header("X-User-Id", "user-1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"amount": 10.50, "currency": "апр", "category": "Food"}
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("invalid_payload"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("ISO-4217")));
+
+        verify(expenseRepository, never()).save(any(Expense.class));
+    }
+
+    @Test
+    void addTransactionSanitizesMojibakeCategoryBeforeSaving() throws Exception {
+        when(expenseRepository.save(any(Expense.class))).thenAnswer(inv -> inv.getArgument(0));
+        when(dtoMapper.toDTO(any(Expense.class))).thenReturn(new ExpenseDTO());
+
+        // The JSON category value carries an escaped BEL control char (\u0007) plus padding spaces.
+        mockMvc.perform(post("/api/v1/life/finance/transaction")
+                        .header("X-User-Id", "user-1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"amount": 10.50, "category": "  Food\\u0007  "}
+                                """))
+                .andExpect(status().isOk());
+
+        org.mockito.ArgumentCaptor<Expense> captor = org.mockito.ArgumentCaptor.forClass(Expense.class);
+        verify(expenseRepository).save(captor.capture());
+        org.assertj.core.api.Assertions.assertThat(captor.getValue().getCategory()).isEqualTo("Food");
+    }
 }

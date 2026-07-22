@@ -8,6 +8,7 @@ import org.jarvis.lifetracker.dto.ExpenseDTO;
 import org.jarvis.lifetracker.dto.FinanceSummaryDTO;
 import org.jarvis.lifetracker.dto.SpendingAnalysisDTO;
 import org.jarvis.lifetracker.service.FinanceService;
+import org.jarvis.lifetracker.util.FinanceValidation;
 import org.jarvis.lifetracker.tooling.dto.AnalyzeSpendingToolRequest;
 import org.jarvis.lifetracker.tooling.dto.BudgetStatusToolRequest;
 import org.jarvis.lifetracker.tooling.dto.ListTransactionsToolRequest;
@@ -16,7 +17,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.YearMonth;
 import java.util.List;
 
 @Slf4j
@@ -44,7 +44,7 @@ public class ToolFinanceController {
     public ResponseEntity<FinanceSummaryDTO> summarizeMonth(
             @RequestAttribute("toolUserId") String userId,
             @Valid @RequestBody SummarizeMonthToolRequest request) {
-        return ResponseEntity.ok(financeService.summarizeMonth(userId, YearMonth.parse(request.getMonth())));
+        return ResponseEntity.ok(financeService.summarizeMonth(userId, FinanceValidation.parseMonth(request.getMonth())));
     }
 
     @PostMapping("/analysis")
@@ -62,6 +62,6 @@ public class ToolFinanceController {
     public ResponseEntity<BudgetStatusDTO> budgetStatus(
             @RequestAttribute("toolUserId") String userId,
             @Valid @RequestBody BudgetStatusToolRequest request) {
-        return ResponseEntity.ok(financeService.budgetStatus(userId, YearMonth.parse(request.getMonth())));
+        return ResponseEntity.ok(financeService.budgetStatus(userId, FinanceValidation.parseMonth(request.getMonth())));
     }
 }

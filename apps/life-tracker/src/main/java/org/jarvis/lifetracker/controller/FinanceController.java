@@ -10,6 +10,7 @@ import org.jarvis.lifetracker.dto.*;
 import org.jarvis.lifetracker.repository.ExpenseRepository;
 import org.jarvis.lifetracker.service.DTOMapper;
 import org.jarvis.lifetracker.service.FinanceService;
+import org.jarvis.lifetracker.util.FinanceValidation;
 import org.jarvis.lifetracker.util.UserContext;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +21,6 @@ import org.springframework.http.ResponseEntity;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
 
@@ -42,8 +42,8 @@ public class FinanceController {
         Expense expense = new Expense();
         expense.setUserId(requireUserId(httpRequest));
         expense.setAmount(request.amount());
-        expense.setCurrency(request.currency() != null ? request.currency() : "EUR");
-        expense.setCategory(request.category());
+        expense.setCurrency(FinanceValidation.normalizeCurrencyOrDefault(request.currency()));
+        expense.setCategory(FinanceValidation.sanitizeCategory(request.category()));
         expense.setDescription(request.description());
         expense.setType(request.type() != null ? request.type() : TransactionType.EXPENSE);
         expense.setMerchant(request.merchant());
@@ -68,7 +68,7 @@ public class FinanceController {
     public FinanceSummaryDTO summarizeMonth(
             @RequestParam String month,
             HttpServletRequest httpRequest) {
-        return financeService.summarizeMonth(requireUserId(httpRequest), YearMonth.parse(month));
+        return financeService.summarizeMonth(requireUserId(httpRequest), FinanceValidation.parseMonth(month));
     }
 
     @GetMapping("/analysis/spending")
@@ -84,7 +84,7 @@ public class FinanceController {
     public BudgetStatusDTO budgetStatus(
             @RequestParam String month,
             HttpServletRequest httpRequest) {
-        return financeService.budgetStatus(requireUserId(httpRequest), YearMonth.parse(month));
+        return financeService.budgetStatus(requireUserId(httpRequest), FinanceValidation.parseMonth(month));
     }
 
     @PostMapping("/budget")
@@ -137,7 +137,7 @@ public class FinanceController {
     public List<BudgetAlertDTO> budgetAlerts(
             @RequestParam String month,
             HttpServletRequest httpRequest) {
-        return financeService.budgetAlerts(requireUserId(httpRequest), YearMonth.parse(month));
+        return financeService.budgetAlerts(requireUserId(httpRequest), FinanceValidation.parseMonth(month));
     }
 
     @PostMapping("/expenses")
@@ -173,10 +173,10 @@ public class FinanceController {
             expense.setAmount(request.amount());
         }
         if (request.currency() != null) {
-            expense.setCurrency(request.currency());
+            expense.setCurrency(FinanceValidation.normalizeCurrencyOrDefault(request.currency()));
         }
         if (request.category() != null) {
-            expense.setCategory(request.category());
+            expense.setCategory(FinanceValidation.sanitizeCategory(request.category()));
         }
         if (request.description() != null) {
             expense.setDescription(request.description());
@@ -216,8 +216,9 @@ public class FinanceController {
         Expense expense = new Expense();
         expense.setUserId(userId);
         expense.setAmount(request.amount());
-        expense.setCurrency(request.currency() != null ? request.currency() : "EUR");
-        expense.setCategory(request.category() != null ? request.category() : "cash");
+        expense.setCurrency(FinanceValidation.normalizeCurrencyOrDefault(request.currency()));
+        expense.setCategory(FinanceValidation.sanitizeCategory(
+                request.category() != null ? request.category() : "cash"));
         expense.setDescription(request.description());
         expense.setType(TransactionType.EXPENSE);
         expense.setPaymentMethod("CASH");
@@ -254,7 +255,8 @@ public class FinanceController {
                 expense.setUserId(userId);
                 expense.setAmount(amount);
                 expense.setCurrency("EUR");
-                expense.setCategory(c.length > 2 && !c[2].isBlank() ? c[2].trim() : "imported");
+                expense.setCategory(FinanceValidation.sanitizeCategory(
+                        c.length > 2 && !c[2].isBlank() ? c[2].trim() : "imported"));
                 expense.setDescription(c.length > 3 ? c[3].trim() : null);
                 expense.setType(TransactionType.EXPENSE);
                 expense.setOccurredAt(date.atStartOfDay());

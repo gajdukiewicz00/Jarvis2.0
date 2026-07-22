@@ -362,10 +362,35 @@ public class MemoryNoteService {
      */
     public NoteSearchResult searchUnified(String query, int topK) {
         int k = Math.min(Math.max(topK, 1), 50);
+        List<MemoryNoteEntity> semantic = semanticNoteHits(query, k);
+        if (!semantic.isEmpty()) {
+            return new NoteSearchResult(semantic, "semantic");
+        }
+        return new NoteSearchResult(
+                repository.searchByText(query, org.springframework.data.domain.PageRequest.of(0, k)),
+                "keyword");
+    }
+
+    /**
+     * Semantic pgvector pass over the note-store. Embeds the query and returns the
+     * nearest ACTIVE notes by cosine distance, or an empty list when embeddings are
+     * unavailable / nothing is within threshold. Shared by {@link #searchUnified}
+     * and {@link #searchHybrid} so both use one code path (and one privacy-complete
+     * projection).
+     *
+     * <p>Plain JDBC via {@link org.springframework.jdbc.core.JdbcTemplate} — the
+     * Hibernate native-query path throws "No results were returned" for this
+     * pgvector query on this driver. The embedding column itself is never read
+     * back; {@code privacy}/{@code status}/{@code scope} ARE now projected so the
+     * downstream B2 privacy filter (see {@link #searchHybrid}) can actually enforce
+     * on semantic hits — previously those columns were absent, so
+     * {@code getPrivacy()} was null and every local-only note slipped through.</p>
+     */
+    private List<MemoryNoteEntity> semanticNoteHits(String query, int k) {
         try {
             float[] qv = embeddingClient.embed(query);
             log.info("searchUnified diag: query='{}' qvLen={}", query, qv == null ? -1 : qv.length);
-            if (qv != null && qv.length > 0) {
+            if (qv != null && qv.length > 0 && jdbcTemplate != null) {
                 StringBuilder sb = new StringBuilder("[");
                 for (int i = 0; i < qv.length; i++) {
                     if (i > 0) {
@@ -374,46 +399,43 @@ public class MemoryNoteService {
                     sb.append(qv[i]);
                 }
                 sb.append(']');
-                // Plain JDBC via JdbcTemplate — the Hibernate native-query path throws
-                // "No results were returned" for this pgvector query on this driver.
-                // SELECT only non-vector columns (never read the embedding back).
-                if (jdbcTemplate != null) {
-                    // Roadmap #11 — pinned notes rank ahead of non-pinned ones even in
-                    // semantic search; "pinned" need not be SELECTed to be ORDERed by.
-                    String sql = "SELECT memory_id, title, category, body, vault_relative_path, created_at"
-                            + " FROM memory_notes WHERE embedding IS NOT NULL"
-                            + " AND (status IS NULL OR status <> 'DELETED')"
-                            + " AND (embedding <=> CAST(? AS vector)) <= ?"
-                            + " ORDER BY pinned DESC, embedding <=> CAST(? AS vector) LIMIT " + k;
-                    List<java.util.Map<String, Object>> rows =
-                            jdbcTemplate.queryForList(sql, sb.toString(), 0.75, sb.toString());
-                    if (!rows.isEmpty()) {
-                        List<MemoryNoteEntity> notes = new java.util.ArrayList<>();
-                        for (java.util.Map<String, Object> r : rows) {
-                            MemoryNoteEntity n = new MemoryNoteEntity();
-                            n.setMemoryId(str(r.get("memory_id")));
-                            n.setTitle(str(r.get("title")));
-                            n.setCategory(str(r.get("category")));
-                            n.setBody(str(r.get("body")));
-                            n.setVaultRelativePath(str(r.get("vault_relative_path")));
-                            Object ts = r.get("created_at");
-                            if (ts instanceof java.sql.Timestamp t) {
-                                n.setCreatedAt(t.toInstant());
-                            } else if (ts instanceof java.time.Instant inst) {
-                                n.setCreatedAt(inst);
-                            }
-                            notes.add(n);
+                // Roadmap #11 — pinned notes rank ahead of non-pinned ones even in
+                // semantic search; "pinned" need not be SELECTed to be ORDERed by.
+                String sql = "SELECT memory_id, title, category, body, vault_relative_path, created_at,"
+                        + " privacy, scope, status"
+                        + " FROM memory_notes WHERE embedding IS NOT NULL"
+                        + " AND (status IS NULL OR status <> 'DELETED')"
+                        + " AND (embedding <=> CAST(? AS vector)) <= ?"
+                        + " ORDER BY pinned DESC, embedding <=> CAST(? AS vector) LIMIT " + k;
+                List<java.util.Map<String, Object>> rows =
+                        jdbcTemplate.queryForList(sql, sb.toString(), 0.75, sb.toString());
+                if (!rows.isEmpty()) {
+                    List<MemoryNoteEntity> notes = new java.util.ArrayList<>();
+                    for (java.util.Map<String, Object> r : rows) {
+                        MemoryNoteEntity n = new MemoryNoteEntity();
+                        n.setMemoryId(str(r.get("memory_id")));
+                        n.setTitle(str(r.get("title")));
+                        n.setCategory(str(r.get("category")));
+                        n.setBody(str(r.get("body")));
+                        n.setVaultRelativePath(str(r.get("vault_relative_path")));
+                        n.setPrivacy(str(r.get("privacy")));
+                        n.setScope(str(r.get("scope")));
+                        n.setStatus(str(r.get("status")));
+                        Object ts = r.get("created_at");
+                        if (ts instanceof java.sql.Timestamp t) {
+                            n.setCreatedAt(t.toInstant());
+                        } else if (ts instanceof java.time.Instant inst) {
+                            n.setCreatedAt(inst);
                         }
-                        return new NoteSearchResult(notes, "semantic");
+                        notes.add(n);
                     }
+                    return notes;
                 }
             }
         } catch (RuntimeException e) {
             log.warn("note semantic search failed, falling back to keyword: {}", e.getMessage());
         }
-        return new NoteSearchResult(
-                repository.searchByText(query, org.springframework.data.domain.PageRequest.of(0, k)),
-                "keyword");
+        return List.of();
     }
 
     /**
@@ -435,6 +457,85 @@ public class MemoryNoteService {
             }
         }
         return new NoteSearchResult(List.copyOf(filtered), raw.mode());
+    }
+
+    /**
+     * Gate 8 — TRUE hybrid note retrieval: runs the semantic (pgvector) pass and
+     * the keyword (title/body ILIKE) pass <em>independently</em> and fuses their
+     * rankings with {@link org.jarvis.memory.retrieval.ReciprocalRankFusion RRF}.
+     *
+     * <p>Unlike {@link #searchUnified}, which uses keyword only as a fallback when
+     * the semantic pass is empty, this method always considers both signals. That
+     * is what lifts cross-lingual / paraphrase recall: the multilingual embedding
+     * catches "what time does the elephant dance" ↔ "the purple elephant dances at
+     * 17:42" (and its ru/pl paraphrases), while the keyword pass anchors exact
+     * tokens the embedding model may rank low across languages (e.g. {@code 17:42}).
+     * Neither signal alone is reliable; their reciprocal-rank fusion is.</p>
+     *
+     * <p>Privacy is enforced with the exact same B2 semantics as the chunk-store
+     * ({@link MemoryService#privacyAllowed}); {@code local-only} / {@code sensitive}
+     * notes are dropped unless the caller is permitted to receive them. Results are
+     * de-duplicated by {@code memoryId} and capped at {@code topK}.</p>
+     *
+     * @return the fused, privacy-filtered notes plus the mode actually exercised
+     *         ({@code hybrid} when both signals contributed, else
+     *         {@code semantic} / {@code keyword} / {@code none})
+     */
+    public NoteSearchResult searchHybrid(String query, int topK,
+                                         boolean includeLocalOnly, boolean includeSensitive) {
+        int k = Math.min(Math.max(topK, 1), 50);
+        List<MemoryNoteEntity> semantic = semanticNoteHits(query, k);
+        List<MemoryNoteEntity> keyword =
+                repository.searchByText(query, org.springframework.data.domain.PageRequest.of(0, k));
+
+        Map<String, MemoryNoteEntity> byId = new LinkedHashMap<>();
+        List<String> semanticIds = new java.util.ArrayList<>();
+        for (MemoryNoteEntity n : semantic) {
+            if (n.getMemoryId() != null) {
+                byId.putIfAbsent(n.getMemoryId(), n);
+                semanticIds.add(n.getMemoryId());
+            }
+        }
+        List<String> keywordIds = new java.util.ArrayList<>();
+        for (MemoryNoteEntity n : keyword) {
+            if (n.getMemoryId() != null) {
+                byId.putIfAbsent(n.getMemoryId(), n);
+                keywordIds.add(n.getMemoryId());
+            }
+        }
+
+        List<String> fused = org.jarvis.memory.retrieval.ReciprocalRankFusion.fuse(
+                org.jarvis.memory.retrieval.ReciprocalRankFusion.DEFAULT_K,
+                List.of(semanticIds, keywordIds));
+
+        List<MemoryNoteEntity> ordered = new java.util.ArrayList<>();
+        for (String id : fused) {
+            MemoryNoteEntity n = byId.get(id);
+            if (n == null) {
+                continue;
+            }
+            if (MemoryService.privacyAllowed(n.getPrivacy(), includeLocalOnly, includeSensitive)) {
+                ordered.add(n);
+            }
+            if (ordered.size() >= k) {
+                break;
+            }
+        }
+        return new NoteSearchResult(List.copyOf(ordered),
+                hybridMode(!semanticIds.isEmpty(), !keywordIds.isEmpty()));
+    }
+
+    private static String hybridMode(boolean semantic, boolean keyword) {
+        if (semantic && keyword) {
+            return "hybrid";
+        }
+        if (semantic) {
+            return "semantic";
+        }
+        if (keyword) {
+            return "keyword";
+        }
+        return "none";
     }
 
     /** Edit an existing note in place (only non-null fields are applied), then re-embed. */

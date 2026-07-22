@@ -8,9 +8,12 @@ import org.jarvis.memory.entity.ConversationMessage;
 import org.jarvis.memory.entity.MemoryChunk;
 import org.jarvis.memory.entity.SessionSummary;
 import org.jarvis.memory.exception.MemoryDependencyUnavailableException;
+import org.jarvis.memory.obsidian.MemoryNoteEntity;
+import org.jarvis.memory.obsidian.MemoryNoteService;
 import org.jarvis.memory.repository.ConversationMessageRepository;
 import org.jarvis.memory.repository.MemoryChunkRepository;
 import org.jarvis.memory.repository.SessionSummaryRepository;
+import org.jarvis.memory.retrieval.ReciprocalRankFusion;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.PageRequest;
@@ -49,6 +52,20 @@ public class MemoryService {
      */
     @Autowired(required = false)
     private MemorySearchAuditService memorySearchAuditService;
+
+    /**
+     * Gate 8 — optional so the existing 7-arg constructor (and every unit test
+     * that builds this service directly) is unaffected. When wired by Spring,
+     * {@code POST /memory/search} additionally returns saved memory notes fused
+     * with the conversation chunk-store; when {@code null} (pure unit tests) the
+     * chunk-only behaviour is byte-for-byte unchanged. This is the actual Gate 8
+     * fix: before it, {@code /search} only ever queried {@code memory_chunk} and
+     * notes written via {@code /notes} (table {@code memory_notes}) were never
+     * returned — they were reachable only through the separate
+     * {@code /search/unified} endpoint.
+     */
+    @Autowired(required = false)
+    private MemoryNoteService noteService;
 
     @Value("${memory.search.top-k:5}")
     private int defaultTopK;
@@ -114,24 +131,28 @@ public class MemoryService {
             List<Object[]> rawResults = chunkRepository.findSimilarWithDistance(
                     request.getUserId(), queryVector, maxDistance, PageRequest.of(0, topK));
 
-            SearchResponse semanticResponse = buildSemanticResponse(
+            SearchResponse chunkResponse = buildSemanticResponse(
                     request.getUserId(), rawResults, maxTokens, startTime, correlationId,
                     request.isIncludeLocalOnly(), request.isIncludeSensitive());
-            if (!semanticResponse.getChunks().isEmpty()) {
-                recordSearchAudit(request, semanticResponse, correlationId);
-                return semanticResponse;
+            if (chunkResponse.getChunks().isEmpty()) {
+                log.info("[{}] Semantic search returned no results, falling back to lexical ranking", correlationId);
+                chunkResponse = buildLexicalFallbackResponse(
+                        request,
+                        topK,
+                        maxTokens,
+                        startTime,
+                        correlationId,
+                        "Semantic search returned no matching chunks");
             }
 
-            log.info("[{}] Semantic search returned no results, falling back to lexical ranking", correlationId);
-            SearchResponse lexicalResponse = buildLexicalFallbackResponse(
-                    request,
-                    topK,
-                    maxTokens,
-                    startTime,
-                    correlationId,
-                    "Semantic search returned no matching chunks");
-            recordSearchAudit(request, lexicalResponse, correlationId);
-            return lexicalResponse;
+            // Gate 8 — fold saved memory notes (hybrid vector + keyword over the
+            // note-store) into the same response via reciprocal-rank fusion. No-op
+            // when the note service is not wired or nothing matches, so chunk-only
+            // behaviour is preserved exactly.
+            SearchResponse finalResponse = includeNotes(
+                    request, chunkResponse, topK, maxTokens, startTime, correlationId);
+            recordSearchAudit(request, finalResponse, correlationId);
+            return finalResponse;
         } catch (MemoryDependencyUnavailableException ex) {
             throw ex;
         } catch (RuntimeException ex) {
@@ -291,6 +312,143 @@ public class MemoryService {
                 .totalChunksSearched(totalCandidates)
                 .processingTimeMs(elapsed)
                 .build();
+    }
+
+    /**
+     * Gate 8 — merge saved memory notes into the chunk-based response. Notes are
+     * retrieved by the note-store's hybrid (vector + keyword, RRF-fused) search and
+     * then cross-fused with the chunk results by reciprocal-rank fusion. Privacy
+     * flags are threaded straight through so {@code local-only} / {@code sensitive}
+     * notes are excluded exactly as they are for chunks. Fails soft: a note-store
+     * error never degrades the chunk results.
+     */
+    private SearchResponse includeNotes(
+            SearchRequest request,
+            SearchResponse chunkResponse,
+            int topK,
+            int maxTokens,
+            long startTime,
+            String correlationId) {
+        if (noteService == null) {
+            return chunkResponse;
+        }
+        MemoryNoteService.NoteSearchResult notes;
+        try {
+            notes = noteService.searchHybrid(
+                    request.getQuery(), topK, request.isIncludeLocalOnly(), request.isIncludeSensitive());
+        } catch (RuntimeException ex) {
+            log.warn("[{}] note-store hybrid search failed, returning chunk-only results: {}",
+                    correlationId, ex.getMessage());
+            return chunkResponse;
+        }
+        if (notes == null || notes.notes().isEmpty()) {
+            return chunkResponse;
+        }
+        return mergeWithNotes(chunkResponse, notes.notes(), topK, maxTokens, startTime, correlationId, notes.mode());
+    }
+
+    private SearchResponse mergeWithNotes(
+            SearchResponse chunkResponse,
+            List<MemoryNoteEntity> notes,
+            int topK,
+            int maxTokens,
+            long startTime,
+            String correlationId,
+            String noteMode) {
+        List<SearchResponse.ChunkResult> chunkResults =
+                chunkResponse.getChunks() == null ? List.of() : chunkResponse.getChunks();
+
+        List<SearchResponse.ChunkResult> noteResults = new ArrayList<>();
+        for (MemoryNoteEntity note : notes) {
+            noteResults.add(SearchResponse.ChunkResult.builder()
+                    .id(noteUuid(note.getMemoryId()))
+                    .text(noteText(note))
+                    .similarity(0.0d) // fused by rank; note cosine is not comparable to chunk cosine
+                    .createdAt(note.getCreatedAt() == null
+                            ? null : note.getCreatedAt().atOffset(java.time.ZoneOffset.UTC))
+                    .source("note")
+                    .sourceId(note.getMemoryId())
+                    .build());
+        }
+
+        // RRF over two ranked lists (chunk hits, note hits) keyed by a synthetic id.
+        Map<String, SearchResponse.ChunkResult> byKey = new LinkedHashMap<>();
+        List<String> chunkKeys = new ArrayList<>();
+        for (SearchResponse.ChunkResult chunk : chunkResults) {
+            String key = "chunk:" + chunk.getId();
+            byKey.putIfAbsent(key, chunk);
+            chunkKeys.add(key);
+        }
+        List<String> noteKeys = new ArrayList<>();
+        for (SearchResponse.ChunkResult note : noteResults) {
+            String key = "note:" + note.getSourceId();
+            byKey.putIfAbsent(key, note);
+            noteKeys.add(key);
+        }
+        List<String> fused = ReciprocalRankFusion.fuse(
+                ReciprocalRankFusion.DEFAULT_K, List.of(chunkKeys, noteKeys));
+
+        List<SearchResponse.ChunkResult> merged = new ArrayList<>();
+        StringBuilder contextBuilder = new StringBuilder();
+        int tokenCount = 0;
+        for (String key : fused) {
+            if (merged.size() >= topK) {
+                break;
+            }
+            SearchResponse.ChunkResult item = byKey.get(key);
+            if (item == null || item.getText() == null) {
+                continue;
+            }
+            int itemTokens = chunkingService.estimateTokens(item.getText());
+            if (tokenCount + itemTokens > maxTokens) {
+                break;
+            }
+            merged.add(item);
+            if (contextBuilder.length() > 0) {
+                contextBuilder.append("\n---\n");
+            }
+            contextBuilder.append(item.getText());
+            tokenCount += itemTokens;
+        }
+
+        long elapsed = System.currentTimeMillis() - startTime;
+        log.info("[{}] Hybrid search complete: {} results ({} chunk, {} note) in {}ms (noteMode={})",
+                correlationId, merged.size(), chunkResults.size(), noteResults.size(), elapsed, noteMode);
+
+        return SearchResponse.builder()
+                .chunks(merged)
+                .contextText(contextBuilder.toString())
+                .estimatedTokens(tokenCount)
+                .retrievalMode("hybrid")
+                .degradedReason(chunkResponse.getDegradedReason() == null ? "" : chunkResponse.getDegradedReason())
+                .totalChunksSearched(chunkResponse.getTotalChunksSearched() + noteResults.size())
+                .processingTimeMs(elapsed)
+                .build();
+    }
+
+    /** Renders a note into a single retrievable text block (title first, then body). */
+    private static String noteText(MemoryNoteEntity note) {
+        StringBuilder sb = new StringBuilder();
+        if (note.getTitle() != null && !note.getTitle().isBlank()) {
+            sb.append(note.getTitle());
+        }
+        if (note.getBody() != null && !note.getBody().isBlank()) {
+            if (sb.length() > 0) {
+                sb.append('\n');
+            }
+            sb.append(note.getBody());
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Notes are keyed by a String {@code memoryId}; {@link SearchResponse.ChunkResult#getId()}
+     * is a UUID. Derive a stable, collision-resistant surrogate so the response
+     * shape is uniform; the real addressable id travels in {@code sourceId}.
+     */
+    private static UUID noteUuid(String memoryId) {
+        String seed = "note:" + (memoryId == null ? "" : memoryId);
+        return UUID.nameUUIDFromBytes(seed.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     /**

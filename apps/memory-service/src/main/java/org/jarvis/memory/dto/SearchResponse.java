@@ -65,6 +65,22 @@ public class SearchResponse {
         private String text;
         private double similarity;
         private OffsetDateTime createdAt;
+
+        /**
+         * Gate 8 — provenance of the hit so a caller can tell a saved note apart
+         * from a conversation-derived chunk. {@code null} (default) or
+         * {@code "conversation"} for chunk-store hits; {@code "note"} for
+         * memory-note hits merged in by the hybrid retrieval path. Backward
+         * compatible: existing consumers that ignore the field are unaffected.
+         */
+        private String source;
+
+        /**
+         * Gate 8 — the note's stable {@code memoryId} when {@link #source} is
+         * {@code "note"} (the {@link #id} UUID is a derived, non-addressable
+         * surrogate for notes). {@code null} for chunk-store hits.
+         */
+        private String sourceId;
     }
 }
 

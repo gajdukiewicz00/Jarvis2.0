@@ -167,3 +167,7 @@ apps/media-service/docker/real-media-binaries/models/*
 !apps/media-service/docker/real-media-binaries/models/.gitkeep
 apps/media-service/docker/real-media-binaries/voices/*
 !apps/media-service/docker/real-media-binaries/voices/.gitkeep
+
+# python coverage db
+.coverage
+**/.coverage

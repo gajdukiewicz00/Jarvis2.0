@@ -20,10 +20,12 @@ import java.util.EnumMap
  *   ├─ ScrollPane  ← the grouped nav items, vertically SCROLLABLE (Vgrow), fitToWidth, no h-scroll
  *   └─ Label       ← fixed footer, ALWAYS reachable (never inside the scroll)
  *
- * Items are grouped under task-first section headers (Home / Assistant / Planner / Finance /
- * Memory / Automation / Security / Diagnostics / Settings). The active route is auto-scrolled into
- * view. Routes are not renamed/removed here (the route registry is unchanged) — grouping is
- * presentational, so existing navigation tests keep working.
+ * Items are grouped under their authoritative task-first [NavSection] (Home / Assistant / Planner /
+ * Finance / Memory / Automation / Security / Diagnostics / Settings), in section order. The caller
+ * passes the destinations to show — the shell passes only PRIMARY routes, so near-duplicate
+ * destinations (e.g. Home under Control Center, Finance Review under Finance) do not clutter the
+ * sidebar; they stay reachable via the command palette and links from their parent screen. The
+ * active route (or, for a secondary route, its parent) is auto-scrolled into view.
  */
 class ShellNavPane(
     private val navigator: ShellNavigator,
@@ -39,7 +41,10 @@ class ShellNavPane(
         vbarPolicy = ScrollPane.ScrollBarPolicy.AS_NEEDED
     }
     private val routeListener: (ShellRoute) -> Unit = { route ->
-        navButtons[route]?.let {
+        // A secondary route (reachable via the palette / parent-screen links) has no button of its
+        // own — highlight its parent primary destination so the sidebar still reflects "where you are".
+        val navRoute = if (navButtons.containsKey(route)) route else route.parent
+        navRoute?.let { navButtons[it] }?.let {
             it.isSelected = true
             scrollIntoView(it)
         }
@@ -52,16 +57,13 @@ class ShellNavPane(
         minWidth = 224.0
         spacing = 8.0
 
-        // Group the visible routes under section headers (task-first IA). Any route not mapped
-        // falls into "More" so nothing is ever dropped from navigation.
-        val remaining = visibleRoutes.toMutableList()
-        NAV_GROUPS.forEach { (groupTitle, groupRoutes) ->
-            val present = groupRoutes.filter { it in remaining }
-            if (present.isEmpty()) return@forEach
-            addGroup(groupTitle, present)
-            remaining.removeAll(present)
+        // Group the given routes under their authoritative task-first section (ShellRoute.section),
+        // in NavSection order. The route registry is the single source of truth — no duplicated
+        // route list lives here — so a route can never be silently dropped from navigation.
+        NavSection.entries.forEach { section ->
+            val inSection = visibleRoutes.filter { it.section == section }
+            if (inSection.isNotEmpty()) addGroup(section.displayName, inSection)
         }
-        if (remaining.isNotEmpty()) addGroup("More", remaining)
 
         VBox.setVgrow(scroll, Priority.ALWAYS)
         val footer = Label("Jarvis · local-first").apply {
@@ -124,29 +126,5 @@ class ShellNavPane(
 
     fun dispose() {
         navigator.removeListener(routeListener)
-    }
-
-    private companion object {
-        /** Task-first grouping of the existing routes (presentational only). */
-        val NAV_GROUPS: List<Pair<String, List<ShellRoute>>> = listOf(
-            "Home" to listOf(ShellRoute.CONTROL_CENTER, ShellRoute.HOME),
-            "Assistant" to listOf(ShellRoute.BRAIN, ShellRoute.VOICE, ShellRoute.VOICE_HELP),
-            "Planner" to listOf(ShellRoute.PLANNER, ShellRoute.LIFE),
-            "Finance" to listOf(
-                ShellRoute.FINANCE, ShellRoute.FINANCE_REVIEW, ShellRoute.ANALYTICS, ShellRoute.INSIGHTS
-            ),
-            "Memory" to listOf(ShellRoute.MEMORY),
-            "Automation" to listOf(
-                ShellRoute.PC_CONTROL, ShellRoute.AGENT_SWARM, ShellRoute.MEDIA_JOBS,
-                ShellRoute.SMART_HOME, ShellRoute.PROACTIVE
-            ),
-            "Security" to listOf(
-                ShellRoute.SECURITY, ShellRoute.VISION_SECURITY, ShellRoute.SECURITY_SESSIONS
-            ),
-            "Diagnostics" to listOf(
-                ShellRoute.DIAGNOSTICS, ShellRoute.AI, ShellRoute.SERVICE_STATUS, ShellRoute.SYNC
-            ),
-            "Settings" to listOf(ShellRoute.SETTINGS),
-        )
     }
 }

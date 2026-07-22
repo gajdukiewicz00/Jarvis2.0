@@ -73,7 +73,9 @@ class ShellRoot(
         llmEnabled = launcherSettings.enableLlm,
         memoryEnabled = launcherSettings.enableMemory
     )
-    private val navPane = ShellNavPane(navigator, visibleRoutes)
+    // The sidebar shows only PRIMARY destinations (one per task); secondary routes stay reachable
+    // via the command palette and links from their parent screen. See ShellRoute.parent.
+    private val navPane = ShellNavPane(navigator, visibleRoutes.filter { it.isPrimary })
     private val authService = AuthService()
     private val apiClient = ApiClient(authService = authService)
     private val panicControlService = PanicControlService(apiClient)

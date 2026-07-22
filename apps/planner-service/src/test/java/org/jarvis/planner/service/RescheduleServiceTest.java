@@ -51,7 +51,9 @@ class RescheduleServiceTest {
 
     @Test
     void rescheduleWhenTiredWithExhaustedEnergyDefersHardTasksByOneDay() {
-        Instant originalDue = Instant.parse("2026-07-10T09:00:00Z");
+        // Due date must stay in the FUTURE relative to wall-clock: the service (correctly) refuses
+        // to defer already-overdue tasks, so a hardcoded past date makes this test rot over time.
+        Instant originalDue = Instant.now().plus(5, ChronoUnit.DAYS);
         Task hard = task(1L, "Big refactor", TaskPriority.MEDIUM, originalDue);
         Task light = task(2L, "Reply email", TaskPriority.MEDIUM, null);
         when(energyStateService.get("user-1")).thenReturn(EnergyLevel.EXHAUSTED);
@@ -73,8 +75,9 @@ class RescheduleServiceTest {
 
     @Test
     void rescheduleWhenTiredNeverDefersUrgentTasks() {
+        // Future due date so the deferral is skipped for being URGENT, not for being overdue.
         Task urgentHard = task(1L, "Urgent big task", TaskPriority.URGENT,
-                Instant.parse("2026-07-10T09:00:00Z"));
+                Instant.now().plus(5, ChronoUnit.DAYS));
         when(energyStateService.get("user-1")).thenReturn(EnergyLevel.EXHAUSTED);
         when(taskRepository.findActiveTasks("user-1")).thenReturn(List.of(urgentHard));
         when(ranker.isHard(urgentHard)).thenReturn(true);
@@ -115,8 +118,9 @@ class RescheduleServiceTest {
 
     @Test
     void rescheduleWhenTiredWithForceDefersEvenWhenEnergyIsNormal() {
+        // Future due date (see note above) so the not-overdue guard doesn't skip the task.
         Task hard = task(1L, "Big refactor", TaskPriority.MEDIUM,
-                Instant.parse("2026-07-10T09:00:00Z"));
+                Instant.now().plus(5, ChronoUnit.DAYS));
         when(energyStateService.get("user-1")).thenReturn(EnergyLevel.NORMAL);
         when(taskRepository.findActiveTasks("user-1")).thenReturn(List.of(hard));
         when(ranker.isHard(hard)).thenReturn(true);

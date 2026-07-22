@@ -87,7 +87,7 @@ class PcControlTab(private val apiClient: ApiClient) {
         }
 
         // Title
-        content.children.add(Label("🖥️ PC Control").apply {
+        content.children.add(Label("PC Control").apply {
             style = "-fx-font-size: 20px; -fx-font-weight: bold;"
         })
 
@@ -101,25 +101,25 @@ class PcControlTab(private val apiClient: ApiClient) {
         content.children.add(refreshButton)
 
         // === Volume Control ===
-        content.children.add(gatedSection(createSection("🔊 Volume", createVolumeControls()), "pactl"))
+        content.children.add(gatedSection(createSection("Volume", createVolumeControls()), "pactl"))
 
         // === Media Control ===
-        content.children.add(gatedSection(createSection("🎵 Media", createMediaControls()), "playerctl"))
+        content.children.add(gatedSection(createSection("Media", createMediaControls()), "playerctl"))
 
         // === Applications ===
-        content.children.add(createSection("📱 Apps", createAppControls()))
+        content.children.add(createSection("Apps", createAppControls()))
 
         // === Hotkeys ===
-        content.children.add(gatedSection(createSection("⌨️ Hotkeys", createHotkeyControls()), "xdotool"))
+        content.children.add(gatedSection(createSection("Hotkeys", createHotkeyControls()), "xdotool"))
 
         // === Windows ===
-        content.children.add(gatedSection(createSection("🪟 Windows", createWindowControls()), "xdotool"))
+        content.children.add(gatedSection(createSection("Windows", createWindowControls()), "xdotool"))
 
         // === Scenarios ===
-        content.children.add(createSection("🎯 Scenarios", createScenarioControls()))
+        content.children.add(createSection("Scenarios", createScenarioControls()))
 
         // === Text Command (for orchestrator integration) ===
-        content.children.add(createSection("💬 Text Command", createTextCommandBox()))
+        content.children.add(createSection("Text Command", createTextCommandBox()))
 
         tab.content = ScrollPane(content).apply {
             isFitToWidth = true
@@ -172,11 +172,11 @@ class PcControlTab(private val apiClient: ApiClient) {
     private fun createVolumeControls(): FlowPane {
         return FlowPane(10.0, 10.0).apply {
             children.addAll(
-                actionButton("🔊 Vol +10", "Volume +10%") { systemControl.changeVolume(10, "+") },
-                actionButton("🔉 Vol -10", "Volume -10%") { systemControl.changeVolume(10, "-") },
-                actionButton("🔇 Mute", "Mute toggle") { systemControl.toggleMute() },
-                actionButton("🔈 Vol 30%", "Volume 30%") { systemControl.setVolume(30) },
-                actionButton("🔊 Vol 70%", "Volume 70%") { systemControl.setVolume(70) }
+                actionButton("Vol +10", "Volume +10%") { systemControl.changeVolume(10, "+") },
+                actionButton("Vol -10", "Volume -10%") { systemControl.changeVolume(10, "-") },
+                actionButton("Mute", "Mute toggle") { systemControl.toggleMute() },
+                actionButton("Vol 30%", "Volume 30%") { systemControl.setVolume(30) },
+                actionButton("Vol 70%", "Volume 70%") { systemControl.setVolume(70) }
             )
         }
     }
@@ -184,10 +184,10 @@ class PcControlTab(private val apiClient: ApiClient) {
     private fun createMediaControls(): FlowPane {
         return FlowPane(10.0, 10.0).apply {
             children.addAll(
-                actionButton("⏮️ Prev", "Previous track") { systemControl.mediaControl("PREV") },
-                actionButton("⏯️ Play/Pause", "Play/Pause") { systemControl.mediaControl("PLAY_PAUSE") },
-                actionButton("⏭️ Next", "Next track") { systemControl.mediaControl("NEXT") },
-                actionButton("⏹️ Stop", "Stop") { systemControl.mediaControl("STOP") }
+                actionButton("Prev", "Previous track") { systemControl.mediaControl("PREV") },
+                actionButton("Play/Pause", "Play/Pause") { systemControl.mediaControl("PLAY_PAUSE") },
+                actionButton("Next", "Next track") { systemControl.mediaControl("NEXT") },
+                actionButton("Stop", "Stop") { systemControl.mediaControl("STOP") }
             )
         }
     }
@@ -195,15 +195,15 @@ class PcControlTab(private val apiClient: ApiClient) {
     private fun createAppControls(): FlowPane {
         return FlowPane(10.0, 10.0).apply {
             children.addAll(
-                actionButton("🌐 Browser", "Opening Browser") { systemControl.openApp("browser") },
-                actionButton("▶️ YouTube", "Opening YouTube") { systemControl.openApp("youtube") },
-                actionButton("💻 VS Code", "Opening VS Code") { systemControl.openApp("code") },
-                actionButton("🧠 IntelliJ", "Opening IntelliJ") { systemControl.openApp("idea") },
-                actionButton("🎵 Spotify", "Opening Spotify") { systemControl.openApp("spotify") },
-                actionButton("✈️ Telegram", "Opening Telegram") { systemControl.openApp("telegram") },
-                actionButton("💬 Discord", "Opening Discord") { systemControl.openApp("discord") },
-                actionButton("📁 Files", "Opening Files") { systemControl.openApp("nautilus") },
-                actionButton("🖥️ Terminal", "Opening Terminal") { systemControl.openApp("terminal") }
+                actionButton("Browser", "Opening Browser") { systemControl.openApp("browser") },
+                actionButton("▶ YouTube", "Opening YouTube") { systemControl.openApp("youtube") },
+                actionButton("VS Code", "Opening VS Code") { systemControl.openApp("code") },
+                actionButton("IntelliJ", "Opening IntelliJ") { systemControl.openApp("idea") },
+                actionButton("Spotify", "Opening Spotify") { systemControl.openApp("spotify") },
+                actionButton("Telegram", "Opening Telegram") { systemControl.openApp("telegram") },
+                actionButton("Discord", "Opening Discord") { systemControl.openApp("discord") },
+                actionButton("Files", "Opening Files") { systemControl.openApp("nautilus") },
+                actionButton("Terminal", "Opening Terminal") { systemControl.openApp("terminal") }
             )
         }
     }
@@ -223,10 +223,10 @@ class PcControlTab(private val apiClient: ApiClient) {
     private fun createWindowControls(): FlowPane {
         return FlowPane(10.0, 10.0).apply {
             children.addAll(
-                actionButton("➖ Minimize", "Minimize") { systemControl.windowAction("MINIMIZE") },
-                actionButton("⬜ Maximize", "Maximize") { systemControl.windowAction("MAXIMIZE") },
-                actionButton("⛶ Fullscreen", "Fullscreen") { systemControl.windowAction("FULLSCREEN") },
-                actionButton("🔒 Lock Screen", "Lock Screen") { systemControl.lockScreen() }
+                actionButton("Minimize", "Minimize") { systemControl.windowAction("MINIMIZE") },
+                actionButton("Maximize", "Maximize") { systemControl.windowAction("MAXIMIZE") },
+                actionButton("Fullscreen", "Fullscreen") { systemControl.windowAction("FULLSCREEN") },
+                actionButton("Lock Screen", "Lock Screen") { systemControl.lockScreen() }
             )
         }
     }
@@ -234,11 +234,11 @@ class PcControlTab(private val apiClient: ApiClient) {
     private fun createScenarioControls(): FlowPane {
         return FlowPane(10.0, 10.0).apply {
             children.addAll(
-                actionButton("💼 Work Mode", "Work Mode") { systemControl.executeScenario("work") },
-                actionButton("🎬 Rest Mode", "Rest Mode") { systemControl.executeScenario("rest") },
-                actionButton("🧘 Focus Mode", "Focus Mode") { systemControl.executeScenario("focus") },
-                actionButton("🔔 Test Notification", "Notification") {
-                    systemControl.showNotification("Jarvis", "PC Control is working! ✓")
+                actionButton("Work Mode", "Work Mode") { systemControl.executeScenario("work") },
+                actionButton("Rest Mode", "Rest Mode") { systemControl.executeScenario("rest") },
+                actionButton("Focus Mode", "Focus Mode") { systemControl.executeScenario("focus") },
+                actionButton("Test Notification", "Notification") {
+                    systemControl.showNotification("Jarvis", "PC Control is working! ")
                 }
             )
         }
@@ -278,7 +278,7 @@ class PcControlTab(private val apiClient: ApiClient) {
         hideRetry()
         val seq = nextStatusSeq()
         button.isDisable = true
-        showLoading("⏳ $description…")
+        showLoading("$description…")
         launchGuarded(
             gen = gen,
             seq = seq,
@@ -287,9 +287,9 @@ class PcControlTab(private val apiClient: ApiClient) {
             onAlwaysFx = { button.isDisable = false },
             onResultStatusFx = { result ->
                 if (result.isSuccess) {
-                    showStatus("✓ $description", true)
+                    showStatus("$description", true)
                 } else {
-                    showStatus("✗ $description: ${result.exceptionOrNull()?.message}", false)
+                    showStatus("$description: ${result.exceptionOrNull()?.message}", false)
                 }
             },
             onTimeoutAlwaysFx = { button.isDisable = false },
@@ -310,7 +310,7 @@ class PcControlTab(private val apiClient: ApiClient) {
         hideRetry()
         val seq = nextStatusSeq()
         sendBtn.isDisable = true
-        showLoading("⏳ Sending: $text…")
+        showLoading("Sending: $text…")
         val payload = """{"text": "$text"}"""
         launchGuarded(
             gen = gen,
@@ -321,10 +321,10 @@ class PcControlTab(private val apiClient: ApiClient) {
             onResultStatusFx = { result ->
                 result.fold(
                     onSuccess = {
-                        showStatus("✓ Command sent: $text", true)
+                        showStatus("Command sent: $text", true)
                         cmdField.clear()
                     },
-                    onFailure = { e -> showStatus("✗ Failed: ${e.message}", false) }
+                    onFailure = { e -> showStatus("Failed: ${e.message}", false) }
                 )
             },
             onTimeoutAlwaysFx = { sendBtn.isDisable = false },
@@ -351,7 +351,7 @@ class PcControlTab(private val apiClient: ApiClient) {
             onResultStatusFx = { result ->
                 result.fold(
                     onSuccess = { showDependencyStatus(it) },
-                    onFailure = { e -> showStatus("✗ Capability check failed: ${e.message}", false) }
+                    onFailure = { e -> showStatus("Capability check failed: ${e.message}", false) }
                 )
             },
             onTimeoutAlwaysFx = { refreshButton.isDisable = false },
@@ -488,7 +488,7 @@ class PcControlTab(private val apiClient: ApiClient) {
     }
 
     private fun showRetryableTimeout(description: String, retry: () -> Unit) {
-        showStatus("⌛ $description timed out — the backend did not respond.", false)
+        showStatus("$description timed out — the backend did not respond.", false)
         retryLink.setOnAction {
             hideRetry()
             retry()
@@ -522,15 +522,15 @@ class PcControlTab(private val apiClient: ApiClient) {
         val missing = deps.filter { !it.value }.keys
         when {
             availableDeps.isEmpty() ->
-                showStatus("⚠️ No supported desktop automation utilities detected", false)
+                showStatus("No supported desktop automation utilities detected", false)
             missing.isNotEmpty() -> {
                 showStatus(
-                    "⚠️ Missing: ${missing.joinToString()}. Install: sudo apt install ${missing.joinToString(" ")}",
+                    "Missing: ${missing.joinToString()}. Install: sudo apt install ${missing.joinToString(" ")}",
                     false
                 )
                 logger.warn("Missing utilities: {}. Install with: sudo apt install {}", missing, missing.joinToString(" "))
             }
-            else -> showStatus("✓ Desktop control helper is ready", true)
+            else -> showStatus("Desktop control helper is ready", true)
         }
     }
 

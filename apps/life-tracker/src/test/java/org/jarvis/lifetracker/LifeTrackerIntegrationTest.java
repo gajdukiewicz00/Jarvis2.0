@@ -30,18 +30,24 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 /**
- * Integration tests for life-tracker service using Testcontainers.
+ * Integration tests for life-tracker service using Testcontainers (real postgres:16 container).
  *
- * {@code disabledWithoutDocker = true}: when a usable Docker environment is absent — including a
- * Docker Engine whose API is incompatible with the bundled docker-java client — this class is
- * SKIPPED rather than erroring. That keeps one container-only test from fail-fasting the whole
- * reactor (the audit's build blocker: 11 downstream modules never built), while the test still runs
- * wherever Docker is compatible. This gates a single container test on container availability — the
- * default {@code mvn test} unit suite is unaffected and remains Docker-free.
+ * <p>{@code disabledWithoutDocker = false}: these tests must actually EXECUTE container coverage,
+ * not silently skip. When no compatible Docker Engine is reachable the class ERRORS and fails the
+ * build loudly — that is the Gate 2 policy. The tests only run when the failsafe goals are bound,
+ * i.e. under {@code mvn -Pverify verify} (or the legacy {@code -Pintegration}); the default
+ * {@code mvn test} unit suite excludes the {@code integration} tag and stays Docker-free. Hosts
+ * without Docker use {@code mvn -Pverify-no-containers verify}, which skips these tests and prints a
+ * clear "container integration coverage NOT executed" banner.
+ *
+ * <p>Docker Engine API compatibility: Testcontainers 1.20.6 pins docker-java to API 1.32 when
+ * {@code api.version} is unset, which Docker Engine 25+/29 (min API 1.40) rejects. The root pom
+ * injects {@code -Dapi.version} (jarvis.docker.api.version) into the failsafe fork so the client
+ * negotiates a supported version. See remediation/reports/gate2-docker-root-cause.md.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureMockMvc
-@Testcontainers(disabledWithoutDocker = true)
+@Testcontainers(disabledWithoutDocker = false)
 @Tag("integration")
 @ActiveProfiles({"test", "dev"})
 class LifeTrackerIntegrationTest {

@@ -48,6 +48,16 @@
         <!-- Keep the default test lifecycle Docker-free. -->
         <jarvis.surefire.excludedGroups>integration,microk8s</jarvis.surefire.excludedGroups>
         <jarvis.failsafe.groups>integration</jarvis.failsafe.groups>
+        <!-- Docker Engine API version the container integration tests must speak.
+             ROOT CAUSE: Testcontainers 1.20.6 embeds a docker-java that does NOT negotiate
+             the API version; when `api.version` is unset it hardcodes the client to API 1.32
+             (DockerClientProviderStrategy: apiVersion==UNKNOWN then withApiVersion(VERSION_1_32)).
+             Docker Engine 25+ (Engine 29 here, min API 1.40) rejects 1.32 with HTTP 400
+             "client version 1.32 is too old". docker-java reads `api.version` ONLY from a JVM
+             system property. It ignores the DOCKER_API_VERSION env var and it ignores
+             ~/.testcontainers.properties, so we inject it into the failsafe fork via
+             systemPropertyVariables below. -->
+        <jarvis.docker.api.version>1.44</jarvis.docker.api.version>
     </properties>
 
     <modules>
@@ -303,6 +313,11 @@
                     </includes>
                     <failIfNoTests>false</failIfNoTests>
                     <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+                    <systemPropertyVariables>
+                        <!-- Pin docker-java's Docker Engine API version for Testcontainers.
+                             See jarvis.docker.api.version in <properties> for the root cause. -->
+                        <api.version>${jarvis.docker.api.version}</api.version>
+                    </systemPropertyVariables>
                 </configuration>
             </plugin>
         </plugins>
@@ -400,6 +415,102 @@
                                 <goals>
                                     <goal>check</goal>
                                 </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- ============================================================
+             Gate 2: container integration verification profiles.
+
+             Default `mvn test` stays Docker-free (surefire excludes the
+             `integration` and `microk8s` tags). The two profiles below decide
+             whether the Postgres Testcontainers integration tests actually run.
+             ============================================================ -->
+
+        <!-- Full verification INCLUDING real container integration tests.
+             Binds the failsafe goals so `@Tag("integration")` tests execute,
+             and injects the Docker Engine API version (see the
+             jarvis.docker.api.version property and its systemPropertyVariables
+             wiring in the root <build>). The integration tests are annotated
+             `@Testcontainers(disabledWithoutDocker = false)`, so if no
+             compatible Docker Engine is reachable they ERROR and FAIL the build
+             loudly, so container coverage is never silently skipped here.
+             Usage: mvn -Pverify verify -->
+        <profile>
+            <id>verify</id>
+            <properties>
+                <jarvis.failsafe.groups>integration</jarvis.failsafe.groups>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>default</id>
+                                <goals>
+                                    <goal>integration-test</goal>
+                                    <goal>verify</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <!-- Developer fallback for hosts WITHOUT a compatible Docker Engine.
+             Runs unit tests only; the container integration tests are NOT
+             executed (failsafe goals are not bound, and the failsafe group is
+             set to a tag nothing carries). A loud warning banner is printed at
+             the verify phase so the missing coverage is explicit, never silent.
+             Usage: mvn -Pverify-no-containers verify -->
+        <profile>
+            <id>verify-no-containers</id>
+            <properties>
+                <jarvis.failsafe.groups>__no_containers__</jarvis.failsafe.groups>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-antrun-plugin</artifactId>
+                        <version>3.1.0</version>
+                        <dependencies>
+                            <!-- Pin Ant to the version cached in this environment so the
+                                 warning banner resolves in offline builds. -->
+                            <dependency>
+                                <groupId>org.apache.ant</groupId>
+                                <artifactId>ant</artifactId>
+                                <version>1.10.15</version>
+                            </dependency>
+                            <dependency>
+                                <groupId>org.apache.ant</groupId>
+                                <artifactId>ant-launcher</artifactId>
+                                <version>1.10.15</version>
+                            </dependency>
+                        </dependencies>
+                        <executions>
+                            <execution>
+                                <id>warn-container-coverage-skipped</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>run</goal>
+                                </goals>
+                                <configuration>
+                                    <target>
+                                        <echo level="warning" message="=========================================================================="/>
+                                        <echo level="warning" message="  container integration coverage NOT executed (-Pverify-no-containers)"/>
+                                        <echo level="warning" message="  Postgres Testcontainers integration tests were skipped on this host."/>
+                                        <echo level="warning" message="  Run 'mvn -Pverify verify' on a host with a compatible Docker Engine"/>
+                                        <echo level="warning" message="  (Engine 25+/API 1.40+) to execute full Gate 2 container coverage."/>
+                                        <echo level="warning" message="=========================================================================="/>
+                                    </target>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>

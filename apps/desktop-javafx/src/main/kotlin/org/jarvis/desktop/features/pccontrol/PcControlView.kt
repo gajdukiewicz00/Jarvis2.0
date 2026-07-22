@@ -24,6 +24,17 @@ class PcControlView(
         legacyPcControlTab.refresh()
     }
 
+    override fun onRouteDeactivated() {
+        // Navigating away: cancel in-flight PC-control work and discard any
+        // pending result so it never calls back into a hidden view.
+        legacyPcControlTab.onRouteDeactivated()
+    }
+
+    override fun onShellShutdown() {
+        // Final teardown: release the tab's background executor and listeners.
+        legacyPcControlTab.dispose()
+    }
+
     private fun host(node: Node): Node {
         return if (node is ScrollPane) {
             node.apply {

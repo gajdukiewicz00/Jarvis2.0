@@ -645,7 +645,7 @@ class PlannerView(
                 HBox.setHgrow(spacer, Priority.ALWAYS)
                 children += spacer
                 if (task.isRecurringOccurrence || task.isRecurringTemplate) {
-                    children += statusPill("↻ Recurring").apply {
+                    children += statusPill("Recurring").apply {
                         applyTone(this, "shell-status-tone-info")
                     }
                 }

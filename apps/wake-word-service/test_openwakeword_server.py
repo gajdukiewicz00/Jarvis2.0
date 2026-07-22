@@ -695,3 +695,333 @@ def test_self_test_emits_wake_over_sse(monkeypatch, reset_state):
     assert event["type"] == "WAKE_DETECTED"
     assert event["source"] == "self-test"
     assert event["score"] >= result["threshold"]
+
+
+# ---------------------------------------------------------------------------
+# P0 microphone hand-off — audio-ownership state machine, release/reacquire,
+# release-before-event, lease watchdog, safe close (Phases 2/3/8/10/11).
+#
+# Root cause (remediation/reports/p0-phase1-ownership-proof.md): pause() suspends
+# inference but keeps the ALSA capture stream OPEN, so the desktop can never open
+# the raw device for command recording. The fix is a real hand-off — CLOSE the
+# stream before the desktop records, then REACQUIRE it. All exercised with a FAKE
+# sounddevice stream; no real hardware is touched.
+# ---------------------------------------------------------------------------
+import time as _time
+
+
+class RecordingStream:
+    """Fake InputStream that records reads and flags ANY read after close.
+
+    Proves the capture loop stops consuming before the stream is closed, and
+    that the control thread never reads a closed stream.
+    """
+
+    def __init__(self) -> None:
+        self.reads = 0
+        self.reads_after_close = 0
+        self.stopped = False
+        self.closed = False
+
+    def read(self, frames: int):
+        if self.closed:
+            self.reads_after_close += 1
+        self.reads += 1
+        return (bytes(frames * 2), False)  # int16 mono silence, no overflow
+
+    def stop(self) -> None:
+        self.stopped = True
+
+    def close(self) -> None:
+        self.closed = True
+
+
+class FailingCloseStream(RecordingStream):
+    """A stream whose close() raises — release must surface ERROR, not lie."""
+
+    def close(self) -> None:
+        raise RuntimeError("simulated stream close failure")
+
+
+class HighScoreEngine:
+    """Engine that always crosses threshold — drives the live wake hand-off."""
+
+    provider = "openWakeWord"
+    framework = "onnx"
+    model_key = "hey_jarvis_v0.1"
+
+    def __init__(self, score: float = 0.95) -> None:
+        self._score = score
+        self.reset_calls = 0
+
+    def loaded_models(self):
+        return ["hey_jarvis_v0.1"]
+
+    def process(self, frame):
+        return self._score
+
+    def reset(self) -> None:
+        self.reset_calls += 1
+
+
+def _wait_for(predicate, timeout: float = 3.0, interval: float = 0.01) -> bool:
+    deadline = _time.monotonic() + timeout
+    while _time.monotonic() < deadline:
+        if predicate():
+            return True
+        _time.sleep(interval)
+    return predicate()
+
+
+def _wire_release(monkeypatch, stream, engine=None, lease_sec: float = 30.0):
+    """Wire STATE for hand-off tests with a fake stream + engine, long lease."""
+    monkeypatch.setattr(m.STATE, "_select_device", _fake_select_device)
+    monkeypatch.setattr(m.STATE, "_open_input_stream", lambda device_id: (stream, 16000, 1))
+    monkeypatch.setattr(m.STATE, "_build_engine", lambda e, mo: engine or FakeEngine())
+    monkeypatch.setattr(m, "LEASE_TIMEOUT_SEC", lease_sec)
+
+
+# (1) release-microphone CLOSES the fake stream ------------------------------
+def test_release_microphone_closes_stream(monkeypatch, reset_state):
+    stream = RecordingStream()
+    _wire_release(monkeypatch, stream)
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+    assert m.STATE.is_listening() is True
+
+    resp = m.STATE.release_microphone()
+    assert stream.stopped is True
+    assert stream.closed is True          # the stream was really closed, not paused
+    assert m.STATE._stream is None        # reference cleared so nothing reopens it
+    assert resp["streamOpen"] is False
+    assert m.STATE.is_listening() is False
+
+
+# (2) response only returned AFTER the close completes -----------------------
+def test_release_microphone_response_only_after_close(monkeypatch, reset_state):
+    stream = RecordingStream()
+    _wire_release(monkeypatch, stream)
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+    resp = m.STATE.release_microphone()
+
+    # By the time release_microphone RETURNS, the stream is fully closed and the
+    # reference cleared — the response cannot be produced before the close.
+    assert resp["success"] is True
+    assert stream.closed is True
+    assert m.STATE._stream is None
+    assert resp["streamOpen"] is False
+    assert isinstance(resp["releaseToken"], str) and resp["releaseToken"]
+    assert resp["releaseDurationMs"] >= 0.0
+    assert resp["releasedAt"] is not None
+
+
+# (3) state == MIC_RELEASED, over the real HTTP endpoints --------------------
+def test_release_and_audio_state_endpoints_report_mic_released(client, monkeypatch):
+    stream = RecordingStream()
+    _wire_release(monkeypatch, stream)
+
+    assert client.post("/start", json={"device": "auto"}).status_code == 200
+    r = client.post("/release-microphone")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["success"] is True
+    assert body["state"] == "MIC_RELEASED"
+    assert body["streamOpen"] is False
+    assert isinstance(body["releaseToken"], str) and body["releaseToken"]
+    assert body["deviceId"] == 999
+
+    st = client.get("/audio-state").json()
+    assert st["state"] == "MIC_RELEASED"
+    assert st["streamOpen"] is False
+    assert st["listening"] is False
+    assert st["releaseToken"] == body["releaseToken"]
+    assert st["deviceId"] == 999
+    client.post("/stop")
+
+
+# (4) the capture loop reads NO frames after release -------------------------
+def test_no_frames_read_after_release(monkeypatch, reset_state):
+    stream = RecordingStream()
+    _wire_release(monkeypatch, stream)
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+    # Let the reader actually run so the "no read after close" claim is meaningful.
+    assert _wait_for(lambda: stream.reads > 0, timeout=2.0)
+
+    m.STATE.release_microphone()
+    reads_at_release = stream.reads
+    assert stream.closed is True
+    assert stream.reads_after_close == 0        # never read a closed stream
+    _time.sleep(0.1)
+    assert stream.reads == reads_at_release      # reader is truly stopped
+
+
+# (5) the wake event carries micReleased=true + a releaseToken ---------------
+def test_wake_event_has_mic_released_and_token(monkeypatch, reset_state):
+    stream = RecordingStream()
+    events: list = []
+    _wire_release(monkeypatch, stream, engine=HighScoreEngine(0.95))
+    monkeypatch.setattr(m.STATE, "dispatch_event", lambda ev: events.append(ev))
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+
+    # First frame crosses threshold → hand-off CLOSES the mic, THEN emits.
+    assert _wait_for(lambda: len(events) >= 1, timeout=3.0)
+    ev = events[0]
+    assert ev["type"] == "WAKE_DETECTED"
+    assert ev["micReleased"] is True
+    assert isinstance(ev["releaseToken"], str) and ev["releaseToken"]
+    assert ev["provider"] == "openwakeword"
+    assert ev["deviceId"] == 999
+    assert ev["score"] >= 0.5
+
+    # RELEASE-BEFORE-EVENT: the mic was already released when the event fired.
+    assert stream.closed is True
+    assert m.STATE._stream is None
+    assert _wait_for(lambda: m.STATE.audio_state == m.AUDIO_MIC_RELEASED, timeout=1.0)
+    assert ev["releaseToken"] == m.STATE._release_token
+
+
+# (6) resume opens a brand-NEW stream after a release ------------------------
+def test_resume_opens_new_stream_after_release(monkeypatch, reset_state):
+    streams: list = []
+
+    def open_stream(device_id):
+        s = RecordingStream()
+        streams.append(s)
+        return (s, 16000, 1)
+
+    monkeypatch.setattr(m.STATE, "_select_device", _fake_select_device)
+    monkeypatch.setattr(m.STATE, "_open_input_stream", open_stream)
+    monkeypatch.setattr(m.STATE, "_build_engine", lambda e, mo: FakeEngine())
+    monkeypatch.setattr(m, "LEASE_TIMEOUT_SEC", 30.0)
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+    assert len(streams) == 1
+
+    m.STATE.release_microphone()
+    assert streams[0].closed is True
+
+    resumed = m.STATE.resume()               # reacquire
+    assert resumed["state"] == m.AUDIO_LISTENING
+    assert len(streams) == 2                 # a fresh stream, not the closed one
+    assert streams[1].closed is False
+    assert m.STATE._stream is streams[1]
+    assert m.STATE.is_listening() is True
+
+
+# (7) duplicate release is idempotent (same released snapshot) ---------------
+def test_duplicate_release_is_idempotent(monkeypatch, reset_state):
+    stream = RecordingStream()
+    _wire_release(monkeypatch, stream)
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+    r1 = m.STATE.release_microphone()
+    r2 = m.STATE.release_microphone()
+
+    assert r1["state"] == r2["state"] == m.AUDIO_MIC_RELEASED
+    assert r2["success"] is True
+    assert r2["streamOpen"] is False
+    assert r1["releaseToken"] == r2["releaseToken"]   # same lease, no re-release
+
+
+# (8) duplicate resume is idempotent (no second reopen) ----------------------
+def test_duplicate_resume_is_idempotent(monkeypatch, reset_state):
+    streams: list = []
+
+    def open_stream(device_id):
+        s = RecordingStream()
+        streams.append(s)
+        return (s, 16000, 1)
+
+    monkeypatch.setattr(m.STATE, "_select_device", _fake_select_device)
+    monkeypatch.setattr(m.STATE, "_open_input_stream", open_stream)
+    monkeypatch.setattr(m.STATE, "_build_engine", lambda e, mo: FakeEngine())
+    monkeypatch.setattr(m, "LEASE_TIMEOUT_SEC", 30.0)
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+    m.STATE.release_microphone()
+
+    first = m.STATE.resume()                  # reacquire → opens stream #2
+    assert first["state"] == m.AUDIO_LISTENING
+    assert len(streams) == 2
+
+    m.STATE.resume()                          # idempotent → no new stream
+    assert m.STATE.audio_state == m.AUDIO_LISTENING
+    assert len(streams) == 2
+    assert m.STATE.is_listening() is True
+
+
+# (9) lease expiration auto-reacquires the mic -------------------------------
+def test_lease_expiration_reacquires(monkeypatch, reset_state, caplog):
+    streams: list = []
+
+    def open_stream(device_id):
+        s = RecordingStream()
+        streams.append(s)
+        return (s, 16000, 1)
+
+    monkeypatch.setattr(m.STATE, "_select_device", _fake_select_device)
+    monkeypatch.setattr(m.STATE, "_open_input_stream", open_stream)
+    monkeypatch.setattr(m.STATE, "_build_engine", lambda e, mo: FakeEngine())
+    monkeypatch.setattr(m, "LEASE_TIMEOUT_SEC", 0.3)   # short lease for the test
+
+    m.STATE.start("auto", "hey_jarvis", 0.5, "openwakeword")
+    with caplog.at_level("INFO", logger="wakeword"):
+        m.STATE.release_microphone()
+        assert m.STATE.audio_state == m.AUDIO_MIC_RELEASED
+        # No /resume within the lease window → watchdog recovers on its own.
+        assert _wait_for(lambda: m.STATE.audio_state == m.AUDIO_LISTENING, timeout=3.0)
+
+    assert len(streams) == 2                  # watchdog opened a fresh stream
+    assert m.STATE.is_listening() is True
+    assert any("lease_expired_recovered" in r.getMessage() for r in caplog.records)
+
+
+# (10) stream-close failure → ERROR, /health still served --------------------
+def test_release_close_failure_sets_error_health_stays_up(client, monkeypatch):
+    stream = FailingCloseStream()
+    _wire_release(monkeypatch, stream)
+
+    assert client.post("/start", json={"device": "auto"}).status_code == 200
+    r = client.post("/release-microphone")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["success"] is False
+    assert body["state"] == "ERROR"
+    assert m.STATE.audio_state == m.AUDIO_ERROR
+    assert client.get("/audio-state").json()["state"] == "ERROR"
+
+    # DEGRADED/ERROR must remain visible while /health keeps serving.
+    h = client.get("/health")
+    assert h.status_code == 200
+    assert h.json()["status"] == "UP"
+    client.post("/stop")
+
+
+# (11) device-reopen failure on reacquire → DEGRADED/ERROR -------------------
+def test_reacquire_open_failure_sets_degraded(client, monkeypatch):
+    control = {"fail": False}
+
+    def open_stream(device_id):
+        if control["fail"]:
+            raise OSError("simulated device reopen failure")
+        return (RecordingStream(), 16000, 1)
+
+    monkeypatch.setattr(m.STATE, "_select_device", _fake_select_device)
+    monkeypatch.setattr(m.STATE, "_open_input_stream", open_stream)
+    monkeypatch.setattr(m.STATE, "_build_engine", lambda e, mo: FakeEngine())
+    monkeypatch.setattr(m, "LEASE_TIMEOUT_SEC", 30.0)
+
+    assert client.post("/start", json={"device": "auto"}).status_code == 200
+    assert client.post("/release-microphone").json()["state"] == "MIC_RELEASED"
+
+    control["fail"] = True                    # the reacquire open will fail
+    resumed = client.post("/resume").json()
+    assert resumed["state"] in ("DEGRADED", "ERROR")
+    assert client.get("/audio-state").json()["state"] in ("DEGRADED", "ERROR")
+
+    # Still serving /health despite the degraded mic.
+    assert client.get("/health").json()["status"] == "UP"
+    client.post("/stop")

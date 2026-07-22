@@ -17,7 +17,9 @@ Endpoints:
   GET  /devices       enumerated input devices (preferred first, deduped)
   POST /start         open device, start capture+detection thread
   POST /pause         suspend detection (keep stream owned, /health stays UP)
-  POST /resume        resume detection after a pause
+  POST /resume        reacquire the mic after a release, else resume from a pause
+  POST /release-microphone  CLOSE the stream + hand the raw device to the desktop
+  GET  /audio-state   hand-off state machine snapshot (state/streamOpen/token)
   POST /stop          stop capture thread + close stream
   POST /calibrate     record a device (no model) + report an RMS summary
   POST /self-test     run a synthesized wake fixture through the real model
@@ -117,6 +119,38 @@ DEFAULT_THRESHOLD = float(os.getenv("JARVIS_WAKEWORD_THRESHOLD", "0.5"))
 DEFAULT_ENGINE = os.getenv("JARVIS_WAKEWORD_ENGINE", "openwakeword").lower()
 DEFAULT_FRAMEWORK = os.getenv("JARVIS_WAKEWORD_FRAMEWORK", "onnx").lower()
 DEFAULT_DEVICE = os.getenv("JARVIS_WAKEWORD_DEVICE", "auto")
+
+# ---------------------------------------------------------------------------
+# Audio-ownership state machine (P0 microphone hand-off)
+# ---------------------------------------------------------------------------
+# Runtime-proven root cause (remediation/reports/p0-phase1-ownership-proof.md):
+# pause() suspends inference but keeps the PortAudio/ALSA capture stream OPEN, so
+# the sidecar still owns the raw hw:*,* device and the desktop can never open it
+# for command recording. The fix is a real hand-off — CLOSE the stream (not just
+# pause) before the desktop records, then REACQUIRE it after. These states track
+# exactly where in that hand-off the mic is.
+AUDIO_STOPPED = "STOPPED"
+AUDIO_STARTING = "STARTING"
+AUDIO_LISTENING = "LISTENING"
+AUDIO_WAKE_DETECTED = "WAKE_DETECTED"
+AUDIO_RELEASING_MIC = "RELEASING_MIC"
+AUDIO_MIC_RELEASED = "MIC_RELEASED"
+AUDIO_COMMAND_OWNED = "COMMAND_OWNED"
+AUDIO_REACQUIRING_MIC = "REACQUIRING_MIC"
+AUDIO_ERROR = "ERROR"
+AUDIO_DEGRADED = "DEGRADED"
+
+# States in which the mic stream is CLOSED and a /resume must REACQUIRE the
+# device (open a fresh stream), as opposed to the legacy pause->resume unpause
+# where the stream stays open the whole time.
+_RELEASED_STATES = frozenset({
+    AUDIO_MIC_RELEASED, AUDIO_COMMAND_OWNED, AUDIO_ERROR, AUDIO_DEGRADED,
+})
+
+# Lease/watchdog: if the desktop never calls /resume within this window after a
+# release, the sidecar auto-reacquires the mic so it can never get stuck released
+# (JARVIS_WAKEWORD_LEASE_TIMEOUT_MS, default 8000ms).
+LEASE_TIMEOUT_SEC = max(0.5, int(os.getenv("JARVIS_WAKEWORD_LEASE_TIMEOUT_MS", "8000")) / 1000.0)
 
 logging.basicConfig(
     level=getattr(logging, os.getenv("JARVIS_WAKEWORD_LOG", "INFO").upper(), logging.INFO),
@@ -438,6 +472,18 @@ class OpenWakeWordEngine:
         preds = self.model.predict(frame_int16)
         return float(preds.get(self.model_key, 0.0))
 
+    def reset(self) -> None:
+        """Clear the model's streaming prediction buffer.
+
+        Called on reacquire so the wake phrase captured just before a mic
+        release cannot linger in the buffer and immediately re-trigger once the
+        device is reopened.
+        """
+        try:
+            self.model.reset()
+        except Exception as exc:  # never fail a reacquire on a reset hiccup
+            logger.warning("openwakeword reset failed: %s", exc)
+
 
 class VoskPhraseSpotter:
     """Best-effort Russian/English 'Jarvis' phrase spotter over vosk."""
@@ -474,6 +520,13 @@ class VoskPhraseSpotter:
             self.rec.Reset()
             return 1.0
         return 0.0
+
+    def reset(self) -> None:
+        """Clear the recognizer's partial-decode state on reacquire."""
+        try:
+            self.rec.Reset()
+        except Exception as exc:
+            logger.warning("vosk reset failed: %s", exc)
 
 
 def _default_vosk_model_path() -> Optional[str]:
@@ -630,6 +683,21 @@ class WakeWordState:
         self._rms_history: Deque[Tuple[float, float]] = deque(maxlen=RMS_HISTORY_MAX)
         self._score_history: Deque[Tuple[float, float]] = deque(maxlen=SCORE_HISTORY_MAX)
 
+        # -- audio-ownership state machine (P0 microphone hand-off) ---------
+        # audio_state is the single source of truth for where the mic is in the
+        # release/reacquire hand-off. It is set under self.lock for control
+        # transitions; the capture thread only ever writes AUDIO_WAKE_DETECTED
+        # (an atomic attribute store) and NEVER takes self.lock (a control op
+        # holds it and joins the reader — taking it there would deadlock).
+        self.audio_state: str = AUDIO_STOPPED
+        self._release_token: Optional[str] = None
+        self._released_at: Optional[str] = None
+        self._release_duration_ms: Optional[float] = None
+        self._lease_expiry: Optional[float] = None
+        self._lease_timer: Optional[threading.Timer] = None
+        self._pending_wake_score: float = 0.0
+        self._control_thread: Optional[threading.Thread] = None
+
         # SSE plumbing — loop captured at app startup.
         self.loop: Optional[asyncio.AbstractEventLoop] = None
         self.subscribers: "set[asyncio.Queue]" = set()
@@ -663,6 +731,53 @@ class WakeWordState:
         thread_alive = thread is not None and thread.is_alive()
         stream_active = stream is not None
         return thread_alive and stream_active and not self.paused and not self._stop.is_set()
+
+    # -- audio-ownership state machine helpers ------------------------------
+    def stream_open(self) -> bool:
+        """True only when a real capture stream is currently held (can't lie)."""
+        return self._stream is not None
+
+    def _device_name(self) -> Optional[str]:
+        return self.selected_device["name"] if self.selected_device else None
+
+    def _device_id(self) -> Optional[int]:
+        return self.selected_device["id"] if self.selected_device else None
+
+    def audio_state_payload(self) -> Dict[str, Any]:
+        """Snapshot for GET /audio-state and reacquire responses."""
+        dev = self.selected_device
+        return {
+            "state": self.audio_state,
+            "streamOpen": self._stream is not None,
+            "deviceId": dev["id"] if dev else None,
+            "deviceName": dev["name"] if dev else None,
+            "releaseToken": self._release_token,
+            "listening": self.is_listening(),
+        }
+
+    def _reset_engine_buffers(self) -> None:
+        """Reset the engine's streaming buffers so a pre-release wake phrase
+        cannot re-trigger the instant the device is reopened."""
+        engine = self._engine
+        if engine is None:
+            return
+        reset = getattr(engine, "reset", None)
+        if callable(reset):
+            try:
+                reset()
+            except Exception as exc:
+                logger.warning("engine buffer reset failed: %s", exc)
+
+    def _cancel_lease_locked(self) -> None:
+        """Cancel any pending lease watchdog. Caller holds self.lock."""
+        timer = self._lease_timer
+        self._lease_timer = None
+        self._lease_expiry = None
+        if timer is not None:
+            try:
+                timer.cancel()
+            except Exception:  # cancelling a fired/idle timer is harmless
+                pass
 
     # -- observability / signal metrics -------------------------------------
     def _reset_metrics(self) -> None:
@@ -743,6 +858,7 @@ class WakeWordState:
             # Idempotent restart: stop any existing capture first, so probing is
             # not fighting a still-open stream for the same device.
             self._stop_locked()
+            self.audio_state = AUDIO_STARTING
 
             # RMS-verified device selection (THE fix): never blindly open the
             # first name-preferred device — probe for real signal first so a
@@ -785,17 +901,9 @@ class WakeWordState:
             self.paused = False
             self._reset_metrics()
 
-            self._stop.clear()
-            self._ready.clear()
-            self._thread = threading.Thread(
-                target=self._capture_loop, name="wakeword-capture", daemon=True,
-            )
-            self._thread.start()
-
             # Wait for the capture thread to actually open the mic (or fail), so
             # /start reports the truth instead of an optimistic "STARTED".
-            opened = self._ready.wait(timeout=STREAM_OPEN_TIMEOUT)
-            if not opened or self._stream is None:
+            if not self._spawn_capture_locked():
                 err = self.last_error or "device_open_timeout"
                 self._stop_locked()
                 raise HTTPException(
@@ -807,6 +915,7 @@ class WakeWordState:
                     },
                 )
             self.listening = True
+            self.audio_state = AUDIO_LISTENING
 
         logger.info(
             "capture started (engine=%s, model=%s, device=%s[%d], threshold=%.2f, "
@@ -824,6 +933,23 @@ class WakeWordState:
             "audioSignalPresent": signal_present,
             "probed": probe_results,
         }
+
+    def _spawn_capture_locked(self) -> bool:
+        """Start a fresh capture thread and wait for the stream to open (or fail).
+
+        Caller holds self.lock. Shared by start() (initial capture) and
+        _reacquire_locked() (post-release reopen) so both open a stream the same
+        way and both report the truth instead of an optimistic "started".
+        Returns True only if the mic stream is actually open.
+        """
+        self._stop.clear()
+        self._ready.clear()
+        self._thread = threading.Thread(
+            target=self._capture_loop, name="wakeword-capture", daemon=True,
+        )
+        self._thread.start()
+        opened = self._ready.wait(timeout=STREAM_OPEN_TIMEOUT)
+        return bool(opened and self._stream is not None)
 
     def _select_device(self, device_sel: str) -> Tuple[Dict[str, Any], List[Dict[str, Any]], bool, bool]:
         """Resolve + RMS-probe a device selector into a device to open.
@@ -903,13 +1029,212 @@ class WakeWordState:
         return {"status": "PAUSED", "paused": True, "listening": self.is_listening()}
 
     def resume(self) -> Dict[str, Any]:
-        """Resume detection after a pause. Idempotent (double resume is safe)."""
+        """Resume detection. Two modes, both idempotent:
+
+        * REACQUIRE — if the mic was RELEASED (stream closed via
+          /release-microphone or a wake hand-off), reopen the configured device,
+          reset the engine's inference buffers so stale pre-wake frames don't
+          re-trigger, and return to LISTENING.
+        * Legacy unpause — if the stream is still open (a prior /pause), just
+          clear the pause flag. Fast, no reopen. Preserves existing behavior.
+        """
         with self.lock:
+            if self.audio_state in _RELEASED_STATES:
+                return self._reacquire_locked()
             was_paused = self.paused
             self.paused = False
         if was_paused:
             logger.info("capture resumed")
         return {"status": "RESUMED", "paused": False, "listening": self.is_listening()}
+
+    def _reacquire_locked(self) -> Dict[str, Any]:
+        """Reopen the mic after a release. Caller holds self.lock.
+
+        Idempotent: if already LISTENING with a live stream, this is a no-op.
+        Resets the engine's streaming buffers before reopening so the wake
+        phrase captured just before the release cannot immediately re-fire.
+        """
+        # Already reacquired (e.g. a duplicate /resume) → nothing to do.
+        if self.audio_state == AUDIO_LISTENING and self._stream is not None:
+            return self.audio_state_payload()
+
+        self._cancel_lease_locked()
+        logger.info(
+            "wake.microphone.reacquire.requested device=%s token=%s",
+            self._device_name(), self._release_token,
+        )
+        self.audio_state = AUDIO_REACQUIRING_MIC
+        self._reset_engine_buffers()
+        self._reset_metrics()
+
+        if self._engine is None:
+            # Nothing to reopen onto — surface it honestly, keep serving /health.
+            self.audio_state = AUDIO_DEGRADED
+            self.last_error = "reacquire_without_engine"
+            logger.error("wake.microphone.reacquire.failed detail=no_engine")
+            return self.audio_state_payload()
+
+        if not self._spawn_capture_locked():
+            err = self.last_error or "reacquire_open_failed"
+            # Tear the half-open reader down but stay visibly DEGRADED (keep the
+            # engine + device so a later /resume or watchdog can retry).
+            self._stop.set()
+            thread = self._thread
+            if thread and thread.is_alive() and thread is not threading.current_thread():
+                thread.join(timeout=3.0)
+            self._thread = None
+            self._stream = None
+            self.audio_state = AUDIO_DEGRADED
+            self.last_error = f"reacquire_open_failed: {err}"
+            logger.error("wake.microphone.reacquire.failed detail=%s", err)
+            return self.audio_state_payload()
+
+        self.listening = True
+        self.paused = False
+        self._release_token = None
+        self._released_at = None
+        self._release_duration_ms = None
+        self.audio_state = AUDIO_LISTENING
+        logger.info("wake.microphone.stream.opened device=%s", self._device_name())
+        logger.info("wake.microphone.listening device=%s", self._device_name())
+        return self.audio_state_payload()
+
+    def release_microphone(self) -> Dict[str, Any]:
+        """Hand the raw microphone off to the desktop (Phase 2).
+
+        CLOSES (not merely pauses) the capture stream so the desktop can open the
+        ALSA device for command recording. Blocks until the reader has stopped
+        reading, the stream is stopped AND closed, and the reference is cleared —
+        only THEN does it report MIC_RELEASED. Idempotent: a second call returns
+        the same released snapshot (same token). Starts a lease watchdog so the
+        mic can never get stuck released if the desktop never calls /resume.
+        """
+        start_t = time.monotonic()
+        token: Optional[str] = None
+        with self.lock:
+            # Idempotent: already released → return the same released snapshot.
+            if self.audio_state in (AUDIO_MIC_RELEASED, AUDIO_COMMAND_OWNED):
+                return self._release_response(success=True)
+
+            # Nothing capturing → the device is already free; report it honestly.
+            if self._thread is None and self._stream is None:
+                token = uuid.uuid4().hex
+                self._release_token = token
+                self._released_at = _now_iso()
+                self._release_duration_ms = round((time.monotonic() - start_t) * 1000.0, 3)
+                self.audio_state = AUDIO_MIC_RELEASED
+                logger.info("wake.microphone.released device=%s token=%s (was idle)",
+                            self._device_name(), token)
+                return self._release_response(success=True)
+
+            logger.info("wake.microphone.release.started device=%s", self._device_name())
+            self.audio_state = AUDIO_RELEASING_MIC
+            closed_ok, close_exc = self._release_stream_locked()
+            token = uuid.uuid4().hex
+            self._release_token = token
+            self._released_at = _now_iso()
+            self._release_duration_ms = round((time.monotonic() - start_t) * 1000.0, 3)
+
+            if not closed_ok:
+                # A stream that refused to close means the device may still be
+                # owned — do NOT claim MIC_RELEASED. Surface ERROR honestly.
+                self.audio_state = AUDIO_ERROR
+                self.last_error = f"stream_close_failed: {close_exc}"
+                logger.error("wake.microphone.release.close_failed detail=%s", close_exc)
+                return self._release_response(success=False)
+
+            self.audio_state = AUDIO_MIC_RELEASED
+            logger.info(
+                "wake.microphone.released device=%s token=%s durationMs=%s",
+                self._device_name(), token, self._release_duration_ms,
+            )
+            resp = self._release_response(success=True)
+
+        # Arm the watchdog OUTSIDE the lock (its callback re-takes self.lock).
+        self._start_lease_watchdog(token)
+        return resp
+
+    def _release_stream_locked(self) -> Tuple[bool, Optional[Exception]]:
+        """Stop the reader, then stop+close the stream. Caller holds self.lock.
+
+        SAFE CLOSE (Phase 10): the control thread joins the reader FIRST so the
+        blocking stream.read() has returned, and only THEN closes the stream — a
+        read can never race a close, and the close happens from a control thread,
+        never from inside the capture loop. Keeps the engine + selected device so
+        a later reacquire can reopen. Returns (closed_ok, close_exc). stop()/close
+        are each guarded so a failure is reported, not swallowed.
+        """
+        self._stop.set()
+        thread = self._thread
+        if thread and thread.is_alive() and thread is not threading.current_thread():
+            thread.join(timeout=3.0)
+        self._thread = None
+
+        stream = self._stream
+        self._stream = None   # clear the reference BEFORE close so nothing reopens it
+        closed_ok = True
+        close_exc: Optional[Exception] = None
+        if stream is not None:
+            try:
+                stream.stop()
+                logger.info("wake.microphone.stream.stopped")
+            except Exception as exc:
+                close_exc = exc
+                logger.warning("wake.microphone.stream.stop_error detail=%s", exc)
+            try:
+                stream.close()
+                logger.info("wake.microphone.stream.closed")
+            except Exception as exc:
+                closed_ok = False
+                close_exc = exc
+                logger.warning("wake.microphone.stream.close_error detail=%s", exc)
+
+        self.listening = False
+        self.paused = False
+        self._ready.clear()
+        with self._metrics_lock:
+            self.current_rms = 0.0
+            self.current_score = 0.0
+        return closed_ok, close_exc
+
+    def _release_response(self, success: bool) -> Dict[str, Any]:
+        dev = self.selected_device
+        return {
+            "success": success,
+            "state": self.audio_state,
+            "streamOpen": self._stream is not None,
+            "deviceId": dev["id"] if dev else None,
+            "deviceName": dev["name"] if dev else None,
+            "releaseToken": self._release_token,
+            "releasedAt": self._released_at,
+            "releaseDurationMs": self._release_duration_ms,
+        }
+
+    def _start_lease_watchdog(self, token: Optional[str]) -> None:
+        """Arm a one-shot watchdog: no /resume within LEASE_TIMEOUT_SEC after a
+        release → auto-reacquire the mic so it can never get stuck released."""
+        if token is None:
+            return
+        timeout = LEASE_TIMEOUT_SEC
+        with self.lock:
+            self._cancel_lease_locked()
+            self._lease_expiry = time.monotonic() + timeout
+            timer = threading.Timer(timeout, self._lease_expired, args=(token,))
+            timer.daemon = True
+            self._lease_timer = timer
+            timer.start()
+
+    def _lease_expired(self, token: str) -> None:
+        """Watchdog callback: the desktop never reacquired in time → recover."""
+        with self.lock:
+            # Stale timer, already reacquired, or stopped → ignore.
+            if self._release_token != token or self.audio_state not in _RELEASED_STATES:
+                return
+            logger.info(
+                "wake.microphone.lease_expired_recovered token=%s device=%s",
+                token, self._device_name(),
+            )
+            self._reacquire_locked()
 
     def stop(self) -> Dict[str, Any]:
         with self.lock:
@@ -918,6 +1243,7 @@ class WakeWordState:
         return {"status": "STOPPED"}
 
     def _stop_locked(self) -> None:
+        self._cancel_lease_locked()
         self._stop.set()
         thread = self._thread
         if thread and thread.is_alive() and thread is not threading.current_thread():
@@ -935,6 +1261,12 @@ class WakeWordState:
         self.listening = False
         self.paused = False
         self._ready.clear()
+        # Full teardown clears the hand-off state machine too.
+        self.audio_state = AUDIO_STOPPED
+        self._release_token = None
+        self._released_at = None
+        self._release_duration_ms = None
+        self._pending_wake_score = 0.0
         # Signal readings are only meaningful while a stream is live; clear them
         # so /diagnostics can't report a stale currentRms / audioSignalPresent.
         self._selected_device_silent = False
@@ -1121,7 +1453,18 @@ class WakeWordState:
                         )
 
                     if score >= self.threshold:
-                        self._on_wake(score)
+                        now = time.monotonic()
+                        # Suppress duplicate detections; only a genuine, deduped
+                        # crossing triggers the mic hand-off.
+                        if should_accept_wake(now, self._last_fire, WAKE_COOLDOWN_SEC):
+                            self._last_fire = now
+                            # RELEASE-BEFORE-EVENT: stop reading, hand off to a
+                            # control thread that CLOSES the mic and only then
+                            # emits the wake event. Break so this reader stops
+                            # consuming immediately (Phase 3 + Phase 10).
+                            self._begin_wake_release(score)
+                            break
+                        # Duplicate within the cooldown window → keep listening.
             except Exception as exc:
                 # Tolerate transient device hiccups; give up only if they persist.
                 consecutive_errors += 1
@@ -1141,9 +1484,72 @@ class WakeWordState:
         self.listening = False
         logger.info("capture loop exited")
 
-    def _on_wake(self, score: float) -> None:
-        """Live-capture wake: debounced against the cooldown window."""
-        self._emit_wake(score, source=self.engine_name)
+    def _begin_wake_release(self, score: float) -> None:
+        """Threshold crossing handler — runs ON THE CAPTURE THREAD.
+
+        MUST NOT take self.lock (a control op that tears this reader down holds
+        it and joins us — taking it here would deadlock) and MUST NOT close the
+        stream itself (Phase 10: close only from a control thread). Records the
+        pending score, flips to WAKE_DETECTED, and hands off to a control worker
+        that closes the mic and only THEN emits the wake event.
+        """
+        score = round(float(score), 4)
+        self._pending_wake_score = score
+        self.audio_state = AUDIO_WAKE_DETECTED
+        with self._metrics_lock:
+            self.current_score = score
+        logger.info(
+            "wake.threshold.crossed provider=%s model=%s score=%.3f threshold=%.2f",
+            self.engine_name, self.model_label, score, self.threshold,
+        )
+        worker = threading.Thread(
+            target=self._wake_release_worker, args=(score,),
+            name="wakeword-release", daemon=True,
+        )
+        self._control_thread = worker
+        worker.start()
+
+    def _wake_release_worker(self, score: float) -> None:
+        """Control thread: CLOSE the mic, THEN emit the wake event (Phase 3).
+
+        Guarantee: the WAKE_DETECTED event is not dispatched until the stream is
+        stopped, closed, and its reference cleared (micReleased=True). If the
+        close fails the mic may still be owned, so we surface ERROR and do NOT
+        emit — the event never lies about the mic being free.
+        """
+        start_t = time.monotonic()
+        with self.lock:
+            logger.info("wake.microphone.release.started device=%s", self._device_name())
+            self.audio_state = AUDIO_RELEASING_MIC
+            closed_ok, close_exc = self._release_stream_locked()
+            token = uuid.uuid4().hex
+            self._release_token = token
+            self._released_at = _now_iso()
+            self._release_duration_ms = round((time.monotonic() - start_t) * 1000.0, 3)
+            device_id = self._device_id()
+            device_name = self._device_name()
+            if not closed_ok:
+                self.audio_state = AUDIO_ERROR
+                self.last_error = f"stream_close_failed: {close_exc}"
+                logger.error("wake.microphone.release.close_failed detail=%s", close_exc)
+            else:
+                self.audio_state = AUDIO_MIC_RELEASED
+                logger.info(
+                    "wake.microphone.released device=%s token=%s durationMs=%s",
+                    self._device_name(), token, self._release_duration_ms,
+                )
+
+        if not closed_ok:
+            return  # honor the guarantee: no event until the mic is truly released
+
+        # Mic is released — NOW it is safe to emit the wake event.
+        self._emit_wake(
+            score, source=self.engine_name, bypass_cooldown=True,
+            mic_released=True, release_token=token,
+            device_id=device_id, device_name=device_name,
+        )
+        # Arm the lease watchdog so an un-answered wake still re-arms the mic.
+        self._start_lease_watchdog(token)
 
     def _emit_wake(
         self,
@@ -1151,10 +1557,16 @@ class WakeWordState:
         source: str = "openwakeword",
         bypass_cooldown: bool = False,
         event_id: Optional[str] = None,
+        mic_released: bool = False,
+        release_token: Optional[str] = None,
+        device_id: Optional[int] = None,
+        device_name: Optional[str] = None,
     ) -> Optional[str]:
         """Record + dispatch a WAKE_DETECTED event; returns its eventId (or None
-        if collapsed by the cooldown). ``bypass_cooldown`` is used by /self-test,
-        which must deterministically emit exactly one event.
+        if collapsed by the cooldown). ``bypass_cooldown`` is used by the live
+        wake hand-off (already deduped at threshold crossing) and /self-test,
+        which must deterministically emit exactly one event. ``mic_released`` /
+        ``release_token`` carry the Phase-3 hand-off proof into the event.
         """
         now = time.monotonic()
         if not bypass_cooldown and not should_accept_wake(now, self._last_fire, WAKE_COOLDOWN_SEC):
@@ -1168,21 +1580,27 @@ class WakeWordState:
             self.wake_detected_count += 1
             self.last_wake_detected_at = ts
             self.last_wake_score = score
-        device_name = self.selected_device["name"] if self.selected_device else None
+        if device_name is None:
+            device_name = self._device_name()
+        if device_id is None:
+            device_id = self._device_id()
 
         event = {
             "type": "WAKE_DETECTED",
-            "provider": self.provider,
+            "eventId": eid,
+            "provider": self.engine_name,
             "model": self.model_name,
             "score": score,
+            "micReleased": bool(mic_released),
+            "releaseToken": release_token,
+            "deviceId": device_id,
             "device": device_name,
-            "eventId": eid,
             "source": source,
             "timestamp": ts,
         }
         logger.info(
-            "wake.detected provider=%s model=%s score=%.3f eventId=%s",
-            self.engine_name, self.model_label, score, eid,
+            "wake.event.emitted provider=%s model=%s score=%.3f eventId=%s micReleased=%s",
+            self.engine_name, self.model_label, score, eid, bool(mic_released),
         )
         self.dispatch_event(event)
         return eid
@@ -1420,6 +1838,20 @@ async def pause() -> Dict[str, Any]:
 @app.post("/resume")
 async def resume() -> Dict[str, Any]:
     return await run_in_threadpool(STATE.resume)
+
+
+@app.post("/release-microphone")
+async def release_microphone() -> Dict[str, Any]:
+    # CLOSES the capture stream and hands the raw device to the desktop. Blocks
+    # until the reader has stopped and the stream is closed, so it is offloaded
+    # to a worker thread to keep the event loop responsive (same as /start).
+    return await run_in_threadpool(STATE.release_microphone)
+
+
+@app.get("/audio-state")
+async def audio_state() -> Dict[str, Any]:
+    # Cheap read of the hand-off state machine — safe to serve inline.
+    return STATE.audio_state_payload()
 
 
 @app.post("/stop")

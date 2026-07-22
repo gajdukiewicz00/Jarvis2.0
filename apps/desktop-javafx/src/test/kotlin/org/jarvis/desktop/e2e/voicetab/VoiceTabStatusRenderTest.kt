@@ -86,10 +86,13 @@ class VoiceTabStatusRenderTest {
             quiesce(tab, root)
             // RECONNECTING -> connectionProblem(WARNING) with guidance == null, so
             // renderVoiceStatus takes the guidance-hidden branch (isVisible=false).
-            // Re-assert the phase on every poll: under heavy load a late connect-refused
-            // callback can momentarily latch an ERROR headline over it, so a single set can be
-            // overridden — re-asserting wins deterministically once the bounded churn settles.
+            // Re-assert the phase on every poll and CLEAR any latched error first: a late
+            // connect-refused callback sets lastError, which VoiceUxStatus prioritizes over the
+            // connection phase, so re-asserting the phase alone can't win. onSessionStateChanged
+            // (IDLE, null) clears lastError (VoiceControlService:159), then the phase owns the
+            // headline — deterministically once the bounded churn settles.
             E2eFx.waitForFx(description = "reconnecting warning headline") {
+                tab.voiceControlService.onSessionStateChanged(VoiceState.IDLE, null)
                 tab.voiceControlService.onConnectionStateChanged("Reconnecting in 5s (attempt 1/5)...")
                 E2eFx.hasText(root, "Reconnecting to voice gateway")
             }
@@ -105,9 +108,10 @@ class VoiceTabStatusRenderTest {
             val root = contentOf(tab)
             quiesce(tab, root)
             // CONNECTING -> connectionProblem(INFO), exercising the INFO arm of severityColor.
-            // Re-assert on every poll (see the reconnecting test): a late connect-refused callback
-            // under reactor load can override the INFO headline, so re-asserting settles it.
+            // Clear any latched error (see the reconnecting test) then re-assert the phase each
+            // poll, so a late connect-refused error can't hold the headline over CONNECTING.
             E2eFx.waitForFx(description = "connecting info headline") {
+                tab.voiceControlService.onSessionStateChanged(VoiceState.IDLE, null)
                 tab.voiceControlService.onConnectionStateChanged("CONNECTING")
                 E2eFx.hasText(root, "Connecting to voice gateway")
             }

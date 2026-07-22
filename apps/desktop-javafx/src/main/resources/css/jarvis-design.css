@@ -1,0 +1,206 @@
+/*
+ * jarvis-design.css — Jarvis desktop design system (calm, professional, dark-first).
+ *
+ * One coherent visual system layered ON TOP of the legacy shell/stark-lab CSS so every screen
+ * that uses the shared shell-* classes is restyled at once — no per-module colors, no game-HUD
+ * neon glows, no per-page button styles. Loaded last in DesktopShellHost so its tokens win.
+ *
+ * Direction: modern, calm, technical, dark-first, restrained single accent, subtle depth from
+ * surface layering + hairline borders (NOT glowing shadows). 8-pt spacing, one type scale.
+ */
+
+.root, .shell-root {
+    /* ---- palette (neutral, deep, low-chroma) ---- */
+    -j-bg:            #0B0D10;   /* app background */
+    -j-surface:       #12151A;   /* cards / panels */
+    -j-surface-2:     #171B22;   /* elevated / hover */
+    -j-surface-3:     #1E232B;   /* inputs / active */
+    -j-border:        #262B33;   /* hairline borders */
+    -j-border-strong: #333A44;
+
+    /* ---- single restrained accent (calm indigo-blue) ---- */
+    -j-accent:        #6E8BFF;
+    -j-accent-weak:   #2B3350;   /* accent tint surface */
+    -j-accent-text:   #0B0D10;   /* text on accent */
+
+    /* ---- semantic status (muted, not neon) ---- */
+    -j-success:       #4ED08A;
+    -j-warning:       #E5B567;
+    -j-danger:        #E5677E;
+    -j-info:          #6EC0E5;
+    -j-success-weak:  #17281F;
+    -j-warning-weak:  #2A2417;
+    -j-danger-weak:   #2A1A1F;
+    -j-info-weak:     #16242B;
+
+    /* ---- text ---- */
+    -j-text:          #E8EBF0;   /* primary */
+    -j-text-2:        #A2AAB8;   /* secondary */
+    -j-text-3:        #6B7280;   /* muted / metadata */
+    -j-focus:         #6E8BFF;
+
+    /* ---- shape / rhythm ---- */
+    -j-radius:        10px;
+    -j-radius-sm:     7px;
+    -j-radius-pill:   999px;
+
+    -fx-background-color: -j-bg;
+    -fx-font-family: "Inter", "Segoe UI", "Noto Sans", "DejaVu Sans", sans-serif;
+    -fx-font-size: 13.5px;
+}
+
+/* ===== app shell regions — calm surfaces, hairline separators (no glow) ===== */
+.shell-top-bar {
+    -fx-background-color: -j-surface;
+    -fx-border-color: transparent transparent -j-border transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-effect: null;
+    -fx-padding: 12px 20px;
+}
+.shell-app-title, .shell-page-title {
+    -fx-text-fill: -j-text;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-effect: null;   /* kill the HUD glow */
+}
+.shell-page-subtitle, .shell-section-subtitle {
+    -fx-text-fill: -j-text-2;
+    -fx-font-size: 12.5px;
+    -fx-effect: null;
+}
+.shell-nav {
+    -fx-background-color: -j-surface;
+    -fx-border-color: transparent -j-border transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+    -fx-effect: null;
+}
+
+/* ===== cards / panels — flat elevated surface + hairline border, equal-weight killed ===== */
+.shell-section-card {
+    -fx-background-color: -j-surface;
+    -fx-background-radius: -j-radius;
+    -fx-border-color: -j-border;
+    -fx-border-radius: -j-radius;
+    -fx-border-width: 1px;
+    -fx-effect: null;      /* remove neon dropshadow */
+    -fx-padding: 18px;
+}
+.shell-section-card:hover {
+    -fx-background-color: -j-surface-2;
+    -fx-border-color: -j-border-strong;
+}
+.shell-section-title {
+    -fx-text-fill: -j-text;
+    -fx-font-size: 14.5px;
+    -fx-font-weight: bold;
+    -fx-effect: null;
+}
+.shell-placeholder-body { -fx-text-fill: -j-text-2; }
+
+/* ===== ONE button system (primary / ghost / danger) — same on every screen ===== */
+.shell-action-button {
+    -fx-background-color: -j-surface-3;
+    -fx-text-fill: -j-text;
+    -fx-background-radius: -j-radius-sm;
+    -fx-border-color: -j-border-strong;
+    -fx-border-radius: -j-radius-sm;
+    -fx-border-width: 1px;
+    -fx-padding: 7px 14px;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+.shell-action-button:hover  { -fx-background-color: -j-surface-2; -fx-border-color: -j-accent; }
+.shell-action-button:focused { -fx-border-color: -j-focus; }
+/* primary = accent-filled (opt-in via extra class, else the neutral above) */
+.shell-action-button.primary, .shell-action-button-primary {
+    -fx-background-color: -j-accent;
+    -fx-text-fill: -j-accent-text;
+    -fx-border-color: transparent;
+}
+.shell-action-button.primary:hover { -fx-background-color: derive(-j-accent, 12%); }
+.shell-action-button-danger {
+    -fx-background-color: -j-danger-weak;
+    -fx-text-fill: -j-danger;
+    -fx-border-color: -j-danger;
+}
+.shell-action-button-danger:hover { -fx-background-color: derive(-j-danger-weak, 20%); }
+
+/* ===== status pills — consistent semantic tones (replaces per-module random colors) ===== */
+.shell-status-pill {
+    -fx-background-color: -j-surface-3;
+    -fx-text-fill: -j-text-2;
+    -fx-background-radius: -j-radius-pill;
+    -fx-border-color: -j-border-strong;
+    -fx-border-radius: -j-radius-pill;
+    -fx-border-width: 1px;
+    -fx-padding: 3px 10px;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-effect: null;
+}
+.shell-status-tone-muted   { -fx-text-fill: -j-text-3; -fx-border-color: -j-border; }
+.shell-status-tone-ready,
+.shell-status-tone-ok,
+.shell-status-tone-success { -fx-text-fill: -j-success; -fx-background-color: -j-success-weak; -fx-border-color: -j-success; }
+.shell-status-tone-warning,
+.shell-status-tone-beta     { -fx-text-fill: -j-warning; -fx-background-color: -j-warning-weak; -fx-border-color: -j-warning; }
+.shell-status-tone-error,
+.shell-status-tone-danger   { -fx-text-fill: -j-danger; -fx-background-color: -j-danger-weak; -fx-border-color: -j-danger; }
+.shell-status-tone-info,
+.shell-status-tone-experimental { -fx-text-fill: -j-info; -fx-background-color: -j-info-weak; -fx-border-color: -j-info; }
+
+/* ===== inputs — one style, visible focus ring (accessibility) ===== */
+.text-field, .password-field, .text-area, .combo-box, .choice-box, .spinner {
+    -fx-background-color: -j-surface-3;
+    -fx-text-fill: -j-text;
+    -fx-prompt-text-fill: -j-text-3;
+    -fx-background-radius: -j-radius-sm;
+    -fx-border-color: -j-border-strong;
+    -fx-border-radius: -j-radius-sm;
+    -fx-border-width: 1px;
+    -fx-padding: 6px 10px;
+}
+.text-field:focused, .password-field:focused, .text-area:focused,
+.combo-box:focused, .choice-box:focused {
+    -fx-border-color: -j-focus;
+    -fx-border-width: 1.5px;
+}
+/* TextArea paints its background on the inner .content — without this it renders WHITE on the
+   dark theme (caught in the Finance Review render). */
+.text-area, .text-area .content { -fx-background-color: -j-surface-3; -fx-text-fill: -j-text; }
+.text-area .content { -fx-background-radius: -j-radius-sm; }
+.text-area:focused .content { -fx-background-color: -j-surface-3; }
+.combo-box .list-cell { -fx-text-fill: -j-text; -fx-background-color: transparent; }
+.combo-box-popup .list-view { -fx-background-color: -j-surface-2; -fx-border-color: -j-border; }
+
+/* ===== tables / lists — quiet rows, clear separators ===== */
+.table-view, .list-view, .tree-view {
+    -fx-background-color: -j-surface;
+    -fx-border-color: -j-border;
+    -fx-border-radius: -j-radius;
+    -fx-background-radius: -j-radius;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: -j-surface-2;
+    -fx-border-color: transparent transparent -j-border transparent;
+}
+.table-view .column-header .label { -fx-text-fill: -j-text-2; -fx-font-weight: bold; }
+.table-row-cell { -fx-background-color: transparent; -fx-border-color: transparent transparent -j-border transparent; }
+.table-row-cell:selected, .list-cell:selected { -fx-background-color: -j-accent-weak; -fx-text-fill: -j-text; }
+.list-cell { -fx-background-color: transparent; -fx-text-fill: -j-text; -fx-padding: 8px 10px; }
+
+/* ===== scrollbars — slim, unobtrusive ===== */
+.scroll-bar:vertical, .scroll-bar:horizontal { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -j-border-strong; -fx-background-radius: -j-radius-pill; }
+.scroll-bar .thumb:hover { -fx-background-color: -j-text-3; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-opacity: 0; -fx-padding: 0; }
+.scroll-pane, .scroll-pane .viewport { -fx-background-color: transparent; }
+.shell-route-scroll { -fx-background-color: transparent; }
+
+/* ===== global visible focus ring (accessibility, keyboard nav) ===== */
+.button:focused, .toggle-button:focused, .hyperlink:focused, .check-box:focused, .radio-button:focused {
+    -fx-focus-color: -j-focus;
+    -fx-faint-focus-color: transparent;
+}

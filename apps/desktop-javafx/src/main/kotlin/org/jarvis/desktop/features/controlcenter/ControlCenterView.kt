@@ -150,12 +150,12 @@ class ControlCenterView(
             sectionTitle("System Status"),
             statusGrid(),
             twoColumn(
-                panel("✅ What Works Now", ACCENT_GREEN, WHAT_WORKS),
-                panel("🙋 Needs Human", ACCENT_BLUE, NEEDS_HUMAN)
+                panel("What works now", ACCENT_GREEN, WHAT_WORKS),
+                panel("Needs a human", ACCENT_BLUE, NEEDS_HUMAN)
             ),
             twoColumn(
-                panel("🎙 Voice Demo Checklist", ACCENT_PURPLE, VOICE_CHECKLIST),
-                panel("🗣 Ты можешь сказать", ACCENT_GREEN, VOICE_COMMANDS)
+                panel("Voice demo checklist", ACCENT_PURPLE, VOICE_CHECKLIST),
+                panel("Ты можешь сказать", ACCENT_GREEN, VOICE_COMMANDS)
             ),
             runCommands()
         )
@@ -164,18 +164,17 @@ class ControlCenterView(
 
     // ---- header -------------------------------------------------------------
     private fun header(): Node {
-        val title = Label("J.A.R.V.I.S. — Control Center").apply {
-            style = "-fx-text-fill: #eaf2ff; -fx-font-size: 28px; -fx-font-weight: bold;"
-        }
+        val title = Label("Control Center").apply { styleClass += "shell-page-title" }
         // Model name intentionally omitted here — the "14B Brain" status card below
         // is the single source of truth for the actual model/GPU/backend in use.
-        val subtitle = Label("Local cinematic assistant · on-device inference").apply {
-            style = "-fx-text-fill: #8aa0c0; -fx-font-size: 13px;"
+        val subtitle = Label("Your local assistant, tasks, finances and system health at a glance").apply {
+            styleClass += "shell-page-subtitle"
         }
         // Static build stamp — confirms the operator is looking at the new UI.
         // Intentionally NOT time-based so the value stays deterministic.
-        val build = Label("UI build $UI_BUILD · full feature index · voice + brain + memory + finance + PC + vision").apply {
-            style = "-fx-text-fill: #5f7691; -fx-font-size: 11px;"
+        val build = Label("Voice · assistant · planner · finance · memory · automation").apply {
+            styleClass += "shell-page-subtitle"
+            style = "-fx-text-fill: -j-text-3;"
         }
         val spacer = Region().also { HBox.setHgrow(it, Priority.ALWAYS) }
         val top = HBox(12.0, VBox(4.0, title, subtitle, build), spacer, overallBadge).apply {
@@ -192,29 +191,27 @@ class ControlCenterView(
     }
 
     private fun featureTile(feature: Feature): Node {
-        val name = Label(feature.title).apply {
-            style = "-fx-text-fill: #eaf2ff; -fx-font-size: 15px; -fx-font-weight: bold;"
-        }
+        // Design-system tile: shared shell-* classes (no per-module random accent, no inline
+        // colors) so every tile is visually identical and themeable — the maturity badge is the
+        // ONLY status color, which keeps the grid honest and calm.
+        val name = Label(feature.title).apply { styleClass += "shell-section-title" }
         val maturity = FeatureMaturityRegistry.of(feature.route)
         val spacer = Region().also { HBox.setHgrow(it, Priority.ALWAYS) }
-        val header = HBox(10.0, statusDot(feature.accent), name, spacer, maturityBadge(maturity)).apply {
+        val header = HBox(10.0, name, spacer, maturityBadge(maturity)).apply {
             alignment = Pos.CENTER_LEFT
         }
         val detail = Label(feature.detail).apply {
-            style = "-fx-text-fill: #8aa0c0; -fx-font-size: 12px;"
+            styleClass += "shell-section-subtitle"
             isWrapText = true
             maxWidth = 220.0
         }
         val open = Button("Open").apply {
-            style = "-fx-background-color: ${feature.accent}22; -fx-text-fill: ${feature.accent}; " +
-                "-fx-background-radius: 8; -fx-padding: 6 14 6 14; -fx-font-weight: bold;"
+            styleClass += "shell-action-button"
             setOnAction { onNavigate(feature.route) }
         }
         val tile = VBox(10.0, header, detail, open)
-        tile.padding = Insets(16.0)
+        tile.styleClass += "shell-section-card"
         tile.prefWidth = 248.0
-        tile.style = "-fx-background-color: #131a27; -fx-background-radius: 14; " +
-            "-fx-border-color: ${feature.accent}33; -fx-border-radius: 14; -fx-border-width: 1;"
         return tile
     }
 
@@ -238,10 +235,31 @@ class ControlCenterView(
 
     // ---- status cards -------------------------------------------------------
     private fun statusGrid(): Node {
+        // HONESTY: the live AI-brain card stays (it is wired to AiReadModel). The old static
+        // service cards hardcoded State.READY ("proven end-to-end") with no probe — misleading on
+        // a landing screen — so they are replaced by one honest pointer to the LIVE Diagnostics
+        // screen instead of faux-green status. (SERVICES is retained only for reference/tests.)
         val grid = FlowPane(16.0, 16.0)
         grid.children += brainStatusCard()
-        SERVICES.forEach { grid.children += statusCard(it) }
+        grid.children += diagnosticsPointerCard()
         return grid
+    }
+
+    private fun diagnosticsPointerCard(): Node {
+        val name = Label("Service health").apply { styleClass += "shell-section-title" }
+        val detail = Label("Live status for every service is checked in Diagnostics — not shown here as a fixed label.").apply {
+            styleClass += "shell-section-subtitle"
+            isWrapText = true
+            maxWidth = 220.0
+        }
+        val open = Button("Open Diagnostics").apply {
+            styleClass += "shell-action-button"
+            setOnAction { onNavigate(ShellRoute.DIAGNOSTICS) }
+        }
+        return VBox(10.0, name, detail, open).apply {
+            styleClass += "shell-section-card"
+            prefWidth = 262.0
+        }
     }
 
     /**

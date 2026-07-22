@@ -70,6 +70,11 @@ class DesktopShellHost private constructor(
         scene.stylesheets += requireNotNull(javaClass.getResource("/css/shell.css")) {
             "Shell stylesheet not found"
         }.toExternalForm()
+        // Design-system layer (calm professional dark theme) loaded LAST so its tokens + component
+        // styles override the legacy shell/stark-lab HUD look coherently across every screen.
+        javaClass.getResource("/css/jarvis-design.css")?.toExternalForm()?.let {
+            scene.stylesheets += it
+        }
 
         targetStage.title = buildStageTitle()
         targetStage.scene = scene

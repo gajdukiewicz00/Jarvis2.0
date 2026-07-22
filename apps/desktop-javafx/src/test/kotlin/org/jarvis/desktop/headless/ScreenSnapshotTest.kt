@@ -132,6 +132,13 @@ class ScreenSnapshotTest {
                     }
                     val scene = Scene(root, W, H)
                     themeCss?.let { scene.stylesheets += it }
+                    // Layer the design-system overrides on top when requested, matching the real
+                    // app (DesktopShellHost loads jarvis-design.css last) so after/ snapshots show
+                    // the shipped look, not a test-only style.
+                    if (System.getProperty("jarvis.snapshot.design", "off") == "on") {
+                        ScreenSnapshotTest::class.java.getResource("/css/jarvis-design.css")
+                            ?.toExternalForm()?.let { scene.stylesheets += it }
+                    }
                     stage.scene = scene
                     stage.show()
                     root.applyCss()

@@ -7,6 +7,8 @@ import org.jarvis.voicegateway.client.PcControlActionGateway;
 import org.jarvis.voicegateway.client.PlannerActionGateway;
 import org.jarvis.voicegateway.client.SmartHomeActionGateway;
 import org.jarvis.voicegateway.client.VisionActionGateway;
+import org.jarvis.voicegateway.intent.IntentExecution;
+import org.jarvis.voicegateway.intent.InternalIntentExecutor;
 import org.springframework.stereotype.Service;
 
 import java.util.LinkedHashMap;
@@ -22,6 +24,7 @@ public class VoiceCommandActionDispatcher {
     private final PlannerActionGateway plannerActionGateway;
     private final FinanceActionGateway financeActionGateway;
     private final VisionActionGateway visionActionGateway;
+    private final InternalIntentExecutor internalIntentExecutor;
 
     /**
      * Dispatches a matched rule command. Delegates to the shared {@link #dispatchAction} core using
@@ -57,18 +60,12 @@ public class VoiceCommandActionDispatcher {
 
         return switch (action.target()) {
             case INTERNAL -> {
-                log.info("🧠 Executing internal rule command: id={}, action={}, correlationId={}",
-                        commandId, action.name(), correlationId);
-                yield new DispatchResult(
-                        true,
-                        false,
-                        false,
-                        false,
-                        false,
-                        null,
-                        action.name(),
-                        Map.of(),
-                        null);
+                IntentExecution execution = internalIntentExecutor.execute(
+                        action.name(), matchedParameters, userId, correlationId, true);
+                log.info("🧠 Executing internal rule command: id={}, action={}, correlationId={}, status={}",
+                        commandId, action.name(), correlationId,
+                        execution != null ? execution.status() : "LOCAL");
+                yield mapInternalExecution(action.name(), execution);
             }
             case PC_CONTROL -> {
                 Map<String, Object> params = new LinkedHashMap<>(matchedParameters);
@@ -240,6 +237,35 @@ public class VoiceCommandActionDispatcher {
                         gatewayResult.responseTextOverride());
             }
         };
+    }
+
+    /**
+     * Maps a structured {@link IntentExecution} onto the shared {@link DispatchResult} contract.
+     *
+     * <ul>
+     *   <li><b>LOCAL</b> (or a null execution): preserve the historical no-op — resolved but not
+     *       executed, no override — so the caller speaks the rule's static (non-backend) text.</li>
+     *   <li><b>Real success</b>: mark it executed + succeeded and surface the grounded
+     *       {@code message} as the spoken override (e.g. the real service-status sentence).</li>
+     *   <li><b>Real failure / NOT_CONNECTED</b>: mark it failed with the real {@code errorCode} as the
+     *       coded failure reason and carry the honest {@code message} as the spoken override — never a
+     *       static success string.</li>
+     * </ul>
+     */
+    private DispatchResult mapInternalExecution(String actionName, IntentExecution execution) {
+        if (execution == null || execution.isLocal()) {
+            return new DispatchResult(true, false, false, false, false, null, actionName, Map.of(), null);
+        }
+        Map<String, Object> data = Map.copyOf(execution.data());
+        if (execution.success()) {
+            return new DispatchResult(
+                    true, true, true, true, false, null, actionName, data, execution.message());
+        }
+        String failureReason = execution.errorCode() != null
+                ? execution.errorCode() + ": " + (execution.message() != null ? execution.message() : "")
+                : "INTERNAL_INTENT_FAILED";
+        return new DispatchResult(
+                true, true, true, false, true, failureReason, actionName, data, execution.message());
     }
 
     public record DispatchResult(

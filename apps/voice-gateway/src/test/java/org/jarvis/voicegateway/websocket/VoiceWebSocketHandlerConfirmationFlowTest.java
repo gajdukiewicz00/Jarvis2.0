@@ -86,6 +86,8 @@ class VoiceWebSocketHandlerConfirmationFlowTest {
     private FinanceActionGateway financeActionGateway;
     @Mock
     private VisionActionGateway visionActionGateway;
+    @Mock
+    private org.jarvis.voicegateway.intent.InternalIntentExecutor internalIntentExecutor;
 
     private PendingConfirmationStore store;
     private VoiceWebSocketHandler handler;
@@ -95,7 +97,7 @@ class VoiceWebSocketHandlerConfirmationFlowTest {
         store = new PendingConfirmationStore();
         VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(
                 pcControlActionGateway, smartHomeActionGateway, plannerActionGateway,
-                financeActionGateway, visionActionGateway);
+                financeActionGateway, visionActionGateway, internalIntentExecutor);
         handler = new VoiceWebSocketHandler(
                 voiceOutputService,
                 sttService,

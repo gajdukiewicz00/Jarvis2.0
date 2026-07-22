@@ -30,10 +30,12 @@ class VoiceCommandActionDispatcherTest {
     private org.jarvis.voicegateway.client.FinanceActionGateway financeActionGateway;
     @Mock
     private org.jarvis.voicegateway.client.VisionActionGateway visionActionGateway;
+    @Mock
+    private org.jarvis.voicegateway.intent.InternalIntentExecutor internalIntentExecutor;
 
     @Test
     void dispatchesPcControlActionsWithStaticParams() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
         when(pcControlActionGateway.dispatch("OPEN_APP", Map.of("app", "browser"), "user-1", "corr-1"))
                 .thenReturn(new PcControlActionGateway.DispatchResult(
                         "executed",
@@ -61,7 +63,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void dispatchesSystemActionsAsSystemCommand() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
         when(pcControlActionGateway.dispatch("SYSTEM_COMMAND", Map.of("command", "sleep"), "user-1", "corr-2"))
                 .thenReturn(new PcControlActionGateway.DispatchResult(
                         "executed",
@@ -89,7 +91,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void dispatchesSmartHomeActionsWithFallbackUserScope() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
 
         dispatcher.dispatch(
                 matchFor(new VoiceCommandCatalog.Action(
@@ -106,7 +108,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void internalActionsDoNotCallExternalGateways() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
 
         VoiceCommandActionDispatcher.DispatchResult result = dispatcher.dispatch(
                 matchFor(new VoiceCommandCatalog.Action(
@@ -130,7 +132,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void dispatchMarksRuleAsFailedWhenDesktopExecutionFailsBeforeAttempt() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
         when(pcControlActionGateway.dispatch("OPEN_APP", Map.of("app", "browser"), "user-1", "corr-5"))
                 .thenReturn(new PcControlActionGateway.DispatchResult(
                         "no_clients",
@@ -160,7 +162,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void dispatchesPlannerAndSurfacesSpokenSummaryAsResponseOverride() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
         when(plannerActionGateway.summarizeDay("user-1", "ru-RU", "PLANNER_TODAY"))
                 .thenReturn(new PlannerActionGateway.PlannerResult(
                         true, "Сэр, сегодня у вас 4 задачи. Главный фокус: отчёт.", null));
@@ -189,7 +191,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void dispatchesFinanceAndSurfacesSpokenSummaryAsResponseOverride() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
         when(financeActionGateway.summarize("user-1", "ru-RU", "FINANCE_SUMMARY"))
                 .thenReturn(new org.jarvis.voicegateway.client.FinanceActionGateway.FinanceResult(
                         true, "Сэр, за месяц 12000 RUB. Основные категории: продукты.", null));
@@ -206,7 +208,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void dispatchMarksFinanceAsFailedWhenServiceUnavailable() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
         when(financeActionGateway.summarize("user-1", "ru-RU", "FINANCE_SUMMARY"))
                 .thenReturn(new org.jarvis.voicegateway.client.FinanceActionGateway.FinanceResult(
                         false, null, "FINANCE_UNAVAILABLE: connection refused"));
@@ -222,7 +224,7 @@ class VoiceCommandActionDispatcherTest {
 
     @Test
     void dispatchMarksPlannerAsFailedWhenServiceUnavailable() {
-        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway);
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
         when(plannerActionGateway.summarizeDay("user-1", "ru-RU", "PLANNER_TODAY"))
                 .thenReturn(new PlannerActionGateway.PlannerResult(
                         false, null, "PLANNER_UNAVAILABLE: connection refused"));
@@ -241,6 +243,50 @@ class VoiceCommandActionDispatcherTest {
         assertFalse(result.executionSucceeded());
         assertTrue(result.executionFailed());
         assertEquals("PLANNER_UNAVAILABLE: connection refused", result.failureReason());
+    }
+
+    @Test
+    void dispatchesInternalIntentAndSurfacesGroundedMessageAsOverride() {
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
+        when(internalIntentExecutor.execute("SERVICE_STATUS_SUMMARY", Map.of(), "user-1", "corr-svc", true))
+                .thenReturn(org.jarvis.voicegateway.intent.IntentExecution.ok(
+                        "SERVICE_STATUS_SUMMARY", "service_status",
+                        org.jarvis.voicegateway.intent.IntentExecution.Status.OK,
+                        "Сэр, все основные сервисы работают штатно.", Map.of("overall", "UP"), "corr-svc"));
+
+        VoiceCommandActionDispatcher.DispatchResult result = dispatcher.dispatch(
+                matchFor(new VoiceCommandCatalog.Action(
+                        VoiceCommandCatalog.ActionTarget.INTERNAL, "SERVICE_STATUS_SUMMARY", null, null, Map.of())),
+                "user-1", "corr-svc");
+
+        assertTrue(result.actionResolved());
+        assertTrue(result.executionSucceeded());
+        assertFalse(result.executionFailed());
+        assertEquals("SERVICE_STATUS_SUMMARY", result.routedAction());
+        assertEquals("Сэр, все основные сервисы работают штатно.", result.responseTextOverride());
+    }
+
+    @Test
+    void dispatchMarksInternalIntentAsFailedWhenExecutorReturnsError() {
+        VoiceCommandActionDispatcher dispatcher = new VoiceCommandActionDispatcher(pcControlActionGateway, smartHomeActionGateway, plannerActionGateway, financeActionGateway, visionActionGateway, internalIntentExecutor);
+        when(internalIntentExecutor.execute("ANALYTICS_SUMMARY", Map.of(), "user-1", "corr-an", true))
+                .thenReturn(org.jarvis.voicegateway.intent.IntentExecution.failure(
+                        "ANALYTICS_SUMMARY", "analytics",
+                        org.jarvis.voicegateway.intent.IntentExecution.Status.NOT_CONNECTED,
+                        "NOT_CONNECTED", "Сэр, возможность «аналитика» пока не подключена к бэкенду.",
+                        Map.of("connected", false), "corr-an"));
+
+        VoiceCommandActionDispatcher.DispatchResult result = dispatcher.dispatch(
+                matchFor(new VoiceCommandCatalog.Action(
+                        VoiceCommandCatalog.ActionTarget.INTERNAL, "ANALYTICS_SUMMARY", null, null, Map.of())),
+                "user-1", "corr-an");
+
+        assertTrue(result.actionResolved());
+        assertFalse(result.executionSucceeded());
+        assertTrue(result.executionFailed());
+        assertTrue(result.failureReason().startsWith("NOT_CONNECTED:"));
+        // The honest message rides along as the spoken override (never a static success string).
+        assertEquals("Сэр, возможность «аналитика» пока не подключена к бэкенду.", result.responseTextOverride());
     }
 
     private VoiceCommandCatalog.Match matchFor(VoiceCommandCatalog.Action action) {

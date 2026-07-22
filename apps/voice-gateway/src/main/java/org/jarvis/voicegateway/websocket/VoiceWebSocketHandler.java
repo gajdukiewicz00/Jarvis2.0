@@ -658,7 +658,14 @@ public class VoiceWebSocketHandler extends AbstractWebSocketHandler {
                 dispatchResult.executionSucceeded(),
                 dispatchResult.executionFailed(),
                 dispatchResult.failureReason())) {
-            responseText = actionFailureMessage(lang, match, action, dispatchResult.failureReason());
+            // Prefer an honest, executor-supplied spoken message (e.g. a NOT_CONNECTED or grounded
+            // AI-runtime-down sentence) when present; otherwise fall back to the coded failure phrase.
+            // External gateways (planner/finance/vision/pc-control) pass a null override on failure,
+            // so their behaviour is unchanged.
+            responseText = (dispatchResult.responseTextOverride() != null
+                    && !dispatchResult.responseTextOverride().isBlank())
+                    ? dispatchResult.responseTextOverride()
+                    : actionFailureMessage(lang, match, action, dispatchResult.failureReason());
         } else if (dispatchResult.responseTextOverride() != null
                 && !dispatchResult.responseTextOverride().isBlank()) {
             // Dynamic spoken text (e.g. real planner summary or the vision answer) overrides the

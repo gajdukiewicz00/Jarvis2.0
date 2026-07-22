@@ -2,6 +2,7 @@ package org.jarvis.desktop.audio
 
 import org.slf4j.LoggerFactory
 import java.io.ByteArrayOutputStream
+import java.util.Locale
 import java.util.concurrent.atomic.AtomicLong
 import javax.sound.sampled.*
 import kotlin.concurrent.thread
@@ -138,7 +139,7 @@ class AudioRecorder {
                             val mono = PcmAudioConverter.decodeToMonoPcm16(nativeChunk, native)
                             updateSignal(mono)
                             if (!firstSignalLogged && signalPresent) {
-                                logger.info("command.audio.signal_detected rms={}", "%.4f".format(lastRms))
+                                logger.info("command.audio.signal_detected rms={}", fmtRms(lastRms))
                                 firstSignalLogged = true
                             }
                             val converted = if (passthrough) {
@@ -148,12 +149,16 @@ class AudioRecorder {
                             }
                             if (converted.isNotEmpty()) {
                                 resampledFrameCount.addAndGet((converted.size / 2).toLong())
-                                convertedAll.write(converted)
+                                // Stream to the WS unconditionally, but bound the in-memory legacy
+                                // WAV buffer so a stuck/very long session can't grow it without limit.
+                                if (convertedAll.size() < MAX_LEGACY_WAV_BYTES) {
+                                    convertedAll.write(converted)
+                                }
                                 onChunkCaptured?.invoke(converted)
                                 if (frameLogTick++ % 20 == 0L) {
                                     logger.debug(
                                         "command.audio.frame_received capturedFrames={} resampledFrames={} rms={}",
-                                        capturedFrameCount.get(), resampledFrameCount.get(), "%.4f".format(lastRms),
+                                        capturedFrameCount.get(), resampledFrameCount.get(), fmtRms(lastRms),
                                     )
                                 }
                             }
@@ -258,8 +263,14 @@ class AudioRecorder {
         out.write((value shr 8) and 0xFF)
     }
 
+    /** Locale-independent RMS formatting so `command.audio.*` logs never emit a comma decimal. */
+    private fun fmtRms(v: Double): String = String.format(Locale.ROOT, "%.4f", v)
+
     companion object {
         /** Below this normalized RMS the input is treated as silence for [signalPresent]. */
         private const val SIGNAL_RMS_THRESHOLD = 0.005
+
+        /** Cap the in-memory legacy-WAV accumulation (~60 s of 16 kHz mono 16-bit ≈ 1.92 MB). */
+        private const val MAX_LEGACY_WAV_BYTES = 16_000 * 2 * 60
     }
 }

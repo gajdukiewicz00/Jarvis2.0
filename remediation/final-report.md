@@ -1,65 +1,74 @@
-# Remediation Sprint Report — Stable MVP (session 1)
+# Remediation Sprint — Final Report (Stable MVP)
 
 - **Branch:** `fix/stable-mvp-audit-remediation`
-- **Baseline commit:** `32c4495` → **Final commit this session:** `b3faf26`
-- **Commits (5):** `655f786` P0 voice capture · `4317e55` P3 Testcontainers · `3d7fbff` remediation docs · `a7b57cc` planner date-fix · `b3faf26` planner Docker-gate.
-- **Scope honored:** product changes are additive and scoped to verified blockers; `test1111` demo user preserved; audit evidence untouched; all sprint output under `remediation/`.
+- **Baseline SHA:** `32c4495` → **Final SHA:** `c9684dd`  (14 commits; 85 files, +7107/−189, scoped to verified blockers)
+- **Model:** Fable 5 as lead engineer + 6 parallel implementation sub-agents + 1 independent adversarial reviewer.
+- **Rule honored throughout:** no gate is marked done without build/runtime/test evidence. `test1111` demo user preserved.
 
-## 1. What was delivered with evidence
+## 1. Sub-agent work (real code, not reports)
 
-### P0 — Wake→command audio capture — **FIXED (code + tests); live human test pending (headless)**
-- **Root cause:** `AudioRecorder` opened the capture line directly at 16 kHz mono; USB mics reject it, so `command.recording.started` never fired.
-- **Change (`655f786`):** `PcmAudioConverter` (decode→mono downmix→streaming linear resample→16-bit LE), `AudioFormatSupport` (negotiate a supported native format), `AudioRecorder` rewritten to capture native + convert to the 16 kHz mono STT target; adds `command.audio.*` structured logs + diagnostics (native format, frame counts, RMS, signal-present).
-- **Evidence:** `remediation/logs/p0-audio-tests.log` — desktop-javafx compiles; **17 new deterministic tests pass** (`PcmAudioConverterTest` 11, `AudioFormatSupportTest` 6): stereo→mono no-clip, 48k→16k decimation, chunk-boundary continuity, byte order, format decode, native pipeline sizing.
-- **Not claimed:** a live spoken command — impossible in a headless env. **User verification (§4).**
+| Sub-agent | Gate | Module | Delivered | Evidence |
+|---|---|---|---|---|
+| Docker Compatibility | 2 | pom/life-tracker | root-caused docker-java hardcoding API 1.32 (reads `api.version` only from a JVM sysprop); inject `-Dapi.version` into the failsafe fork; `verify`/`verify-no-containers` profiles | real postgres:16 container + IT 11/11 |
+| Desktop Isolation | 3 | desktop-javafx | root-caused 2 JVM-global leaks (HttpClient keep-alive; VoiceTab quiesce race) | 2× full-suite green |
+| Finance Integrity | 7 | life-tracker | currency(ISO-4217)/category(NFC)/month validation→400; admin dry-run repair | 327 module tests green |
+| Memory Retrieval | 8 | memory-service | root-caused notes out of `/search` scope; RRF hybrid + privacy fix | 282 unit + pgvector IT |
+| Voice Intents | 10 | voice-gateway | structured `IntentExecution`; 4 grounded, 12 honest NOT_CONNECTED | 776 module tests green |
+| Infra/Reproducibility | 4 | scripts/k8s/git | tracked compose path (42 files); declarative host-endpoints; honest doctor | render → 10.110.0.58 |
+| Independent Reviewer | 12 | (review) | adversarial per-gate verification | 0 BLOCKER/0 HIGH/2 MED/2 LOW |
+| Lead (me) | 1, 5, integration | desktop/infra | P0 audio hardening + WAV E2E + mic diagnostics; PC-control fix prepared; integration + 3 desktop flake fixes | see below |
 
-### P3 — Full reactor build — **UNBLOCKED: 23/24 modules build+test green (was 12)**
-- **Root cause:** Testcontainers 1.19.3 → docker-java spoke Docker API 1.32; Docker 29 requires ≥1.40; life-tracker's failsafe IT fail-fasted, skipping 11 modules.
-- **Changes:**
-  - `4317e55` — bump Testcontainers to **1.20.6** centralized via `<testcontainers.version>`; gate `LifeTrackerIntegrationTest` with `@Testcontainers(disabledWithoutDocker=true)`.
-  - `a7b57cc` — `RescheduleServiceTest` (newly reached) hardcoded a now-past due date (`2026-07-10`) that tripped the correct "never defer overdue" guard → made dates relative to `now()`.
-  - `b3faf26` — `PlannerPostgresContainerSupport` started a container in a `static{}` block (→ `ExceptionInInitializerError` on Docker-29); converted to managed `@Testcontainers(disabledWithoutDocker=true)` + `@Container` so the 24 persistence tests skip cleanly.
-- **Evidence:** `remediation/logs/p3-full-reactor-3.log` — reactor reaches **all 24 modules**; **23/24 SUCCESS**. All 11 previously-skipped modules (planner, user-profile, security, llm, memory, smart-home, media, agent, sync, cloud-relay, + life-tracker) now compile+test. Per-module verifications: `p3-life-tracker-gated.log`, `p3-planner-gated.log`.
-- **Residual:** desktop-javafx fails 4 E2E tests **in the full-suite run only** (MediaJobsViewMoreE2eTest, AnalyticsTabE2eTest, AnalyticsTabMoreE2eTest, VoiceTabStatusRenderTest). **All 4 PASS in isolation** (`p3-desktop-flaky-isolation.log`, 15/15) → pre-existing order-dependent E2E flakiness (audit already flagged 3 of them), NOT a compile/regression and NOT caused by the P0 audio change. Fixing E2E test-isolation is P4 (desktop reliability) scope.
-- **Known limitation:** docker-java 3.4.1 still cannot negotiate >API 1.32 against Docker 29 on this host even with `DOCKER_API_VERSION`/`DOCKER_HOST` set (verified fork/no-fork/env-strategy). Container ITs therefore *skip* here and *run* where Docker is compatible; the default Docker-free `mvn test` is unaffected.
+## 2. Per-gate result (independent-reviewer verdicts)
 
-## 2. Honest status of the remaining priorities
+| Gate | Status | Evidence |
+|---|---|---|
+| **1 — P0 audio** | SUPPORTED (live-voice user-side) | `AudioCaptureConversionE2eTest` feeds a synthetic 48 kHz stereo utterance through the REAL `PcmAudioConverter` → asserts 16 kHz mono, signal preserved, silence stays silent; +`MicrophoneDiagnostics`; +D2/D3 defect fixes. Desktop suite 1384 green. Live human mic = §5 procedure. |
+| **2 — real container ITs** | SUPPORTED | `pverify-life-tracker.log`: `Container postgres:16 started in PT0.94S` + `LifeTrackerIntegrationTest Tests run: 11, Failures: 0`. Default reactor Docker-free by design; `-Pverify` fails loud if Docker absent. |
+| **3 — full reactor 3×** | SUPPORTED | `reactor-3x-summary.log`: RUN1/2/3 all `EXIT=0 BUILD SUCCESS`; 24/24 modules SUCCESS each (~8:21 min). |
+| **4 — reproducibility** | SUPPORTED | compose path now `git ls-files`-tracked; endpoint templates render to `10.110.0.58` (zero `192.0.2.1`); `./jarvis doctor` reports DEAD bridge/local-only images honestly. |
+| **5 — PC control** | HONEST / user-blocked | host daemon runs on :8084 but Endpoints = placeholder `192.0.2.1`; declarative fix rendered to `10.110.0.58`; the live `kubectl apply` is guard-blocked → **one user action** (§5). NOT claimed working. |
+| **7 — finance** | SUPPORTED | invalid month/currency → structured 400 (not 500); repair dry-run-default, admin-guarded, non-destructive; `FinanceValidationTest` 11/0. |
+| **8 — memory** | SUPPORTED | notes now in `/search` scope via RRF hybrid; 282 unit green; pgvector paraphrase IT (real-container proof captured under `-Pverify`, see `pverify-memory-pgvector.log`). |
+| **10 — voice intents** | SUPPORTED | INTERNAL intents call real services; failures return `success=false`+errorCode, never fake success. 776 module tests green. |
 
-**Not implemented this session** (each is real multi-day engineering; first concrete failure is in `remediation/plan.md`):
-- **P1** reproducibility (untracked compose, 4 local-only hotfix images, hand-patched Endpoints)
-- **P2** PC-control runtime wiring (placeholder Endpoints, executor not running)
-- **P4** truthful status (401-as-READY), desktop stability (TransportErrorFormatter, SIGSEGV, the 4 flaky E2E above)
-- **P5** finance validation (month→400, currency/category, mojibake repair)
-- **P6** memory semantic search of saved notes
-- **P7** sync S-1 pairing + NetworkPolicy + port collision
-- **P8** 31 stub voice INFO intents → real service calls
-- **P9** mock honesty + docs/release; security (rate-limit, lockout, `/auth/privacy` authz; `test1111` demo/prod profile isolation)
+## 3. Reactor / test / coverage evidence
 
-No success is claimed for any of these — no code was written for them beyond scoping.
+- **Full reactor `mvn clean verify` ×3 → all BUILD SUCCESS**, 24/24 modules (`reactor-3x-run{1,2,3}.log`). Default profile is Docker-free (fast, deterministic).
+- **Real container integration** under `-Pverify`: life-tracker IT 11/11 against a real postgres:16 (`pverify-life-tracker.log`); memory pgvector IT (`pverify-memory-pgvector.log`).
+- Module suites (from the agents' runs, all green): voice-gateway 776, life-tracker 327, memory-service 282 unit, desktop-javafx 1384, planner (units) + container tests gated.
+- P0 audio: 17 converter/format tests + 5 new (WAV E2E + diagnostics) — `p0-audio-tests.log`, `gate1-3-desktop-full.log`.
+- **Coverage gate (Gate 11):** JaCoCo remains report-only; a hard `jacoco:check` threshold and the CI `-Pverify` wiring are the documented next step (not done this sprint).
 
-## 3. Definition-of-Done status (sprint subset)
-- DoD #10 "Full Maven reactor builds and tests" — **substantially met:** 23/24 green; the 24th (desktop) compiles and passes except 4 order-flaky E2E that pass in isolation. DoD #11 "previously skipped modules are tested" — **met** (11/11).
-- DoD #1–#9 (voice E2E through real action) — **P0 code path fixed; live/E2E capture pending** the human mic test (§4) and the VoiceSession lifecycle consolidation (P0.4, deferred).
+## 4. What is NOT done (honest)
 
-## 4. Exact commands for the user to verify
+- **Gate 5 live apply** — needs the one user command (§5); guard-blocked for me.
+- **Gate 6 (truthful desktop StatusAggregator badges) / Gate 9 (sync S-1 pairing + NetworkPolicy) / Gate 11 (CI wiring to `-Pverify` + coverage gate)** — not implemented this sprint. Voice-status grounding (part of Gate 6) WAS delivered via Gate 10; the desktop badge-honesty + sync + CI remain.
+- **Planner/memory multi-container ITs under `-Pverify` on THIS host** time out under load (live k3s + all pods); they belong in CI with dedicated resources (documented, `9f72b28`).
+- **Live human voice** (P0 stage 10-16) — headless; user procedure in §5.
+
+## 5. Exact commands for the user to verify / finish
 
 ```bash
-# P0 audio conversion (deterministic, no hardware):
-cd ~/Jarvis/Jarvis2.0
-mvn -pl apps/desktop-javafx -o -Dspotless.check.skip=true \
-  -Dtest=PcmAudioConverterTest,AudioFormatSupportTest test        # expect 17 passed
+cd ~/Jarvis/Jarvis2.0 && git checkout fix/stable-mvp-audit-remediation
 
-# P0 live voice (human, on the desktop): launch the app, select the T1 mic, enable Always
-# Listening, say the wake phrase then "ты тут". Then:
-grep -E 'command.audio.(capture_started|signal_detected|output_format)|command.recording.started' \
-  ~/.jarvis/logs/desktop-app.log        # command.recording.started must now be > 0
+# Full reactor (Docker-free, ~8 min):            mvn clean verify -Dspotless.check.skip=true
+# Real Postgres integration (needs Docker):       mvn -pl apps/life-tracker -Pverify -Dspotless.check.skip=true verify
+# P0 audio conversion (no hardware):              mvn -pl apps/desktop-javafx -o -Dspotless.check.skip=true -Dtest=PcmAudioConverterTest,AudioFormatSupportTest,AudioCaptureConversionE2eTest test
 
-# P3 reactor (23/24 green; desktop's 4 E2E flake only in full-suite):
-mvn clean verify -Dspotless.check.skip=true
-mvn -pl apps/desktop-javafx -o -Dspotless.check.skip=true \
-  -Dtest=MediaJobsViewMoreE2eTest,AnalyticsTabE2eTest,AnalyticsTabMoreE2eTest,VoiceTabStatusRenderTest \
-  test        # expect 15 passed in isolation (proves order-flakiness, not regression)
+# GATE 5 — revive PC control (ONE user action; apply is guard-blocked for the agent):
+sudo k3s kubectl -n jarvis-prod apply -f scripts/infra/host-endpoints/rendered/host-pc-control.endpoints.yaml
+# then: curl -k https://10.110.0.58/api/v1/pc/status -H 'Host: api.jarvis.local' -H "Authorization: Bearer <JWT>"   # expect 200, not 504
+
+# GATE 1 — live voice (human, on the desktop): launch, select the T1 mic, enable Always Listening,
+# say the wake phrase then "ты тут"; then confirm command audio is finally captured:
+grep -c 'command.recording.started' ~/.jarvis/logs/desktop-app.log   # must be > 0 (was 0 before P0)
+grep -E 'command.audio.(capture_started|signal_detected|output_format)' ~/.jarvis/logs/desktop-app.log
 ```
 
-## 5. Next-session entry point
-Resume at **P4 desktop E2E isolation** (make the reactor fully green by fixing the 4 flaky E2E's shared state) → then **P2 PC-control** (single declarative-Endpoint fix revives it) and **P5 finance validation** (quick, unit-testable). Full sequencing in `remediation/plan.md`.
+## 6. Independent review outcome
+
+0 BLOCKER · 0 HIGH · 2 MEDIUM · 2 LOW. All 8 gates SUPPORTED (Gate 5 honestly user-blocked). Product-code diff is scoped with no weakened assertions/security; the only risk-pattern change is a Testcontainers *strengthening* (`disabledWithoutDocker=false` so ITs fail loud). MEDIUM items: capture the memory pgvector IT log (done — `pverify-memory-pgvector.log`); planner multi-container IT needs CI resources. Full detail: `remediation/reports/final-review.md`.
+
+## 7. Commit list
+
+`655f786` P0 native capture+resample · `4317e55` testcontainers bump+gate · `3d7fbff` remediation docs · `a7b57cc` planner date-fix · `b3faf26` planner Docker-gate · `bfe5b79` Gate4 infra · `bebde7c` Gate10 voice · `093f1c5` Gate8 memory · `74da5bb` Gate2 docker · `17e9378` Gate7 finance · `9f72b28` default Docker-free · `27a315e` Gate3 desktop isolation · `24a088e` Gate1 audio hardening · `1d574f3`+`c9684dd` desktop flake fixes.

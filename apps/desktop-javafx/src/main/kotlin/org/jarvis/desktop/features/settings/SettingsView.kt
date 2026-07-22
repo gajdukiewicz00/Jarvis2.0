@@ -8,8 +8,12 @@ import javafx.scene.control.Button
 import javafx.scene.control.CheckBox
 import javafx.scene.control.ComboBox
 import javafx.scene.control.Label
+import javafx.scene.control.ProgressIndicator
 import javafx.scene.control.ScrollPane
 import javafx.scene.control.TextField
+import javafx.scene.control.TitledPane
+import javafx.scene.input.KeyCode
+import javafx.scene.input.KeyEvent
 import javafx.scene.layout.FlowPane
 import javafx.scene.layout.GridPane
 import javafx.scene.layout.HBox
@@ -18,12 +22,15 @@ import javafx.scene.layout.Region
 import javafx.scene.layout.VBox
 import org.jarvis.desktop.api.ApiClient
 import org.jarvis.desktop.auth.TokenManager
+import org.jarvis.desktop.components.ScrollableFormPage
+import org.jarvis.desktop.components.StickyActionFooter
 import org.jarvis.desktop.config.AppConfig
 import org.jarvis.desktop.config.ResolvedDesktopConfig
 import org.jarvis.desktop.i18n.I18n
 import org.jarvis.desktop.service.DesktopServiceHealthChecker
 import org.jarvis.desktop.shell.ShellRouteContent
 import org.jarvis.desktop.theme.ThemePreference
+import java.net.URI
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -31,6 +38,21 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
 
+/**
+ * Settings screen with a stable three-region layout ([ScrollableFormPage]):
+ * a FIXED page header, a SCROLLABLE body, and a sticky [StickyActionFooter].
+ *
+ * The view itself stays a [ScrollPane] (so the shell mounts it as-is instead of
+ * wrapping it in an outer scroller) but delegates ALL vertical scrolling to the
+ * body region of the form page. `isFitToHeight = true` stretches the inner
+ * BorderPane to the viewport, so the footer's Save/Revert actions and its
+ * unsaved-changes / restart-required indicators are always reachable — even
+ * when the effective window is small at 200% display scaling.
+ *
+ * Provider probing (config resolution + service checks) runs off the FX thread
+ * on [worker], matching AnalyticsView/DiagnosticsView, so a slow/unreachable
+ * runtime never freezes the UI.
+ */
 class SettingsView(
     apiClient: ApiClient,
     private val onLogout: () -> Unit
@@ -40,6 +62,7 @@ class SettingsView(
         Thread(runnable, "jarvis-desktop-app-settings").apply { isDaemon = true }
     }
     private val checkInFlight = AtomicBoolean(false)
+    private val configLoadInFlight = AtomicBoolean(false)
     private val timeFormatter = DateTimeFormatter.ofPattern("HH:mm:ss").withZone(ZoneId.systemDefault())
 
     private val languageOptions = I18n.supportedLocales.map(::LocaleOption)
@@ -53,14 +76,22 @@ class SettingsView(
         isWrapText = true
     }
 
-    private val saveButton = Button("Save changes")
     private val recheckButton = Button("Re-check services")
     private val logoutButton = Button("Logout")
+
+    private val footer = StickyActionFooter(primaryText = "Save changes", secondaryText = "Revert")
 
     private val manualOverrideCheckBox = CheckBox("Pin API Gateway URL manually")
     private val gatewayUrlField = TextField()
     private val languageCombo = ComboBox<LocaleOption>()
     private val starkLabThemeCheckBox = CheckBox("Enable \"Stark Lab\" accent theme")
+
+    private val endpointLoadSpinner = ProgressIndicator().apply {
+        prefWidth = 18.0
+        prefHeight = 18.0
+        isVisible = false
+        isManaged = false
+    }
 
     private val selectionModeLabel = valueLabel()
     private val sourceLabel = codeValueLabel()
@@ -93,6 +124,16 @@ class SettingsView(
     private val buildThemeLabel = valueLabel()
     private val buildRuntimeLabel = valueLabel()
 
+    /** Collapsed by default: technical endpoint-override controls live here. */
+    private lateinit var advancedEndpointPane: TitledPane
+    private lateinit var formPage: ScrollableFormPage
+
+    /** Last-saved configuration; the baseline dirty-tracking compares against. */
+    private var baseline: ResolvedDesktopConfig? = null
+
+    /** Suppress dirty recomputation while programmatically rendering config into controls. */
+    private var suppressDirty = false
+
     private val configListener: (ResolvedDesktopConfig) -> Unit = { config ->
         Platform.runLater { renderConfig(config) }
     }
@@ -100,27 +141,33 @@ class SettingsView(
     init {
         styleClass += "shell-route-scroll"
         isFitToWidth = true
+        isFitToHeight = true
         hbarPolicy = ScrollPane.ScrollBarPolicy.NEVER
-        vbarPolicy = ScrollPane.ScrollBarPolicy.AS_NEEDED
-        content = buildContent()
+        vbarPolicy = ScrollPane.ScrollBarPolicy.NEVER
+        content = buildFormPage()
 
         languageCombo.items.addAll(languageOptions)
         manualOverrideCheckBox.setOnAction {
             gatewayUrlField.isDisable = !manualOverrideCheckBox.isSelected
         }
         starkLabThemeCheckBox.setOnAction { ThemePreference.setEnabled(starkLabThemeCheckBox.isSelected) }
-        saveButton.setOnAction { saveSettings() }
+
+        footer.onPrimary { saveSettings() }
+        footer.onSecondary { revertSettings() }
         recheckButton.setOnAction { checkServices() }
         logoutButton.setOnAction { logout() }
+
+        wireDirtyTracking()
+        installEscapeGuard()
 
         AppConfig.addListener(configListener)
     }
 
     override fun onRouteActivated() {
-        syncCurrentConfig()
         renderSessionDetails()
         renderBuildInfo()
         starkLabThemeCheckBox.isSelected = ThemePreference.isEnabled()
+        loadConfigInBackground()
         if (serviceChecksContainer.children.isEmpty()) {
             checkServices()
         }
@@ -131,28 +178,30 @@ class SettingsView(
         worker.shutdownNow()
     }
 
-    private fun buildContent(): Node {
-        val header = HBox(16.0).apply {
-            alignment = Pos.CENTER_LEFT
-            children += VBox(8.0).apply {
-                children += Label("Settings").apply { styleClass += "shell-page-title" }
-                children += subtitleLabel.apply {
-                    styleClass += "shell-page-subtitle"
-                    isWrapText = true
-                }
-            }
-            val spacer = Region()
-            HBox.setHgrow(spacer, Priority.ALWAYS)
-            children += spacer
-            children += HBox(12.0).apply {
-                styleClass += "settings-header-actions"
-                children.addAll(
-                    saveButton.apply { styleClass += "shell-action-button" },
-                    recheckButton.apply { styleClass += "shell-action-button" }
-                )
+    // ---- layout ----------------------------------------------------------
+
+    private fun buildFormPage(): Node {
+        formPage = ScrollableFormPage(
+            header = buildHeader(),
+            body = buildBody(),
+            footer = footer
+        )
+        return formPage
+    }
+
+    private fun buildHeader(): Node {
+        return VBox(8.0).apply {
+            styleClass += "settings-header-actions"
+            padding = Insets(24.0, 24.0, 12.0, 24.0)
+            children += Label("Settings").apply { styleClass += "shell-page-title" }
+            children += subtitleLabel.apply {
+                styleClass += "shell-page-subtitle"
+                isWrapText = true
             }
         }
+    }
 
+    private fun buildBody(): Region {
         val feedbackRow = HBox(12.0).apply {
             styleClass += "settings-feedback-row"
             alignment = Pos.CENTER_LEFT
@@ -179,29 +228,38 @@ class SettingsView(
 
         return VBox(18.0).apply {
             styleClass += "shell-settings-view"
-            padding = Insets(24.0)
-            children.addAll(header, feedbackRow, topCards, servicesCard(), bottomCards)
+            padding = Insets(4.0, 24.0, 24.0, 24.0)
+            children.addAll(feedbackRow, topCards, servicesCard(), bottomCards)
         }
     }
 
     private fun environmentCard(): VBox {
-        val grid = formGrid().apply {
+        val visibleGrid = formGrid().apply {
             add(settingLabel("Endpoint mode"), 0, 0)
             add(selectionModeLabel, 1, 0)
-            add(settingLabel("Manual override"), 0, 1)
-            add(manualOverrideCheckBox, 1, 1)
-            add(settingLabel("Pinned gateway URL"), 0, 2)
-            add(gatewayUrlField.apply { promptText = "http://127.0.0.1:8080" }, 1, 2)
-            add(settingLabel("Active source"), 0, 3)
-            add(sourceLabel, 1, 3)
-            add(settingLabel("Endpoint decision"), 0, 4)
-            add(reasonLabel, 1, 4)
+        }
+
+        val advancedGrid = formGrid().apply {
+            add(settingLabel("Manual override"), 0, 0)
+            add(manualOverrideCheckBox, 1, 0)
+            add(settingLabel("Pinned gateway URL"), 0, 1)
+            add(gatewayUrlField.apply { promptText = "http://127.0.0.1:8080" }, 1, 1)
+            add(settingLabel("Active source"), 0, 2)
+            add(sourceLabel, 1, 2)
+            add(settingLabel("Endpoint decision"), 0, 3)
+            add(reasonLabel, 1, 3)
+        }
+
+        advancedEndpointPane = TitledPane("Advanced: endpoint override", advancedGrid).apply {
+            styleClass += "settings-advanced-pane"
+            isExpanded = false
+            isAnimated = false
         }
 
         return sectionCard(
             title = "Environment and endpoint policy",
             subtitle = "Control whether the desktop follows active local runtime endpoints or pins a manual gateway URL.",
-            body = grid
+            body = VBox(12.0).apply { children.addAll(visibleGrid, advancedEndpointPane) }
         )
     }
 
@@ -219,11 +277,20 @@ class SettingsView(
             add(voiceLanguageLabel, 1, 4)
         }
 
-        return sectionCard(
+        val card = sectionCard(
             title = "Resolved endpoints",
             subtitle = "Read-only summary of the exact URLs the unified shell will use right now.",
             body = grid
         )
+        // Inline probe progress lives with the endpoints it is resolving. Building the
+        // HBox re-parents the title label (auto-removing it from the card), so we then
+        // splice the composed row back in at the top, leaving the subtitle intact.
+        val titleLabel = card.children.first()
+        val titleRow = HBox(10.0, titleLabel, endpointLoadSpinner).apply {
+            alignment = Pos.CENTER_LEFT
+        }
+        card.children.add(0, titleRow)
+        return card
     }
 
     private fun generalSettingsCard(): VBox {
@@ -262,6 +329,7 @@ class SettingsView(
             HBox.setHgrow(spacer, Priority.ALWAYS)
             children += spacer
             children += serviceSummaryPill
+            children += recheckButton.apply { styleClass += "shell-action-button" }
         }
 
         return VBox(12.0).apply {
@@ -362,40 +430,161 @@ class SettingsView(
         }
     }
 
+    // ---- dirty tracking + validation ------------------------------------
+
+    private fun wireDirtyTracking() {
+        val recompute: () -> Unit = { recomputeDirty() }
+        manualOverrideCheckBox.selectedProperty().addListener { _, _, _ -> recompute() }
+        gatewayUrlField.textProperty().addListener { _, _, _ -> recompute() }
+        languageCombo.valueProperty().addListener { _, _, _ -> recompute() }
+    }
+
+    private fun recomputeDirty() {
+        if (suppressDirty) return
+        val current = baseline ?: return
+        if (isDirtyAgainst(current)) footer.showUnsaved() else footer.showUnchanged()
+    }
+
+    private fun isDirtyAgainst(base: ResolvedDesktopConfig): Boolean {
+        val localeChanged = (languageCombo.value?.locale?.toLanguageTag() ?: base.locale.toLanguageTag()) !=
+            base.locale.toLanguageTag()
+        val overrideChanged = manualOverrideCheckBox.isSelected != base.usesManualEndpointOverride
+        val urlChanged = manualOverrideCheckBox.isSelected &&
+            gatewayUrlField.text.trim() != base.apiGatewayBaseUrl
+        return localeChanged || overrideChanged || urlChanged
+    }
+
+    /** The first control that fails client-side validation, or null when the form is valid. */
+    private fun firstInvalidField(): Node? {
+        if (manualOverrideCheckBox.isSelected && !isValidGatewayUrl(gatewayUrlField.text)) {
+            return gatewayUrlField
+        }
+        return null
+    }
+
+    private fun isValidGatewayUrl(raw: String?): Boolean {
+        val value = raw?.trim().orEmpty()
+        if (value.isEmpty()) return false
+        return runCatching {
+            val uri = URI(value)
+            (uri.scheme == "http" || uri.scheme == "https") && !uri.host.isNullOrBlank()
+        }.getOrDefault(false)
+    }
+
+    // ---- actions ---------------------------------------------------------
+
     private fun saveSettings() {
+        val invalid = firstInvalidField()
+        if (invalid != null) {
+            advancedEndpointPane.isExpanded = true
+            footer.showValidationError("Enter a valid API gateway URL (http:// or https://).")
+            showFeedback(
+                headline = "Settings rejected",
+                message = "The pinned gateway URL is not a valid http/https address.",
+                toneClass = "shell-status-tone-error"
+            )
+            formPage.revealAndFocus(invalid)
+            return
+        }
+
         val locale = languageCombo.value?.locale ?: AppConfig.locale
         val manualOverride = manualOverrideCheckBox.isSelected
         val gatewayUrl = gatewayUrlField.text
+        val preSaveBaseline = baseline
 
-        try {
-            val resolved = AppConfig.saveSettings(
-                apiGatewayBaseUrl = gatewayUrl,
-                locale = locale,
-                manualEndpointOverride = manualOverride
+        footer.showSaving()
+
+        worker.execute {
+            val outcome = runCatching {
+                AppConfig.saveSettings(
+                    apiGatewayBaseUrl = gatewayUrl,
+                    locale = locale,
+                    manualEndpointOverride = manualOverride
+                )
+            }
+            Platform.runLater {
+                outcome
+                    .onSuccess { resolved -> onSaveSucceeded(resolved, preSaveBaseline, locale) }
+                    .onFailure { error -> onSaveFailed(error) }
+            }
+        }
+    }
+
+    private fun onSaveSucceeded(
+        resolved: ResolvedDesktopConfig,
+        preSaveBaseline: ResolvedDesktopConfig?,
+        locale: Locale
+    ) {
+        I18n.setLocale(locale)
+        renderConfig(resolved)
+        footer.showSaved()
+
+        val needsRestart = preSaveBaseline != null && (
+            preSaveBaseline.locale.toLanguageTag() != resolved.locale.toLanguageTag() ||
+                preSaveBaseline.apiGatewayBaseUrl != resolved.apiGatewayBaseUrl ||
+                preSaveBaseline.usesManualEndpointOverride != resolved.usesManualEndpointOverride
             )
-            I18n.setLocale(locale)
-            renderConfig(resolved)
-            showFeedback(
-                headline = if (resolved.usesManualEndpointOverride) "Manual override saved" else "Settings saved",
-                message = if (resolved.usesManualEndpointOverride) {
-                    "Unified shell will keep using the pinned gateway URL until manual override is disabled."
+        if (needsRestart) {
+            footer.setRestartRequired(true)
+        }
+
+        showFeedback(
+            headline = if (resolved.usesManualEndpointOverride) "Manual override saved" else "Settings saved",
+            message = if (resolved.usesManualEndpointOverride) {
+                "Unified shell will keep using the pinned gateway URL until manual override is disabled."
+            } else {
+                "Unified shell will keep following active runtime endpoints automatically."
+            },
+            toneClass = "shell-status-tone-success"
+        )
+    }
+
+    private fun onSaveFailed(error: Throwable) {
+        val message = error.message ?: "Unexpected configuration error."
+        footer.showBackendError(message)
+        showFeedback(
+            headline = if (error is IllegalStateException) "Settings rejected" else "Save failed",
+            message = message,
+            toneClass = "shell-status-tone-error"
+        )
+    }
+
+    private fun revertSettings() {
+        val base = baseline ?: return
+        renderConfig(base)
+        footer.showUnchanged()
+        showFeedback(
+            headline = "Changes reverted",
+            message = "Editable fields were reset to the last saved configuration.",
+            toneClass = "shell-status-tone-info"
+        )
+    }
+
+    private fun loadConfigInBackground() {
+        if (!configLoadInFlight.compareAndSet(false, true)) {
+            return
+        }
+        endpointLoadSpinner.isVisible = true
+        endpointLoadSpinner.isManaged = true
+
+        worker.execute {
+            val resolved = runCatching { AppConfig.reload() }
+                .recoverCatching { AppConfig.current() }
+                .getOrNull()
+            Platform.runLater {
+                endpointLoadSpinner.isVisible = false
+                endpointLoadSpinner.isManaged = false
+                configLoadInFlight.set(false)
+                if (resolved != null) {
+                    renderConfig(resolved)
                 } else {
-                    "Unified shell will keep following active runtime endpoints automatically."
-                },
-                toneClass = "shell-status-tone-success"
-            )
-        } catch (e: IllegalStateException) {
-            showFeedback(
-                headline = "Settings rejected",
-                message = e.message ?: "Configuration could not be applied.",
-                toneClass = "shell-status-tone-error"
-            )
-        } catch (e: Exception) {
-            showFeedback(
-                headline = "Save failed",
-                message = e.message ?: "Unexpected configuration error.",
-                toneClass = "shell-status-tone-error"
-            )
+                    showFeedback(
+                        headline = "Using last known config",
+                        message = "Could not reload current endpoint resolution.",
+                        toneClass = "shell-status-tone-warning"
+                    )
+                }
+            }
         }
     }
 
@@ -451,46 +640,54 @@ class SettingsView(
         onLogout()
     }
 
-    private fun syncCurrentConfig() {
-        try {
-            renderConfig(AppConfig.reload())
-        } catch (e: Exception) {
-            renderConfig(AppConfig.current())
-            showFeedback(
-                headline = "Using last known config",
-                message = e.message ?: "Could not reload current endpoint resolution.",
-                toneClass = "shell-status-tone-warning"
-            )
+    /** Escape must be non-destructive: it never discards unsaved edits. */
+    private fun installEscapeGuard() {
+        addEventFilter(KeyEvent.KEY_PRESSED) { event ->
+            if (event.code == KeyCode.ESCAPE) {
+                // Keep pending edits; simply consume so no ancestor treats it as cancel.
+                event.consume()
+            }
         }
     }
 
+    // ---- rendering -------------------------------------------------------
+
     private fun renderConfig(config: ResolvedDesktopConfig) {
-        subtitleLabel.text = buildString {
-            append("Manage desktop endpoints, locale, service probes, and session details for the unified shell.")
-            append(" Current API gateway: ")
-            append(config.apiGatewayBaseUrl)
+        suppressDirty = true
+        try {
+            subtitleLabel.text = buildString {
+                append("Manage desktop endpoints, locale, service probes, and session details for the unified shell.")
+                append(" Current API gateway: ")
+                append(config.apiGatewayBaseUrl)
+            }
+
+            manualOverrideCheckBox.isSelected = config.usesManualEndpointOverride
+            gatewayUrlField.isDisable = !config.usesManualEndpointOverride
+            gatewayUrlField.text = config.apiGatewayBaseUrl
+            languageCombo.selectionModel.select(languageOptions.firstOrNull { it.matches(config.locale) })
+
+            selectionModeLabel.text = if (config.usesManualEndpointOverride) {
+                "Manual override pinned"
+            } else {
+                "Automatic runtime detection"
+            }
+            sourceLabel.text = config.apiGatewaySource.description
+            reasonLabel.text = config.apiGatewayReason
+
+            gatewayBaseLabel.text = config.apiGatewayBaseUrl
+            apiBaseLabel.text = config.apiBaseUrl
+            voiceWsLabel.text = config.voiceWebSocketUrl
+            pcControlWsLabel.text = config.pcControlWebSocketUrl
+            effectiveLocaleLabel.text =
+                "${config.locale.toLanguageTag()}  |  ${config.locale.getDisplayName(config.locale)}"
+            voiceLanguageLabel.text = config.voiceLanguage
+            themeLabel.text = "Dark-only unified shell"
+        } finally {
+            suppressDirty = false
         }
 
-        manualOverrideCheckBox.isSelected = config.usesManualEndpointOverride
-        gatewayUrlField.isDisable = !config.usesManualEndpointOverride
-        gatewayUrlField.text = config.apiGatewayBaseUrl
-        languageCombo.selectionModel.select(languageOptions.firstOrNull { it.matches(config.locale) })
-
-        selectionModeLabel.text = if (config.usesManualEndpointOverride) {
-            "Manual override pinned"
-        } else {
-            "Automatic runtime detection"
-        }
-        sourceLabel.text = config.apiGatewaySource.description
-        reasonLabel.text = config.apiGatewayReason
-
-        gatewayBaseLabel.text = config.apiGatewayBaseUrl
-        apiBaseLabel.text = config.apiBaseUrl
-        voiceWsLabel.text = config.voiceWebSocketUrl
-        pcControlWsLabel.text = config.pcControlWebSocketUrl
-        effectiveLocaleLabel.text = "${config.locale.toLanguageTag()}  |  ${config.locale.getDisplayName(config.locale)}"
-        voiceLanguageLabel.text = config.voiceLanguage
-        themeLabel.text = "Dark-only unified shell"
+        baseline = config
+        footer.showUnchanged()
     }
 
     private fun renderServiceChecks(

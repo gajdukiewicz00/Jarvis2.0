@@ -132,9 +132,14 @@ class ShellTopBar(
         val downServices = snapshot.downServices
         val down = downServices.count { it.status.toStatusLevel() == StatusLevel.DOWN }
         val degraded = downServices.count { it.status.toStatusLevel() == StatusLevel.DEGRADED }
+        // HONESTY: a service that only answered 401/403 (PROTECTED) is reachable but NOT
+        // functionally verified — the top-bar pill must not go fully green ("up") on the strength
+        // of auth-gated probes. Only all-UP earns the success tone; any PROTECTED → info.
+        val protected = snapshot.services.count { it.status.toStatusLevel() == StatusLevel.PROTECTED }
         servicesStatusPill.styleClass += when {
             down > 0 -> StatusLevel.DOWN.toneStyleClass
             degraded > 0 -> StatusLevel.DEGRADED.toneStyleClass
+            protected > 0 -> StatusLevel.PROTECTED.toneStyleClass
             total > 0 -> StatusLevel.UP.toneStyleClass
             else -> StatusLevel.UNKNOWN.toneStyleClass
         }

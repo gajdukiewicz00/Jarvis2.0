@@ -45,7 +45,11 @@ class ShellRootE2eTest {
 
     /** Find the always-visible navigation ToggleButton for [route] by its label. */
     private fun navButton(shell: ShellRoot, route: ShellRoute): ToggleButton =
-        E2eFx.findAll<ToggleButton>(shell).first { it.text == route.navLabel }
+        // Target the actual nav BUTTON (styleClass "shell-nav-button"); collapsible section
+        // headers are also ToggleButtons ("shell-nav-group") and can share a label with a route
+        // (e.g. the "Settings"/"Diagnostics" sections), so match on the button role, not text alone.
+        E2eFx.findAll<ToggleButton>(shell)
+            .first { it.styleClass.contains("shell-nav-button") && it.text == route.navLabel }
 
     private fun buildShell(): ShellRoot = ShellRoot(onLogoutRequested = {})
 

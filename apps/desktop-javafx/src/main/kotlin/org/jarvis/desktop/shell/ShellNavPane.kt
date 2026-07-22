@@ -58,16 +58,10 @@ class ShellNavPane(
         NAV_GROUPS.forEach { (groupTitle, groupRoutes) ->
             val present = groupRoutes.filter { it in remaining }
             if (present.isEmpty()) return@forEach
-            itemsBox.children += Label(groupTitle).apply { styleClass += "shell-nav-group" }
-            present.forEach { route ->
-                itemsBox.children += navButton(route)
-                remaining.remove(route)
-            }
+            addGroup(groupTitle, present)
+            remaining.removeAll(present)
         }
-        if (remaining.isNotEmpty()) {
-            itemsBox.children += Label("More").apply { styleClass += "shell-nav-group" }
-            remaining.forEach { itemsBox.children += navButton(it) }
-        }
+        if (remaining.isNotEmpty()) addGroup("More", remaining)
 
         VBox.setVgrow(scroll, Priority.ALWAYS)
         val footer = Label("Jarvis · local-first").apply {
@@ -77,6 +71,26 @@ class ShellNavPane(
         children.addAll(scroll, footer)
 
         navigator.addListener(routeListener)
+    }
+
+    /** An EXPANDABLE group: a clickable header toggles the visibility of its child route buttons. */
+    private fun addGroup(title: String, routes: List<ShellRoute>) {
+        val childBox = VBox(3.0)
+        routes.forEach { childBox.children += navButton(it) }
+        val header = ToggleButton(title).apply {
+            isSelected = true
+            styleClass += "shell-nav-group"
+            maxWidth = Double.MAX_VALUE
+            alignment = Pos.CENTER_LEFT
+            selectedProperty().addListener { _, _, expanded ->
+                childBox.isVisible = expanded
+                childBox.isManaged = expanded
+            }
+            // Keep the group expanded if the active route lives inside it.
+            setOnAction { /* toggle handled by selectedProperty */ }
+        }
+        itemsBox.children += header
+        itemsBox.children += childBox
     }
 
     private fun navButton(route: ShellRoute): ToggleButton = ToggleButton(route.navLabel).apply {

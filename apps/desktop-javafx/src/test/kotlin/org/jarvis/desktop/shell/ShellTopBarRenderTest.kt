@@ -10,6 +10,7 @@ import org.jarvis.desktop.features.panic.PanicControlService
 import org.jarvis.desktop.features.status.ServiceStatusReadModel
 import org.jarvis.desktop.runtime.DesktopRuntimeMonitor
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
@@ -181,7 +182,7 @@ class ShellTopBarRenderTest {
                     serviceSnapshot(
                         listOf(
                             svc("api-gateway", StatusAggregator.ProbeStatus.UP),
-                            svc("brain", StatusAggregator.ProbeStatus.PROTECTED)
+                            svc("brain", StatusAggregator.ProbeStatus.UP)
                         )
                     )
                 )
@@ -191,6 +192,41 @@ class ShellTopBarRenderTest {
                 assertEquals("Services: 2/2 up", pill.text)
                 assertTrue(pill.styleClass.contains("shell-status-tone-success"))
                 assertTrue(pill.tooltip?.text?.contains("All 2 service(s) reachable") == true)
+            }
+        } finally {
+            E2eFx.onFx { bar.dispose() }
+        }
+    }
+
+    @Test
+    fun `renderServiceStatus never shows green when a service is only reachable behind auth`() {
+        // HONESTY CONTRACT (PROTECTED consumer review): a service that only answered 401/403 is
+        // reachable but NOT functionally verified. The top-bar pill must NOT go fully green ("up")
+        // on the strength of auth-gated probes — it stays on the PROTECTED/info tone, matching
+        // Service Status and Diagnostics so the three consumers can never disagree about "healthy".
+        assumeTrue(E2eFx.toolkitAvailable(), "JavaFX toolkit unavailable")
+        val bar = E2eFx.onFx { buildBar() }
+        try {
+            E2eFx.onFx {
+                bar.renderServiceStatus(
+                    serviceSnapshot(
+                        listOf(
+                            svc("api-gateway", StatusAggregator.ProbeStatus.UP),
+                            svc("brain", StatusAggregator.ProbeStatus.PROTECTED)
+                        )
+                    )
+                )
+            }
+            E2eFx.onFx {
+                val pill = servicesPill(bar)
+                assertTrue(
+                    pill.styleClass.contains("shell-status-tone-info"),
+                    "a PROTECTED (auth-gated) service must render the info tone, not success"
+                )
+                assertFalse(
+                    pill.styleClass.contains("shell-status-tone-success"),
+                    "the pill must never claim green 'up' while a service is only auth-reachable"
+                )
             }
         } finally {
             E2eFx.onFx { bar.dispose() }

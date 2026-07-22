@@ -318,7 +318,9 @@ class DiagnosticsView(
     }
 
     private fun renderFailure(error: Exception) {
-        updatedLabel.text = "Diagnostics refresh failed"
+        // Runtime/endpoint pills retain their previous snapshot on failure; flag the
+        // whole panel as stale so a failed refresh cannot read as a live "ready" state.
+        updatedLabel.text = "Diagnostics refresh failed — showing last known values"
         previewMetaLabel.text = error.message ?: "Unknown diagnostics error"
         logSummaryPill.text = "Refresh failed"
         applyTone(logSummaryPill, "shell-status-tone-error")

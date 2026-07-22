@@ -4,9 +4,6 @@ import javafx.application.Platform
 import javafx.geometry.Insets
 import javafx.geometry.Pos
 import javafx.scene.control.Button
-import javafx.scene.control.ButtonBar
-import javafx.scene.control.ButtonType
-import javafx.scene.control.Dialog
 import javafx.scene.control.Label
 import javafx.scene.control.TextField
 import javafx.scene.layout.HBox
@@ -14,6 +11,7 @@ import javafx.scene.layout.Priority
 import javafx.scene.layout.Region
 import javafx.scene.layout.VBox
 import org.jarvis.desktop.api.ApiClient
+import org.jarvis.desktop.components.ScrollableDialog
 import org.jarvis.desktop.features.common.ShellPanelSupport
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
@@ -215,17 +213,21 @@ class IntentView(
         }
     }
 
-    /** Security-critical devices (locks/doors/garages) require an explicit owner confirmation. */
+    /**
+     * Security-critical devices (locks/doors/garages) require an explicit owner confirmation.
+     * Rendered through the shared [ScrollableDialog] so the confirm/cancel footer always stays
+     * on-screen and the destructive action is styled + gated (no Escape/Enter dismissal). Returns
+     * true only on an explicit Confirm, preserving the original gating semantics.
+     */
     private fun confirmSecurityCriticalAction(deviceLabel: String, action: String): Boolean {
-        val dialog = Dialog<ButtonType>()
-        dialog.title = "Confirm action"
-        dialog.headerText = "Confirm $action on $deviceLabel"
-        dialog.dialogPane.content = Label(
-            "This is a security-critical device (lock/door/garage). Confirm to proceed."
-        ).apply { isWrapText = true }
-        val confirmButton = ButtonType("Confirm", ButtonBar.ButtonData.OK_DONE)
-        dialog.dialogPane.buttonTypes.setAll(confirmButton, ButtonType.CANCEL)
-        return dialog.showAndWait().orElse(ButtonType.CANCEL) == confirmButton
+        return ScrollableDialog.confirm(
+            title = "Confirm action",
+            body = "This is a security-critical device (lock/door/garage). Confirm to proceed.",
+            header = "Confirm $action on $deviceLabel",
+            confirmLabel = "Confirm",
+            destructive = true,
+            owner = scene?.window,
+        )
     }
 
     private fun setBusy(busy: Boolean) {

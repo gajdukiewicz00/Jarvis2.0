@@ -180,7 +180,10 @@ class ServiceStatusView(
                 Platform.runLater { render(snapshot) }
             } catch (e: Exception) {
                 Platform.runLater {
-                    updatedLabel.text = "Service status refresh failed"
+                    // The per-service rows below still hold the previous snapshot; label them
+                    // as stale rather than leaving them looking live so a failed poll can't
+                    // masquerade as a fresh green/PROTECTED "ready" reading.
+                    updatedLabel.text = "Service status refresh failed — showing last known values"
                     summaryPill.text = "Refresh failed"
                     applyTone(summaryPill, "shell-status-tone-error")
                     summaryLabel.text = e.message ?: "Unknown error while refreshing service status."
@@ -216,12 +219,27 @@ class ServiceStatusView(
             when {
                 down > 0 -> "shell-status-tone-error"
                 degraded > 0 -> "shell-status-tone-warning"
+                // Some services only answered an auth challenge (HTTP 401/403): reachable,
+                // but NOT functionally verified. Render the aggregate in the informational
+                // tone rather than the confident green success tone reserved for all-UP, so
+                // a PROTECTED service can never inflate the summary into a "fully healthy"
+                // (green) claim. PROTECTED is still counted as reachable in healthyCount.
+                protected > 0 -> "shell-status-tone-info"
                 snapshot.services.isNotEmpty() -> "shell-status-tone-success"
                 else -> "shell-status-tone-muted"
             }
         )
-        summaryLabel.text = "Target ${snapshot.baseUrl}  |  Up $up  |  Protected $protected  |  " +
+        val breakdown = "Target ${snapshot.baseUrl}  |  Up $up  |  Protected $protected  |  " +
             "Degraded $degraded  |  Down $down"
+        // Honest "authorization required / sign-in" affordance: when any service is only
+        // reachable-behind-auth, say so explicitly instead of letting the count imply the
+        // capability itself was verified.
+        summaryLabel.text = if (protected > 0) {
+            "$breakdown\n$protected service(s) answered an authentication challenge (HTTP 401/403): " +
+                "reachable and auth-enforced, but not functionally verified — sign in to confirm they work."
+        } else {
+            breakdown
+        }
 
         servicesContainer.children.clear()
         if (snapshot.services.isEmpty()) {

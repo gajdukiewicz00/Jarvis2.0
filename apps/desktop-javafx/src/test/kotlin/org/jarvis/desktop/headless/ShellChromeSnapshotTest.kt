@@ -7,8 +7,10 @@ import javafx.scene.control.ScrollPane
 import javafx.scene.control.TitledPane
 import javafx.scene.image.PixelFormat
 import javafx.scene.image.WritableImage
+import javafx.scene.SnapshotParameters
 import javafx.scene.layout.Region
 import javafx.scene.layout.StackPane
+import javafx.scene.transform.Scale
 import javafx.stage.Stage
 import org.jarvis.desktop.api.ApiClient
 import org.jarvis.desktop.config.ConfigSource
@@ -106,6 +108,22 @@ class ShellChromeSnapshotTest {
                     results += "$name -> ${f.length()}B (${img.width.toInt()}x${img.height.toInt()})"
                 }
 
+                // Real-scale render: lay out at logical size, snapshot with a Scale(scale)
+                // transform so the raster is the true physical pixel size (files under scaling/<pct>/).
+                fun snapScaled(node: Node, name: String, lw: Double, lh: Double, scale: Double) {
+                    val root = StackPane(node).apply { styleClass += "shell-root"; prefWidth = lw; prefHeight = lh }
+                    val scene = Scene(root, lw, lh)
+                    shellCss?.let { scene.stylesheets += it }
+                    designCss?.let { scene.stylesheets += it }
+                    stage.scene = scene
+                    stage.show(); root.applyCss(); root.layout()
+                    val params = SnapshotParameters().apply { transform = Scale(scale, scale) }
+                    val img = root.snapshot(params, null)
+                    val f = File(outDir, "$name.png").apply { parentFile.mkdirs() }
+                    writePng(img, f)
+                    results += "$name -> ${f.length()}B scale=${(scale * 100).toInt()}% logical=${lw.toInt()}x${lh.toInt()} px=${img.width.toInt()}x${img.height.toInt()}"
+                }
+
                 // --- Navigation: prove it scrolls + the footer stays reachable at every size ---
                 // 760px = comfortable; 420 & 300 = the pressure of a small window / 150-200% scale.
                 for (h in listOf(760.0, 420.0, 300.0)) {
@@ -128,6 +146,25 @@ class ShellChromeSnapshotTest {
                         (n.lookupAll(".titled-pane").firstOrNull() as? TitledPane)?.isExpanded = true
                     }
                 }
+                // --- REAL HiDPI: at scale S on a physical WxH screen, the LOGICAL space is
+                // W/S x H/S; we lay out at that logical size and snapshot with a Scale(S) transform
+                // so the output raster is the true physical pixel size. This tests the actual
+                // reachability constraint of scaling (less logical room), not a proxy. ---
+                val physical = listOf(1024.0 to 768.0, 1920.0 to 1080.0)
+                val scales = listOf(1.0, 1.25, 1.5, 2.0)
+                for ((pw, ph) in physical) {
+                    for (s in scales) {
+                        val lw = pw / s
+                        val lh = ph / s
+                        val nav = ShellNavPane(ShellNavigator())
+                        snapScaled(nav, "scaling/${(s * 100).toInt()}/nav-${pw.toInt()}x${ph.toInt()}", lw, lh, s)
+                        val voice = VoiceTab(deadApiClient, DesktopRuntimeMonitor()).tab.content
+                        if (voice != null) {
+                            snapScaled(voice, "scaling/${(s * 100).toInt()}/voice-${pw.toInt()}x${ph.toInt()}", lw, lh, s)
+                        }
+                    }
+                }
+
                 stage.close()
             } catch (t: Throwable) {
                 failure = t
@@ -136,7 +173,7 @@ class ShellChromeSnapshotTest {
             }
         }
 
-        check(latch.await(60, TimeUnit.SECONDS)) { "shell snapshot did not finish" }
+        check(latch.await(120, TimeUnit.SECONDS)) { "shell snapshot did not finish" }
         failure?.let { throw AssertionError("shell snapshot threw", it) }
         results.forEach(::println)
         check(results.isNotEmpty()) { "no shell snapshots written" }

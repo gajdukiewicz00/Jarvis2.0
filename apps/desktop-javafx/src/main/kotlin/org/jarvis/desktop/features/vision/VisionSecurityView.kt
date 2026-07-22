@@ -14,6 +14,7 @@ import javafx.scene.layout.Priority
 import javafx.scene.layout.Region
 import javafx.scene.layout.VBox
 import org.jarvis.desktop.api.ApiClient
+import org.jarvis.desktop.components.ScrollableDialog
 import org.jarvis.desktop.shell.ShellRouteContent
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -85,7 +86,7 @@ class VisionSecurityView(
         executeAction { readModel.captureEnrollment() }
     }
     private val resetEnrollmentButton = actionButton("Reset Enrollment") {
-        executeAction { readModel.resetEnrollment() }
+        confirmResetEnrollment()
     }
     private val exportPipelineButton = actionButton("Export Pipeline Snapshot") {
         executeAction { readModel.capturePipelineSnapshot() }
@@ -390,6 +391,26 @@ class VisionSecurityView(
                     isWrapText = true
                 }
             }
+        }
+    }
+
+    /**
+     * Resetting owner enrollment permanently discards the stored owner face template, so it is
+     * gated behind a destructive [ScrollableDialog] confirmation whose footer stays on-screen and
+     * whose Confirm button is danger-styled and non-default. Only an explicit confirm proceeds.
+     */
+    private fun confirmResetEnrollment() {
+        val confirmed = ScrollableDialog.confirm(
+            title = "Reset owner enrollment",
+            body = "This permanently deletes the stored owner face enrollment. Monitoring will treat " +
+                "everyone as unknown until you capture a new enrollment. This cannot be undone.",
+            header = "Reset owner enrollment?",
+            confirmLabel = "Reset enrollment",
+            destructive = true,
+            owner = scene?.window,
+        )
+        if (confirmed) {
+            executeAction { readModel.resetEnrollment() }
         }
     }
 

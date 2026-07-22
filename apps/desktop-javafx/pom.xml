@@ -221,6 +221,39 @@
                     </execution>
                 </executions>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <!--
+                  Disable HTTP keep-alive for the whole test JVM at startup.
+
+                  sun.net.www.http.HttpClient reads the `http.keepAlive` system
+                  property ONCE, in a static initializer, the first time any
+                  HttpURLConnection is opened in the JVM. Surefire runs the entire
+                  module in a single reused fork (forkCount=1, reuseForks=true), and
+                  a non-E2E HTTP test (e.g. desktop.api.ApiClientTest) loads
+                  HttpClient before any headless-UI E2E test runs. E2eFx sets
+                  `http.keepAlive=false` only when the first E2E test boots the
+                  toolkit — far too late: keepAliveProp is already frozen to the
+                  keep-alive-ON default.
+
+                  With keep-alive on, HttpURLConnection pools sockets in
+                  KeepAliveCache keyed by host:port. MockWebServer uses ephemeral
+                  ports the OS recycles across tests, so a later E2E test whose new
+                  MockWebServer lands on a recently-freed port reuses a stale pooled
+                  socket to the prior (shut-down) server — surfacing as a spurious
+                  "Connection refused" on one analytics pane (overall status flips to
+                  failed) or a lagging media /status probe (mode badge never renders
+                  MOCK). Setting the property at JVM launch makes the static
+                  initializer read `false`, so no order can pool a cross-test socket.
+                -->
+                <configuration>
+                    <systemPropertyVariables>
+                        <http.keepAlive>false</http.keepAlive>
+                        <http.maxConnections>1</http.maxConnections>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
 </project>

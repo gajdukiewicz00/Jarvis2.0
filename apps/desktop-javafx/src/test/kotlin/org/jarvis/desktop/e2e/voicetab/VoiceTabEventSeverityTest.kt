@@ -66,12 +66,22 @@ class VoiceTabEventSeverityTest {
     /** Quiesce the WS reconnect loop, then plant a clean IDLE baseline for the classifier. */
     private fun quiesce(tab: VoiceTab, root: Node) {
         E2eFx.onFx { tab.cleanup() }
+        // cleanup() disconnects the WS (shouldReconnect=false) and emits a final
+        // DISCONNECTED, but a connect failure that fired just before cleanup can have
+        // enqueued onStateChange("ERROR …")/"Reconnecting …" runLater tasks that land on
+        // the FX thread AFTER cleanup and re-dirty phase/lastError — so a single clear
+        // can be undone, which is exactly the order-dependent flake this guards against.
+        // Re-assert a clean DISCONNECTED+IDLE baseline on every poll until the connection
+        // phase (not a stale classified error) owns the headline; the final IDLE also
+        // plants the non-null `previousVoiceState` the classifier needs. The churn is
+        // bounded — disconnect() cancels all reconnects and VoiceWebSocketClient's
+        // stale-socket guard drops post-disconnect failure callbacks — so this converges
+        // quickly and deterministically for any suite order.
         E2eFx.waitForFx(description = "cleanup settled the status to a disconnected headline") {
+            tab.voiceControlService.onConnectionStateChanged("DISCONNECTED")
+            tab.voiceControlService.onSessionStateChanged(VoiceState.IDLE, null)
             E2eFx.hasText(root, "isconnected")
         }
-        // Establishes a non-null `previousVoiceState` in IDLE so the next
-        // transition the classifier sees is deterministic.
-        E2eFx.onFx { tab.voiceControlService.onSessionStateChanged(VoiceState.IDLE, null) }
     }
 
     @Test

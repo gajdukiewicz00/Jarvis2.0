@@ -67,14 +67,28 @@ data class WakeWordConfig(
 /**
  * A single wake detection, normalized across every provider so the UI/session
  * layer never needs to know which engine fired it.
+ *
+ * The last three fields carry the microphone HAND-OFF contract a sidecar provider now emits with
+ * `WAKE_DETECTED`: [micReleased] is true only once the sidecar CLOSED its capture stream (not just
+ * paused it), and [releaseToken] is the one-shot proof the desktop must verify is fresh before it
+ * opens the same exclusive device. A local detector (Porcupine) leaves these at their defaults
+ * (`micReleased=false`, null token) — it holds no sidecar stream to hand off. [eventId] is the
+ * sidecar's correlation id for the detection, echoed in logs. Defaults keep every existing
+ * construction (tests, Porcupine) source-compatible.
  */
 data class WakeEvent(
     val provider: String,
     val model: String,
     val score: Double,
     val device: String?,
-    val timestampIso: String
-)
+    val timestampIso: String,
+    val micReleased: Boolean = false,
+    val releaseToken: String? = null,
+    val eventId: String? = null
+) {
+    /** The capture device the sidecar released, preferring the contract `deviceId` over `device`. */
+    val deviceId: String? get() = device
+}
 
 /** Sink for wake events. A SAM-friendly interface so VoiceTab can pass a lambda. */
 fun interface WakeWordCallback {

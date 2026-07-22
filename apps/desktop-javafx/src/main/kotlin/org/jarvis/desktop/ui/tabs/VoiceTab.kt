@@ -10,6 +10,7 @@ import org.jarvis.desktop.api.ApiClient
 import org.jarvis.desktop.audio.AudioPlayer
 import org.jarvis.desktop.audio.AudioRecorder
 import org.jarvis.desktop.service.CommandCaptureDevices
+import org.jarvis.desktop.service.MicrophoneHandoffCoordinator
 import javax.sound.sampled.AudioSystem
 import org.jarvis.desktop.config.PorcupineAccessKeyResolver
 import org.jarvis.desktop.model.VoiceActionAvailability
@@ -46,6 +47,7 @@ import org.jarvis.desktop.service.wake.WakeEventGate
 import org.jarvis.desktop.service.wake.WakeProviderDiagnostics
 import org.jarvis.desktop.service.wake.WakeProviderState
 import org.jarvis.desktop.service.wake.WakeSidecarAutostart
+import org.jarvis.desktop.service.wake.WakeEvent
 import org.jarvis.desktop.service.wake.WakeWordCallback
 import org.jarvis.desktop.service.wake.WakeWordConfig
 import org.jarvis.desktop.service.wake.WakeWordProvider
@@ -141,6 +143,11 @@ class VoiceTab(
     // to THIS (start/pause/resume/stop), never to a raw provider, so "one active
     // instance" + "pause/resume without teardown" live in one place. Built per start.
     @Volatile private var wakeManager: WakeWordProviderManager? = null
+    // Phase 4/7: the microphone hand-off authority. Non-null ONLY while a SIDECAR-backed provider
+    // (openWakeWord/Vosk) owns always-listening — those are the ones that hold the raw ALSA device
+    // and must release it before the desktop opens the command mic. Null for Porcupine/manual/off,
+    // where the existing (unchanged) recording path applies and no hand-off gate is enforced.
+    @Volatile private var micHandoff: MicrophoneHandoffCoordinator? = null
     // The live Porcupine detector captured by the attempt seam — adopted as the
     // pause/resume handle ONLY when the Porcupine provider actually won.
     @Volatile private var pendingPorcupineDetector: WakeWordDetector? = null
@@ -204,6 +211,17 @@ class VoiceTab(
                     wakeWordDetector?.resume()
                     wakeManager?.resume()
                     logger.info("🎧 Wake word detection re-armed (gate cooldown started, provider resumed)")
+                }
+                // Phase 7: on EVERY command completion path (this callback is the single re-arm
+                // chokepoint VoiceSession.recoverToWakeListening funnels through — after it has
+                // already stopped the recorder), hand the mic back to the sidecar via the
+                // coordinator: verify the desktop line is closed → /resume → wait for the LISTENING
+                // ack → owner=WAKE_SIDECAR. Off-thread so the bounded LISTENING poll never blocks the
+                // FX/scheduler thread that drives recovery.
+                micHandoff?.let { coord ->
+                    Thread {
+                        coord.onCommandComplete("command_completed")
+                    }.apply { name = "MicHandoffReacquire"; isDaemon = true; start() }
                 }
             },
             onDisableWakeWord = {
@@ -630,8 +648,12 @@ class VoiceTab(
             // isBusy: any state other than the idle-armed LISTENING_WAKE_WORD means a
             // command is in flight, so a wake must be ignored (recording/TTS/cooldown).
             val gate = WakeEventGate(isBusy = { voiceSession.state != VoiceState.LISTENING_WAKE_WORD })
-            val callback = buildWakeCallback(gate, { System.currentTimeMillis() }) {
-                Platform.runLater { onWakeAccepted() }
+            // Inline (not buildWakeCallback) so the accepted WakeEvent — carrying the hand-off
+            // micReleased/releaseToken — is threaded to onWakeAccepted for the Phase-4 mic gate.
+            val callback = WakeWordCallback { event ->
+                if (gate.offer(event, System.currentTimeMillis())) {
+                    Platform.runLater { onWakeAccepted(event) }
+                }
             }
             val selector = WakeWordProviderSelector(config, providers)
             val manager = WakeWordProviderManager(config, selector)
@@ -711,6 +733,23 @@ class VoiceTab(
         val ui = uiOutcomeFor(selection)
         applyWakeUi(ui)
         if (ui.enableWakeSession) {
+            // Phase 4/7: stand up the mic hand-off coordinator for SIDECAR-backed providers only —
+            // openWakeWord/Vosk hold the raw ALSA device and must release it before the desktop
+            // records. The real open/close stays in VoiceSession's recording callbacks (which now
+            // use the Phase 5 real-open probe + Phase 6 bounded retry inside AudioRecorder); the
+            // coordinator owns the ownership state machine, the stale/missing-token wake gate, and
+            // the sidecar reacquire + LISTENING wait. It stays null (existing behavior, no gate) for
+            // Porcupine/manual, whose local detectors have no sidecar stream to hand off.
+            micHandoff = when (selection.selectedType) {
+                WakeWordProviderType.OPENWAKEWORD, WakeWordProviderType.VOSK_PHRASE_SPOTTER ->
+                    MicrophoneHandoffCoordinator(
+                        sidecar = OkHttpWakeSidecarClient(currentWakeConfig().sidecarUrl),
+                        openCommandMic = { true },
+                        closeCommandMic = { },
+                        isRecorderActive = { audioRecorder.isRecording },
+                    ).also { it.markSidecarListening() }
+                else -> null
+            }
             voiceSession.enableAlwaysListening()
             voiceControlService.onAlwaysListeningChanged(true)
             // A real detector is live — start the honest live-score poll so the user can SEE
@@ -735,6 +774,8 @@ class VoiceTab(
         wakeWordDetector = null
         wakeGate = null
         wakeManager = null
+        micHandoff?.reset()
+        micHandoff = null
         stopWakeLivePolling()
         val ui = manualOnlyOutcome()
         applyWakeUi(ui)
@@ -1482,6 +1523,8 @@ class VoiceTab(
         wakeWordDetector = null
         pendingPorcupineDetector = null
         wakeGate = null
+        micHandoff?.reset()
+        micHandoff = null
         lastSelection = null
         isAlwaysListening = false
         stopWakeLivePolling()
@@ -1553,7 +1596,11 @@ class VoiceTab(
         if (bridge != null) {
             bridge.emitWake(keywordIndex)
         } else {
-            onWakeAccepted()
+            // Porcupine is a LOCAL detector — no sidecar hand-off (micHandoff is null for it), so the
+            // synthesized event's hand-off fields are irrelevant; the Phase-4 gate is skipped.
+            onWakeAccepted(
+                WakeEvent(provider = "porcupine", model = "", score = 0.0, device = null, timestampIso = "")
+            )
         }
     }
 
@@ -1564,7 +1611,27 @@ class VoiceTab(
      * the transport and (Porcupine only) re-arm the local detector so the next "Jarvis"
      * is still heard.
      */
-    private fun onWakeAccepted() {
+    private fun onWakeAccepted(event: WakeEvent) {
+        // Phase 4: for a SIDECAR-backed provider, the mic hand-off gate must pass before we capture.
+        // Verify the sidecar released the device and the release token is fresh; a stale/missing
+        // token (or a still-open sidecar stream) is REJECTED with NO capture — the honest outcome
+        // rather than opening a device the sidecar still owns and failing with LineUnavailable.
+        val handoff = micHandoff
+        if (handoff != null) {
+            val outcome = handoff.onWakeEvent(event)
+            if (!outcome.accepted) {
+                logger.warn(
+                    "🚫 wake.handoff.rejected reason={} owner={} — no capture; re-arming",
+                    outcome.reason, outcome.owner
+                )
+                if (isAlwaysListening) {
+                    wakeWordDetector?.resume()
+                    wakeManager?.resume()
+                }
+                return
+            }
+        }
+
         val correlationId = voiceSession.startSession(isManualTalk = false)
 
         if (correlationId != null) {

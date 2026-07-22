@@ -20,8 +20,14 @@ import kotlin.math.sqrt
  *
  * Thread-safe: the recording flag is volatile and checked in the recording loop. Call
  * [stopRecording] to immediately stop capture and release the OS capture line.
+ *
+ * [sleeper] / [clock] are injectable seams for the Phase 6 bounded open-retry so tests drive it
+ * deterministically; production uses the real `Thread.sleep` / wall clock.
  */
-class AudioRecorder {
+class AudioRecorder(
+    private val sleeper: (Long) -> Unit = { Thread.sleep(it) },
+    private val clock: () -> Long = { System.currentTimeMillis() }
+) {
     private val logger = LoggerFactory.getLogger(AudioRecorder::class.java)
 
     private var targetLine: TargetDataLine? = null
@@ -78,11 +84,15 @@ class AudioRecorder {
 
             val mixer = AudioSystem.getMixer(captureDevice.mixerInfo)
 
-            // Negotiate a NATIVE format the device actually supports (48 kHz stereo etc.), instead
-            // of forcing 16 kHz mono which the device rejects.
-            val native = AudioFormatSupport.negotiateCaptureFormat(mixer)
+            // Phase 5: pick a format the device ACTUALLY opens by real-open probing every candidate
+            // (advertised native → 48k mono → 48k stereo → 44.1k mono → 44.1k stereo → other).
+            // `isLineSupported` returned TRUE for formats that then FAILED to open, so it is only a
+            // hint here — selection requires a proven open.
+            val probe = AudioFormatSupport.negotiateOpenableFormat(mixer)
+            val native = probe.selected
             if (native == null) {
-                val msg = "command.recording.rejected reason=NO_SUPPORTED_CAPTURE_FORMAT device='${captureDevice.name}'"
+                val msg = "command.recording.rejected reason=NO_OPENABLE_CAPTURE_FORMAT " +
+                    "device='${captureDevice.name}' probes=[${probe.diagnostics()}]"
                 logger.error(msg)
                 onError(IllegalStateException(msg))
                 return
@@ -90,16 +100,33 @@ class AudioRecorder {
             nativeFormat = native
 
             val info = DataLine.Info(TargetDataLine::class.java, native)
-            if (!mixer.isLineSupported(info)) {
-                val msg = "command.recording.rejected reason=NOT_A_CAPTURE_LINE device='${captureDevice.name}'"
+            val line = mixer.getLine(info) as TargetDataLine
+
+            // Phase 6: the real capture open can momentarily fail DEVICE_BUSY right after the sidecar
+            // released the raw ALSA device — retry TRANSIENT failures only, bounded backoff. A
+            // permanent FORMAT_UNSUPPORTED is never retried (that would spin forever).
+            val outcome = AudioOpenRetry.openWithRetry(
+                open = { line.open(native) },
+                onAttempt = { a ->
+                    logger.info(
+                        "command.audio.open.attempt attempt={} format={} elapsedMs={} result={} failureReason={}",
+                        a.attempt, AudioFormatSupport.describe(native), a.elapsedMs,
+                        if (a.succeeded) "OPENED" else "FAILED", a.failure ?: "-",
+                    )
+                },
+                sleep = sleeper,
+                nowMs = clock,
+            )
+            if (!outcome.opened) {
+                runCatching { line.close() }
+                val msg = "command.recording.rejected reason=OPEN_FAILED device='${captureDevice.name}' " +
+                    "failure=${outcome.lastFailure} attempts=${outcome.attempts.size}"
                 logger.error(msg)
-                onError(IllegalStateException(msg))
+                onError(LineUnavailableException(msg))
                 return
             }
 
-            val line = mixer.getLine(info) as TargetDataLine
             targetLine = line
-            line.open(native)
             line.start()
             recording = true
             capturedFrameCount.set(0)

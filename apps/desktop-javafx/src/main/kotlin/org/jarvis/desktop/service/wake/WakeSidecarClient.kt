@@ -89,6 +89,40 @@ data class CalibrationResult(
 )
 
 /**
+ * Result of the microphone hand-off `POST /release-microphone`. The sidecar CLOSES (not merely
+ * pauses) its raw ALSA/PortAudio capture stream so the desktop can open the same exclusive device,
+ * and returns a [releaseToken] the desktop must present to prove the hand-off is fresh (root cause:
+ * `pause()` alone keeps `hw:x,0` mmap-owned, so the desktop's `TargetDataLine.open()` fails — see
+ * remediation/reports/p0-phase1-ownership-proof.md). All fields default so a legacy sidecar shape
+ * still parses; [success] + `streamOpen==false` is the only proof the device was actually freed.
+ */
+data class ReleaseMicrophoneResult(
+    val success: Boolean,
+    val state: String,
+    val streamOpen: Boolean,
+    val deviceId: String? = null,
+    val deviceName: String? = null,
+    val releaseToken: String? = null,
+    val releasedAt: String? = null,
+    val releaseDurationMs: Long? = null
+)
+
+/**
+ * Parsed `GET /audio-state`: the sidecar's authoritative view of who owns the capture device right
+ * now. [streamOpen] is the ground-truth ALSA ownership flag; [listening] is true once the sidecar
+ * has reacquired and is running inference again (the LISTENING ack the desktop waits for before it
+ * declares the hand-off complete). [state] mirrors the sidecar's own label (e.g. "LISTENING",
+ * "MIC_RELEASED").
+ */
+data class AudioStateSnapshot(
+    val state: String,
+    val streamOpen: Boolean,
+    val deviceId: String? = null,
+    val releaseToken: String? = null,
+    val listening: Boolean = false
+)
+
+/**
  * Transport seam for the local wake-word sidecar. The providers depend ONLY on
  * this interface, so unit tests inject a fake sidecar (no real network) and the
  * production [OkHttpWakeSidecarClient] is swapped in at runtime.
@@ -136,4 +170,21 @@ interface WakeSidecarClient {
      * NEVER throws — returns null on any transport error.
      */
     fun calibrate(seconds: Int): CalibrationResult? = null
+
+    /**
+     * Microphone hand-off: ask the sidecar to CLOSE its capture stream (`POST /release-microphone`)
+     * so the desktop can open the same exclusive device. Returns the sidecar's confirmation (with a
+     * fresh [ReleaseMicrophoneResult.releaseToken]) or null on any transport error / unsupported
+     * client. NEVER throws. Default null so fakes/legacy clients that predate the hand-off still
+     * satisfy the interface.
+     */
+    fun releaseMicrophone(): ReleaseMicrophoneResult? = null
+
+    /**
+     * Ground-truth `GET /audio-state`: who owns the capture device and whether the sidecar is
+     * listening again. The desktop polls this to (a) confirm the sidecar really released before it
+     * opens the mic, and (b) wait for the LISTENING ack before declaring the hand-off complete.
+     * NEVER throws — returns null on any transport error. Default null for legacy/fake clients.
+     */
+    fun audioState(): AudioStateSnapshot? = null
 }

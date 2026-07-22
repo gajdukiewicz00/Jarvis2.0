@@ -1,6 +1,7 @@
 package org.jarvis.desktop.service.wake
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonObject
@@ -244,14 +245,23 @@ abstract class SidecarWakeProvider(
 
         val model = obj["model"]?.jsonPrimitive?.contentOrNull ?: activeConfig?.model ?: "unknown"
         val score = obj["score"]?.jsonPrimitive?.doubleOrNull ?: 0.0
-        val device = obj["device"]?.jsonPrimitive?.contentOrNull
+        // The hand-off contract names it `deviceId`; keep `device` as a legacy fallback.
+        val device = obj["deviceId"]?.jsonPrimitive?.contentOrNull
+            ?: obj["device"]?.jsonPrimitive?.contentOrNull
         val ts = obj["timestamp"]?.jsonPrimitive?.contentOrNull
             ?: obj["timestampIso"]?.jsonPrimitive?.contentOrNull
             ?: nowIso()
+        // Microphone hand-off fields: the sidecar sets micReleased=true + a fresh releaseToken
+        // once it has CLOSED its capture stream, so the desktop can open the same device.
+        val micReleased = obj["micReleased"]?.jsonPrimitive?.booleanOrNull ?: false
+        val releaseToken = obj["releaseToken"]?.jsonPrimitive?.contentOrNull
+        val eventId = obj["eventId"]?.jsonPrimitive?.contentOrNull
 
         lastWakeScore = score
         lastWakeAt = ts
-        callback?.onWakeDetected(WakeEvent(providerId, model, score, device, ts))
+        callback?.onWakeDetected(
+            WakeEvent(providerId, model, score, device, ts, micReleased, releaseToken, eventId)
+        )
     }
 
     private fun onSseError(t: Throwable) {

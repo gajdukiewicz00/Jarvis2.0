@@ -281,6 +281,53 @@ class OkHttpWakeSidecarClient(
         }
     }
 
+    override fun releaseMicrophone(): ReleaseMicrophoneResult? {
+        return try {
+            val httpReq = Request.Builder()
+                .url("$base/release-microphone")
+                .post(EMPTY_BODY.toRequestBody(JSON_MEDIA))
+                .build()
+            // Releasing closes the ALSA stream server-side (can take a beat); use the longer,
+            // bounded test client so a slow release never spuriously times out on the 3s client.
+            testClient.newCall(httpReq).execute().use { resp ->
+                if (!resp.isSuccessful) return null
+                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+                ReleaseMicrophoneResult(
+                    success = obj["success"]?.jsonPrimitive?.booleanOrNull ?: false,
+                    state = obj["state"]?.jsonPrimitive?.contentOrNull ?: "UNKNOWN",
+                    streamOpen = obj["streamOpen"]?.jsonPrimitive?.booleanOrNull ?: false,
+                    deviceId = obj["deviceId"]?.jsonPrimitive?.contentOrNull,
+                    deviceName = obj["deviceName"]?.jsonPrimitive?.contentOrNull,
+                    releaseToken = obj["releaseToken"]?.jsonPrimitive?.contentOrNull,
+                    releasedAt = obj["releasedAt"]?.jsonPrimitive?.contentOrNull,
+                    releaseDurationMs = obj["releaseDurationMs"]?.jsonPrimitive?.longOrNull
+                )
+            }
+        } catch (e: Exception) {
+            logger.debug("wake.sidecar.release-microphone error: {}", e.message)
+            null
+        }
+    }
+
+    override fun audioState(): AudioStateSnapshot? {
+        return try {
+            shortClient.newCall(Request.Builder().url("$base/audio-state").get().build()).execute().use { resp ->
+                if (!resp.isSuccessful) return null
+                val obj = json.parseToJsonElement(resp.body?.string().orEmpty()).jsonObject
+                AudioStateSnapshot(
+                    state = obj["state"]?.jsonPrimitive?.contentOrNull ?: "UNKNOWN",
+                    streamOpen = obj["streamOpen"]?.jsonPrimitive?.booleanOrNull ?: false,
+                    deviceId = obj["deviceId"]?.let { deviceDisplayName(it) },
+                    releaseToken = obj["releaseToken"]?.jsonPrimitive?.contentOrNull,
+                    listening = obj["listening"]?.jsonPrimitive?.booleanOrNull ?: false
+                )
+            }
+        } catch (e: Exception) {
+            logger.debug("wake.sidecar.audio-state error: {}", e.message)
+            null
+        }
+    }
+
     /** Extract a device display name from a /devices or selectedDevice element that may be
      *  an object {id,name,...} (real sidecar) or a bare JSON string (fakes/legacy). */
     private fun deviceDisplayName(element: JsonElement): String? = when (element) {

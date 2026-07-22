@@ -1,0 +1,355 @@
+# =============================================================================
+# Jarvis 2.0 — one-command backend for a fresh clone (Docker Compose)
+# =============================================================================
+# This is the container path that runs the Spring Boot BACKEND. It is separate
+# from the k3s production flow (./jarvis up / status / doctor), which is left
+# untouched. See docs/one-command-startup.md for the Docker vs host boundary
+# (the JavaFX desktop, host audio and PC-control run on the HOST, not here).
+#
+# Profiles:
+#   infra  -> postgres (pgvector) + rabbitmq            (always pulled by the others)
+#   core   -> api-gateway + orchestrator + memory-service + planner-service
+#   ai     -> llm-service (OPTIONAL — needs a model backend/GPU, NOT self-healthy)
+#   demo   -> core stack + a labelled synthetic-data check (no secrets)
+#
+# Quick start:
+#   cp .env.example .env
+#   docker compose --profile infra up -d          # DB + broker only
+#   docker compose --profile core  up -d --build  # + backend services
+# Or via the launcher:  ./jarvis compose up core
+#
+# NOTE ON IMAGES:
+#   Postgres uses pgvector/pgvector:pg16 (NOT plain postgres:16) because
+#   memory-service Flyway migrations run `CREATE EXTENSION vector` and store
+#   vector(384) embeddings. Plain postgres:16 would fail migration V2.
+# =============================================================================
+
+# --- Shared build: run a prebuilt Spring Boot module jar on a JRE base --------
+# Each service's build context is its own module dir (apps/<svc>), so the build
+# context stays tiny (~a few MB of src + the target jar). Build the jars first:
+#   mvn -pl apps/<svc> -am -DskipTests package
+# The shared Dockerfile lives at infra/docker/service.Dockerfile and is referenced
+# from each module context via a relative path.
+#
+# NOTE: `docker compose --build` requires buildx >= 0.17. If your buildx is older,
+# use the launcher (./jarvis compose up core) or scripts/compose/jarvis-compose.sh,
+# which builds the images with plain `docker build` and then `docker compose up -d`.
+x-service-build: &service-build
+  dockerfile: ../../infra/docker/service.Dockerfile
+
+# --- Shared JWT env ----------------------------------------------------------
+# Every service that depends on jarvis-common instantiates ServiceJwtProvider,
+# which REQUIRES service.jwt.secret (or jwt.secret). Relaxed binding maps
+# JWT_SECRET -> jwt.secret and SERVICE_JWT_SECRET -> service.jwt.secret.
+# The secret must be >= 32 bytes.
+x-jwt-env: &jwt-env
+  JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in .env}
+  SERVICE_JWT_SECRET: ${SERVICE_JWT_SECRET:?SERVICE_JWT_SECRET must be set in .env}
+
+# --- Shared defaults for every Spring Boot service ---------------------------
+x-jvm-service: &jvm-service
+  restart: unless-stopped
+  stop_grace_period: 35s          # > spring lifecycle.timeout-per-shutdown-phase (30s)
+  networks: [jarvis]
+  labels:
+    com.jarvis.stack: "jarvis"
+
+networks:
+  jarvis:
+    name: jarvis-net
+    driver: bridge
+
+volumes:
+  jarvis-pgdata:
+    name: jarvis-pgdata
+  jarvis-rabbitmq:
+    name: jarvis-rabbitmq
+
+services:
+  # ==========================================================================
+  # INFRA — postgres + rabbitmq (profile: infra, and pulled by all others)
+  # ==========================================================================
+  postgres:
+    image: pgvector/pgvector:pg16
+    profiles: [infra, core, ai, demo]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    networks: [jarvis]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-jarvis}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-jarvis}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      # Loopback only — never exposed on 0.0.0.0.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - jarvis-pgdata:/var/lib/postgresql/data
+      - ./infra/docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-jarvis} -d ${POSTGRES_DB:-jarvis} -q"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "infra"
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 512M }
+        reservations: { memory: 128M }
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    profiles: [infra, core, ai, demo]
+    restart: unless-stopped
+    stop_grace_period: 30s
+    hostname: jarvis-rabbitmq
+    networks: [jarvis]
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-jarvis}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:?RABBITMQ_DEFAULT_PASS must be set in .env}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_DEFAULT_VHOST:-jarvis}
+    ports:
+      # Loopback only — AMQP + management UI.
+      - "127.0.0.1:${RABBITMQ_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_MGMT_PORT:-15672}:15672"
+    volumes:
+      - jarvis-rabbitmq:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "infra"
+    deploy:
+      resources:
+        limits: { cpus: "1.5", memory: 512M }
+        reservations: { memory: 128M }
+
+  # ==========================================================================
+  # CORE — minimal working backend subset (profile: core / demo)
+  # ==========================================================================
+
+  # planner-service: Postgres-only (schema "planner"), no broker, no hardware.
+  # Cleanest full /actuator/health = UP in the core set.
+  planner-service:
+    <<: *jvm-service
+    profiles: [core, demo]
+    build:
+      context: apps/planner-service
+      <<: *service-build
+    image: jarvis/planner-service:compose
+    environment:
+      <<: *jwt-env
+      JARVIS_PLANNER_PORT: "8092"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-jarvis}?currentSchema=planner
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-jarvis}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      PLANNER_LLM_ENABLED: "false"
+      PLANNER_AUTO_ACTIONS_SCHEDULER_ENABLED: "false"
+    ports:
+      - "127.0.0.1:${JARVIS_PLANNER_PORT:-8092}:8092"
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8092/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 70s
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "core"
+    deploy:
+      resources:
+        limits: { cpus: "1.5", memory: 768M }
+        reservations: { memory: 256M }
+
+  # memory-service: Postgres + pgvector (DB "jarvis_memory"). Kafka/embedding are
+  # optional and disabled here (see .env). NOTE: the aggregate /actuator/health
+  # includes an "embeddingService" indicator that is DOWN when the (optional)
+  # embedding service is absent, so the container healthcheck targets the
+  # readiness probe group, which reflects real serving readiness.
+  memory-service:
+    <<: *jvm-service
+    profiles: [core, demo]
+    build:
+      context: apps/memory-service
+      <<: *service-build
+    image: jarvis/memory-service:compose
+    environment:
+      <<: *jwt-env
+      JARVIS_MEMORY_SERVICE_PORT: "8093"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/jarvis_memory
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-jarvis}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      MEMORY_STARTUP_FAIL_FAST: ${MEMORY_STARTUP_FAIL_FAST:-false}
+      JARVIS_MEMORY_EMBEDDING_ENABLED: ${JARVIS_MEMORY_EMBEDDING_ENABLED:-false}
+      JARVIS_MEMORY_CV_ENABLED: ${JARVIS_MEMORY_CV_ENABLED:-false}
+      JARVIS_OBSIDIAN_ENABLED: ${JARVIS_OBSIDIAN_ENABLED:-false}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:-}
+      # No Kafka in the core profile: the audit projector @KafkaListener must not
+      # start (an empty/unreachable broker otherwise fails the app context).
+      SPRING_KAFKA_LISTENER_AUTO_STARTUP: ${SPRING_KAFKA_LISTENER_AUTO_STARTUP:-false}
+    ports:
+      - "127.0.0.1:${JARVIS_MEMORY_SERVICE_PORT:-8093}:8093"
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8093/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 70s
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "core"
+    deploy:
+      resources:
+        limits: { cpus: "1.5", memory: 768M }
+        reservations: { memory: 256M }
+
+  # orchestrator: RabbitMQ-only (command pipeline). No DB. Feign calls to other
+  # services are lazy, so it boots and is healthy with just the broker.
+  orchestrator:
+    <<: *jvm-service
+    profiles: [core, demo]
+    build:
+      context: apps/orchestrator
+      <<: *service-build
+    image: jarvis/orchestrator:compose
+    environment:
+      <<: *jwt-env
+      JARVIS_ORCHESTRATOR_PORT: "8083"
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: "5672"
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_DEFAULT_USER:-jarvis}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_DEFAULT_PASS:?RABBITMQ_DEFAULT_PASS must be set in .env}
+      SPRING_RABBITMQ_VHOST: ${RABBITMQ_DEFAULT_VHOST:-jarvis}
+      MEMORY_SERVICE_URL: http://memory-service:8093
+      JARVIS_LLM_ENABLED: ${JARVIS_LLM_ENABLED:-false}
+    ports:
+      - "127.0.0.1:${JARVIS_ORCHESTRATOR_PORT:-8083}:8083"
+    depends_on:
+      rabbitmq: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8083/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 70s
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "core"
+    deploy:
+      resources:
+        limits: { cpus: "1.5", memory: 768M }
+        reservations: { memory: 256M }
+
+  # api-gateway: edge/proxy. Needs JWT_SECRET + SERVICE_JWT_SECRET. Downstream
+  # routes are resolved lazily, so it is healthy on its own.
+  api-gateway:
+    <<: *jvm-service
+    profiles: [core, demo]
+    build:
+      context: apps/api-gateway
+      <<: *service-build
+    image: jarvis/api-gateway:compose
+    environment:
+      JARVIS_API_GATEWAY_PORT: "8080"
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set in .env}
+      SERVICE_JWT_SECRET: ${SERVICE_JWT_SECRET:?SERVICE_JWT_SECRET must be set in .env}
+      SERVICE_JWT_ALLOW_SHARED_SECRET: "false"
+      ORCHESTRATOR_URL: http://orchestrator:8083
+      PLANNER_URL: http://planner-service:8092
+      MEMORY_SERVICE_URL: http://memory-service:8093
+      MEMORY_SERVICE_ENABLED: ${MEMORY_SERVICE_ENABLED:-false}
+      JARVIS_LLM_ENABLED: ${JARVIS_LLM_ENABLED:-false}
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:-}
+    ports:
+      - "127.0.0.1:${JARVIS_API_GATEWAY_PORT:-8080}:8080"
+    depends_on:
+      orchestrator: { condition: service_started }
+      planner-service: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health/readiness"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 70s
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "core"
+    deploy:
+      resources:
+        limits: { cpus: "1.5", memory: 768M }
+        reservations: { memory: 256M }
+
+  # ==========================================================================
+  # AI (OPTIONAL) — NOT self-healthy without a model backend / GPU.
+  # ==========================================================================
+  # llm-service proxies to an external model daemon (host-model-daemon / an
+  # OpenAI-compatible endpoint). It will start but its health depends on that
+  # backend being reachable at LLM_MODEL_ENDPOINT. Marked here honestly; not
+  # verified in this compose setup. Build first: mvn -pl apps/llm-service -am package
+  llm-service:
+    <<: *jvm-service
+    profiles: [ai]
+    build:
+      context: apps/llm-service
+      <<: *service-build
+    image: jarvis/llm-service:compose
+    environment:
+      JARVIS_LLM_SERVICE_PORT: "8091"
+      # The model endpoint is REQUIRED for llm-service to actually serve; without
+      # a running model daemon this service will report DOWN. Provide a GPU/model.
+      LLM_MODEL_ENDPOINT: ${LLM_MODEL_ENDPOINT:-http://host.docker.internal:18080}
+    ports:
+      - "127.0.0.1:${JARVIS_LLM_SERVICE_PORT:-8091}:8091"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "ai"
+      com.jarvis.note: "requires-model-backend-or-gpu"
+    deploy:
+      resources:
+        limits: { cpus: "2.0", memory: 1024M }
+        reservations: { memory: 256M }
+
+  # ==========================================================================
+  # DEMO — labelled synthetic-data check (profile: demo). No secrets.
+  # ==========================================================================
+  # Runs after Postgres is healthy, connects with the .env placeholder creds,
+  # and prints a clearly-labelled banner + a synthetic row count. This makes the
+  # demo profile self-evidently synthetic (no real data, no real secrets) and
+  # doubles as a DB connectivity smoke test. One-shot (restart: no).
+  demo-seed:
+    image: pgvector/pgvector:pg16
+    profiles: [demo]
+    restart: "no"
+    networks: [jarvis]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+    depends_on:
+      postgres: { condition: service_healthy }
+    command:
+      - sh
+      - -c
+      - >
+        echo '=== JARVIS DEMO PROFILE (synthetic data, no secrets) ===' &&
+        psql -h postgres -U ${POSTGRES_USER:-jarvis} -d ${POSTGRES_DB:-jarvis}
+        -v ON_ERROR_STOP=1
+        -c "CREATE SCHEMA IF NOT EXISTS jarvis_demo;"
+        -c "CREATE TABLE IF NOT EXISTS jarvis_demo.sample_note (id serial primary key, note text, created_at timestamptz default now());"
+        -c "INSERT INTO jarvis_demo.sample_note (note) VALUES ('synthetic demo note — safe to delete');"
+        -c "SELECT count(*) AS demo_rows FROM jarvis_demo.sample_note;" &&
+        echo '=== demo seed complete (schema jarvis_demo) ==='
+    labels:
+      com.jarvis.stack: "jarvis"
+      com.jarvis.role: "demo"

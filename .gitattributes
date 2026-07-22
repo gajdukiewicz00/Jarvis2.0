@@ -1,0 +1,83 @@
+# Git attributes for Jarvis 2.0
+# Normalize line endings and mark binaries so diffs and checkouts stay sane
+# across Linux/macOS/Windows contributors.
+
+# Default: let Git decide text vs binary, and normalize EOL to LF on commit.
+* text=auto eol=lf
+
+# --- Explicitly text (always normalized to LF) ---
+*.java     text eol=lf
+*.kt       text eol=lf
+*.kts      text eol=lf
+*.py       text eol=lf
+*.xml      text eol=lf
+*.yml      text eol=lf
+*.yaml     text eol=lf
+*.json     text eol=lf
+*.md       text eol=lf
+*.txt      text eol=lf
+*.sh       text eol=lf
+*.bash     text eol=lf
+*.gradle   text eol=lf
+*.properties text eol=lf
+*.toml     text eol=lf
+*.cfg      text eol=lf
+*.ini      text eol=lf
+*.sql      text eol=lf
+*.env.example text eol=lf
+Makefile   text eol=lf
+Dockerfile text eol=lf
+Containerfile text eol=lf
+
+# Shell scripts and the repo entrypoints must stay LF even on Windows checkouts.
+jarvis           text eol=lf
+jarvis-*.sh      text eol=lf
+
+# Windows-only scripts keep CRLF.
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+
+# --- Binary assets (never diffed, never EOL-normalized) ---
+# Images / icons
+*.png      binary
+*.jpg      binary
+*.jpeg     binary
+*.gif      binary
+*.ico      binary
+*.icns     binary
+*.webp     binary
+*.svg      text eol=lf
+# Audio (voice samples, TTS output)
+*.wav      binary
+*.mp3      binary
+*.ogg      binary
+*.flac     binary
+# ML models / weights
+*.gguf     binary
+*.onnx     binary
+*.bin      binary
+*.pt       binary
+*.pth      binary
+*.tflite   binary
+*.model    binary
+# Archives / builds
+*.jar      binary
+*.war      binary
+*.zip      binary
+*.gz       binary
+*.tar      binary
+*.tgz      binary
+*.apk      binary
+*.aab      binary
+*.keystore binary
+*.jks      binary
+# Fonts / documents
+*.pdf      binary
+*.woff     binary
+*.woff2    binary
+*.ttf      binary
+
+# --- Linguist / diff hints ---
+# Keep vendored/generated dirs out of language stats and collapse them in diffs.
+*.lock          -diff
+apps/**/target/** linguist-generated=true

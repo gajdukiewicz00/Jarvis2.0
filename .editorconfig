@@ -1,0 +1,61 @@
+# EditorConfig — https://editorconfig.org
+# Top-most EditorConfig file for the Jarvis 2.0 monorepo.
+root = true
+
+# Defaults for every file
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# Java / Kotlin (Spring services + JavaFX desktop) — 4-space indent
+[*.{java,kt,kts}]
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+# Python (wake-word / embedding sidecars) — PEP 8
+[*.py]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+# Web/config formats commonly use 2 spaces
+[*.{yml,yaml,json,jsonc}]
+indent_style = space
+indent_size = 2
+
+[*.{js,ts,jsx,tsx,css,scss,html}]
+indent_style = space
+indent_size = 2
+
+# Maven / XML
+[*.xml]
+indent_style = space
+indent_size = 2
+
+# Markdown — keep trailing whitespace (two spaces = hard line break)
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# Shell scripts
+[*.{sh,bash}]
+indent_style = space
+indent_size = 2
+
+# Makefiles require real tabs
+[{Makefile,makefile,*.mk}]
+indent_style = tab
+
+# Gradle (Android app)
+[*.gradle]
+indent_style = space
+indent_size = 4
+
+# Windows batch files use CRLF
+[*.{bat,cmd}]
+end_of_line = crlf

@@ -1,0 +1,102 @@
+name: "✨ Feature request"
+description: Suggest a new capability or an enhancement to an existing one.
+title: "feat: <short summary>"
+labels: ["type:feature", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping shape **Jarvis 2.0**.
+
+        Please check the [ROADMAP.md](../blob/main/ROADMAP.md) first — your idea
+        may already be planned (or explicitly out of scope, e.g. multi-user /
+        public-internet exposure). Grounded, scoped proposals get accepted
+        fastest.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which subsystem would this touch?
+      options:
+        - voice
+        - wake-word
+        - desktop
+        - ai (brain / llm-service)
+        - memory
+        - planner
+        - finance (life-tracker)
+        - media
+        - security
+        - android
+        - infra (k8s / deploy / scripts)
+        - vision-security
+        - smart-home
+        - agent (swarm)
+        - sync / pairing
+        - observability
+        - ci
+        - docs
+        - other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
+      description: What are you trying to do, and why is it hard or impossible today?
+      placeholder: As a single user, I want the desktop app to launch without a JDK installed, because ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should Jarvis do? Describe the behavior, not necessarily the implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other approaches you thought about, and why you prefer the proposal above.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: target
+    attributes:
+      label: Suggested release
+      description: When might this reasonably land? (see ROADMAP.md)
+      options:
+        - v0.9 (Stable MVP)
+        - v1.0 (Daily-use)
+        - v1.1 (AI + memory)
+        - v1.2 (Smart-home + media)
+        - Later / not sure
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How would we know this is done? List concrete, checkable outcomes.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked ROADMAP.md and existing issues; this is not already planned or out of scope.
+          required: true
+        - label: This keeps Jarvis single-user and local-first (not multi-tenant / not internet-exposed).
+          required: false

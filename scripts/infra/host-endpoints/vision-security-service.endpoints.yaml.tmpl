@@ -1,0 +1,23 @@
+# RENDERED FILE SOURCE — do not apply this .tmpl directly.
+# Endpoints for the selectorless vision-security-service Service (camera/screen
+# access on the workstation host :8094). Rendered by
+# scripts/infra/apply-host-endpoints.sh with the current node InternalIP.
+# The Service lives in infra/k8s/base/vision-security-service/service.yaml.
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: vision-security-service
+  namespace: __NAMESPACE__
+  labels:
+    app: vision-security-service
+    app.kubernetes.io/name: vision-security-service
+    app.kubernetes.io/component: workstation-bridge
+    app.kubernetes.io/part-of: jarvis
+    jarvis.io/host-bridge: "true"
+subsets:
+  - addresses:
+      - ip: __NODE_IP__
+    ports:
+      - name: http
+        port: 8094
+        protocol: TCP

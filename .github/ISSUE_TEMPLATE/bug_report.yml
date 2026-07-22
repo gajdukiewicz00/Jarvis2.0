@@ -1,0 +1,124 @@
+name: "🐛 Bug report"
+description: Report something that is broken or behaves incorrectly.
+title: "bug: <short summary>"
+labels: ["type:bug", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **Jarvis 2.0**.
+
+        Before filing:
+        - Search existing issues to avoid duplicates.
+        - **Do not report security vulnerabilities here** — follow
+          [SECURITY.md](../blob/main/SECURITY.md) instead.
+        - Remember Jarvis is honest about maturity: some features are
+          `MOCK DATA`, `BETA`, or hardware-gated by design (see the README
+          maturity matrix). If the behavior matches a documented limitation,
+          consider a feature request instead.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which subsystem does this affect?
+      options:
+        - voice
+        - wake-word
+        - desktop
+        - ai (brain / llm-service)
+        - memory
+        - planner
+        - finance (life-tracker)
+        - media
+        - security
+        - android
+        - infra (k8s / deploy / scripts)
+        - vision-security
+        - smart-home
+        - agent (swarm)
+        - sync / pairing
+        - observability
+        - ci
+        - docs
+        - other / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and its impact.
+      placeholder: When I run `./jarvis smoke-e2e`, the memory-search step returns 500 instead of results.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands / clicks. Minimal reproductions get fixed fastest.
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / output
+      description: Paste service logs, stack traces, or command output. Redact any tokens or secrets first.
+      render: shell
+    validations:
+      required: false
+
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime mode
+      description: How are you running Jarvis?
+      options:
+        - k3s cluster (jarvis-prod, canonical infra/k8s)
+        - Local host runtime / scripts
+        - Docker / Podman single service
+        - Desktop app only
+        - Maven / test / build (no runtime)
+        - Not applicable
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, JDK version (`java -version` — expect 21), Maven version, and anything hardware-related (mic, GPU, webcam, phone) if relevant.
+      placeholder: |
+        OS: Ubuntu 24.04
+        JDK: 21.0.x
+        Maven: 3.9.x
+        Commit SHA: <git rev-parse --short HEAD>
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
+        - label: I removed any secrets/tokens from the logs and output above.
+          required: true

@@ -1,0 +1,22 @@
+[
+  {
+    "title": "v0.9 Stable MVP",
+    "state": "open",
+    "description": "First tagged release (v0.9.0-rc.1). An honest, demoable core: brain + memory + finance + planner + analytics + PC-control + the Vosk/Piper voice pipeline + the desktop shell, with green enforced CI and the community/hygiene files in place. Wake-word provider done; reliable live-mic selection and a headless voice soak in CI are the remaining bars."
+  },
+  {
+    "title": "v1.0 Daily-use",
+    "state": "open",
+    "description": "Reliable enough to use every day on one workstation: packaged desktop app (jpackage/installer), GPU runtime detection for llm-service, lower confirmation-flow latency, desktop endpoint/voice-tab fixes, and raised & enforced coverage thresholds."
+  },
+  {
+    "title": "v1.1 AI + memory",
+    "state": "open",
+    "description": "Deepen the intelligence layer and tighten security: planner LLM-enhancement (currently 501), unified note/chunk RAG recall, encrypted desktop token storage, per-jti revocation + multi-key JWT, and release-artifact signing + SBOM + SAST in CI."
+  },
+  {
+    "title": "Later",
+    "state": "open",
+    "description": "Not yet scheduled to a release: smart-home real device wiring (MQTT/Home-Assistant), real media ASR/translation/dubbing as a default, Android pairing verified on a physical phone, proactive spoken presence proven end-to-end, and internal mTLS promoted from experimental. Explicitly out of scope for v1.x: multi-user/OIDC and public-internet exposure."
+  }
+]

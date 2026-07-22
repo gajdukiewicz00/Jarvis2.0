@@ -1,0 +1,24 @@
+# RENDERED FILE SOURCE — do not apply this .tmpl directly.
+# scripts/infra/apply-host-endpoints.sh substitutes the node-IP token with the
+# current node InternalIP (discovered via kubectl) and writes the rendered
+# manifest to scripts/infra/host-endpoints/rendered/. Endpoints for the selectorless
+# host-pc-control Service (real, non-stub pc-control on the workstation :8084).
+# The Service itself lives in infra/k8s/overlays/prod/host-pc-control.yaml.
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: host-pc-control
+  namespace: __NAMESPACE__
+  labels:
+    app: host-pc-control
+    app.kubernetes.io/name: host-pc-control
+    app.kubernetes.io/component: pc-control-host-bridge
+    app.kubernetes.io/part-of: jarvis
+    jarvis.io/host-bridge: "true"
+subsets:
+  - addresses:
+      - ip: __NODE_IP__
+    ports:
+      - name: http
+        port: 8084
+        protocol: TCP

@@ -100,6 +100,13 @@ postgres/
 !k8s/**/postgres/**
 !infra/k8s/**/postgres/
 !infra/k8s/**/postgres/**
+# ...and never ignore the committed Docker Compose postgres init scripts — the
+# broad **/postgres/ above was swallowing
+# infra/docker/postgres/initdb/01-init-jarvis-memory.sh, which docker-compose.yml
+# mounts into /docker-entrypoint-initdb.d to create the pgvector "jarvis_memory"
+# DB (a fresh clone without it fails memory-service Flyway V2).
+!infra/docker/**/postgres/
+!infra/docker/**/postgres/**
 *postgres-backup*
 .mvn/
 

@@ -1,0 +1,43 @@
+# RENDERED FILE SOURCE — do not apply this .tmpl directly.
+# Endpoints for the selectorless host-tts-daemon Service (Piper neural TTS on the
+# workstation host :18090) PLUS the scoped egress NetworkPolicy that lets
+# voice-gateway reach it (the namespace is default-deny egress). Both carry the
+# node IP, so both are rendered together with the current node InternalIP by
+# scripts/infra/apply-host-endpoints.sh. The Service lives in
+# infra/k8s/base/host-tts-daemon/host-tts-daemon.yaml.
+apiVersion: v1
+kind: Endpoints
+metadata:
+  name: host-tts-daemon
+  namespace: __NAMESPACE__
+  labels:
+    app: host-tts-daemon
+    app.kubernetes.io/name: host-tts-daemon
+    app.kubernetes.io/part-of: jarvis
+    jarvis.io/host-bridge: "true"
+subsets:
+  - addresses:
+      - ip: __NODE_IP__
+    ports:
+      - name: tts
+        port: 18090
+        protocol: TCP
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: voice-gateway-egress-tts
+  namespace: __NAMESPACE__
+spec:
+  podSelector:
+    matchLabels:
+      app: voice-gateway
+  policyTypes:
+    - Egress
+  egress:
+    - ports:
+        - port: 18090
+          protocol: TCP
+      to:
+        - ipBlock:
+            cidr: __NODE_IP__/32

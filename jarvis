@@ -14,6 +14,10 @@ usage() {
 Usage: ./jarvis <command> [args]
 
 Commands:
+  compose <sub>      Docker Compose backend for a fresh clone (NO k3s needed).
+                     sub = setup | up [infra|core|ai|demo] | down [--volumes]
+                           | status | logs <svc> [n] | doctor
+                     e.g. ./jarvis compose setup && ./jarvis compose up core
   up                 Build images, import into k3s, deploy, wait, smoke check
   status             Show pods, deployments, node IP, and host brain/voice health
   health             Quick READY/DEGRADED/FAILED verdict for the stack
@@ -123,6 +127,79 @@ cmd_health() {
   fi
 }
 
+# Classify an HTTP endpoint honestly. Sets these GLOBALS (called directly, never
+# via $(...) — a subshell would lose them under `set -u`):
+#   HTTP_STATE = ready | unauthorized | reachable | unreachable
+#   HTTP_CODE  = numeric status (000 = no response)
+#   HTTP_BODY  = response body
+# A 401/403 is reachable-but-UNAUTHORIZED and MUST NOT be reported as healthy —
+# it only proves the port answered, not that the service is ready.
+HTTP_STATE=""; HTTP_CODE=""; HTTP_BODY=""
+probe_http() {
+  local url="$1"; shift
+  local body_file; body_file="$(mktemp 2>/dev/null || echo /tmp/jarvis-probe.$$)"
+  HTTP_CODE="$(curl -sk -m5 -o "$body_file" -w '%{http_code}' "$@" "$url" 2>/dev/null || true)"
+  HTTP_BODY="$(cat "$body_file" 2>/dev/null || true)"; rm -f "$body_file"
+  case "$HTTP_CODE" in
+    401|403)  HTTP_STATE="unauthorized" ;;
+    000|"")   HTTP_STATE="unreachable" ;;
+    200|204)  HTTP_STATE="ready" ;;
+    *)        HTTP_STATE="reachable" ;;
+  esac
+}
+
+# Sweep every host-bridge Endpoints object for placeholder / stale / mismatched
+# IPs. Catches the 192.0.2.1 (RFC 5737 placeholder) and 10.113.x (old node IP)
+# regressions that a base re-apply reintroduces. $1 = current node InternalIP.
+check_host_bridge_endpoints() {
+  local node_ip="$1" name ep_ip
+  local fix="scripts/infra/apply-host-endpoints.sh --apply"
+  for name in host-pc-control vision-security-service host-model-daemon host-tts-daemon; do
+    if ! k get endpoints "$name" >/dev/null 2>&1; then
+      warn "endpoint $name: ABSENT (base manifest not applied)"; continue
+    fi
+    ep_ip="$(k get endpoints "$name" -o jsonpath='{.subsets[0].addresses[0].ip}' 2>/dev/null)"
+    case "$ep_ip" in
+      192.0.2.*|198.51.100.*|203.0.113.*)
+        err "endpoint $name: PLACEHOLDER $ep_ip -> host bridge DEAD. Fix: $fix" ;;
+      10.113.*)
+        err "endpoint $name: STALE $ep_ip (old node IP). Fix: $fix" ;;
+      "")
+        err "endpoint $name: EMPTY (no address). Fix: $fix" ;;
+      *)
+        if [ -n "$node_ip" ] && [ "$ep_ip" = "$node_ip" ]; then
+          ok "endpoint $name: $ep_ip == node IP"
+        else
+          err "endpoint $name: $ep_ip != node IP (${node_ip:-unknown}). Fix: $fix"
+        fi ;;
+    esac
+  done
+}
+
+# Flag running images whose tag is NOT referenced by the canonical prod overlay:
+# they live only in the local registry (localhost:5000) and CANNOT be rebuilt by
+# `kubectl apply -k` — a fresh clone would not reproduce them. Honest by design:
+# it says "local-only / not git-reproducible", never "OK".
+check_local_only_images() {
+  local overlay="$PROJECT_ROOT/infra/k8s/overlays/prod/kustomization.yaml"
+  [ -f "$overlay" ] || { warn "canonical overlay missing: $overlay"; return; }
+  local dep img svc tag canon flagged=0
+  while IFS=$'\t' read -r dep img; do
+    [ -z "$img" ] && continue
+    case "$img" in localhost:5000/*) ;; *) continue ;; esac
+    svc="${img##*/}"; svc="${svc%%:*}"; tag="${img##*:}"
+    canon="$(awk -v s="jarvis/$svc" '
+      /name:[[:space:]]*jarvis\// { cur=$NF }
+      /newTag:/ { if (cur==s) { print $2; exit } }' "$overlay")"
+    if [ -z "$canon" ]; then
+      warn "image $svc:$tag — service not in canonical overlay (cannot map)"; flagged=1
+    elif [ "$tag" != "$canon" ]; then
+      err "image $svc:$tag is LOCAL-ONLY (overlay pins :$canon) — git cannot rebuild this tag"; flagged=1
+    fi
+  done < <(k get deploy -o jsonpath='{range .items[*]}{.metadata.name}{"\t"}{.spec.template.spec.containers[0].image}{"\n"}{end}' 2>/dev/null)
+  [ "$flagged" -eq 0 ] && ok "all running images match the canonical overlay tags"
+}
+
 # --- doctor (self-check) -----------------------------------------------------
 cmd_doctor() {
   resolve_kubectl
@@ -173,25 +250,36 @@ cmd_doctor() {
     err "deployments not fully Ready:"; echo "$notready_deploy" | sed 's/^/    /'
   fi
 
-  # gateway health — dynamic node IP (never hardcoded 10.113.x.x)
+  # gateway health — dynamic node IP (never hardcoded 10.113.x.x). Distinguish
+  # ready (200 + status:UP) from reachable-but-UNAUTHORIZED (401/403) from
+  # unreachable (000) — a 401 must NEVER be reported as healthy.
   if [ -n "$node_ip" ]; then
-    if curl -sk -m4 -H 'Host: api.jarvis.local' "https://$node_ip/actuator/health" 2>/dev/null | grep -q '"status":"UP"'; then
-      ok "gateway /actuator/health UP (https://$node_ip)"
-    else
-      warn "gateway /actuator/health not UP (https://$node_ip; check /etc/hosts api.jarvis.local)"
-    fi
+    probe_http "https://$node_ip/actuator/health" -H 'Host: api.jarvis.local'
+    case "$HTTP_STATE" in
+      ready)
+        if printf '%s' "$HTTP_BODY" | grep -q '"status":"UP"'; then
+          ok "gateway /actuator/health UP (HTTP 200, status:UP)"
+        else
+          warn "gateway reachable (HTTP $HTTP_CODE) but status != UP — DEGRADED, not ready"
+        fi ;;
+      unauthorized)
+        err "gateway reachable but UNAUTHORIZED (HTTP $HTTP_CODE) — NOT healthy (auth/mTLS gate; port answered only)" ;;
+      reachable)
+        warn "gateway answered HTTP $HTTP_CODE (not 200) — not ready" ;;
+      unreachable)
+        warn "gateway UNREACHABLE (no HTTP response; check node/gateway or /etc/hosts api.jarvis.local)" ;;
+    esac
   else
     warn "gateway health — skipped, node IP unknown"
   fi
 
-  # host-model-daemon endpoint IP must equal the current node InternalIP
-  # (catches the 192.0.2.1 placeholder reset -> 14B brain unreachable)
-  local ep_ip; ep_ip="$(k get endpoints host-model-daemon -o jsonpath='{.subsets[0].addresses[0].ip}' 2>/dev/null)"
-  if [ -n "$node_ip" ] && [ "$ep_ip" = "$node_ip" ]; then
-    ok "host-model-daemon endpoint IP ($ep_ip) == node InternalIP"
-  else
-    err "host-model-daemon endpoint IP (${ep_ip:-<empty>}) != node InternalIP (${node_ip:-unknown})"
-  fi
+  # host-bridge Endpoints: placeholder (192.0.2.1) / stale (10.113.x) / mismatch
+  # sweep across ALL selectorless host bridges, not just host-model-daemon.
+  check_host_bridge_endpoints "$node_ip"
+
+  # local-registry-only images that git cannot rebuild (drift vs canonical overlay).
+  check_local_only_images
+
   if [ -x "$PROJECT_ROOT/scripts/jarvis-host-endpoint-check.sh" ]; then
     if "$PROJECT_ROOT/scripts/jarvis-host-endpoint-check.sh" >/tmp/jarvis-ep.$$ 2>&1; then
       ok "host-model-daemon endpoint wired ($(grep -oE 'cluster .*HTTP [0-9]+' /tmp/jarvis-ep.$$ | tail -1))"
@@ -263,6 +351,7 @@ cmd_stop() {
 
 case "$CMD" in
   ""|-h|--help|help) usage ;;
+  compose)  bash "$PROJECT_ROOT/scripts/compose/jarvis-compose.sh" "$@" ;;
   up)       cmd_up ;;
   status)   cmd_status ;;
   health)   cmd_health ;;

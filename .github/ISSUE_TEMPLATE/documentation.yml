@@ -1,0 +1,85 @@
+name: "📝 Documentation"
+description: Report missing, unclear, outdated, or inaccurate documentation.
+title: "docs: <short summary>"
+labels: ["type:docs", "status:triage", "area:docs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Docs are part of "done" in this project — Jarvis promises **honesty about
+        maturity**, so an inaccurate doc (claiming something is `READY` when it
+        is `MOCK`/`BETA`, a broken command, a stale status) is a real bug.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of documentation issue
+      options:
+        - Inaccurate / misleading (claims something that isn't true)
+        - Outdated (was true, no longer is)
+        - Missing (should exist but doesn't)
+        - Unclear / confusing
+        - Broken link or example / command that fails
+        - Typo / formatting
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where?
+      description: File path, doc page, or URL (e.g. `README.md`, `docs/STATUS.md`, `docs/services/voice-gateway.md`).
+      placeholder: docs/CAPABILITIES.md
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+      description: Quote the current text if it exists, and explain what's incorrect or absent.
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested correction
+      description: What should it say instead? A concrete rewrite is ideal.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Related area
+      description: Which subsystem does the doc cover?
+      options:
+        - general / repo-wide
+        - voice
+        - wake-word
+        - desktop
+        - ai (brain / llm-service)
+        - memory
+        - planner
+        - finance (life-tracker)
+        - media
+        - security
+        - android
+        - infra (k8s / deploy / scripts)
+        - vision-security
+        - smart-home
+        - agent (swarm)
+        - sync / pairing
+        - observability
+        - ci
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked that this doc issue is not already reported.
+          required: true

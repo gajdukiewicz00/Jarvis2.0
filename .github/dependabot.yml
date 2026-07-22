@@ -1,0 +1,87 @@
+# Dependabot configuration for Jarvis 2.0
+# Weekly, grouped updates to avoid PR spam across a 23-module reactor.
+# Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+
+updates:
+  # --- Java / Maven (the whole reactor is driven from the root pom.xml) ---
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    labels:
+      - "type:chore"
+      - "area:infra"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      # Spring ecosystem tends to move together — keep it in one PR.
+      spring:
+        patterns:
+          - "org.springframework*"
+          - "org.springframework.boot*"
+          - "io.micrometer*"
+      # Everything else: batch minor/patch bumps into a single weekly PR.
+      maven-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # --- Python: openWakeWord sidecar (outside the Maven reactor) ---
+  - package-ecosystem: "pip"
+    directory: "/apps/wake-word-service"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    labels:
+      - "type:chore"
+      - "area:wake-word"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      wakeword-python:
+        patterns:
+          - "*"
+
+  # --- GitHub Actions (8 workflows under .github/workflows) ---
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    labels:
+      - "type:ci"
+      - "area:ci"
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # --- Docker base images ---
+  # NOTE: the Spring services are built with Jib (no Dockerfiles). Today only the
+  # Python sidecars ship container manifests, and they use `Containerfile` (which
+  # Dependabot's docker ecosystem does not scan). This entry is here so base-image
+  # bumps start flowing automatically the moment a real `Dockerfile` is added.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    labels:
+      - "type:chore"
+      - "area:infra"
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      docker-images:
+        patterns:
+          - "*"

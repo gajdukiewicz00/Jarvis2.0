@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔐 Report a security vulnerability
+    url: https://github.com/gajdukiewicz00/Jarvis2.0/blob/main/SECURITY.md
+    about: Do NOT open a public issue for security problems. Follow the private disclosure process in SECURITY.md (or use the GitHub Security Advisory "Report a vulnerability" flow).
+  - name: 💬 Questions & discussion
+    url: https://github.com/gajdukiewicz00/Jarvis2.0/discussions
+    about: Ask questions, share ideas, or discuss usage in GitHub Discussions instead of filing an issue.
+  - name: 📖 Read the status & capabilities docs first
+    url: https://github.com/gajdukiewicz00/Jarvis2.0/blob/main/docs/STATUS.md
+    about: Many "bugs" are documented maturity limitations (MOCK / BETA / hardware-gated). Check STATUS.md and the README maturity matrix before filing.

@@ -1,11 +1,16 @@
 package org.jarvis.desktop.ui.tabs
 
 import javafx.application.Platform
+import javafx.beans.InvalidationListener
+import javafx.geometry.Insets
+import javafx.geometry.Pos
 import javafx.scene.control.*
+import javafx.scene.layout.BorderPane
 import javafx.scene.layout.HBox
 import javafx.scene.layout.VBox
 import javafx.scene.paint.Color
 import javafx.scene.shape.Circle
+import org.jarvis.desktop.features.common.ShellPanelSupport
 import org.jarvis.desktop.api.ApiClient
 import org.jarvis.desktop.audio.AudioPlayer
 import org.jarvis.desktop.audio.AudioRecorder
@@ -88,8 +93,8 @@ class VoiceTab(
     private val deviceInfoLabel = Label("")
     private val transcriptionArea = TextArea()
     private val responseArea = TextArea()
-    private val pushToTalkBtn = Button("🎤 Manual Talk")
-    private val cancelBtn = Button("⏹ Stop / Cancel")
+    private val pushToTalkBtn = Button("Manual Talk")
+    private val cancelBtn = Button("Stop / Cancel")
     private val toggleListeningBtn = Button("Start Always Listening")
     private val testWakeWordBtn = Button("Test Wake Word Setup")
     private val testWakeDetectionBtn = Button("Test Wake Detection")
@@ -97,8 +102,8 @@ class VoiceTab(
     private val startWakeBtn = Button("Start Wake Word Provider")
     private val restartWakeBtn = Button("Restart Wake Word Provider")
     private val stopWakeBtn = Button("Stop Wake Word Provider")
-    private val refreshDevicesBtn = Button("↻ Refresh devices")
-    private val wakeRefreshDevicesBtn = Button("↻ Refresh Wake Mics")
+    private val refreshDevicesBtn = Button("Refresh devices")
+    private val wakeRefreshDevicesBtn = Button("Refresh Wake Mics")
     private val wakeInputDeviceCombo = ComboBox<String>()
     private val wakeProviderCombo = ComboBox<String>()
     private val wakePhraseCombo = ComboBox<String>()
@@ -115,6 +120,15 @@ class VoiceTab(
     private val wakeSignalWarningLabel = Label("")
     
     private val audioRecorder = AudioRecorder()
+
+    // ── Layout: the transcript/response scroll region — the ONLY scrolling part of the
+    //    tab. The primary controls live in the fixed top region and never scroll away.
+    private val transcriptScroll = ScrollPane()
+    // Follow the newest transcript only while the user is near the bottom (default true;
+    // flipped off when the user scrolls up to read history, back on when they return).
+    private var followTranscript = true
+    // Guards our own programmatic vvalue writes from being mistaken for a user scroll.
+    @Volatile private var transcriptProgrammaticScroll = false
 
     /** Last sidecar diagnostics seen by the live poll — used to record the command from the
      *  SAME physical mic the wake word is listening on (its `selectedDevice`). */
@@ -176,9 +190,8 @@ class VoiceTab(
     @Volatile private var suppressComboPersist = false
 
     init {
-        val content = VBox(10.0)
-        content.children.add(Label("Voice Control"))
-        
+        // (root layout is assembled at the end of init, after the pipeline is wired)
+
         // Initialize VoiceSession state machine first
         voiceSession = VoiceSession(
             onStateChange = { state, correlationId ->
@@ -371,149 +384,60 @@ class VoiceTab(
         // Connect immediately
         voiceWebSocketClient.connect()
         
-        // State indicator + headline
-        val stateRow = HBox(10.0)
+        // ── Layout ───────────────────────────────────────────────────────────────
+        // Fixed primary controls (top) + scrolling transcript (center) + collapsed
+        // advanced diagnostics (bottom). ONLY the center scrolls, so the current state
+        // and the primary voice actions never leave the viewport as the transcript grows.
         stateIndicator.fill = Color.GRAY
-        val stateLabel = Label("Status:")
-        stateRow.children.addAll(stateLabel, stateIndicator, statusLabel)
-        content.children.add(stateRow)
-        statusLabel.style = "-fx-font-weight: bold;"
+        updateState(VoiceState.IDLE)
 
-        guidanceLabel.style = "-fx-font-size: 12px; -fx-text-fill: #555;"
+        val root = BorderPane()
+        root.styleClass += "shell-voice-tab"
+        root.top = buildPrimaryHeader()
+        root.center = buildTranscriptRegion()
+        root.bottom = buildDiagnosticsRegion()
+        BorderPane.setMargin(requireNotNull(root.center), Insets(8.0, 0.0, 8.0, 0.0))
+
+        tab.content = root
+    }
+
+    /**
+     * TOP region (fixed, never scrolls): the friendly current state, the exact active
+     * wake phrase, the microphone summary, and the PRIMARY actions — Manual Talk,
+     * Always Listening, Stop/Cancel. Kept out of the scrolling center so a growing
+     * transcript can never push these controls off-screen.
+     */
+    private fun buildPrimaryHeader(): VBox {
+        val title = Label("Voice Control")
+        title.styleClass += "shell-page-title"
+
+        // Friendly current-state pill — human words mapped from VoiceUxStatus (never a
+        // raw enum), with a status tone rather than an emoji.
+        statusLabel.styleClass += "shell-status-pill"
+        ShellPanelSupport.applyTone(statusLabel, TONE_MUTED)
+        val stateRow = HBox(10.0, stateIndicator, statusLabel)
+        stateRow.alignment = Pos.CENTER_LEFT
+
+        guidanceLabel.styleClass += "shell-section-subtitle"
         guidanceLabel.isWrapText = true
-        content.children.add(guidanceLabel)
 
-        // Device info row
-        deviceInfoLabel.style = "-fx-font-size: 11px; -fx-text-fill: #666;"
-        refreshDevicesBtn.style = "-fx-font-size: 11px;"
+        // The exact active wake phrase (kept up to date by the live diagnostics poll).
+        wakePhraseLabel.styleClass += "shell-section-title"
+
+        deviceInfoLabel.styleClass += "shell-section-subtitle"
+        refreshDevicesBtn.styleClass += ACTION_BUTTON_CLASS
         refreshDevicesBtn.setOnAction {
             voiceControlService.refreshDevices()
             refreshWakeInputDeviceChoices()
         }
-        val deviceRow = HBox(8.0)
-        deviceRow.children.addAll(deviceInfoLabel, refreshDevicesBtn)
-        content.children.add(deviceRow)
+        val micRow = HBox(8.0, deviceInfoLabel, refreshDevicesBtn)
+        micRow.alignment = Pos.CENTER_LEFT
 
-        updateState(VoiceState.IDLE)
-
-        // Instructions
-        val instructions = Label("""
-            • Click "Start Always Listening" to activate wake-word detection
-            • Say "Jarvis" to start recording  
-            • Or use Manual Talk button (push-to-talk)
-            • Recording stops automatically when you finish speaking
-        """.trimIndent())
-        instructions.style = "-fx-font-size: 12px; -fx-text-fill: gray;"
-        content.children.add(instructions)
-
-        // Always Listening toggle button
-        toggleListeningBtn.prefWidth = 250.0
-        toggleListeningBtn.prefHeight = 40.0
-        toggleListeningBtn.style = TOGGLE_START_STYLE
-
-        toggleListeningBtn.setOnAction {
-            toggleAlwaysListening()
-        }
-
-        val toggleRow = HBox(10.0)
-        toggleRow.children.add(toggleListeningBtn)
-        content.children.add(toggleRow)
-
-        // Wake provider status line (Section-9 message). NON-blocking — never a modal.
-        wakeStatusLabel.style = WAKE_STATUS_INFO_STYLE
-        wakeStatusLabel.isWrapText = true
-        content.children.add(wakeStatusLabel)
-
-        // Wake-word provider selector: Auto / openWakeWord / Vosk / Porcupine / Manual only.
-        buildWakeProviderCombo()
-        val providerRow = HBox(8.0)
-        val providerLabel = Label("Wake Word Provider:")
-        providerLabel.style = "-fx-font-size: 11px; -fx-text-fill: #666;"
-        providerRow.children.addAll(providerLabel, wakeProviderCombo)
-        content.children.add(providerRow)
-
-        // Wake phrase (model) selector: hey jarvis / jarvis (+ a disabled "later" note).
-        buildWakePhraseCombo()
-        val phraseRow = HBox(8.0)
-        val phraseLabel = Label("Wake Phrase:")
-        phraseLabel.style = "-fx-font-size: 11px; -fx-text-fill: #666;"
-        phraseRow.children.addAll(phraseLabel, wakePhraseCombo)
-        content.children.add(phraseRow)
-
-        // Wake-word microphone selector. "Auto" lets the provider pick the best real
-        // mic; a specific device pins wake-word capture to it. Populated from the
-        // sidecar's authoritative GET /devices when reachable, else local Java Sound.
-        wakeInputDeviceCombo.promptText = AUTO_DEVICE_LABEL
-        wakeInputDeviceCombo.style = "-fx-font-size: 11px;"
-        wakeInputDeviceCombo.prefWidth = 260.0
-        wakeInputDeviceCombo.setOnAction {
-            if (suppressComboPersist) return@setOnAction
-            val value = wakeInputDeviceCombo.value
-            wakeInputDeviceChoice = value?.takeIf { it.isNotBlank() && it != AUTO_DEVICE_LABEL }
-            persistWakeInputDeviceChoice(wakeInputDeviceChoice)
-        }
-        // "Refresh Wake Mics": re-fetch the sidecar GET /devices off-thread and repopulate
-        // the Microphone combo (falls back to the local Java Sound classify when the sidecar
-        // is unreachable). Non-blocking, no hardware/modal.
-        wakeRefreshDevicesBtn.style = "-fx-font-size: 11px;"
-        wakeRefreshDevicesBtn.setOnAction { refreshWakeInputDeviceChoices() }
-        val wakeDeviceRow = HBox(8.0)
-        val wakeDeviceLabel = Label("Wake Word Microphone:")
-        wakeDeviceLabel.style = "-fx-font-size: 11px; -fx-text-fill: #666;"
-        wakeDeviceRow.children.addAll(wakeDeviceLabel, wakeInputDeviceCombo, wakeRefreshDevicesBtn)
-        content.children.add(wakeDeviceRow)
-        refreshWakeInputDeviceChoices()
-
-        // Wake detection threshold (0.0–1.0). Seeded from the persisted choice, else
-        // JARVIS_WAKEWORD_THRESHOLD, else the documented default; feeds WakeWordConfig.threshold.
-        buildWakeThresholdSpinner()
-        val thresholdRow = HBox(8.0)
-        val thresholdLabel = Label("Wake Threshold:")
-        thresholdLabel.style = "-fx-font-size: 11px; -fx-text-fill: #666;"
-        thresholdRow.children.addAll(thresholdLabel, wakeThresholdSpinner)
-        content.children.add(thresholdRow)
-
-        // Wake-word provider controls: diagnostics, explicit start, restart, stop. All non-blocking.
-        testWakeWordBtn.style = "-fx-font-size: 12px;"
-        testWakeWordBtn.setOnAction { runWakeWordDiagnostics() }
-        startWakeBtn.style = "-fx-font-size: 12px;"
-        startWakeBtn.setOnAction { startWakeProviderExplicit() }
-        restartWakeBtn.style = "-fx-font-size: 12px;"
-        restartWakeBtn.setOnAction { restartWakeProvider() }
-        stopWakeBtn.style = "-fx-font-size: 12px;"
-        stopWakeBtn.setOnAction { stopAlwaysListening() }
-        val wakeButtonsRow = HBox(10.0)
-        wakeButtonsRow.children.addAll(testWakeWordBtn, startWakeBtn, restartWakeBtn, stopWakeBtn)
-        content.children.add(wakeButtonsRow)
-
-        // "Wake Word Live": the honest, real-time score/signal panel. Shows the ACTIVE phrase,
-        // model + threshold, live score vs threshold, raw mic RMS, and a loud warning when the
-        // mic is silent — so the user can SEE whether the model reacts (a dead mic no longer
-        // masquerades as "listening").
-        content.children.add(buildWakeLivePanel())
-
-        // "Test Wake Detection": the REAL staged self-test (distinct from the static config
-        // dump above). "Calibrate Wake Word": sample the selected mic and report RMS envelope.
-        testWakeDetectionBtn.style = "-fx-font-size: 12px;"
-        testWakeDetectionBtn.setOnAction { testWakeDetection() }
-        calibrateWakeBtn.style = "-fx-font-size: 12px;"
-        calibrateWakeBtn.setOnAction { calibrateWakeMic() }
-        val wakeTestRow = HBox(10.0)
-        wakeTestRow.children.addAll(testWakeDetectionBtn, calibrateWakeBtn)
-        content.children.add(wakeTestRow)
-
-        // Separator
-        content.children.add(Separator())
-
-        // Push-to-Talk button (manual mode)
+        // Primary actions — these MUST stay visible; they live in the fixed top region.
+        pushToTalkBtn.styleClass += ACTION_BUTTON_CLASS
         pushToTalkBtn.prefWidth = 200.0
         pushToTalkBtn.prefHeight = 50.0
-        pushToTalkBtn.style = "-fx-font-size: 14px;"
-        
-        pushToTalkBtn.setOnMousePressed {
-            startManualRecording()
-        }
-        
+        pushToTalkBtn.setOnMousePressed { startManualRecording() }
         pushToTalkBtn.setOnMouseReleased {
             val correlationId = voiceSession.currentCorrelationId
             if (voiceSession.state == VoiceState.LISTENING && correlationId != null) {
@@ -522,44 +446,188 @@ class VoiceTab(
                 stopRecordingInternal()
                 voiceWebSocketClient.endOfSpeech()
             }
-            Platform.runLater {
-                pushToTalkBtn.text = "🎤 Manual Talk"
-            }
+            Platform.runLater { pushToTalkBtn.text = "Manual Talk" }
         }
 
-        // Cancel / Stop button
+        toggleListeningBtn.styleClass += ACTION_BUTTON_CLASS
+        toggleListeningBtn.prefWidth = 250.0
+        toggleListeningBtn.prefHeight = 40.0
+        toggleListeningBtn.setOnAction { toggleAlwaysListening() }
+
+        cancelBtn.styleClass += ACTION_BUTTON_CLASS
+        cancelBtn.styleClass += ACTION_BUTTON_DANGER_CLASS
         cancelBtn.prefWidth = 200.0
         cancelBtn.prefHeight = 35.0
-        cancelBtn.style = "-fx-font-size: 13px; -fx-background-color: #E74C3C; -fx-text-fill: white;"
         cancelBtn.isDisable = true
         cancelBtn.setOnAction {
             logger.info("⏹ Cancel requested by user")
             voiceControlService.cancelCurrentSession()
         }
 
-        val buttonRow = HBox(10.0)
-        buttonRow.children.addAll(pushToTalkBtn, cancelBtn)
-        content.children.add(buttonRow)
+        val actions = HBox(10.0, pushToTalkBtn, toggleListeningBtn, cancelBtn)
+        actions.alignment = Pos.CENTER_LEFT
 
-        // Transcription display
+        val header = VBox(10.0, title, stateRow, guidanceLabel, wakePhraseLabel, micRow, actions)
+        header.styleClass += "voice-primary-header"
+        header.padding = Insets(4.0, 0.0, 8.0, 0.0)
+        return header
+    }
+
+    /**
+     * CENTER region (the ONLY scrolling part of the tab): the live transcript and the
+     * assistant response. A [ScrollPane] (fitToWidth) so the text wraps and only this
+     * region scrolls; the primary controls above stay put. New content auto-follows to
+     * the bottom ONLY when the user is already near the bottom — see [configureTranscriptAutoScroll].
+     */
+    private fun buildTranscriptRegion(): ScrollPane {
         val transcriptionLabel = Label("Transcription:")
-        content.children.add(transcriptionLabel)
-        
-        transcriptionArea.prefHeight = 150.0
+        transcriptionLabel.styleClass += "shell-section-title"
         transcriptionArea.isWrapText = true
         transcriptionArea.isEditable = false
-        content.children.add(transcriptionArea)
+        transcriptionArea.prefRowCount = TRANSCRIPT_MIN_ROWS
 
-        // Response display
         val responseLabel = Label("Response:")
-        content.children.add(responseLabel)
-        
-        responseArea.prefHeight = 150.0
+        responseLabel.styleClass += "shell-section-title"
         responseArea.isWrapText = true
         responseArea.isEditable = false
-        content.children.add(responseArea)
+        responseArea.prefRowCount = TRANSCRIPT_MIN_ROWS
 
-        tab.content = content
+        val body = VBox(8.0, transcriptionLabel, transcriptionArea, responseLabel, responseArea)
+        body.styleClass += "voice-transcript-body"
+
+        transcriptScroll.content = body
+        transcriptScroll.isFitToWidth = true
+        transcriptScroll.hbarPolicy = ScrollPane.ScrollBarPolicy.NEVER
+        transcriptScroll.vbarPolicy = ScrollPane.ScrollBarPolicy.AS_NEEDED
+        transcriptScroll.prefViewportHeight = TRANSCRIPT_VIEWPORT_HEIGHT
+        transcriptScroll.prefHeight = TRANSCRIPT_VIEWPORT_HEIGHT
+        transcriptScroll.styleClass += "voice-transcript-scroll"
+
+        configureTranscriptAutoScroll()
+        return transcriptScroll
+    }
+
+    /**
+     * BOTTOM region (collapsible, collapsed by default): advanced wake-word and voice
+     * diagnostics. Collapsed so it never pushes the primary controls away; expanding it
+     * grows only this bottom region. Animation is disabled (reduced-motion friendly).
+     */
+    private fun buildDiagnosticsRegion(): TitledPane {
+        val instructions = Label(
+            """
+            • Click "Start Always Listening" to activate wake-word detection
+            • Say "Jarvis" to start recording
+            • Or use Manual Talk button (push-to-talk)
+            • Recording stops automatically when you finish speaking
+            """.trimIndent()
+        )
+        instructions.styleClass += "shell-section-subtitle"
+
+        // Wake provider status line (Section-9 message). NON-blocking — never a modal.
+        wakeStatusLabel.isWrapText = true
+        applyWakeStatusTone(TONE_INFO)
+
+        buildWakeProviderCombo()
+        val providerRow = HBox(8.0, sectionSubtitleLabel("Wake Word Provider:"), wakeProviderCombo)
+
+        buildWakePhraseCombo()
+        val phraseRow = HBox(8.0, sectionSubtitleLabel("Wake Phrase:"), wakePhraseCombo)
+
+        wakeInputDeviceCombo.promptText = AUTO_DEVICE_LABEL
+        wakeInputDeviceCombo.prefWidth = 260.0
+        wakeInputDeviceCombo.setOnAction {
+            if (suppressComboPersist) return@setOnAction
+            val value = wakeInputDeviceCombo.value
+            wakeInputDeviceChoice = value?.takeIf { it.isNotBlank() && it != AUTO_DEVICE_LABEL }
+            persistWakeInputDeviceChoice(wakeInputDeviceChoice)
+        }
+        wakeRefreshDevicesBtn.styleClass += ACTION_BUTTON_CLASS
+        wakeRefreshDevicesBtn.setOnAction { refreshWakeInputDeviceChoices() }
+        val wakeDeviceRow = HBox(8.0, sectionSubtitleLabel("Wake Word Microphone:"), wakeInputDeviceCombo, wakeRefreshDevicesBtn)
+
+        buildWakeThresholdSpinner()
+        val thresholdRow = HBox(8.0, sectionSubtitleLabel("Wake Threshold:"), wakeThresholdSpinner)
+
+        testWakeWordBtn.styleClass += ACTION_BUTTON_CLASS
+        testWakeWordBtn.setOnAction { runWakeWordDiagnostics() }
+        startWakeBtn.styleClass += ACTION_BUTTON_CLASS
+        startWakeBtn.setOnAction { startWakeProviderExplicit() }
+        restartWakeBtn.styleClass += ACTION_BUTTON_CLASS
+        restartWakeBtn.setOnAction { restartWakeProvider() }
+        stopWakeBtn.styleClass += ACTION_BUTTON_CLASS
+        stopWakeBtn.setOnAction { stopAlwaysListening() }
+        val wakeButtonsRow = HBox(10.0, testWakeWordBtn, startWakeBtn, restartWakeBtn, stopWakeBtn)
+
+        testWakeDetectionBtn.styleClass += ACTION_BUTTON_CLASS
+        testWakeDetectionBtn.setOnAction { testWakeDetection() }
+        calibrateWakeBtn.styleClass += ACTION_BUTTON_CLASS
+        calibrateWakeBtn.setOnAction { calibrateWakeMic() }
+        val wakeTestRow = HBox(10.0, testWakeDetectionBtn, calibrateWakeBtn)
+
+        val body = VBox(
+            10.0,
+            instructions,
+            wakeStatusLabel,
+            providerRow,
+            phraseRow,
+            wakeDeviceRow,
+            thresholdRow,
+            wakeButtonsRow,
+            buildWakeLivePanel(),
+            wakeTestRow
+        )
+        body.styleClass += "voice-diagnostics-body"
+
+        refreshWakeInputDeviceChoices()
+
+        val pane = TitledPane("Advanced diagnostics", body)
+        pane.isExpanded = false
+        pane.isAnimated = false
+        pane.styleClass += "voice-diagnostics-pane"
+        return pane
+    }
+
+    private fun sectionSubtitleLabel(text: String): Label =
+        Label(text).apply { styleClass += "shell-section-subtitle" }
+
+    /** Apply a design-system tone class (never an inline color) to the wake status line. */
+    private fun applyWakeStatusTone(tone: String) = ShellPanelSupport.applyTone(wakeStatusLabel, tone)
+
+    /** Swap the Always-Listening toggle between the neutral and the danger (stop) tone. */
+    private fun setToggleListeningDanger(danger: Boolean) {
+        toggleListeningBtn.styleClass.remove(ACTION_BUTTON_DANGER_CLASS)
+        if (danger) toggleListeningBtn.styleClass += ACTION_BUTTON_DANGER_CLASS
+    }
+
+    /**
+     * Auto-follow the newest transcript to the bottom ONLY when the user is already near
+     * the bottom, so reading scrollback is never interrupted. The transcript/response
+     * areas grow with their content so the (single) center ScrollPane does the scrolling.
+     */
+    private fun configureTranscriptAutoScroll() {
+        transcriptScroll.vvalueProperty().addListener { _, _, newV ->
+            if (transcriptProgrammaticScroll) return@addListener
+            followTranscript = shouldFollowTranscript(newV.toDouble())
+        }
+        val onContent = InvalidationListener {
+            applyTranscriptAutoGrow(transcriptionArea)
+            applyTranscriptAutoGrow(responseArea)
+            if (followTranscript) {
+                Platform.runLater {
+                    transcriptProgrammaticScroll = true
+                    transcriptScroll.vvalue = 1.0
+                    transcriptProgrammaticScroll = false
+                }
+            }
+        }
+        transcriptionArea.textProperty().addListener(onContent)
+        responseArea.textProperty().addListener(onContent)
+    }
+
+    /** Size a read-only transcript area to its line count so the center ScrollPane scrolls it. */
+    private fun applyTranscriptAutoGrow(area: TextArea) {
+        val lines = area.text.count { it == '\n' } + 1
+        area.prefRowCount = lines.coerceAtLeast(TRANSCRIPT_MIN_ROWS)
     }
 
     private fun updateState(newState: VoiceState) {
@@ -571,7 +639,7 @@ class VoiceTab(
     private fun renderVoiceStatus(vrs: VoiceRuntimeState) {
         val status = VoiceUxStatus.compute(vrs)
         statusLabel.text = status.headline
-        statusLabel.style = "-fx-font-weight: bold; -fx-text-fill: ${severityColor(status.severity)};"
+        ShellPanelSupport.applyTone(statusLabel, toneForSeverity(status.severity))
         guidanceLabel.text = status.guidance ?: ""
         guidanceLabel.isVisible = status.guidance != null
         guidanceLabel.isManaged = status.guidance != null
@@ -595,6 +663,7 @@ class VoiceTab(
         isAlwaysListening = vrs.alwaysListeningActive
         toggleListeningBtn.text =
             if (vrs.alwaysListeningActive) "Stop Always Listening" else "Start Always Listening"
+        setToggleListeningDanger(vrs.alwaysListeningActive)
         refreshDevicesBtn.isDisable = !actions.canRefreshDevices
     }
 
@@ -606,12 +675,13 @@ class VoiceTab(
             VoiceEventClassifier.Severity.ERROR -> DesktopRuntimeMonitor.EventSeverity.ERROR
         }
 
-    private fun severityColor(severity: VoiceUxStatus.Severity): String = when (severity) {
-        VoiceUxStatus.Severity.INFO -> "#555"
-        VoiceUxStatus.Severity.ACTIVE -> "#E74C3C"
-        VoiceUxStatus.Severity.SUCCESS -> "#27AE60"
-        VoiceUxStatus.Severity.WARNING -> "#F39C12"
-        VoiceUxStatus.Severity.ERROR -> "#C0392B"
+    /** Map a UX severity to a shared design-system tone class (never an inline color). */
+    private fun toneForSeverity(severity: VoiceUxStatus.Severity): String = when (severity) {
+        VoiceUxStatus.Severity.INFO -> TONE_INFO
+        VoiceUxStatus.Severity.ACTIVE -> TONE_INFO
+        VoiceUxStatus.Severity.SUCCESS -> TONE_SUCCESS
+        VoiceUxStatus.Severity.WARNING -> TONE_WARNING
+        VoiceUxStatus.Severity.ERROR -> TONE_ERROR
     }
 
     private fun toggleAlwaysListening() {
@@ -638,7 +708,7 @@ class VoiceTab(
         Platform.runLater {
             toggleListeningBtn.isDisable = true
             wakeStatusLabel.text = "Selecting wake word provider…"
-            wakeStatusLabel.style = WAKE_STATUS_INFO_STYLE
+            applyWakeStatusTone(TONE_INFO)
         }
         Thread {
             val config = currentWakeConfig()
@@ -787,10 +857,10 @@ class VoiceTab(
     private fun applyWakeUi(ui: WakeUiOutcome) {
         isAlwaysListening = ui.isAlwaysListening
         toggleListeningBtn.text = ui.buttonLabel
-        toggleListeningBtn.style = if (ui.isAlwaysListening) TOGGLE_STOP_STYLE else TOGGLE_START_STYLE
+        setToggleListeningDanger(ui.isAlwaysListening)
         toggleListeningBtn.isDisable = false
         wakeStatusLabel.text = ui.statusMessage
-        wakeStatusLabel.style = WAKE_STATUS_INFO_STYLE
+        applyWakeStatusTone(TONE_INFO)
         logger.info("Wake provider outcome: {}", ui.statusMessage)
     }
 
@@ -1020,7 +1090,6 @@ class VoiceTab(
     /** Wake provider combo: seed from persisted choice, else JARVIS_WAKE_PROVIDER env. */
     private fun buildWakeProviderCombo() {
         wakeProviderCombo.items.setAll(PROVIDER_LABELS)
-        wakeProviderCombo.style = "-fx-font-size: 11px;"
         wakeProviderCombo.prefWidth = 200.0
         val initialType = readWakeProviderChoicePref() ?: parseProviderType(System.getenv("JARVIS_WAKE_PROVIDER"))
         wakeProviderCombo.value = labelForProviderType(initialType)
@@ -1035,7 +1104,6 @@ class VoiceTab(
     /** Wake phrase combo: hey jarvis / jarvis, plus a disabled "custom (later)" note. */
     private fun buildWakePhraseCombo() {
         wakePhraseCombo.items.setAll(PHRASE_LABELS)
-        wakePhraseCombo.style = "-fx-font-size: 11px;"
         wakePhraseCombo.prefWidth = 220.0
         // Disable the "custom (later)" item so it can be shown but not chosen.
         wakePhraseCombo.setCellFactory {
@@ -1079,7 +1147,6 @@ class VoiceTab(
             SpinnerValueFactory.DoubleSpinnerValueFactory(0.0, 1.0, initial, WAKE_THRESHOLD_STEP)
         wakeThresholdSpinner.isEditable = true
         wakeThresholdSpinner.prefWidth = 110.0
-        wakeThresholdSpinner.style = "-fx-font-size: 11px;"
         wakeThreshold = initial
         wakeThresholdSpinner.valueProperty().addListener { _, _, newValue ->
             val v = (newValue ?: DEFAULT_THRESHOLD).coerceIn(0.0, 1.0)
@@ -1209,39 +1276,37 @@ class VoiceTab(
     }
 
     /**
-     * Build the "Wake Word Live" panel: the active wake phrase (prominent), model + threshold,
-     * a live score line + progress bar, the raw mic RMS/signal line, and a hidden-until-needed
-     * dead-mic warning. Values are placeholders until the poller feeds real diagnostics.
+     * Build the "Wake Word Live" panel: model + threshold, a live score line + progress
+     * bar, the raw mic RMS/signal line, and a hidden-until-needed dead-mic warning. The
+     * active wake phrase itself lives in the fixed top region ([wakePhraseLabel]); the
+     * live poll updates it there. Values are placeholders until the poller feeds real
+     * diagnostics.
      */
     private fun buildWakeLivePanel(): VBox {
         val panel = VBox(4.0)
-        panel.style =
-            "-fx-padding: 8; -fx-border-color: #cccccc; -fx-border-width: 1; " +
-                "-fx-border-radius: 4; -fx-background-radius: 4;"
+        panel.styleClass += "shell-section-card"
 
         val title = Label("Wake Word Live")
-        title.style = "-fx-font-weight: bold; -fx-font-size: 12px;"
+        title.styleClass += "shell-section-title"
 
-        wakePhraseLabel.style = "-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #2C6E9B;"
-        wakeModelThresholdLabel.style = "-fx-font-size: 11px; -fx-text-fill: #666;"
-        wakeLiveScoreLabel.style = "-fx-font-size: 12px; -fx-font-family: 'monospace';"
+        wakeModelThresholdLabel.styleClass += "shell-section-subtitle"
+        wakeLiveScoreLabel.styleClass += "shell-section-subtitle"
 
         wakeScoreBar.prefWidth = 240.0
         wakeScoreBar.progress = 0.0
 
-        wakeRmsLabel.style = "-fx-font-size: 11px; -fx-text-fill: #666;"
+        wakeRmsLabel.styleClass += "shell-section-subtitle"
 
-        wakeSignalWarningLabel.style = "-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C0392B;"
+        ShellPanelSupport.applyTone(wakeSignalWarningLabel, TONE_ERROR)
         wakeSignalWarningLabel.isWrapText = true
         wakeSignalWarningLabel.isVisible = false
         wakeSignalWarningLabel.isManaged = false
 
         val hint = Label("Live scores appear while Always Listening is on.")
-        hint.style = "-fx-font-size: 10px; -fx-text-fill: #999;"
+        hint.styleClass += "shell-section-subtitle"
 
         panel.children.addAll(
             title,
-            wakePhraseLabel,
             wakeModelThresholdLabel,
             wakeLiveScoreLabel,
             wakeScoreBar,
@@ -1318,11 +1383,9 @@ class VoiceTab(
         // late tick can never clobber the "Wake word stopped" message set during teardown.
         if (isAlwaysListening) {
             wakeStatusLabel.text = WakeLiveStatus.listeningStatus(diag, true, sseConnected)
-            wakeStatusLabel.style = if (diag?.audioSignalPresent == false || diag?.ready == false) {
-                WAKE_STATUS_WARN_STYLE
-            } else {
-                WAKE_STATUS_INFO_STYLE
-            }
+            applyWakeStatusTone(
+                if (diag?.audioSignalPresent == false || diag?.ready == false) TONE_WARNING else TONE_INFO
+            )
         }
     }
 
@@ -1346,7 +1409,7 @@ class VoiceTab(
         Platform.runLater {
             testWakeDetectionBtn.isDisable = true
             wakeStatusLabel.text = "Running wake self-test — say the wake phrase now…"
-            wakeStatusLabel.style = WAKE_STATUS_INFO_STYLE
+            applyWakeStatusTone(TONE_INFO)
         }
         Thread {
             val result = try {
@@ -1360,7 +1423,7 @@ class VoiceTab(
             Platform.runLater {
                 testWakeDetectionBtn.isDisable = false
                 wakeStatusLabel.text = text
-                wakeStatusLabel.style = if (ok) WAKE_STATUS_SUCCESS_STYLE else WAKE_STATUS_WARN_STYLE
+                applyWakeStatusTone(if (ok) TONE_SUCCESS else TONE_WARNING)
                 showWakeInfoDialog(
                     title = "Test Wake Detection",
                     header = if (ok) "Wake phrase detected" else "Wake self-test: ${result.stage}",
@@ -1383,7 +1446,7 @@ class VoiceTab(
         Platform.runLater {
             calibrateWakeBtn.isDisable = true
             wakeStatusLabel.text = "Calibrating wake mic (${WAKE_CALIBRATION_SECONDS}s)…"
-            wakeStatusLabel.style = WAKE_STATUS_INFO_STYLE
+            applyWakeStatusTone(TONE_INFO)
         }
         Thread {
             val result = try {
@@ -1396,12 +1459,12 @@ class VoiceTab(
                 calibrateWakeBtn.isDisable = false
                 if (result == null) {
                     wakeStatusLabel.text = "Calibration failed — wake sidecar unreachable."
-                    wakeStatusLabel.style = WAKE_STATUS_WARN_STYLE
+                    applyWakeStatusTone(TONE_WARNING)
                     showWakeInfoDialog("Calibrate Wake Word", "Calibration failed", "Wake sidecar unreachable.")
                 } else {
                     val text = WakeLiveStatus.calibrationText(result)
                     wakeStatusLabel.text = text
-                    wakeStatusLabel.style = if (result.signalDetected) WAKE_STATUS_SUCCESS_STYLE else WAKE_STATUS_WARN_STYLE
+                    applyWakeStatusTone(if (result.signalDetected) TONE_SUCCESS else TONE_WARNING)
                     showWakeInfoDialog("Calibrate Wake Word", "Wake mic calibration", text)
                 }
             }
@@ -1533,10 +1596,10 @@ class VoiceTab(
 
         Platform.runLater {
             toggleListeningBtn.text = START_LABEL
-            toggleListeningBtn.style = TOGGLE_START_STYLE
+            setToggleListeningDanger(false)
             toggleListeningBtn.isDisable = false
             wakeStatusLabel.text = "Wake word stopped. Manual Talk still works."
-            wakeStatusLabel.style = WAKE_STATUS_INFO_STYLE
+            applyWakeStatusTone(TONE_INFO)
             resetWakeLivePanel()
         }
         return teardown
@@ -1665,7 +1728,7 @@ class VoiceTab(
         
         if (correlationId != null) {
             Platform.runLater {
-                pushToTalkBtn.text = "🔴 Recording..."
+                pushToTalkBtn.text = "Recording..."
             }
             logger.info("🎤 Manual recording started: correlationId={}", correlationId)
         } else {
@@ -1773,10 +1836,25 @@ class VoiceTab(
     companion object {
         // Pinned to the ai.picovoice:porcupine-java version in this module's pom.
         private const val PORCUPINE_RUNTIME_VERSION = "4.0.0"
-        private const val TOGGLE_START_STYLE =
-            "-fx-font-size: 14px; -fx-background-color: #4A90E2; -fx-text-fill: white;"
-        private const val TOGGLE_STOP_STYLE =
-            "-fx-font-size: 14px; -fx-background-color: #E74C3C; -fx-text-fill: white;"
+
+        // ── shared design-system classes (see css/shell.css, css/jarvis-design.css) ──
+        private const val ACTION_BUTTON_CLASS = "shell-action-button"
+        private const val ACTION_BUTTON_DANGER_CLASS = "shell-action-button-danger"
+        private const val TONE_MUTED = "shell-status-tone-muted"
+        private const val TONE_INFO = "shell-status-tone-info"
+        private const val TONE_SUCCESS = "shell-status-tone-success"
+        private const val TONE_WARNING = "shell-status-tone-warning"
+        private const val TONE_ERROR = "shell-status-tone-error"
+
+        // ── transcript scroll region (the only scrolling part of the tab) ──
+        // Minimum visible rows for each read-only text area before it grows with content.
+        private const val TRANSCRIPT_MIN_ROWS = 4
+        // Bounded preferred height so the tab's own layout never needs the outer page scroll.
+        private const val TRANSCRIPT_VIEWPORT_HEIGHT = 320.0
+        // Follow the newest transcript only when the user's scroll position is at/above this
+        // fraction of the way down (i.e. already near the bottom).
+        private const val TRANSCRIPT_STICK_THRESHOLD = 0.92
+
         // Sentinel dropdown item meaning "let the provider pick the best real mic".
         private const val AUTO_DEVICE_LABEL = "Auto"
         // Picovoice access keys are ~56-char base64 tokens; anything much shorter is bogus.
@@ -1787,13 +1865,12 @@ class VoiceTab(
         internal const val START_LABEL = "Start Always Listening"
         internal const val STOP_LABEL = "Stop Always Listening"
 
-        // Non-blocking wake status line style (INFO, never an error while a provider is active).
-        private const val WAKE_STATUS_INFO_STYLE = "-fx-font-size: 12px; -fx-text-fill: #2C6E9B;"
-        // Honest self-test / calibration / no-signal styling: green on real success, red on trouble.
-        private const val WAKE_STATUS_SUCCESS_STYLE =
-            "-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #27AE60;"
-        private const val WAKE_STATUS_WARN_STYLE =
-            "-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #C0392B;"
+        /** True when the transcript should auto-follow to the bottom for the given scroll fraction. */
+        internal fun shouldFollowTranscript(
+            vvalue: Double,
+            threshold: Double = TRANSCRIPT_STICK_THRESHOLD
+        ): Boolean = vvalue >= threshold
+
         // Live-panel poll cadence + calibration window.
         private const val WAKE_LIVE_POLL_MS = 500L
         private const val WAKE_CALIBRATION_SECONDS = 3

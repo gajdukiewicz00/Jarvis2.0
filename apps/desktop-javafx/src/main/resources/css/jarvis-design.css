@@ -199,6 +199,49 @@
 .scroll-pane, .scroll-pane .viewport { -fx-background-color: transparent; }
 .shell-route-scroll { -fx-background-color: transparent; }
 
+/* ===== left navigation — scrollable grouped items + fixed footer ===== */
+.shell-nav { -fx-background-color: -j-surface; }
+.shell-nav-scroll { -fx-background-color: transparent; }
+.shell-nav-scroll .viewport { -fx-background-color: transparent; }
+.shell-nav-items { -fx-padding: 2px 4px 2px 2px; }
+.shell-nav-group {
+    -fx-text-fill: -j-text-3;
+    -fx-font-size: 10.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 12px 8px 4px 8px;
+}
+.shell-nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -j-text-2;
+    -fx-background-radius: -j-radius-sm;
+    -fx-border-color: transparent;
+    -fx-padding: 7px 10px;
+    -fx-font-size: 12.5px;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+.shell-nav-button:hover { -fx-background-color: -j-surface-2; -fx-text-fill: -j-text; }
+.shell-nav-button:selected {
+    -fx-background-color: -j-accent-weak;
+    -fx-text-fill: -j-text;
+    -fx-border-color: transparent transparent transparent -j-accent;
+    -fx-border-width: 0 0 0 2px;
+}
+.shell-nav-button:focused { -fx-border-color: -j-focus; -fx-border-width: 1px; }
+.shell-nav-footer { -fx-text-fill: -j-text-3; -fx-font-size: 10.5px; -fx-padding: 8px 8px 0 8px; }
+
+/* ===== command palette overlay (Ctrl+K) ===== */
+.command-palette-overlay { -fx-background-color: rgba(0,0,0,0.45); }
+.command-palette {
+    -fx-background-color: -j-surface;
+    -fx-background-radius: -j-radius;
+    -fx-border-color: -j-border-strong;
+    -fx-border-radius: -j-radius;
+    -fx-border-width: 1px;
+    -fx-padding: 10px;
+}
+.command-palette-group { -fx-text-fill: -j-text-3; -fx-font-size: 10.5px; -fx-font-weight: bold; }
+
 /* ===== global visible focus ring (accessibility, keyboard nav) ===== */
 .button:focused, .toggle-button:focused, .hyperlink:focused, .check-box:focused, .radio-button:focused {
     -fx-focus-color: -j-focus;

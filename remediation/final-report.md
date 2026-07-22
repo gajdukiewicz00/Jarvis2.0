@@ -28,7 +28,7 @@
 | **4 — reproducibility** | SUPPORTED | compose path now `git ls-files`-tracked; endpoint templates render to `10.110.0.58` (zero `192.0.2.1`); `./jarvis doctor` reports DEAD bridge/local-only images honestly. |
 | **5 — PC control** | HONEST / user-blocked | host daemon runs on :8084 but Endpoints = placeholder `192.0.2.1`; declarative fix rendered to `10.110.0.58`; the live `kubectl apply` is guard-blocked → **one user action** (§5). NOT claimed working. |
 | **7 — finance** | SUPPORTED | invalid month/currency → structured 400 (not 500); repair dry-run-default, admin-guarded, non-destructive; `FinanceValidationTest` 11/0. |
-| **8 — memory** | SUPPORTED | notes now in `/search` scope via RRF hybrid; 282 unit green; pgvector paraphrase IT (real-container proof captured under `-Pverify`, see `pverify-memory-pgvector.log`). |
+| **8 — memory** | SUPPORTED | notes now in `/search` scope via RRF hybrid; 282 unit green; **note-search PROVEN against a real pgvector container** — `pverify-memory-pgvector.log`: `Container pgvector/pgvector:pg16 started` + `Hybrid search complete: 1 results (0 chunk, 1 note) noteMode=semantic` ×3 (en/ru/pl paraphrase). Caveat: the full memory `-Pverify` run also fails **2 PRE-EXISTING** ITs (`MemoryServicePgvectorIntegrationTest`, `MemoryServiceSharedSchemaStartupTest`, last touched `1efb9b7`, not this sprint) — they need a **Kafka broker** the isolated `-Pverify` doesn't provision (`Failed to start bean internalKafkaListenerEndpointRegistry`); Gate 8 touched no schema/startup/Kafka code. Dormant tests surfaced by container-enablement, not a Gate-8 regression. |
 | **10 — voice intents** | SUPPORTED | INTERNAL intents call real services; failures return `success=false`+errorCode, never fake success. 776 module tests green. |
 
 ## 3. Reactor / test / coverage evidence
@@ -43,7 +43,8 @@
 
 - **Gate 5 live apply** — needs the one user command (§5); guard-blocked for me.
 - **Gate 6 (truthful desktop StatusAggregator badges) / Gate 9 (sync S-1 pairing + NetworkPolicy) / Gate 11 (CI wiring to `-Pverify` + coverage gate)** — not implemented this sprint. Voice-status grounding (part of Gate 6) WAS delivered via Gate 10; the desktop badge-honesty + sync + CI remain.
-- **Planner/memory multi-container ITs under `-Pverify` on THIS host** time out under load (live k3s + all pods); they belong in CI with dedicated resources (documented, `9f72b28`).
+- **Planner multi-container ITs under `-Pverify` on THIS host** time out under load (live k3s + all pods); they belong in CI with dedicated resources (documented, `9f72b28`).
+- **Pre-existing memory-service ITs** (`MemoryServicePgvectorIntegrationTest`, `MemoryServiceSharedSchemaStartupTest`, from `1efb9b7` — NOT this sprint) fail under `-Pverify` because they boot the full app context needing a **Kafka broker** that the isolated module run doesn't provision. Surfaced (not caused) by enabling real containers; the fix is to add a Kafka test container or `@MockBean` the listener registry — a follow-up, unrelated to Gate 8 (whose note-search IT passes).
 - **Live human voice** (P0 stage 10-16) — headless; user procedure in §5.
 
 ## 5. Exact commands for the user to verify / finish

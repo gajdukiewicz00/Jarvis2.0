@@ -33,6 +33,10 @@
         <commons-fileupload.version>1.6.0</commons-fileupload.version>
         <log4j2.version>2.25.3</log4j2.version>
         <logstash.logback.encoder.version>7.4</logstash.logback.encoder.version>
+        <!-- Override Spring Boot's managed Testcontainers so its embedded docker-java negotiates
+             Docker Engine API >= 1.40. 1.19.3 speaks API 1.32 and is rejected by Docker >= 25/29,
+             which failed the life-tracker integration test and fail-fasted 11 downstream modules. -->
+        <testcontainers.version>1.20.6</testcontainers.version>
         <jib.maven.plugin.version>3.4.4</jib.maven.plugin.version>
         <jib.from.image>eclipse-temurin:21-jre-jammy</jib.from.image>
         <jib.image.registry>localhost:5000</jib.image.registry>

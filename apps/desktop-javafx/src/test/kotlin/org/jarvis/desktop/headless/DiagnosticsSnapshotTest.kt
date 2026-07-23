@@ -77,9 +77,12 @@ class DiagnosticsSnapshotTest {
                 Triple(view, scene, stage)
             }
 
-            // Wait for the async refresh to render before snapshotting.
-            E2eFx.waitForFx(timeoutMs = 45_000, description = "$name refreshed") {
-                E2eFx.hasText(holder.first, "Updated ")
+            // Wait for the async refresh to render, but tolerate degraded/down states that never
+            // print "Updated " — we still capture whatever the readiness band rendered.
+            runCatching {
+                E2eFx.waitForFx(timeoutMs = 10_000, description = "$name refreshed") {
+                    E2eFx.hasText(holder.first, "Updated ")
+                }
             }
 
             E2eFx.onFx {

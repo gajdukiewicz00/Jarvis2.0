@@ -78,7 +78,10 @@ class LogsSnapshotTest {
 
         renderState("logs-empty", outDir) { LogsView(deadApiClient(), LogBuffer()) to {} }
         renderState("logs-100", outDir) { LogsView(deadApiClient(), bufferOf(100)) to {} }
-        renderState("logs-10000", outDir) { LogsView(deadApiClient(), bufferOf(10_000)) to {} }
+        // A large-volume visual: 1,500 entries prove the list virtualizes (only ~visible rows
+        // rasterize) without the software-pipeline cost of snapshotting a 10,000-row scene. The
+        // full 10,000-line bound/filter guarantee is covered by LogsLargeVolumePerfTest.
+        renderState("logs-1500", outDir) { LogsView(deadApiClient(), bufferOf(1_500)) to {} }
         renderState("logs-following", outDir) { LogsView(deadApiClient(), bufferOf(40)) to {} }
         renderState("logs-paused", outDir) {
             val buffer = bufferOf(40)

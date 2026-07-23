@@ -47,7 +47,7 @@ class FinanceTable(
         placeholder = Label("No transactions match the current filters.").apply {
             styleClass += "shell-placeholder-body"
         }
-        columnResizePolicy = TableView.CONSTRAINED_RESIZE_POLICY
+        columnResizePolicy = TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
         accessibleText = "Transactions table"
     }
 
@@ -115,7 +115,7 @@ class FinanceTable(
         if (isNarrow == narrow) return
         narrow = isNarrow
         view.columnResizePolicy =
-            if (narrow) TableView.UNCONSTRAINED_RESIZE_POLICY else TableView.CONSTRAINED_RESIZE_POLICY
+            if (narrow) TableView.UNCONSTRAINED_RESIZE_POLICY else TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN
         refreshColumnVisibility()
     }
 

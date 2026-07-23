@@ -491,15 +491,25 @@ class ControlCenterView(
         maxWidth = Double.MAX_VALUE
     }
 
-    private fun unavailableBody(reason: String, onRetry: () -> Unit): Node = VBox(
-        8.0,
-        Label(reason).apply {
-            styleClass += "shell-placeholder-body"
-            isWrapText = true
-            maxWidth = Double.MAX_VALUE
-        },
-        actionButton("Retry", primary = false, action = onRetry)
-    )
+    private fun unavailableBody(reason: String, onRetry: () -> Unit): Node {
+        // When the section is unavailable because the user is signed out, a "Retry" button is a dead
+        // end — offer "Sign in" (matching the top banner) so the local action actually resolves it.
+        val isAuth = reason.contains("Sign in", ignoreCase = true)
+        val action = if (isAuth) {
+            actionButton("Sign in", primary = true, action = onSignIn)
+        } else {
+            actionButton("Retry", primary = false, action = onRetry)
+        }
+        return VBox(
+            8.0,
+            Label(reason).apply {
+                styleClass += "shell-placeholder-body"
+                isWrapText = true
+                maxWidth = Double.MAX_VALUE
+            },
+            action
+        )
+    }
 
     // ---- small helpers ------------------------------------------------------
 

@@ -44,7 +44,7 @@ class FinanceTable(
 ) {
     val view: TableView<Transaction> = TableView<Transaction>().apply {
         styleClass += "finance-table"
-        placeholder = Label("No transactions match the current filters.").apply {
+        placeholder = Label("No transactions to show.").apply {
             styleClass += "shell-placeholder-body"
         }
         columnResizePolicy = TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN

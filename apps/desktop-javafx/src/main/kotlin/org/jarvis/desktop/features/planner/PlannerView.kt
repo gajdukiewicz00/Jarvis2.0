@@ -390,6 +390,9 @@ class PlannerView(
         val open = tasks.count { PlannerFilter.isOpen(it) }
         setFeedback("Ready", "shell-status-tone-success", "Loaded $total task(s).")
         countsLabel.text = countsText(total, open, done, items.size)
+        // Keep the "last updated" footer consistent with the "Loaded N tasks" feedback (the real
+        // refresh path does this too) so the header never reads "Not loaded yet" after a render.
+        markUpdated()
     }
 
     private fun clearFilters() {

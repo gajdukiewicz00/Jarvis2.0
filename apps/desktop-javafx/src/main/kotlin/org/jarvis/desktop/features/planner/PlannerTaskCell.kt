@@ -7,6 +7,7 @@ import javafx.scene.control.OverrunStyle
 import javafx.scene.control.Tooltip
 import javafx.scene.layout.HBox
 import javafx.scene.layout.Priority
+import javafx.scene.layout.Region
 import javafx.scene.layout.VBox
 import org.jarvis.desktop.features.planner.PlannerReadModel.TodoTask
 import java.time.LocalDate
@@ -41,8 +42,17 @@ class PlannerTaskCell(
     private val textColumn = VBox(3.0, titleLabel, subtitleLabel, tagLabel).apply {
         HBox.setHgrow(this, Priority.ALWAYS)
         maxWidth = Double.MAX_VALUE
+        // The title column absorbs ALL horizontal squeeze (its title ellipsizes); it must be
+        // allowed to shrink so the status pills never have to. Without this, a long RU/PL title
+        // starves the pill bar and the pills ellipsize to unreadable "…".
+        minWidth = 0.0
     }
-    private val pillBar = HBox(6.0).apply { alignment = Pos.CENTER_RIGHT }
+    // Reserve the pills' natural width so they are never shrunk/ellipsized — status/priority/overdue
+    // must stay readable (not color-only) even next to a very long title.
+    private val pillBar = HBox(6.0).apply {
+        alignment = Pos.CENTER_RIGHT
+        minWidth = Region.USE_PREF_SIZE
+    }
     private val content = HBox(12.0, textColumn, pillBar).apply {
         alignment = Pos.CENTER_LEFT
         styleClass += "planner-task-cell-content"
@@ -161,6 +171,8 @@ class PlannerTaskCell(
 
         private fun pill(): Label = Label().apply {
             styleClass.addAll("shell-status-pill", "shell-status-tone-muted")
+            // Never shrink below the pill's own text — the title is the only thing that ellipsizes.
+            minWidth = Region.USE_PREF_SIZE
         }
 
         private fun setTone(label: Label, tone: String) {

@@ -43,6 +43,10 @@ class HomeStatesSnapshotTest {
         private var toolkitStarted = false
         private const val W = 1200.0
         private const val H = 820.0
+        // States whose degradation lives in the SECONDARY grid (finance / memory / health), which
+        // sits below the ~820px fold — captured scrolled to the bottom so the degraded card shows
+        // instead of a healthy-looking top identical to "normal".
+        private val SCROLL_TO_BOTTOM = setOf("05-finance-unavailable", "06-memory-unavailable", "07-partial-services")
 
         @JvmStatic
         @BeforeAll
@@ -114,6 +118,11 @@ class HomeStatesSnapshotTest {
                     view.render(snapshot)
                     root.applyCss()
                     root.layout()
+                    if (name in SCROLL_TO_BOTTOM) {
+                        view.vvalue = 1.0
+                        root.applyCss()
+                        root.layout()
+                    }
                     val image = scene.snapshot(null)
                     val file = File(outDir, "$name.png")
                     writePng(image, file)

@@ -39,7 +39,28 @@ suite); they cap the visual large case to a renderable size and tolerate degrade
   Planner ListView / Finance TableView / Logs ListView (correct cell recycling, no per-cell leaks,
   bounded viewports). One HIGH lifecycle finding — ControlCenterView kept its runtime listener
   attached off-screen — FIXED (onRouteDeactivated now detaches). LOW notes recorded.
-- **Product reviewer**: see the review appended below / in this session's report.
+- **Product reviewer** (viewed the real screenshots + cross-checked code): verdict — "a
+  believable, honest, intentionally-designed daily-use product, not a template and not a hollow
+  mock"; praised the disciplined sealed-`Section` state architecture, the demo short-circuit as the
+  only sample-data source, unauthorized showing no data behind a Sign-in CTA, and Diagnostics
+  keeping stack traces out of the primary band. It also raised defects, now FIXED:
+  - **H1 (real bug)** Planner status/priority pills collapsed to "…" under long titles (status by
+    color only) → pills pinned to preferred size, title is the only thing that ellipsizes.
+    Re-render confirms "Overdue/MEDIUM/TODO/Recurring" readable at 1,000 tasks.
+  - **H2** Logs & Diagnostics screenshots were missing (an earlier destructive `rm` before a failed
+    re-render) → regenerated `logs-empty`, `logs-100`, `diagnostics-ready`.
+  - **H3** Home degraded secondary states (finance/memory/partial) rendered below the ~820px fold
+    and looked like "normal" → those states are now captured scrolled to the secondary grid;
+    `05-finance-unavailable` visibly shows "Analytics service unavailable" + a Retry button.
+  - **M2** Planner footer read "Not loaded yet" in the render seam → `renderWith` now marks updated.
+  - **M3** Finance empty placeholder said "match the current filters" with no filters → neutral
+    "No transactions to show."
+  - **L1** Unauthorized per-section action said "Retry" (a dead end while signed out) → shows
+    "Sign in" when the reason is auth, matching the top banner.
+  - Not fixed (accepted / evidence limitation): a settled populated Finance table shot and the
+    diag-degraded/down and logs-1500 shots — rasterizing those row-heavy/async scenes through the
+    Monocle software pipeline hangs; they are proven functionally by the perf + E2E tests
+    (FinanceLargeTablePerfTest, DiagnosticsReadinessBandE2eTest, LogsLargeVolumePerfTest).
 
 ## Bugs found & fixed while producing evidence (real product issues, not just test issues)
 - **Home render oscillation**: `ResponsiveCardGrid` re-sized cards on every width delta inside an

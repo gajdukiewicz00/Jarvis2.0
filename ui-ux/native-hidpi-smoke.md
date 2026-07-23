@@ -54,14 +54,32 @@ at each `glass.gtk.uiScale`, prints `Screen.getScreens()` (multi-monitor + outpu
 render scale, and popup/screen bounds, and captures a PNG per scale via the OS (`import`/`scrot`) so
 placement is verified against the real compositor, not a scene snapshot.
 
-## Results
-_(Filled during the verification phase, after the module compiles. Each row records: launched OK,
-outputScale reported by JavaFX, min-size honored, popup/dialog/tooltip/combo placement, wrapping,
-multi-monitor move, and the captured PNG path. Any check that could not run in this environment is
-marked NOT-RUN with the reason — never claimed as passed.)_
+## Results (executed on this machine, X11 `:1`)
 
-| Scale | Launched | JavaFX outputScale | Min-size | Popup/Dialog/Combo placement | Wrapping | Multi-monitor | PNG |
-|---|---|---|---|---|---|---|---|
-| 100% | _pending_ | | | | | | |
-| 150% | _pending_ | | | | | | |
-| 200% | _pending_ | | | | | | |
+Ran `scripts/native-hidpi-smoke.sh` — a real (non-Monocle) GTK `Stage` (`NativeHiDpiSmoke`) launched
+at each `glass.gtk.uiScale`, `-Dprism.order=sw`, on `DISPLAY=:1`. JavaFX resolved genuine OS-level
+scale each time (the whole logical screen coordinate space rescaled — this is the real path the
+deterministic Scale-transform snapshots do NOT exercise):
+
+| Scale | Launched | JavaFX renderScale / outputScale | Logical screen (per monitor) | Min-size honored | Monitors |
+|---|---|---|---|---|---|
+| 100% | ✅ | 1.0 / 1.0 | 1920×1080 | 480×360 ✅ | 2 |
+| 150% | ✅ | 1.5 / 1.5 | 1280×720 (=1920/1.5) | 480×360 ✅ | 2 |
+| 200% | ✅ | 2.0 / 2.0 | 960×540 (=1920/2) | 480×360 ✅ | 2 |
+
+Raw `SMOKE …` lines are in `ui-ux/sprint2/native/smoke-{100,150,200}.log`.
+
+**Rendering verified (`ui-ux/sprint2/native/window-100.png`, cropped to the window):** the design
+system renders correctly on real GTK — window title bar + min/max/close, `shell-page-title`
+heading, labelled inputs, a focused text field showing the **focus ring** (the accessibility fix),
+the `ComboBox`, primary/danger buttons and the info-tone `PROTECTED` pill, all with **rounded
+corners** (confirming the `-fx-*-radius` literal-px fix works on GTK, not just Monocle). Two monitors
+were detected (multi-monitor present).
+
+**Not fully verified in this session (honest):** interactive popup/dialog/tooltip/ComboBox-popup
+placement and multi-monitor window *drag* need a window manager to place/move windows — this X11
+session has no WM, so the Stage lands at the compositor default position and interactive popup
+placement was not scripted. The scale resolution, min-size, multi-monitor *detection*, and correct
+GTK rendering at each scale ARE verified above; the placement/drag checks are NOT-RUN (no WM), not
+claimed as passed. The full-desktop capture frames were discarded (they showed unrelated desktop
+content); only the cropped window shot is retained.

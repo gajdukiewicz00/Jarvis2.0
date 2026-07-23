@@ -41,6 +41,7 @@ enum class ShellRoute(
     SYNC("Sync / Pairing", "Sync / Pairing", NavSection.DIAGNOSTICS),
     DIAGNOSTICS("Diagnostics", "Diagnostics", NavSection.DIAGNOSTICS),
     AI("AI Runtime", "AI", NavSection.DIAGNOSTICS),
+    LOGS("Logs", "Logs", NavSection.DIAGNOSTICS),
     SERVICE_STATUS("Service Status", "Service Status", NavSection.DIAGNOSTICS),
     SETTINGS("Settings", "Settings", NavSection.SETTINGS);
 
@@ -59,6 +60,7 @@ enum class ShellRoute(
             INSIGHTS -> ANALYTICS
             SECURITY_SESSIONS -> SECURITY
             AI -> DIAGNOSTICS
+            LOGS -> DIAGNOSTICS
             else -> null
         }
 

@@ -21,6 +21,7 @@ class ShellRouteRegistryTest {
         ShellRoute.INSIGHTS to ShellRoute.ANALYTICS,
         ShellRoute.SECURITY_SESSIONS to ShellRoute.SECURITY,
         ShellRoute.AI to ShellRoute.DIAGNOSTICS,
+        ShellRoute.LOGS to ShellRoute.DIAGNOSTICS,
     )
 
     @Test

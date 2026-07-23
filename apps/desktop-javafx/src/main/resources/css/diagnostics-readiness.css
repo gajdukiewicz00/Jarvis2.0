@@ -1,0 +1,64 @@
+/*
+ * Primary readiness band + advanced disclosure styling for Diagnostics.
+ * Self-loaded by DiagnosticsView so the shell CSS does not need editing.
+ * Relies on the shared -jarvis-* looked-up colors defined on .root.
+ */
+
+.diagnostics-readiness-band {
+    -fx-border-color: -jarvis-primary;
+    -fx-border-width: 1px;
+}
+
+.diagnostics-readiness-headline {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.diagnostics-readiness-checked {
+    -fx-text-fill: -jarvis-text-secondary;
+    -fx-font-size: 12px;
+}
+
+.diagnostics-readiness-areas {
+    -fx-padding: 4px 0 0 0;
+}
+
+.diagnostics-readiness-area {
+    -fx-background-color: -jarvis-surface-elevated;
+    -fx-background-radius: 12px;
+    -fx-border-color: -jarvis-outline;
+    -fx-border-radius: 12px;
+    -fx-padding: 12px 14px;
+}
+
+.diagnostics-readiness-area-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.diagnostics-readiness-area-summary {
+    -fx-text-fill: -jarvis-text-secondary;
+    -fx-font-size: 12px;
+}
+
+.diagnostics-readiness-area-action {
+    -fx-text-fill: -jarvis-primary;
+    -fx-font-size: 13px;
+}
+
+.diagnostics-readiness-ok {
+    -fx-text-fill: -jarvis-success;
+    -fx-font-size: 13px;
+}
+
+.diagnostics-advanced-pane > .title {
+    -fx-background-color: -jarvis-surface-elevated;
+    -fx-background-radius: 12px;
+    -fx-font-weight: bold;
+}
+
+.diagnostics-advanced-pane > .content {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 12px 0 0 0;
+}

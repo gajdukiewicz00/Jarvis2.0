@@ -5,13 +5,9 @@ import javafx.geometry.Insets
 import javafx.geometry.Pos
 import javafx.scene.Node
 import javafx.scene.control.Button
-import javafx.scene.control.ButtonBar
-import javafx.scene.control.ButtonType
-import javafx.scene.control.Dialog
 import javafx.scene.control.Label
 import javafx.scene.control.ScrollPane
 import javafx.scene.control.TextArea
-import javafx.scene.control.TextField
 import javafx.scene.layout.HBox
 import javafx.scene.layout.Priority
 import javafx.scene.layout.Region
@@ -31,9 +27,9 @@ import java.util.concurrent.atomic.AtomicBoolean
  * rather than being paged from a server-side table.
  */
 class FinanceReviewView(
-    apiClient: ApiClient
+    apiClient: ApiClient,
+    private val readModel: FinanceReviewReadModel = FinanceReviewReadModel(apiClient),
 ) : ScrollPane(), ShellRouteContent {
-    private val readModel = FinanceReviewReadModel(apiClient)
     private val worker = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "jarvis-desktop-app-finance-review").apply { isDaemon = true }
     }
@@ -41,6 +37,12 @@ class FinanceReviewView(
 
     /** The in-memory review queue — the only place these drafts exist until approved. */
     private var pendingDrafts: List<FinanceReviewReadModel.Draft> = emptyList()
+
+    /** The last persisted-inbox page rendered, so a duplicate outcome can re-render without a reload. */
+    private var lastInboxPage: FinanceReviewReadModel.InboxPage? = null
+
+    /** Inbox draft ids whose approval hit a duplicate and now await an explicit Keep-both / Discard. */
+    private val duplicateInboxIds = mutableSetOf<Long>()
 
     private val statusPill = ShellPanelSupport.statusPill("Review")
     private val statusLabel = ShellPanelSupport.sectionSubtitle(
@@ -240,39 +242,24 @@ class FinanceReviewView(
 
     private fun beginEdit(index: Int) {
         val draft = pendingDrafts.getOrNull(index) ?: return
-        val dialog = Dialog<ButtonType>()
-        dialog.title = "Edit draft transaction"
-        dialog.headerText = "Editing ${draft.merchant.ifBlank { "transaction" }}"
-
-        val amountField = TextField(draft.amount)
-        val currencyField = TextField(draft.currency)
-        val categoryField = TextField(draft.category)
-        val merchantField = TextField(draft.merchant)
-        dialog.dialogPane.content = VBox(10.0).apply {
-            padding = Insets(12.0)
-            children += Label("Amount")
-            children += amountField
-            children += Label("Currency")
-            children += currencyField
-            children += Label("Category")
-            children += categoryField
-            children += Label("Merchant / description")
-            children += merchantField
-        }
-        val saveButton = ButtonType("Save", ButtonBar.ButtonData.OK_DONE)
-        dialog.dialogPane.buttonTypes.setAll(saveButton, ButtonType.CANCEL)
-
-        dialog.showAndWait().ifPresent { result ->
-            if (result == saveButton) {
-                val edited = draft.copy(
-                    amount = amountField.text.trim(),
-                    currency = currencyField.text.trim(),
-                    category = categoryField.text.trim(),
-                    merchant = merchantField.text.trim()
-                )
-                pendingDrafts = pendingDrafts.toMutableList().also { it[index] = edited }
-                renderDrafts()
-            }
+        TransactionEditDialog.showEdit(
+            initial = TransactionEditDialog.Fields(
+                amount = draft.amount,
+                currency = draft.currency,
+                category = draft.category,
+                merchant = draft.merchant,
+            ),
+            title = "Edit draft transaction",
+            owner = scene?.window,
+        ) { fields ->
+            val edited = draft.copy(
+                amount = fields.amount,
+                currency = fields.currency,
+                category = fields.category,
+                merchant = fields.merchant,
+            )
+            pendingDrafts = pendingDrafts.toMutableList().also { it[index] = edited }
+            renderDrafts()
         }
     }
 
@@ -317,6 +304,7 @@ class FinanceReviewView(
             try {
                 val page = readModel.listInbox()
                 Platform.runLater {
+                    duplicateInboxIds.clear()
                     renderInbox(page)
                     inboxStatusLabel.text = "${page.items.size} draft(s) awaiting review (page ${page.page + 1}/${maxOf(page.totalPages, 1)})."
                 }
@@ -333,6 +321,7 @@ class FinanceReviewView(
     }
 
     private fun renderInbox(page: FinanceReviewReadModel.InboxPage) {
+        lastInboxPage = page
         if (page.items.isEmpty()) {
             renderInboxPlaceholder("No persisted drafts awaiting review.")
             return
@@ -341,8 +330,10 @@ class FinanceReviewView(
     }
 
     private fun inboxDraftCard(draft: FinanceReviewReadModel.InboxDraft): Node {
+        val isDuplicate = draft.id in duplicateInboxIds
         return VBox(6.0).apply {
             styleClass += "shell-section-card"
+            if (isDuplicate) styleClass += "finance-card-duplicate"
             children += HBox(12.0).apply {
                 alignment = Pos.CENTER_LEFT
                 children += Label("${draft.amount} ${draft.currency} · ${draft.merchant.ifBlank { "unknown merchant" }}").apply {
@@ -351,10 +342,14 @@ class FinanceReviewView(
                 val spacer = Region()
                 HBox.setHgrow(spacer, Priority.ALWAYS)
                 children += spacer
-                val pill = ShellPanelSupport.statusPill(draft.confidence)
+                val pill = ShellPanelSupport.statusPill(if (isDuplicate) "DUPLICATE" else draft.confidence)
                 ShellPanelSupport.applyTone(
                     pill,
-                    if (draft.confidence == "MEDIUM") "shell-status-tone-warning" else "shell-status-tone-error"
+                    when {
+                        isDuplicate -> "shell-status-tone-error"
+                        draft.confidence == "MEDIUM" -> "shell-status-tone-warning"
+                        else -> "shell-status-tone-error"
+                    }
                 )
                 children += pill
             }
@@ -367,57 +362,63 @@ class FinanceReviewView(
                     styleClass += "shell-section-subtitle"
                 }
             }
-            children += HBox(8.0).apply {
-                alignment = Pos.CENTER_RIGHT
-                children += Button("Edit").apply {
-                    styleClass += "shell-action-button"
-                    setOnAction { beginEditInboxDraft(draft) }
-                }
-                children += Button("Reject").apply {
-                    styleClass += "shell-action-button-danger"
-                    setOnAction { rejectInboxDraft(draft.id) }
-                }
-                children += Button("Approve").apply {
-                    styleClass += "shell-action-button"
-                    setOnAction { approveInboxDraft(draft.id) }
-                }
+            children += if (isDuplicate) duplicateActions(draft) else standardActions(draft)
+        }
+    }
+
+    private fun standardActions(draft: FinanceReviewReadModel.InboxDraft): Node = HBox(8.0).apply {
+        alignment = Pos.CENTER_RIGHT
+        children += Button("Edit").apply {
+            styleClass += "shell-action-button"
+            setOnAction { beginEditInboxDraft(draft) }
+        }
+        children += Button("Reject").apply {
+            styleClass += "shell-action-button-danger"
+            setOnAction { rejectInboxDraft(draft.id) }
+        }
+        children += Button("Approve").apply {
+            styleClass += "shell-action-button"
+            setOnAction { approveInboxDraft(draft.id) }
+        }
+    }
+
+    /** Duplicate resolution: keep both (force a second expense) or discard this copy. */
+    private fun duplicateActions(draft: FinanceReviewReadModel.InboxDraft): Node = VBox(6.0).apply {
+        children += Label("Duplicate of an existing expense — no new row was created.").apply {
+            isWrapText = true
+            styleClass += "shell-section-subtitle"
+        }
+        children += HBox(8.0).apply {
+            alignment = Pos.CENTER_RIGHT
+            children += Button("Discard").apply {
+                styleClass += "shell-action-button-danger"
+                setOnAction { rejectInboxDraft(draft.id) }
+            }
+            children += Button("Keep both").apply {
+                styleClass += "shell-action-button"
+                setOnAction { keepBothInboxDraft(draft) }
             }
         }
     }
 
     private fun beginEditInboxDraft(draft: FinanceReviewReadModel.InboxDraft) {
-        val dialog = Dialog<ButtonType>()
-        dialog.title = "Edit review-inbox draft"
-        dialog.headerText = "Editing ${draft.merchant.ifBlank { "transaction" }}"
-
-        val amountField = TextField(draft.amount)
-        val currencyField = TextField(draft.currency)
-        val categoryField = TextField(draft.category)
-        val merchantField = TextField(draft.merchant)
-        dialog.dialogPane.content = VBox(10.0).apply {
-            padding = Insets(12.0)
-            children += Label("Amount")
-            children += amountField
-            children += Label("Currency")
-            children += currencyField
-            children += Label("Category")
-            children += categoryField
-            children += Label("Merchant / description")
-            children += merchantField
-        }
-        val saveButton = ButtonType("Save", ButtonBar.ButtonData.OK_DONE)
-        dialog.dialogPane.buttonTypes.setAll(saveButton, ButtonType.CANCEL)
-
-        dialog.showAndWait().ifPresent { result ->
-            if (result == saveButton) {
-                submitEditInboxDraft(
-                    draft.id,
-                    amountField.text,
-                    merchantField.text,
-                    categoryField.text,
-                    currencyField.text
-                )
-            }
+        TransactionEditDialog.showEdit(
+            initial = TransactionEditDialog.Fields(
+                amount = draft.amount,
+                currency = draft.currency,
+                category = draft.category,
+                merchant = draft.merchant,
+            ),
+            title = "Edit review-inbox draft",
+            owner = scene?.window,
+        ) { fields ->
+            submitEditInboxDraft(
+                draft.id,
+                fields.amount,
+                fields.merchant,
+                fields.category,
+                fields.currency,
+            )
         }
     }
 
@@ -454,18 +455,51 @@ class FinanceReviewView(
         worker.execute {
             try {
                 val outcome = readModel.approveInboxDraft(id)
-                val page = readModel.listInbox()
-                Platform.runLater {
-                    renderInbox(page)
-                    inboxStatusLabel.text = if (outcome.duplicate) {
-                        "Duplicate of an existing expense — no new row created (${outcome.expenseSummary})."
-                    } else {
-                        "Approved and stored as an expense (${outcome.expenseSummary})."
+                if (outcome.duplicate) {
+                    // Do NOT drain: keep the card visible with an explicit resolution choice.
+                    Platform.runLater {
+                        duplicateInboxIds.add(id)
+                        lastInboxPage?.let { renderInbox(it) }
+                        inboxStatusLabel.text = "Duplicate of an existing expense — no new row created " +
+                            "(${outcome.expenseSummary}). Choose Keep both or Discard below."
+                    }
+                } else {
+                    val page = readModel.listInbox()
+                    Platform.runLater {
+                        renderInbox(page)
+                        inboxStatusLabel.text = "Approved and stored as an expense (${outcome.expenseSummary})."
                     }
                 }
             } catch (e: Exception) {
                 Platform.runLater {
                     inboxStatusLabel.text = e.message ?: "Failed to approve draft."
+                }
+            } finally {
+                inFlight.set(false)
+            }
+        }
+    }
+
+    /** Keep-both duplicate resolution: force a second real expense, then clear the resolved draft. */
+    private fun keepBothInboxDraft(draft: FinanceReviewReadModel.InboxDraft) {
+        if (!inFlight.compareAndSet(false, true)) {
+            return
+        }
+        inboxStatusLabel.text = "Keeping both — storing a second expense…"
+
+        worker.execute {
+            try {
+                readModel.approve(draft.toDraft())
+                readModel.rejectInboxDraft(draft.id)
+                val page = readModel.listInbox()
+                Platform.runLater {
+                    duplicateInboxIds.remove(draft.id)
+                    renderInbox(page)
+                    inboxStatusLabel.text = "Kept both — a second expense was stored."
+                }
+            } catch (e: Exception) {
+                Platform.runLater {
+                    inboxStatusLabel.text = e.message ?: "Failed to keep both."
                 }
             } finally {
                 inFlight.set(false)
@@ -484,6 +518,7 @@ class FinanceReviewView(
                 readModel.rejectInboxDraft(id)
                 val page = readModel.listInbox()
                 Platform.runLater {
+                    duplicateInboxIds.remove(id)
                     renderInbox(page)
                     inboxStatusLabel.text = "Draft rejected — nothing was persisted."
                 }
@@ -496,6 +531,21 @@ class FinanceReviewView(
             }
         }
     }
+
+    /** Adapt a persisted inbox draft into the client [FinanceReviewReadModel.Draft] shape. */
+    private fun FinanceReviewReadModel.InboxDraft.toDraft(): FinanceReviewReadModel.Draft =
+        FinanceReviewReadModel.Draft(
+            confidence = confidence,
+            needsReview = true,
+            amount = amount,
+            currency = currency,
+            merchant = merchant,
+            category = category,
+            cardMask = "",
+            occurredAt = occurredAt,
+            rawMasked = "",
+            notes = if (notes.isBlank()) emptyList() else listOf(notes),
+        )
 
     private fun renderInboxPlaceholder(message: String) {
         inboxContainer.children.setAll(

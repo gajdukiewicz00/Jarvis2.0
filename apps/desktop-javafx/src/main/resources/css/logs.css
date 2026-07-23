@@ -1,0 +1,106 @@
+/*
+ * Logs view styling. Self-loaded by LogsView so the shell does not need editing.
+ * Uses the shared -jarvis-* looked-up colors defined on .root (shell.css /
+ * stark-lab.css), so it themes consistently with the rest of the app.
+ */
+
+.logs-view {
+    -fx-background-color: -jarvis-surface;
+    -fx-background-radius: 18px;
+    -fx-border-color: -jarvis-outline;
+    -fx-border-radius: 18px;
+}
+
+.logs-header {
+    -fx-padding: 0 0 8px 0;
+}
+
+.logs-toolbar {
+    -fx-padding: 8px 0 0 0;
+}
+
+.logs-control-label {
+    -fx-text-fill: -jarvis-text-secondary;
+    -fx-font-size: 12px;
+}
+
+.logs-search {
+    -fx-min-width: 220px;
+    -fx-background-color: -jarvis-surface-elevated;
+    -fx-text-fill: -jarvis-text-primary;
+    -fx-background-radius: 10px;
+    -fx-border-color: -jarvis-outline;
+    -fx-border-radius: 10px;
+    -fx-padding: 6px 10px;
+}
+
+.logs-badge {
+    -fx-background-color: -jarvis-primary;
+    -fx-text-fill: -jarvis-bg;
+    -fx-font-weight: bold;
+    -fx-background-radius: 999px;
+    -fx-padding: 4px 12px;
+}
+
+.logs-list {
+    -fx-background-color: -jarvis-bg;
+    -fx-background-radius: 14px;
+    -fx-border-color: -jarvis-outline;
+    -fx-border-radius: 14px;
+    -fx-padding: 4px;
+}
+
+.logs-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -jarvis-text-primary;
+    -fx-padding: 2px 6px;
+}
+
+.logs-list .list-cell:filled:selected {
+    -fx-background-color: rgba(124, 199, 255, 0.16);
+    -fx-background-radius: 8px;
+}
+
+.logs-list .list-cell:filled:hover {
+    -fx-background-color: rgba(124, 199, 255, 0.08);
+    -fx-background-radius: 8px;
+}
+
+.logs-cell-row {
+    -fx-padding: 4px 2px;
+}
+
+.logs-cell-time {
+    -fx-text-fill: -jarvis-text-secondary;
+    -fx-font-family: "JetBrains Mono", "Consolas", "Menlo", monospace;
+    -fx-font-size: 12px;
+    -fx-min-width: 92px;
+}
+
+.logs-severity-pill {
+    -fx-padding: 2px 10px;
+    -fx-font-size: 11px;
+}
+
+.logs-cell-source {
+    -fx-text-fill: -jarvis-secondary;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-min-width: 90px;
+}
+
+.logs-cell-message {
+    -fx-text-fill: -jarvis-text-primary;
+    -fx-font-family: "JetBrains Mono", "Consolas", "Menlo", monospace;
+    -fx-font-size: 13px;
+}
+
+.logs-cell-corr {
+    -fx-text-fill: -jarvis-text-secondary;
+    -fx-font-size: 11px;
+}
+
+.logs-empty {
+    -fx-text-fill: -jarvis-text-secondary;
+    -fx-font-size: 14px;
+}

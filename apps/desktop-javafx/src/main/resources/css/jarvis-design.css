@@ -247,3 +247,30 @@
     -fx-focus-color: -j-focus;
     -fx-faint-focus-color: transparent;
 }
+
+/* ===== finance transactions table — invalid / duplicate / review row tones ===== */
+.finance-table { -fx-table-cell-border-color: -j-border; }
+.finance-table .table-row-cell.finance-row-invalid {
+    -fx-background-color: -j-warning-weak;
+    -fx-border-color: transparent transparent -j-border transparent;
+}
+.finance-table .table-row-cell.finance-row-duplicate {
+    -fx-background-color: -j-danger-weak;
+    -fx-border-color: transparent transparent -j-border transparent;
+}
+.finance-table .table-row-cell.finance-row-review {
+    -fx-background-color: -j-info-weak;
+    -fx-border-color: transparent transparent -j-border transparent;
+}
+.finance-resolve-link {
+    -fx-text-fill: -j-danger;
+    -fx-padding: 0 2px;
+    -fx-border-color: transparent;
+}
+.finance-resolve-link:hover { -fx-underline: true; }
+/* review-inbox card flagged as a duplicate awaiting resolution */
+.finance-card-duplicate {
+    -fx-border-color: -j-danger;
+    -fx-border-width: 1px;
+    -fx-border-radius: -j-radius;
+}

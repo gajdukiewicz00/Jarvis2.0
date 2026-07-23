@@ -34,7 +34,7 @@ class ShellNavPaneStructureTest {
             }
             listOf(
                 ShellRoute.HOME, ShellRoute.VOICE_HELP, ShellRoute.FINANCE_REVIEW,
-                ShellRoute.INSIGHTS, ShellRoute.SECURITY_SESSIONS, ShellRoute.AI
+                ShellRoute.INSIGHTS, ShellRoute.SECURITY_SESSIONS, ShellRoute.AI, ShellRoute.LOGS
             ).forEach {
                 assertFalse(
                     buttons.contains(it.navLabel),

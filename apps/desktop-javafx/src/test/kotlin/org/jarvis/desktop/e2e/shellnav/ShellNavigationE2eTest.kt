@@ -11,6 +11,7 @@ import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
 import org.jarvis.desktop.e2e.E2eFx
 import org.jarvis.desktop.features.controlcenter.ControlCenterView
+import org.jarvis.desktop.features.home.HomeDashboardLoader
 import org.jarvis.desktop.features.status.ServiceStatusReadModel
 import org.jarvis.desktop.features.status.ServiceStatusView
 import org.jarvis.desktop.shell.ShellNavPane
@@ -95,7 +96,10 @@ class ShellNavigationE2eTest {
                 ShellRoute.CONTROL_CENTER ->
                     ControlCenterView(
                         onNavigate = { navigator.navigateTo(it) },
-                        serviceStatusReadModel = ServiceStatusReadModel(baseUrlProvider = { statusBaseUrl })
+                        // Health is aggregated by HomeDashboardLoader now; point it at the test server.
+                        loader = HomeDashboardLoader(
+                            serviceStatusReadModel = ServiceStatusReadModel(baseUrlProvider = { statusBaseUrl })
+                        )
                     )
                 else -> javafx.scene.control.Label(route.title)
             }

@@ -18,7 +18,9 @@ import org.jarvis.desktop.features.analytics.AnalyticsView
 import org.jarvis.desktop.features.ai.AiView
 import org.jarvis.desktop.features.brain.BrainChatView
 import org.jarvis.desktop.features.controlcenter.ControlCenterView
+import org.jarvis.desktop.components.AutoRevealFocusSupport
 import org.jarvis.desktop.features.diagnostics.DiagnosticsView
+import org.jarvis.desktop.features.logs.LogsView
 import org.jarvis.desktop.features.finance.FinanceReviewView
 import org.jarvis.desktop.features.finance.FinanceView
 import org.jarvis.desktop.features.home.HomeView
@@ -97,6 +99,10 @@ class ShellRoot(
     )
     private val routeViews = mutableMapOf<ShellRoute, Node>()
     private val routeDisplays = mutableMapOf<ShellRoute, Node>()
+    // Remembers each route's page scroll position across navigation (bounded, chat excluded).
+    private val routeScrollMemory = RouteScrollMemory()
+    // Reveal-on-focus handles, one per route page ScrollPane; disposed at shutdown.
+    private val autoRevealHandles = mutableListOf<AutoRevealFocusSupport>()
     private val runtimeExecutor = Executors.newSingleThreadScheduledExecutor { runnable ->
         Thread(runnable, "jarvis-desktop-app-runtime").apply { isDaemon = true }
     }
@@ -183,6 +189,9 @@ class ShellRoot(
         routeViews.values.forEach { routeNode ->
             routeNode.routeContent()?.onShellShutdown()
         }
+        autoRevealHandles.forEach { it.dispose() }
+        autoRevealHandles.clear()
+        routeScrollMemory.clear()
         navigator.removeListener(routeListener)
         topBar.dispose()
         navPane.dispose()
@@ -228,7 +237,9 @@ class ShellRoot(
         return routeViews.getOrPut(route) {
             when (route) {
                 ShellRoute.CONTROL_CENTER -> ControlCenterView(
-                    onNavigate = { route -> navigator.navigateTo(route) }
+                    onNavigate = { route -> navigator.navigateTo(route) },
+                    apiClient = apiClient,
+                    runtimeMonitor = runtimeMonitor
                 )
                 ShellRoute.HOME -> HomeView(
                     runtimeMonitor = runtimeMonitor,
@@ -277,6 +288,7 @@ class ShellRoot(
                 ShellRoute.SERVICE_STATUS -> ServiceStatusView()
                 ShellRoute.SETTINGS -> SettingsView(apiClient, ::handleLogout)
                 ShellRoute.AI -> AiView()
+                ShellRoute.LOGS -> LogsView(apiClient, runtimeMonitor = runtimeMonitor)
             }
         }
     }
@@ -286,12 +298,17 @@ class ShellRoot(
             return
         }
 
+        // Remember where we were on the outgoing route before tearing it down.
+        activeRoute?.let { routeScrollMemory.save(it, routeDisplays[it]) }
         activeRouteContent()?.onRouteDeactivated()
 
         val nextNode = routeView(route)
-        contentHost.children.setAll(scrollableDisplay(route, nextNode))
+        val display = scrollableDisplay(route, nextNode)
+        contentHost.children.setAll(display)
         nextNode.routeContent()?.onRouteActivated()
         activeRoute = route
+        // Restore the incoming route's scroll position once layout has settled.
+        Platform.runLater { routeScrollMemory.restore(route, display) }
     }
 
     /**
@@ -304,7 +321,7 @@ class ShellRoot(
      */
     private fun scrollableDisplay(route: ShellRoute, view: Node): Node =
         routeDisplays.getOrPut(route) {
-            if (view is ScrollPane) {
+            val display = if (view is ScrollPane) {
                 view
             } else {
                 ScrollPane(view).apply {
@@ -315,6 +332,11 @@ class ShellRoot(
                     styleClass += "shell-content-scroll"
                 }
             }
+            // Reveal-on-focus for controls inside this route's page scroll. Harmless no-op on
+            // fit-to-height views that delegate scrolling to an inner region (Settings/Chat/Planner/
+            // Finance), effective where the page itself scrolls (Home/Diagnostics/wrapped views).
+            autoRevealHandles += AutoRevealFocusSupport.attach(display as ScrollPane)
+            display
         }
 
     private fun activeRouteNode(): Node? = activeRoute?.let(routeViews::get)
@@ -470,6 +492,8 @@ class ShellRoot(
     private fun handleLogout() {
         authService.logout()
         TokenManager.clearTokens()
+        // Scroll positions can reveal what a previous user was viewing — drop them on logout.
+        routeScrollMemory.clear()
         runtimeMonitor.recordEvent(
             DesktopRuntimeMonitor.EventSource.SYSTEM,
             DesktopRuntimeMonitor.EventSeverity.INFO,

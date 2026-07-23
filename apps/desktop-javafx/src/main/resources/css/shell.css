@@ -712,3 +712,102 @@
 .shell-services-pill {
     -fx-cursor: hand;
 }
+
+/* ---- Planner: virtualized daily task list ---- */
+
+.planner-top {
+    -fx-background-color: -jarvis-surface;
+}
+
+.planner-status-bar {
+    -fx-background-color: -jarvis-surface;
+    -fx-border-color: -jarvis-outline transparent transparent transparent;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.planner-view-switcher {
+    -fx-padding: 2px;
+}
+
+.planner-view-toggle {
+    -fx-background-color: transparent;
+    -fx-background-radius: 999px;
+    -fx-border-color: -jarvis-outline;
+    -fx-border-radius: 999px;
+    -fx-text-fill: -jarvis-text-secondary;
+    -fx-padding: 5px 16px;
+    -fx-cursor: hand;
+}
+
+.planner-view-toggle:hover {
+    -fx-text-fill: -jarvis-text-primary;
+    -fx-border-color: -jarvis-primary;
+}
+
+.planner-view-toggle:selected {
+    -fx-background-color: -jarvis-primary;
+    -fx-border-color: -jarvis-primary;
+    -fx-text-fill: -jarvis-bg;
+    -fx-font-weight: bold;
+}
+
+.planner-task-list {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.planner-task-list > .virtual-flow > .corner {
+    -fx-background-color: transparent;
+}
+
+.planner-task-list .list-cell {
+    -fx-background-color: -jarvis-surface-elevated;
+    -fx-background-radius: 14px;
+    -fx-border-color: -jarvis-outline;
+    -fx-border-radius: 14px;
+    -fx-padding: 12px 16px;
+    -fx-cursor: hand;
+}
+
+/* Recycled empty cells stay invisible instead of drawing empty chips. */
+.planner-task-list .list-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.planner-task-list .list-cell:filled:hover {
+    -fx-border-color: -jarvis-primary;
+}
+
+.planner-task-list .list-cell:filled:selected {
+    -fx-border-color: -jarvis-primary;
+    -fx-background-color: derive(-jarvis-primary, -72%);
+}
+
+.planner-task-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -jarvis-text-primary;
+}
+
+.planner-task-subtitle {
+    -fx-font-size: 12.5px;
+    -fx-text-fill: -jarvis-text-secondary;
+}
+
+.planner-task-tags {
+    -fx-font-size: 12px;
+    -fx-text-fill: -jarvis-primary;
+}
+
+/* Completed / cancelled rows recede; overdue rows carry an error accent edge. */
+.planner-task-done,
+.planner-task-cancelled {
+    -fx-opacity: 0.62;
+}
+
+.planner-task-overdue {
+    -fx-border-color: -jarvis-error;
+    -fx-border-width: 1px 1px 1px 3px;
+}

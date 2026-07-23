@@ -14,6 +14,7 @@ import org.jarvis.desktop.features.controlcenter.ControlCenterView
 import org.jarvis.desktop.features.home.HomeDashboardLoader
 import org.jarvis.desktop.features.status.ServiceStatusReadModel
 import org.jarvis.desktop.features.status.ServiceStatusView
+import org.jarvis.desktop.shell.NavTree
 import org.jarvis.desktop.shell.ShellNavPane
 import org.jarvis.desktop.shell.ShellNavigator
 import org.jarvis.desktop.shell.ShellRoute
@@ -75,8 +76,15 @@ class ShellNavigationE2eTest {
             }
         }
 
-        fun navButton(route: ShellRoute): ToggleButton =
-            E2eFx.findAll<ToggleButton>(navPane).first { it.text == route.navLabel }
+        fun navButton(route: ShellRoute): ToggleButton {
+            val group = NavTree.groupFor(route) ?: error("no nav group for $route")
+            val label = if (group.primary == route) group.title
+            else group.children.first { it.route == route }.label
+            return E2eFx.findAll<ToggleButton>(navPane).first {
+                (it.styleClass.contains("shell-nav-group") || it.styleClass.contains("shell-nav-child")) &&
+                    it.text == label
+            }
+        }
 
         fun dispose() {
             views.values.forEach { (it as? ShellRouteContent)?.onShellShutdown() }
@@ -86,8 +94,7 @@ class ShellNavigationE2eTest {
 
     private fun buildHarness(statusBaseUrl: String): NavHarness {
         val navigator = ShellNavigator(ShellRoute.CONTROL_CENTER)
-        val visible = listOf(ShellRoute.CONTROL_CENTER, ShellRoute.SERVICE_STATUS)
-        val navPane = ShellNavPane(navigator, visible)
+        val navPane = ShellNavPane(navigator)
         val host = StackPane()
         val harness = NavHarness(navigator, navPane, host) { route ->
             when (route) {

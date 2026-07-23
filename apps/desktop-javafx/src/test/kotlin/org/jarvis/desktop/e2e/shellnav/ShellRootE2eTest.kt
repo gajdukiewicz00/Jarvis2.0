@@ -7,6 +7,7 @@ import org.jarvis.desktop.features.controlcenter.ControlCenterView
 import org.jarvis.desktop.features.diagnostics.DiagnosticsView
 import org.jarvis.desktop.features.settings.SettingsView
 import org.jarvis.desktop.features.status.ServiceStatusView
+import org.jarvis.desktop.shell.NavTree
 import org.jarvis.desktop.shell.ShellRoot
 import org.jarvis.desktop.shell.ShellRoute
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -43,13 +44,21 @@ class ShellRootE2eTest {
     /** The top bar node of the shell. */
     private fun topBar(shell: ShellRoot): Node = shell.top
 
-    /** Find the always-visible navigation ToggleButton for [route] by its label. */
-    private fun navButton(shell: ShellRoot, route: ShellRoute): ToggleButton =
-        // Target the actual nav BUTTON (styleClass "shell-nav-button"); collapsible section
-        // headers are also ToggleButtons ("shell-nav-group") and can share a label with a route
-        // (e.g. the "Settings"/"Diagnostics" sections), so match on the button role, not text alone.
-        E2eFx.findAll<ToggleButton>(shell)
-            .first { it.styleClass.contains("shell-nav-button") && it.text == route.navLabel }
+    /**
+     * Find the navigation control (primary-group button or child button) that navigates to [route],
+     * matched by its NavTree label — the group title when [route] is a group's primary, else the
+     * child label. Children are auto-expanded when their group is active, but a test may need to
+     * expand first; the shell lands on Home so the Home group is expanded by default.
+     */
+    private fun navButton(shell: ShellRoot, route: ShellRoute): ToggleButton {
+        val group = NavTree.groupFor(route) ?: error("no nav group for $route")
+        val label = if (group.primary == route) group.title
+        else group.children.first { it.route == route }.label
+        return E2eFx.findAll<ToggleButton>(shell).first {
+            (it.styleClass.contains("shell-nav-group") || it.styleClass.contains("shell-nav-child")) &&
+                it.text == label
+        }
+    }
 
     private fun buildShell(): ShellRoot = ShellRoot(onLogoutRequested = {})
 

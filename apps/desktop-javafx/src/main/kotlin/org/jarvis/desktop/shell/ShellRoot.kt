@@ -77,9 +77,9 @@ class ShellRoot(
         llmEnabled = launcherSettings.enableLlm,
         memoryEnabled = launcherSettings.enableMemory
     )
-    // The sidebar shows only PRIMARY destinations (one per task); secondary routes stay reachable
-    // via the command palette and links from their parent screen. See ShellRoute.parent.
-    private val navPane = ShellNavPane(navigator, visibleRoutes.filter { it.isPrimary })
+    // The sidebar shows EXACTLY nine primary destinations ([NavTree.GROUPS]); everything else is a
+    // child of one of them or reachable via the command palette. See NavTree.
+    private val navPane = ShellNavPane(navigator)
     private val authService = AuthService()
     private val apiClient = ApiClient(authService = authService)
     private val panicControlService = PanicControlService(apiClient)
@@ -296,7 +296,11 @@ class ShellRoot(
     }
 
     private fun showRoute(route: ShellRoute) {
+        val hint = navigator.consumePendingViewHint()
         if (activeRoute == route) {
+            // Same route — just deliver a deep-link sub-view hint to the mounted view (e.g. Planner
+            // Today -> Focus) without re-mounting.
+            hint?.let { applyViewHint(route, it) }
             return
         }
 
@@ -309,8 +313,13 @@ class ShellRoot(
         contentHost.children.setAll(display)
         nextNode.routeContent()?.onRouteActivated()
         activeRoute = route
+        hint?.let { applyViewHint(route, it) }
         // Restore the incoming route's scroll position once layout has settled.
         Platform.runLater { routeScrollMemory.restore(route, display) }
+    }
+
+    private fun applyViewHint(route: ShellRoute, hint: String) {
+        (routeViews[route] as? DeepLinkTarget)?.applyViewHint(hint)
     }
 
     /**

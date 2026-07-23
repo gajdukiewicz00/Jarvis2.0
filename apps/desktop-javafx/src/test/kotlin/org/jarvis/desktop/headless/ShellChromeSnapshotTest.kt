@@ -128,9 +128,9 @@ class ShellChromeSnapshotTest {
                 // --- Navigation: prove it scrolls + the footer stays reachable at every size ---
                 // 760px = comfortable; 420 & 300 = the pressure of a small window / 150-200% scale.
                 for (h in listOf(760.0, 420.0, 300.0)) {
-                    val nav = ShellNavPane(ShellNavigator(), ShellRoute.entries.filter { it.isPrimary })
+                    val nav = ShellNavPane(ShellNavigator())
                     snap(nav, "nav-h${h.toInt()}-top", 224.0, h)
-                    val nav2 = ShellNavPane(ShellNavigator(), ShellRoute.entries.filter { it.isPrimary })
+                    val nav2 = ShellNavPane(ShellNavigator())
                     snap(nav2, "nav-h${h.toInt()}-bottom", 224.0, h) { n ->
                         (n.lookup(".shell-nav-scroll") as? ScrollPane)?.vvalue = 1.0
                     }
@@ -157,7 +157,7 @@ class ShellChromeSnapshotTest {
                     for (s in scales) {
                         val lw = pw / s
                         val lh = ph / s
-                        val nav = ShellNavPane(ShellNavigator(), ShellRoute.entries.filter { it.isPrimary })
+                        val nav = ShellNavPane(ShellNavigator())
                         snapScaled(nav, "scaling/${(s * 100).toInt()}/nav-${pw.toInt()}x${ph.toInt()}", lw, lh, s)
                         val voice = VoiceTab(deadApiClient, DesktopRuntimeMonitor()).tab.content
                         if (voice != null) {

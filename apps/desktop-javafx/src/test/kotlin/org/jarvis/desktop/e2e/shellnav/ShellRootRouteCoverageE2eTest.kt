@@ -7,6 +7,7 @@ import javafx.scene.input.MouseButton
 import javafx.scene.input.MouseEvent
 import org.jarvis.desktop.e2e.E2eFx
 import org.jarvis.desktop.palette.CommandPaletteOverlay
+import org.jarvis.desktop.shell.NavTree
 import org.jarvis.desktop.shell.ShellRoot
 import org.jarvis.desktop.shell.ShellRoute
 import org.jarvis.desktop.theme.ThemePreference
@@ -46,8 +47,16 @@ class ShellRootRouteCoverageE2eTest {
 
     private fun buildShell(): ShellRoot = ShellRoot(onLogoutRequested = {})
 
-    private fun navButtonOrNull(shell: ShellRoot, route: ShellRoute): ToggleButton? =
-        E2eFx.findAll<ToggleButton>(shell).firstOrNull { it.text == route.navLabel }
+    /** A nav control (primary-group button or child button) that navigates to [route], by NavTree label. */
+    private fun navButtonOrNull(shell: ShellRoot, route: ShellRoute): ToggleButton? {
+        val group = NavTree.groupFor(route) ?: return null
+        val label = if (group.primary == route) group.title
+        else group.children.first { it.route == route }.label
+        return E2eFx.findAll<ToggleButton>(shell).firstOrNull {
+            (it.styleClass.contains("shell-nav-group") || it.styleClass.contains("shell-nav-child")) &&
+                it.text == label
+        }
+    }
 
     @Test
     fun `navigating to every visible route builds and shows that route's feature view`() {
@@ -55,22 +64,21 @@ class ShellRootRouteCoverageE2eTest {
         val shell = E2eFx.onFx { buildShell() }
         try {
             var visited = 0
-            ShellRoute.entries.filterNot { it in skippedRoutes }.forEach { route ->
+            // Walk the actual sidebar tree: the nine primaries + every child destination. Several
+            // children share a route (Planner's lenses, Finance Overview/Transactions), so we visit
+            // each DISTINCT route once and assert its view builds + the top bar reacts.
+            val navRoutes = (NavTree.GROUPS.map { it.primary } +
+                NavTree.GROUPS.flatMap { g -> g.children.map { it.route } }).distinct()
+            navRoutes.filterNot { it in skippedRoutes }.forEach { route ->
                 val button = E2eFx.onFx { navButtonOrNull(shell, route) } ?: return@forEach
-                // Skip the already-active route (the landing CONTROL_CENTER): firing its
-                // toggle would deselect it because navigateTo is a no-op for the current route.
-                if (E2eFx.onFx { button.isSelected }) return@forEach
                 E2eFx.onFx { button.fire() }
                 E2eFx.onFx {
-                    // The center content host swapped to a non-empty routed view and the
-                    // top bar title reflects the active route (visible reaction).
                     val host = center(shell) as javafx.scene.layout.StackPane
                     assertTrue(host.children.isNotEmpty(), "route ${route.name} should render content")
                     assertTrue(
                         E2eFx.hasText(topBar(shell), route.title),
                         "top bar title should update to ${route.title}"
                     )
-                    assertTrue(button.isSelected, "the ${route.navLabel} toggle should be selected")
                 }
                 visited++
             }

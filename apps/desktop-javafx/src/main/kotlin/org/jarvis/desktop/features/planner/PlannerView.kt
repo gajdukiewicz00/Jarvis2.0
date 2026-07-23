@@ -34,6 +34,7 @@ import org.jarvis.desktop.api.ApiClient
 import org.jarvis.desktop.components.ScrollableDialog
 import org.jarvis.desktop.features.common.ShellPanelSupport
 import org.jarvis.desktop.features.planner.PlannerReadModel.TodoTask
+import org.jarvis.desktop.shell.DeepLinkTarget
 import org.jarvis.desktop.shell.ShellRouteContent
 import java.time.Clock
 import java.time.Instant
@@ -63,7 +64,13 @@ class PlannerView(
     apiClient: ApiClient,
     private val readModel: PlannerTaskService = PlannerReadModelService(PlannerReadModel(apiClient)),
     private val clock: Clock = Clock.systemDefaultZone(),
-) : ScrollPane(), ShellRouteContent {
+) : ScrollPane(), ShellRouteContent, DeepLinkTarget {
+
+    /** Deep-link from the sidebar (Planner → Today/Focus/Upcoming/All/Completed). */
+    override fun applyViewHint(hint: String) {
+        PlannerViewMode.entries.firstOrNull { it.name.equals(hint, ignoreCase = true) }
+            ?.let { selectView(it) }
+    }
 
     private val zone: ZoneId = clock.zone
     private val worker = Executors.newSingleThreadExecutor { runnable ->

@@ -208,30 +208,59 @@
 .shell-nav-scroll { -fx-background-color: transparent; }
 .shell-nav-scroll .viewport { -fx-background-color: transparent; }
 .shell-nav-items { -fx-padding: 2px 4px 2px 2px; }
+.shell-nav-group-row { -fx-padding: 1px 0; }
+/* One of the nine PRIMARY destinations — prominent, clickable. */
 .shell-nav-group {
-    -fx-text-fill: -j-text-3;
-    -fx-font-size: 10.5px;
-    -fx-font-weight: bold;
-    -fx-padding: 12px 8px 4px 8px;
-}
-.shell-nav-button {
     -fx-background-color: transparent;
-    -fx-text-fill: -j-text-2;
+    -fx-text-fill: -j-text;
     -fx-background-radius: 7px;
     -fx-border-color: transparent;
-    -fx-padding: 7px 10px;
-    -fx-font-size: 12.5px;
+    -fx-padding: 8px 10px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
     -fx-cursor: hand;
     -fx-effect: null;
 }
-.shell-nav-button:hover { -fx-background-color: -j-surface-2; -fx-text-fill: -j-text; }
-.shell-nav-button:selected {
+.shell-nav-group:hover { -fx-background-color: -j-surface-2; }
+/* Active parent (the group owning the current route). */
+.shell-nav-group:active-group {
+    -fx-background-color: -j-accent-weak;
+    -fx-border-color: transparent transparent transparent -j-accent;
+    -fx-border-width: 0 0 0 2px;
+}
+.shell-nav-group:selected { -fx-background-color: -j-accent-weak; }
+.shell-nav-group:focused { -fx-border-color: -j-focus; -fx-border-width: 1px; }
+/* Chevron expand/collapse toggle. */
+.shell-nav-expand {
+    -fx-background-color: transparent;
+    -fx-text-fill: -j-text-3;
+    -fx-padding: 6px 8px;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-background-radius: 6px;
+}
+.shell-nav-expand:hover { -fx-background-color: -j-surface-2; -fx-text-fill: -j-text; }
+.shell-nav-expand:focused { -fx-border-color: -j-focus; -fx-border-width: 1px; }
+/* Indented child destinations. */
+.shell-nav-childbox { -fx-padding: 0 0 4px 14px; }
+.shell-nav-child {
+    -fx-background-color: transparent;
+    -fx-text-fill: -j-text-2;
+    -fx-background-radius: 6px;
+    -fx-border-color: transparent;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+    -fx-effect: null;
+}
+.shell-nav-child:hover { -fx-background-color: -j-surface-2; -fx-text-fill: -j-text; }
+.shell-nav-child:selected {
     -fx-background-color: -j-accent-weak;
     -fx-text-fill: -j-text;
     -fx-border-color: transparent transparent transparent -j-accent;
     -fx-border-width: 0 0 0 2px;
 }
-.shell-nav-button:focused { -fx-border-color: -j-focus; -fx-border-width: 1px; }
+.shell-nav-child:focused { -fx-border-color: -j-focus; -fx-border-width: 1px; }
 .shell-nav-footer { -fx-text-fill: -j-text-3; -fx-font-size: 10.5px; -fx-padding: 8px 8px 0 8px; }
 
 /* ===== command palette overlay (Ctrl+K) ===== */

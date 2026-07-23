@@ -22,6 +22,7 @@ import org.jarvis.desktop.components.ScrollableDialog
 import org.jarvis.desktop.features.common.ShellPanelSupport
 import org.jarvis.desktop.features.finance.FinanceReadModel.FinanceSummary
 import org.jarvis.desktop.features.finance.FinanceReadModel.Transaction
+import org.jarvis.desktop.shell.DeepLinkTarget
 import org.jarvis.desktop.shell.ShellRouteContent
 import java.math.BigDecimal
 import java.util.concurrent.Executors
@@ -44,7 +45,12 @@ import java.util.concurrent.atomic.AtomicBoolean
 class FinanceView(
     apiClient: ApiClient,
     private val readModel: FinanceReadModel = FinanceReadModel(apiClient),
-) : ScrollPane(), ShellRouteContent {
+) : ScrollPane(), ShellRouteContent, DeepLinkTarget {
+
+    /** Deep-link from the sidebar (Finance → Transactions brings the table filters into focus). */
+    override fun applyViewHint(hint: String) {
+        if (hint == "transactions") searchField.requestFocus()
+    }
 
     private val worker = Executors.newSingleThreadExecutor { runnable ->
         Thread(runnable, "jarvis-desktop-app-finance").apply { isDaemon = true }

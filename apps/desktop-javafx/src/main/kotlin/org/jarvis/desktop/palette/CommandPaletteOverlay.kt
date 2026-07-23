@@ -8,6 +8,7 @@ import javafx.scene.control.ListCell
 import javafx.scene.control.ListView
 import javafx.scene.control.TextField
 import javafx.scene.input.KeyCode
+import javafx.scene.input.KeyEvent
 import javafx.scene.layout.StackPane
 import javafx.scene.layout.VBox
 
@@ -34,12 +35,14 @@ class CommandPaletteOverlay(
     private val searchField = TextField().apply {
         promptText = "Type a command or search…"
         styleClass += "command-palette-field"
+        accessibleText = "Command palette search"
     }
 
     private val resultsList = ListView<CommandPaletteAction>().apply {
         styleClass += "command-palette-list"
         prefHeight = 320.0
         placeholder = Label("No matches")
+        accessibleText = "Command palette results"
     }
 
     init {
@@ -94,6 +97,32 @@ class CommandPaletteOverlay(
             resultsList.selectionModel.selectedItem?.let(::runAndClose)
         }
         setOnMouseClicked { event -> if (event.target === this) onClose() }
+
+        // Focus containment (WCAG 2.4.3 / no keyboard trap the OTHER way around): this overlay
+        // is a StackPane layered on top of shell content, not a true modal Window, so JavaFX's
+        // default Tab traversal would otherwise walk straight through it into the nav pane / top
+        // bar sitting underneath. Capture Tab here (event FILTER = runs before the Scene's
+        // default traversal handler sees it) and cycle only between the two controls that
+        // actually belong to the palette. Escape (handled above, on both controls) still closes
+        // it from either position.
+        addEventFilter(KeyEvent.KEY_PRESSED) { event ->
+            if (event.code == KeyCode.TAB) {
+                cycleFocus(backward = event.isShiftDown)
+                event.consume()
+            }
+        }
+    }
+
+    /** Cycle keyboard focus between the search field and the results list, wrapping around. */
+    private fun cycleFocus(backward: Boolean) {
+        val focusables = listOf(searchField, resultsList)
+        val current = focusables.indexOfFirst { it.isFocused }
+        val next = when {
+            current < 0 -> 0
+            backward -> (current - 1 + focusables.size) % focusables.size
+            else -> (current + 1) % focusables.size
+        }
+        focusables[next].requestFocus()
     }
 
     private fun runAndClose(action: CommandPaletteAction) {

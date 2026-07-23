@@ -1,5 +1,6 @@
 package org.jarvis.desktop.features.common
 
+import javafx.scene.AccessibleAttribute
 import javafx.scene.control.Label
 
 /**
@@ -39,5 +40,16 @@ object ShellPanelSupport {
         if (toneClass !in label.styleClass) {
             label.styleClass += toneClass
         }
+    }
+
+    /**
+     * Tell assistive technology that [label]'s text just changed (JavaFX has no ARIA-live
+     * equivalent; this is the platform-native way to request a re-announcement). Use for
+     * status pills / headlines that update from a background load or a timer, where a screen
+     * reader user would otherwise never learn the on-screen text moved on (WCAG 4.1.3 Status
+     * Messages) — call it right after setting `.text`.
+     */
+    fun announce(label: Label) {
+        label.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
     }
 }

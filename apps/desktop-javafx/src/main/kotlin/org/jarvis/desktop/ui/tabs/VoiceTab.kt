@@ -4,7 +4,9 @@ import javafx.application.Platform
 import javafx.beans.InvalidationListener
 import javafx.geometry.Insets
 import javafx.geometry.Pos
+import javafx.scene.AccessibleAttribute
 import javafx.scene.control.*
+import javafx.scene.input.KeyCode
 import javafx.scene.layout.BorderPane
 import javafx.scene.layout.HBox
 import javafx.scene.layout.VBox
@@ -448,6 +450,35 @@ class VoiceTab(
             }
             Platform.runLater { pushToTalkBtn.text = "Manual Talk" }
         }
+        // Keyboard equivalent of the press-and-hold mouse gesture above (WCAG 2.1.1 Keyboard —
+        // this button previously had NO keyboard handler at all, so Enter/Space on a focused
+        // "Manual Talk" button silently did nothing). Enter/Space PRESS starts recording exactly
+        // like setOnMousePressed; RELEASE ends it exactly like setOnMouseReleased. The session-state
+        // guard stops OS key-repeat from re-firing startManualRecording while the key stays down
+        // (JavaFX KeyEvent exposes no auto-repeat flag), mirroring the release handler's state check.
+        pushToTalkBtn.setOnKeyPressed { event ->
+            if ((event.code == KeyCode.ENTER || event.code == KeyCode.SPACE) &&
+                voiceSession.state != VoiceState.LISTENING
+            ) {
+                startManualRecording()
+                event.consume()
+            }
+        }
+        pushToTalkBtn.setOnKeyReleased { event ->
+            if (event.code == KeyCode.ENTER || event.code == KeyCode.SPACE) {
+                val correlationId = voiceSession.currentCorrelationId
+                if (voiceSession.state == VoiceState.LISTENING && correlationId != null) {
+                    logger.info("⏹️ Manual talk key released, ending session")
+                    voiceControlService.pushToTalkRelease()
+                    stopRecordingInternal()
+                    voiceWebSocketClient.endOfSpeech()
+                }
+                Platform.runLater { pushToTalkBtn.text = "Manual Talk" }
+                event.consume()
+            }
+        }
+        pushToTalkBtn.accessibleHelp =
+            "Press and hold Enter or Space (or click and hold) to record a voice command."
 
         toggleListeningBtn.styleClass += ACTION_BUTTON_CLASS
         toggleListeningBtn.prefWidth = 250.0
@@ -643,6 +674,9 @@ class VoiceTab(
         guidanceLabel.text = status.guidance ?: ""
         guidanceLabel.isVisible = status.guidance != null
         guidanceLabel.isManaged = status.guidance != null
+        // Voice state (idle/listening/recording/error/...) changes without any direct user
+        // action (wake word, server events, timeouts) — nudge AT so it is re-announced.
+        statusLabel.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
 
         val deviceParts = mutableListOf<String>()
         vrs.inputDevice?.let { deviceParts += "Mic: ${it.name}" }

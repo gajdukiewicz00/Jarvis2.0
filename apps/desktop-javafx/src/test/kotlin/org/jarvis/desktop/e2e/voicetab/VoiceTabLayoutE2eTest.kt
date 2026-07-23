@@ -168,6 +168,30 @@ class VoiceTabLayoutE2eTest {
     }
 
     @Test
+    fun `Manual Talk button has keyboard press-and-release handlers wired (not mouse-only)`() {
+        // Structural check ONLY — deliberately does not FIRE the handlers, for the same
+        // "never touch real audio hardware" reason this suite never fires the mouse press
+        // either (see the class doc). Before this fix, Enter/Space on a focused "Manual
+        // Talk" button silently did nothing (only setOnMousePressed/setOnMouseReleased
+        // existed), which fails WCAG 2.1.1 Keyboard for a press-and-hold control.
+        val tab = buildTab()
+        try {
+            val border = borderOf(tab)
+            E2eFx.onFx {
+                val manualTalk = primaryActions(border)[0]
+                assertTrue(manualTalk.onKeyPressed != null, "Enter/Space press handler must be wired")
+                assertTrue(manualTalk.onKeyReleased != null, "Enter/Space release handler must be wired")
+                assertTrue(
+                    !manualTalk.accessibleHelp.isNullOrBlank(),
+                    "accessibleHelp should explain the press-and-hold gesture for AT users"
+                )
+            }
+        } finally {
+            E2eFx.onFx { tab.cleanup() }
+        }
+    }
+
+    @Test
     fun `transcript auto-follows only when the user is near the bottom`() {
         assertTrue(VoiceTab.shouldFollowTranscript(1.0), "at the very bottom -> follow")
         assertTrue(VoiceTab.shouldFollowTranscript(0.95), "near the bottom -> follow")

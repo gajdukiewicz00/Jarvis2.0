@@ -32,6 +32,7 @@ import javafx.scene.layout.VBox
 import javafx.util.Callback
 import org.jarvis.desktop.api.ApiClient
 import org.jarvis.desktop.components.ScrollableDialog
+import org.jarvis.desktop.features.common.ShellPanelSupport
 import org.jarvis.desktop.features.planner.PlannerReadModel.TodoTask
 import org.jarvis.desktop.shell.ShellRouteContent
 import java.time.Clock
@@ -83,19 +84,30 @@ class PlannerView(
         placeholder = Label("No tasks in this view. Add one above, or switch views.")
         maxHeight = Double.MAX_VALUE
         selectionModel.selectionMode = SelectionMode.SINGLE
+        // Bare virtualized list — give the container itself a name distinct from its rows.
+        accessibleText = "Planner task list"
     }
 
     // ---- top: quick add ----
+    // None of the quick-add / filter controls below have a persistent on-screen Label (the row
+    // is prompt-text only, by design), so accessibleText is the only programmatic name a screen
+    // reader gets for them — set explicitly rather than relying on promptText (JavaFX does not
+    // expose TextField/ComboBox prompt text as the accessible name).
     private val titleField = TextField().apply {
         promptText = "Add a task title"
         prefColumnCount = 22
         styleClass += "planner-title-field"
+        accessibleText = "Task title"
     }
     private val priorityCombo = ComboBox<String>().apply {
         items.addAll(PRIORITIES)
         value = DEFAULT_PRIORITY
+        accessibleText = "Priority"
     }
-    private val dueDatePicker = DatePicker().apply { promptText = "Due date" }
+    private val dueDatePicker = DatePicker().apply {
+        promptText = "Due date"
+        accessibleText = "Due date"
+    }
     private val addButton = Button("Add task").apply { styleClass.addAll("shell-action-button", "shell-action-button-primary") }
     private val refreshButton = Button("Refresh").apply { styleClass += "shell-action-button" }
 
@@ -104,14 +116,17 @@ class PlannerView(
         promptText = "Search tasks"
         prefColumnCount = 18
         styleClass += "planner-search-field"
+        accessibleText = "Search tasks"
     }
     private val priorityFilterCombo = ComboBox<String>().apply {
         items.addAll(listOf(ANY_PRIORITY) + PRIORITIES)
         value = ANY_PRIORITY
+        accessibleText = "Filter by priority"
     }
     private val tagFilterCombo = ComboBox<String>().apply {
         items.add(ANY_TAG)
         value = ANY_TAG
+        accessibleText = "Filter by tag"
     }
     private val clearFiltersButton = Button("Clear").apply { styleClass += "shell-action-button" }
 
@@ -166,6 +181,24 @@ class PlannerView(
 
         content = buildRoot()
         applyFilter()
+        installKeyboardShortcuts()
+    }
+
+    /**
+     * Screen-local shortcuts (Ctrl/Cmd+N, Ctrl/Cmd+F) — scoped to this view rather than the
+     * global [org.jarvis.desktop.shell.ShellRoot] accelerator table, since "new" / "find" are
+     * meaningful only while Planner is the active route. An event FILTER (capturing phase) so
+     * it fires no matter which child control currently holds focus.
+     */
+    private fun installKeyboardShortcuts() {
+        addEventFilter(KeyEvent.KEY_PRESSED) { event ->
+            if (!event.isShortcutDown) return@addEventFilter
+            when (event.code) {
+                KeyCode.N -> { titleField.requestFocus(); event.consume() }
+                KeyCode.F -> { searchField.requestFocus(); event.consume() }
+                else -> {}
+            }
+        }
     }
 
     // ---- lifecycle ----
@@ -690,6 +723,10 @@ class PlannerView(
         feedbackPill.text = pill
         applyTone(feedbackPill, tone)
         feedbackLabel.text = message
+        // Loading -> Ready/Error is a background-triggered status change (worker thread callback,
+        // not a focus-carrying UI event) — nudge AT so it is re-announced (WCAG 4.1.3).
+        ShellPanelSupport.announce(feedbackPill)
+        ShellPanelSupport.announce(feedbackLabel)
     }
 
     private fun applyTone(label: Label, tone: String) {

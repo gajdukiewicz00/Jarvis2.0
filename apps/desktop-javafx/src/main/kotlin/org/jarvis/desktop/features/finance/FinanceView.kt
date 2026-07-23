@@ -9,6 +9,8 @@ import javafx.scene.control.ComboBox
 import javafx.scene.control.Label
 import javafx.scene.control.ScrollPane
 import javafx.scene.control.TextField
+import javafx.scene.input.KeyCode
+import javafx.scene.input.KeyEvent
 import javafx.scene.layout.BorderPane
 import javafx.scene.layout.FlowPane
 import javafx.scene.layout.HBox
@@ -70,6 +72,7 @@ class FinanceView(
     private val searchField = TextField().apply {
         promptText = "Search merchant, category, amount…"
         prefColumnCount = 18
+        accessibleText = "Search transactions"
     }
 
     private val refreshButton = Button("Refresh").apply {
@@ -92,6 +95,17 @@ class FinanceView(
         vbarPolicy = ScrollBarPolicy.NEVER
         content = buildContent()
         wireFilters()
+        installKeyboardShortcuts()
+    }
+
+    /** Screen-local Ctrl/Cmd+F — jumps to the transaction search field from anywhere on screen. */
+    private fun installKeyboardShortcuts() {
+        addEventFilter(KeyEvent.KEY_PRESSED) { event ->
+            if (event.isShortcutDown && event.code == KeyCode.F) {
+                searchField.requestFocus()
+                event.consume()
+            }
+        }
     }
 
     override fun onRouteActivated() {
@@ -331,12 +345,17 @@ class FinanceView(
                     statusPill.text = "Ready"
                     ShellPanelSupport.applyTone(statusPill, "shell-status-tone-success")
                     if (statusLabel.text == progress) statusLabel.text = "Done."
+                    // Background-thread-triggered status change — nudge AT (WCAG 4.1.3).
+                    ShellPanelSupport.announce(statusPill)
+                    ShellPanelSupport.announce(statusLabel)
                 }
             } catch (e: Exception) {
                 Platform.runLater {
                     statusPill.text = "Unavailable"
                     ShellPanelSupport.applyTone(statusPill, "shell-status-tone-error")
                     statusLabel.text = e.message ?: "Finance request failed."
+                    ShellPanelSupport.announce(statusPill)
+                    ShellPanelSupport.announce(statusLabel)
                 }
             } finally {
                 inFlight.set(false)
@@ -357,10 +376,15 @@ class FinanceView(
         items.setAll(ALL)
         value = ALL
         prefWidth = 150.0
+        accessibleText = prompt
     }
 
+    /** [label] is already wired as [Label.labelFor] so a screen reader announces it as [control]'s name. */
     private fun labelledFilter(label: String, control: Node): VBox = VBox(3.0).apply {
-        children += Label(label).apply { styleClass += "shell-section-subtitle" }
+        children += Label(label).apply {
+            styleClass += "shell-section-subtitle"
+            labelFor = control
+        }
         children += control
     }
 

@@ -53,6 +53,7 @@ class FinanceReviewView(
         promptText = "Покупка 45,00 zł w Lidl karta *1234\nPłatność 12.30 EUR Uber ****5678"
         isWrapText = true
         prefRowCount = 4
+        accessibleText = "Raw bank notifications, one per line"
     }
     private val parseButton = Button("Parse batch").apply {
         styleClass += "shell-action-button"
@@ -222,18 +223,25 @@ class FinanceReviewView(
                     styleClass += "shell-section-subtitle"
                 }
             }
+            // "Edit"/"Reject"/"Approve" repeat identically on every card in the queue, so a
+            // screen reader user tabbing through the list cannot tell which draft a given
+            // button belongs to without an explicit per-item accessibleText.
+            val draftLabel = "${draft.amount} ${draft.currency}, ${draft.merchant.ifBlank { "unknown merchant" }}"
             children += HBox(8.0).apply {
                 alignment = Pos.CENTER_RIGHT
                 children += Button("Edit").apply {
                     styleClass += "shell-action-button"
+                    accessibleText = "Edit draft: $draftLabel"
                     setOnAction { beginEdit(index) }
                 }
                 children += Button("Reject").apply {
                     styleClass += "shell-action-button-danger"
+                    accessibleText = "Reject draft: $draftLabel"
                     setOnAction { reject(index) }
                 }
                 children += Button("Approve").apply {
                     styleClass += "shell-action-button"
+                    accessibleText = "Approve draft: $draftLabel"
                     setOnAction { approve(index) }
                 }
             }
@@ -368,16 +376,21 @@ class FinanceReviewView(
 
     private fun standardActions(draft: FinanceReviewReadModel.InboxDraft): Node = HBox(8.0).apply {
         alignment = Pos.CENTER_RIGHT
+        // Same ambiguous-repeated-label problem as the parser queue above.
+        val draftLabel = "${draft.amount} ${draft.currency}, ${draft.merchant.ifBlank { "unknown merchant" }}"
         children += Button("Edit").apply {
             styleClass += "shell-action-button"
+            accessibleText = "Edit draft: $draftLabel"
             setOnAction { beginEditInboxDraft(draft) }
         }
         children += Button("Reject").apply {
             styleClass += "shell-action-button-danger"
+            accessibleText = "Reject draft: $draftLabel"
             setOnAction { rejectInboxDraft(draft.id) }
         }
         children += Button("Approve").apply {
             styleClass += "shell-action-button"
+            accessibleText = "Approve draft: $draftLabel"
             setOnAction { approveInboxDraft(draft.id) }
         }
     }
@@ -388,14 +401,17 @@ class FinanceReviewView(
             isWrapText = true
             styleClass += "shell-section-subtitle"
         }
+        val draftLabel = "${draft.amount} ${draft.currency}, ${draft.merchant.ifBlank { "unknown merchant" }}"
         children += HBox(8.0).apply {
             alignment = Pos.CENTER_RIGHT
             children += Button("Discard").apply {
                 styleClass += "shell-action-button-danger"
+                accessibleText = "Discard duplicate draft: $draftLabel"
                 setOnAction { rejectInboxDraft(draft.id) }
             }
             children += Button("Keep both").apply {
                 styleClass += "shell-action-button"
+                accessibleText = "Keep both, duplicate draft: $draftLabel"
                 setOnAction { keepBothInboxDraft(draft) }
             }
         }

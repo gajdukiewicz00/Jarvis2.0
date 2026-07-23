@@ -3,10 +3,12 @@ package org.jarvis.desktop.shell
 import javafx.application.Platform
 import javafx.geometry.Insets
 import javafx.geometry.Pos
+import javafx.scene.AccessibleAttribute
 import javafx.scene.control.Label
 import javafx.scene.control.TextField
 import javafx.scene.control.ToggleButton
 import javafx.scene.control.Tooltip
+import javafx.scene.input.KeyCode
 import javafx.scene.layout.HBox
 import javafx.scene.layout.Priority
 import javafx.scene.layout.Region
@@ -83,7 +85,22 @@ class ShellTopBar(
         val statusRow = HBox(10.0).apply {
             alignment = Pos.CENTER_RIGHT
             children += backendStatusPill.apply { styleClass += "shell-status-pill" }
-            children += servicesStatusPill.apply { setOnMouseClicked { onOpenServiceStatus() } }
+            children += servicesStatusPill.apply {
+                setOnMouseClicked { onOpenServiceStatus() }
+                // The pill LOOKS clickable (hand cursor) but a plain Label is not
+                // focus-traversable and has no keyboard activation by default — that
+                // fails WCAG 2.1.1 Keyboard even though Service Status is also reachable
+                // from the sidebar/command palette. Make the mouse and keyboard paths
+                // equivalent: Tab reaches it, Enter/Space opens the same screen.
+                isFocusTraversable = true
+                accessibleText = "Service status"
+                setOnKeyPressed { event ->
+                    if (event.code == KeyCode.ENTER || event.code == KeyCode.SPACE) {
+                        onOpenServiceStatus()
+                        event.consume()
+                    }
+                }
+            }
             children += panicButton
             children += endpointLabel.apply { styleClass += "shell-top-meta" }
             children += notificationsLabel.apply { styleClass += "shell-top-meta" }
@@ -121,6 +138,10 @@ class ShellTopBar(
         // disagree with Service Status / Diagnostics about what counts as healthy.
         backendStatusPill.styleClass += snapshot.backend.state.toStatusLevel().toneStyleClass
         notificationsLabel.text = "Alerts: ${snapshot.events.count { it.severity == DesktopRuntimeMonitor.EventSeverity.ERROR }}"
+        // This pill updates on an unattended poll (no user action triggers it), so a screen
+        // reader needs an explicit nudge to notice the text actually changed.
+        backendStatusPill.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
+        notificationsLabel.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
     }
 
     /** Pushed periodically by the shell owner — this Node never polls network itself. */
@@ -154,6 +175,10 @@ class ShellTopBar(
                     "\nClick to open Service Status."
             )
         }
+        // Keep the programmatic name in step with the visible text (activation is Enter/Space
+        // or click; both open Service Status) and tell AT the auto-refreshed text changed.
+        servicesStatusPill.accessibleText = "${servicesStatusPill.text}. Activate to open Service Status."
+        servicesStatusPill.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
     }
 
     private fun togglePanic() {

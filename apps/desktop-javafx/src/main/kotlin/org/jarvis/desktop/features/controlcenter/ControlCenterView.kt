@@ -79,6 +79,9 @@ class ControlCenterView(
         promptText = "Ask Jarvis anything, or type a command…"
         maxWidth = Double.MAX_VALUE
         setOnAction { submitAsk() }
+        // A bare TextField has no programmatic name of its own; the "Ask Jarvis" card title
+        // below is wired via labelFor, and this is the fallback if that lookup ever fails.
+        accessibleText = "Ask Jarvis"
     }
 
     private var currentSnapshot: HomeSnapshot = HomeSnapshot.loading()
@@ -116,6 +119,15 @@ class ControlCenterView(
             listenerAttached = true
         }
         reload()
+    }
+
+    override fun onRouteDeactivated() {
+        // Detach while off-screen so the runtime monitor's health/event polls don't keep rebuilding
+        // this dashboard's scene graph when the user is on another route. Re-attached on activation.
+        if (listenerAttached) {
+            runtimeMonitor.removeListener(runtimeListener)
+            listenerAttached = false
+        }
     }
 
     override fun onShellShutdown() {
@@ -253,7 +265,10 @@ class ControlCenterView(
     }
 
     private fun quickInteractionCard(): Node {
-        val title = Label("Ask Jarvis").apply { styleClass += "shell-section-title" }
+        val title = Label("Ask Jarvis").apply {
+            styleClass += "shell-section-title"
+            labelFor = promptField
+        }
         val subtitle = Label("Talk to Jarvis, or type a question to open a chat.").apply {
             styleClass += "shell-section-subtitle"
             isWrapText = true
@@ -304,7 +319,11 @@ class ControlCenterView(
         }
         val row = HBox(10.0, title).apply { alignment = Pos.CENTER_LEFT }
         if (task.recurring) {
-            row.children += Label("↻").apply { styleClass += "shell-section-subtitle" }
+            // A bare "↻" glyph is not reliably announced by a screen reader on its own.
+            row.children += Label("↻").apply {
+                styleClass += "shell-section-subtitle"
+                accessibleText = "Recurring"
+            }
         }
         task.due?.let { row.children += Label(it).apply { styleClass += "shell-section-subtitle" } }
         val pill = ShellPanelSupport.statusPill(task.priority)

@@ -64,12 +64,21 @@ class PlannerTaskCell(
             text = null
             graphic = null
             tooltip = null
+            accessibleText = null
             return
         }
         text = null
         render(item)
         graphic = content
     }
+
+    /**
+     * Test seam: drives [updateItem] directly (same pattern as [PlannerView.renderWith]),
+     * since `ListCell.updateItem` is `protected` and cells are not realized without a live
+     * skin under headless Monocle. Lets accessibility/rendering tests assert on the cell's
+     * text/graphic/accessibleText without standing up a real ListView skin.
+     */
+    internal fun renderForTest(item: TodoTask?, empty: Boolean = item == null) = updateItem(item, empty)
 
     private fun render(task: TodoTask) {
         val overdue = PlannerFilter.isOverdue(task, today(), zone)
@@ -83,6 +92,10 @@ class PlannerTaskCell(
 
         cellTooltip.text = tooltipFor(task)
         tooltip = cellTooltip
+        // This cell is graphic-only (text stays null, see updateItem) so, without this, a
+        // screen reader announces nothing for the row itself. Reuse the same human-readable
+        // summary already built for the tooltip rather than duplicating the formatting.
+        accessibleText = cellTooltip.text
 
         pillBar.children.clear()
         if (task.isRecurringTemplate || task.isRecurringOccurrence) {

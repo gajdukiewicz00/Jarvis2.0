@@ -3,6 +3,7 @@ package org.jarvis.desktop.features.diagnostics
 import javafx.application.Platform
 import javafx.geometry.Insets
 import javafx.geometry.Pos
+import javafx.scene.AccessibleAttribute
 import javafx.scene.Node
 import javafx.scene.control.Button
 import javafx.scene.control.Label
@@ -199,6 +200,8 @@ class DiagnosticsView(
         readinessPill.text = "Check failed"
         applyTone(readinessPill, StatusLevel.UNKNOWN.toneStyleClass)
         readinessHeadline.text = "Could not complete the diagnostics check — see Advanced details"
+        readinessPill.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
+        readinessHeadline.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
         advanced.renderFailure(error)
     }
 
@@ -206,6 +209,11 @@ class DiagnosticsView(
         readinessPill.text = report.pillText
         applyTone(readinessPill, report.overallLevel.toneStyleClass)
         readinessHeadline.text = report.headline
+        // This band refreshes on an unattended 10s timer (see startAutoRefresh) as well as on
+        // manual Refresh/Retry — a screen reader would otherwise never notice the readiness
+        // state changed underneath it.
+        readinessPill.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
+        readinessHeadline.notifyAccessibleAttributeChanged(AccessibleAttribute.TEXT)
 
         attentionContainer.children.clear()
         if (report.attentionAreas.isEmpty() && report.protectedAreas.isEmpty()) {

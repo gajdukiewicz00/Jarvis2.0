@@ -713,6 +713,14 @@
     -fx-cursor: hand;
 }
 
+/* The services pill opens Service Status on click AND (once made focusTraversable, see
+   ShellTopBar) on Enter/Space — give it the same visible ring as every other interactive
+   control (WCAG 2.4.11 Focus Appearance). */
+.shell-services-pill:focused {
+    -fx-border-color: -jarvis-primary;
+    -fx-border-width: 1.5px;
+}
+
 /* ---- Planner: virtualized daily task list ---- */
 
 .planner-top {

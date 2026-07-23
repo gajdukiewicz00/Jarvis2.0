@@ -48,6 +48,7 @@ class FinanceTable(
             styleClass += "shell-placeholder-body"
         }
         columnResizePolicy = TableView.CONSTRAINED_RESIZE_POLICY
+        accessibleText = "Transactions table"
     }
 
     private var duplicateKeys: Set<String> = emptySet()
@@ -185,10 +186,17 @@ class FinanceTable(
                         if (empty || item == null) {
                             graphic = null
                             text = null
+                            accessibleText = null
                             return
                         }
+                        val kind = FinanceRowClassifier.classify(item, duplicateKeys)
                         contentDisplay = ContentDisplay.GRAPHIC_ONLY
-                        graphic = flagGraphic(item, FinanceRowClassifier.classify(item, duplicateKeys))
+                        graphic = flagGraphic(item, kind)
+                        // GRAPHIC_ONLY means `text` stays null, so without this a screen
+                        // reader announces nothing for this cell — the tone pill inside the
+                        // graphic is a Label, but TableCell itself does not forward a
+                        // child Labeled's text as its own accessible name.
+                        accessibleText = "Status: ${statusName(kind)}"
                     }
                 }
             }
@@ -204,6 +212,9 @@ class FinanceTable(
                 row.children += tonePill("Duplicate", "shell-status-tone-error")
                 row.children += Hyperlink("Resolve").apply {
                     styleClass += "finance-resolve-link"
+                    // Plain "Resolve" repeats identically across every duplicate row; a
+                    // screen reader user tabbing through the table cannot tell them apart.
+                    accessibleText = "Resolve duplicate: ${rowSummary(tx)}"
                     setOnAction { onResolveDuplicate(tx) }
                 }
             }
@@ -214,17 +225,32 @@ class FinanceTable(
     private fun tonePill(text: String, tone: String): Label =
         ShellPanelSupport.statusPill(text).also { ShellPanelSupport.applyTone(it, tone) }
 
+    // internal (not private): lets accessibility tests assert on the exact accessibleText
+    // strings without realizing a virtualized TableCell/TableRow skin under headless Monocle.
+    internal fun statusName(kind: RowKind): String = kind.name.lowercase().replaceFirstChar(Char::titlecase)
+
+    internal fun rowSummary(tx: Transaction): String =
+        "${FinanceFilter.merchantOf(tx).ifBlank { "unknown merchant" }}, ${MoneyFormatter.formatRaw(tx.amount, tx.currency)}"
+
     private fun classifyingRowFactory(): TableRow<Transaction> = object : TableRow<Transaction>() {
         override fun updateItem(item: Transaction?, empty: Boolean) {
             super.updateItem(item, empty)
             styleClass.removeAll(ROW_TONE_CLASSES)
-            if (empty || item == null) return
-            when (FinanceRowClassifier.classify(item, duplicateKeys)) {
+            if (empty || item == null) {
+                accessibleText = null
+                return
+            }
+            val kind = FinanceRowClassifier.classify(item, duplicateKeys)
+            when (kind) {
                 RowKind.INVALID -> styleClass += "finance-row-invalid"
                 RowKind.DUPLICATE -> styleClass += "finance-row-duplicate"
                 RowKind.REVIEW -> styleClass += "finance-row-review"
                 RowKind.OK -> {}
             }
+            // Row-level summary so arrowing through the table announces one coherent name
+            // per transaction instead of relying entirely on per-column cell reading order.
+            accessibleText = "${FinanceFilter.dateOf(item).ifBlank { "no date" }}, ${rowSummary(item)}, " +
+                "status ${statusName(kind)}"
         }
     }
 

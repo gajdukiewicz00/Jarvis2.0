@@ -2,6 +2,8 @@ package org.jarvis.desktop.shell
 
 import javafx.scene.control.Label
 import javafx.scene.control.ToggleButton
+import javafx.scene.input.KeyCode
+import javafx.scene.input.KeyEvent
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.jarvis.agent.status.StatusAggregator
@@ -71,9 +73,13 @@ class ShellTopBarRenderTest {
     private fun servicesPill(bar: ShellTopBar): Label =
         E2eFx.findAll<Label>(bar).first { it.text?.startsWith("Services:") == true }
 
-    private fun buildBar(panic: PanicControlService? = null): ShellTopBar {
+    private fun buildBar(panic: PanicControlService? = null, onOpenServiceStatus: () -> Unit = {}): ShellTopBar {
         val navigator = ShellNavigator(ShellRoute.CONTROL_CENTER)
-        return if (panic != null) ShellTopBar(navigator, panicControlService = panic) else ShellTopBar(navigator)
+        return if (panic != null) {
+            ShellTopBar(navigator, panicControlService = panic, onOpenServiceStatus = onOpenServiceStatus)
+        } else {
+            ShellTopBar(navigator, onOpenServiceStatus = onOpenServiceStatus)
+        }
     }
 
     @Test
@@ -298,6 +304,60 @@ class ShellTopBarRenderTest {
         } finally {
             E2eFx.onFx { bar.dispose() }
             server.shutdown()
+        }
+    }
+
+    // ---- accessibility: the services pill must be keyboard-operable, not mouse-only ----
+
+    @Test
+    fun `services pill is focus-traversable and carries an accessible name before any render`() {
+        assumeTrue(E2eFx.toolkitAvailable(), "JavaFX toolkit unavailable")
+        val bar = E2eFx.onFx { buildBar() }
+        try {
+            E2eFx.onFx {
+                val pill = servicesPill(bar)
+                assertTrue(pill.isFocusTraversable, "the pill visually looks clickable, so Tab must be able to reach it")
+                assertTrue(!pill.accessibleText.isNullOrBlank(), "the pill needs an accessible name")
+            }
+        } finally {
+            E2eFx.onFx { bar.dispose() }
+        }
+    }
+
+    @Test
+    fun `Enter and Space on the services pill open Service Status, same as a click`() {
+        assumeTrue(E2eFx.toolkitAvailable(), "JavaFX toolkit unavailable")
+        var opened = 0
+        val bar = E2eFx.onFx { buildBar(onOpenServiceStatus = { opened++ }) }
+        try {
+            E2eFx.onFx {
+                val pill = servicesPill(bar)
+                pill.fireEvent(KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.ENTER, false, false, false, false))
+                pill.fireEvent(KeyEvent(KeyEvent.KEY_PRESSED, "", "", KeyCode.SPACE, false, false, false, false))
+            }
+            assertEquals(2, opened, "both Enter and Space should invoke the same callback a mouse click does")
+        } finally {
+            E2eFx.onFx { bar.dispose() }
+        }
+    }
+
+    @Test
+    fun `renderServiceStatus keeps the pill's accessible name in step with its visible text`() {
+        assumeTrue(E2eFx.toolkitAvailable(), "JavaFX toolkit unavailable")
+        val bar = E2eFx.onFx { buildBar() }
+        try {
+            E2eFx.onFx {
+                bar.renderServiceStatus(serviceSnapshot(listOf(svc("api-gateway", StatusAggregator.ProbeStatus.UP))))
+            }
+            E2eFx.onFx {
+                val pill = servicesPill(bar)
+                assertTrue(
+                    pill.accessibleText?.contains(pill.text.orEmpty()) == true,
+                    "accessible name should reflect the freshly rendered status text, not a stale default"
+                )
+            }
+        } finally {
+            E2eFx.onFx { bar.dispose() }
         }
     }
 }

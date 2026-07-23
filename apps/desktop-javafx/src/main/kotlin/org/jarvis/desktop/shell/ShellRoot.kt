@@ -4,6 +4,8 @@ import javafx.application.Platform
 import javafx.scene.Node
 import javafx.scene.Scene
 import javafx.scene.control.ScrollPane
+import javafx.scene.input.KeyCode
+import javafx.scene.input.KeyCodeCombination
 import javafx.scene.input.KeyCombination
 import javafx.scene.layout.BorderPane
 import javafx.scene.layout.StackPane
@@ -385,6 +387,11 @@ class ShellRoot(
 
     private fun registerAccelerators(scene: Scene) {
         scene.accelerators[KeyCombination.keyCombination("Shortcut+K")] = Runnable { toggleCommandPalette() }
+        // Global "open Settings" shortcut (matches the near-universal Ctrl+, convention). Built
+        // from the KeyCode constant (not a parsed string) so it can never fail to resolve.
+        // Additive accelerator wiring only — does not touch routeView()'s route->View mapping.
+        scene.accelerators[KeyCodeCombination(KeyCode.COMMA, KeyCombination.SHORTCUT_DOWN)] =
+            Runnable { navigator.navigateTo(ShellRoute.SETTINGS) }
     }
 
     private fun applyTheme(enabled: Boolean) {

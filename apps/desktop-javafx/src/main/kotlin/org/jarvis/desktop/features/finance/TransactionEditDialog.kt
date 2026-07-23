@@ -89,7 +89,12 @@ object TransactionEditDialog {
 
     /** The form body + its field accessors, kept together so the validator can reference them. */
     private class FormFields(initial: Fields) {
-        val amountField = TextField(initial.amount).apply { promptText = AMOUNT_PROMPT }
+        val amountField = TextField(initial.amount).apply {
+            promptText = AMOUNT_PROMPT
+            // Explains WHY a bad value blocks Save/Add expense (see validator() below) — read
+            // by AT as a description alongside the field's name.
+            accessibleHelp = "Required. Must parse as a number, e.g. 12.50"
+        }
         val currencyField = TextField(initial.currency).apply { promptText = CURRENCY_PROMPT }
         val categoryField = TextField(initial.category).apply { promptText = CATEGORY_PROMPT }
         val merchantField = TextField(initial.merchant).apply {
@@ -108,8 +113,12 @@ object TransactionEditDialog {
         /** Returns the amount field when it does not parse as money — that vetoes the confirm. */
         fun validator(): () -> Node? = { if (MoneyFormatter.isValid(amountField.text)) null else amountField }
 
+        /** [label] is wired as [Label.labelFor] so a screen reader announces it as [field]'s name. */
         private fun fieldRow(label: String, field: TextField): VBox = VBox(3.0).apply {
-            children += Label(label).apply { styleClass += "shell-section-subtitle" }
+            children += Label(label).apply {
+                styleClass += "shell-section-subtitle"
+                labelFor = field
+            }
             children += field
         }
 

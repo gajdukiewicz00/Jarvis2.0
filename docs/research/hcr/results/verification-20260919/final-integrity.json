@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "checked_at": "2026-09-19T13:23:32.195714+00:00",
+  "protected_original_files_unchanged": 86,
+  "user_files_unchanged": 61,
+  "frozen_source_files_unchanged": 37,
+  "documentation_links_validated": 64,
+  "short_demo_document_matches_executed_script": true
+}

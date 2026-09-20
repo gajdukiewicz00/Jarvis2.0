@@ -1,0 +1,349 @@
+{
+  "status": "all_authorized_runtime_checks_completed",
+  "old_frozen_sources_inputs_prepared_and_run_checksums_still_match": true,
+  "prototype_source_changes": false,
+  "initial_issue": {
+    "symptom": "Connection refused at 127.0.0.1:15432",
+    "cause": "Existing experimental container jarvis-hcr-pgvector was exited",
+    "action": "Verified experiment label and frozen image digest; docker start; pg_isready passed",
+    "new_container_created": false
+  },
+  "environment": {
+    "python_version": "3.10.20",
+    "packages_match_frozen": true,
+    "generator_parameters_match_frozen": true,
+    "generator_template_matches_frozen": true
+  },
+  "java_dependencies": {
+    "dependency_manifest_equal": true,
+    "source_manifest_equal": true,
+    "java_dependency_files_verified": 98,
+    "runtime_packages_same_as_frozen": true,
+    "missing_required_dependencies": [],
+    "note": "Verified installed environment; setup.sh succeeded using cached model/packages. No clean-machine installation claim."
+  },
+  "setup": {
+    "command": [
+      "bash",
+      "scripts/hcr/setup.sh"
+    ],
+    "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+    "started_at": "2026-09-20T09:30:37.029099+00:00",
+    "exit_code": 0,
+    "elapsed_seconds": 2.0145284780010115,
+    "finished_at": "2026-09-20T09:30:39.043639+00:00"
+  },
+  "tests": {
+    "python": {
+      "tests": 39,
+      "failures": 0,
+      "skipped": 0,
+      "real_pg_tests": 5
+    },
+    "java": {
+      "totals": {
+        "tests": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "suites": [
+        {
+          "class": "org.jarvis.memory.service.ChunkingServiceTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "org.jarvis.memory.service.ChunkingServiceForceSplitTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "org.jarvis.memory.service.MemoryIngestServiceTest",
+          "tests": 6,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "org.jarvis.memory.service.MemoryIngestServiceTransactionTest",
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "org.jarvis.memory.service.EmbeddingClientTest",
+          "tests": 10,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "org.jarvis.memory.service.MemoryServiceTest",
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "org.jarvis.memory.service.MemoryServicePrivacyTest",
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "class": "org.jarvis.memory.retrieval.ReciprocalRankFusionTest",
+          "tests": 8,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    "offline_recompute": {
+      "python": "3.10.20",
+      "metrics_exactly_equal": true
+    }
+  },
+  "system_python_recompute": {
+    "python": "3.12.3",
+    "differences": [
+      {
+        "path": "/by_mode/classification/overall/metrics/1/recall",
+        "frozen_python": 0.5555555555555555,
+        "system_python": 0.5555555555555556,
+        "absolute_delta": 1.1102230246251565e-16
+      }
+    ]
+  },
+  "cached_replay": {
+    "records": 45,
+    "errors": 0,
+    "exactly_equal_ids_order_scores_context_and_metrics": true,
+    "comparison_file": "cached-comparison.json"
+  },
+  "smoke": {
+    "status": "passed",
+    "elapsed_seconds": 21.786321298000985,
+    "semantic_classification_hybrid_top1": "smoke01",
+    "context_matches_original": true
+  },
+  "fresh": {
+    "full_prepare_attempts": 1,
+    "prepared_objects": 35,
+    "persisted_cache_hits": 0,
+    "generation_diagnostics": 0,
+    "records": 45,
+    "errors": 0,
+    "prepare_wall_seconds": 36.420781435997924,
+    "representations": {
+      "objects": 35,
+      "classifications_equal_objects": 9,
+      "raw_response_equal_objects": 8,
+      "semantic_vectors_exactly_equal_objects": 35,
+      "classification_vectors_exactly_equal_objects": 8,
+      "original_generation_seconds": 31.729749980000005,
+      "repeat_generation_seconds": 30.978188872000004
+    },
+    "mode_comparisons": {
+      "semantic": {
+        "top5_ids_and_ranks_equal": 15,
+        "candidate_ids_and_ranks_equal": 15,
+        "top5_scores_exactly_equal": 15,
+        "candidate_scores_exactly_equal": 15,
+        "context_equal": 15
+      },
+      "classification": {
+        "top5_ids_and_ranks_equal": 1,
+        "candidate_ids_and_ranks_equal": 0,
+        "top5_scores_exactly_equal": 0,
+        "candidate_scores_exactly_equal": 0,
+        "context_equal": 1
+      },
+      "hybrid": {
+        "top5_ids_and_ranks_equal": 1,
+        "candidate_ids_and_ranks_equal": 1,
+        "top5_scores_exactly_equal": 1,
+        "candidate_scores_exactly_equal": 1,
+        "context_equal": 1
+      }
+    },
+    "comparison_file": "fresh-comparison.json"
+  },
+  "checks": {
+    "original": {
+      "rows": 45,
+      "errors": 0,
+      "context_entries_verified": 225,
+      "schema": "hcr_final_v2"
+    },
+    "cached": {
+      "rows": 45,
+      "errors": 0,
+      "context_entries_verified": 225,
+      "schema": "hcr_verify20260920_cached_0932"
+    },
+    "fresh": {
+      "rows": 45,
+      "errors": 0,
+      "context_entries_verified": 225,
+      "schema": "hcr_verify20260920_fresh_0933"
+    }
+  },
+  "database_counts_and_original_texts": {
+    "cached": {
+      "schema": "hcr_verify20260920_cached_0932",
+      "table_counts": {
+        "conversation_message": 20,
+        "hcr_memory": 20,
+        "memory_chunk": 20,
+        "hcr_classification": 60
+      }
+    },
+    "fresh": {
+      "schema": "hcr_verify20260920_fresh_0933",
+      "table_counts": {
+        "conversation_message": 20,
+        "hcr_memory": 20,
+        "memory_chunk": 20,
+        "hcr_classification": 60
+      }
+    },
+    "smoke": {
+      "schema": "hcr_verify20260920_smoke_0932",
+      "table_counts": {
+        "conversation_message": 2,
+        "hcr_memory": 2,
+        "memory_chunk": 2,
+        "hcr_classification": 6
+      }
+    }
+  },
+  "metrics": {
+    "semantic": {
+      "original": {
+        "1": {
+          "hit": 1.0,
+          "recall": 0.888888888888889,
+          "mrr": 1.0
+        },
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "fresh": {
+        "1": {
+          "hit": 1.0,
+          "recall": 0.888888888888889,
+          "mrr": 1.0
+        },
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "classification": {
+      "original": {
+        "1": {
+          "hit": 0.6666666666666666,
+          "recall": 0.5555555555555555,
+          "mrr": 0.6666666666666666
+        },
+        "3": {
+          "hit": 0.8666666666666667,
+          "recall": 0.788888888888889,
+          "mrr": 0.7555555555555556
+        },
+        "5": {
+          "hit": 0.8666666666666667,
+          "recall": 0.8666666666666667,
+          "mrr": 0.7555555555555556
+        }
+      },
+      "fresh": {
+        "1": {
+          "hit": 0.5333333333333333,
+          "recall": 0.4222222222222222,
+          "mrr": 0.5333333333333333
+        },
+        "3": {
+          "hit": 0.7333333333333333,
+          "recall": 0.6777777777777777,
+          "mrr": 0.611111111111111
+        },
+        "5": {
+          "hit": 0.8666666666666667,
+          "recall": 0.8111111111111111,
+          "mrr": 0.6444444444444444
+        }
+      }
+    },
+    "hybrid": {
+      "original": {
+        "1": {
+          "hit": 0.8,
+          "recall": 0.6888888888888889,
+          "mrr": 0.8
+        },
+        "3": {
+          "hit": 0.9333333333333333,
+          "recall": 0.9111111111111111,
+          "mrr": 0.8555555555555556
+        },
+        "5": {
+          "hit": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "mrr": 0.8555555555555556
+        }
+      },
+      "fresh": {
+        "1": {
+          "hit": 0.6666666666666666,
+          "recall": 0.5555555555555555,
+          "mrr": 0.6666666666666666
+        },
+        "3": {
+          "hit": 1.0,
+          "recall": 0.9777777777777777,
+          "mrr": 0.8222222222222223
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.8222222222222223
+        }
+      }
+    }
+  },
+  "missing_required_dependencies": [],
+  "blockers": [],
+  "limitations": [
+    "Research adapter only: actual production chunking, embedding, LlmClient components; no live HTTP/Spring memory API verification.",
+    "Exactly one complete regeneration. No prompt/model/parameter/gold changes or run selection.",
+    "Temperature zero is not bitwise deterministic: 26/35 classification arrays changed; semantic vectors match all35 objects.",
+    "Cached SQL/RRF timing excludes generation, embedding, insertion, context recovery. Not a latency benchmark.",
+    "Setup was tested on existing dependency caches; no clean-machine installation claim.",
+    "System Python3.12 recompute differs in one aggregate by1.11e-16; frozen Python3.10 exact.",
+    "Shared experimental DB/model ownership was handed to root after fresh evaluation for final short-demo verification."
+  ]
+}

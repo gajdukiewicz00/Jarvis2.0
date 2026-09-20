@@ -1,0 +1,12 @@
+{
+  "command": [
+    "python3",
+    "docs/research/hcr/results/verification-20260919/runtime/compare.py",
+    "cached"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-19T13:13:17.338086+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.02453066105954349,
+  "finished_at": "2026-09-19T13:13:17.362629+00:00"
+}

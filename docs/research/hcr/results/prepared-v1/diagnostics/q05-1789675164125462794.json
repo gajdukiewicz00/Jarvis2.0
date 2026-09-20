@@ -1,0 +1,7 @@
+{
+  "id": "q05",
+  "phase": "classification_generation",
+  "error": "Classification generation failed: expected strict JSON: Extra data: line 1 column 68 (char 67); raw_response='{\"classifications\":[\"Издание книги\",\"Публикация\",\"Редактирование\"]}}'",
+  "created_at": "2026-09-17T19:59:24.125476+00:00",
+  "status": "diagnostic_not_evaluation"
+}

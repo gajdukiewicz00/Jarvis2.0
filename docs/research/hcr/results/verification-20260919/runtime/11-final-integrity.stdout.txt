@@ -1,0 +1,51 @@
+{
+  "status": "all_authorized_verification_steps_completed",
+  "fresh": {
+    "full_prepare_attempts": 1,
+    "prepared_objects": 35,
+    "persisted_cache_hits": 0,
+    "generation_diagnostics": 0,
+    "records": 45,
+    "errors": 0,
+    "schema": "hcr_verify20260919_fresh",
+    "database_counts": {
+      "conversation_message": 20,
+      "hcr_memory": 20,
+      "memory_chunk": 20,
+      "hcr_classification": 60
+    },
+    "representations": {
+      "objects": 35,
+      "classifications_equal_objects": 14,
+      "raw_response_equal_objects": 13,
+      "semantic_vectors_exactly_equal_objects": 35,
+      "classification_vectors_exactly_equal_objects": 13,
+      "original_generation_seconds": 31.72974998,
+      "repeat_generation_seconds": 32.092040016
+    },
+    "mode_comparisons": {
+      "semantic": {
+        "top5_ids_and_ranks_equal": 15,
+        "candidate_ids_and_ranks_equal": 15,
+        "top5_scores_exactly_equal": 15,
+        "candidate_scores_exactly_equal": 15,
+        "context_equal": 15
+      },
+      "classification": {
+        "top5_ids_and_ranks_equal": 1,
+        "candidate_ids_and_ranks_equal": 0,
+        "top5_scores_exactly_equal": 0,
+        "candidate_scores_exactly_equal": 0,
+        "context_equal": 1
+      },
+      "hybrid": {
+        "top5_ids_and_ranks_equal": 2,
+        "candidate_ids_and_ranks_equal": 2,
+        "top5_scores_exactly_equal": 1,
+        "candidate_scores_exactly_equal": 1,
+        "context_equal": 2
+      }
+    }
+  },
+  "old_checksums_match": true
+}

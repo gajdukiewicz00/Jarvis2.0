@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "temporary_directory": "/tmp/jarvis-hcr-demo.ZnOzqE",
+  "schema": "hcr_demo_20260920_113438_268156336_74567",
+  "rankings": 45,
+  "all_fields_except_elapsed_ms_exactly_equal": true,
+  "metrics_exactly_equal": true,
+  "output_hashes_valid": true,
+  "errors": 0
+}

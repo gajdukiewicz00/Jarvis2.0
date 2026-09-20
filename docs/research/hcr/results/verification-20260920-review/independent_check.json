@@ -1,0 +1,3365 @@
+{
+  "status": "passed",
+  "created_at": "2026-09-20T09:32:30.826142+00:00",
+  "python": "3.12.3",
+  "checker_sha256": "1848762df6a424a255d6226b103189ff4e6d1fdbc5bc496cd95640fc1855e669",
+  "scope": "stdlib only; no studied ranking/evaluation imports; no DB/models",
+  "hash_checks_v2": 118,
+  "hash_checks_additional_v1": 8,
+  "source_count": 37,
+  "prepared_count": 35,
+  "vector_count": 140,
+  "contexts_verified": 225,
+  "cosine_pairs_recomputed": 3000,
+  "semantic_classification_candidates_checked": 300,
+  "cosine_max_abs_delta": 1.6809048741794896e-07,
+  "cosine_tolerance": 2e-06,
+  "rrf_results_checked": 75,
+  "rrf_max_abs_delta": 6.938893903907228e-18,
+  "metrics_checked": 567,
+  "metrics_max_abs_delta": 1.1102230246251565e-16,
+  "metrics_tolerance": 1e-12,
+  "prompt_history": {
+    "v1_v2_identical": true,
+    "sha256": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e",
+    "protocol_changes": [
+      {
+        "field": "database.schema",
+        "v1": "hcr_final_v1",
+        "v2": "hcr_final_v2"
+      },
+      {
+        "field": "generation.parameter_note",
+        "v1": "Existing LlmClient sends temperature and max_tokens, appends /no_think; no explicit seed. Remaining decoding settings come from pinned Ollama model definition captured in runtime.json.",
+        "v2": "Existing LlmClient sends temperature and max_tokens, appends /no_think; no explicit seed. Remaining decoding settings come from pinned Ollama model definition captured in runtime.json. Version2: experimental transport supplies explicit JSON schema response_format around the same existing LlmClient."
+      },
+      {
+        "field": "generation.response_format",
+        "v1": null,
+        "v2": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "hcr_classifications",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "classifications": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "required": [
+                "classifications"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      {
+        "field": "protocol_version",
+        "v1": 1,
+        "v2": 2
+      }
+    ]
+  },
+  "source_files_changed_between_v1_v2": [
+    "scripts/hcr/JarvisBridge.java",
+    "scripts/hcr/adapter.py",
+    "scripts/hcr/protocol.json",
+    "scripts/hcr/run.py",
+    "scripts/hcr/test_adapter.py"
+  ],
+  "metrics": {
+    "semantic": {
+      "aggregates": {
+        "overall": {
+          "query_count": 15,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.8888888888888888,
+                "exact": "8/9"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        "direct_fact": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        "paraphrase": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        "identifier": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        "similar_records": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        "multi_memory": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.4444444444444444,
+                "exact": "4/9"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.5,
+                "exact": "1/2"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.5,
+                "exact": "1/2"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        }
+      ],
+      "multi_memory": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ]
+    },
+    "classification": {
+      "aggregates": {
+        "overall": {
+          "query_count": 15,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.5555555555555556,
+                "exact": "5/9"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.8666666666666667,
+                "exact": "13/15"
+              },
+              "recall": {
+                "float": 0.7888888888888889,
+                "exact": "71/90"
+              },
+              "mrr": {
+                "float": 0.7555555555555555,
+                "exact": "34/45"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.8666666666666667,
+                "exact": "13/15"
+              },
+              "recall": {
+                "float": 0.8666666666666667,
+                "exact": "13/15"
+              },
+              "mrr": {
+                "float": 0.7555555555555555,
+                "exact": "34/45"
+              }
+            }
+          }
+        },
+        "direct_fact": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            }
+          }
+        },
+        "paraphrase": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            }
+          }
+        },
+        "identifier": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        "similar_records": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.4444444444444444,
+                "exact": "4/9"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.4444444444444444,
+                "exact": "4/9"
+              }
+            }
+          }
+        },
+        "multi_memory": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.4444444444444444,
+                "exact": "4/9"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.6111111111111112,
+                "exact": "11/18"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.5,
+                "exact": "1/2"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.5,
+                "exact": "1/2"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.5,
+                "exact": "1/2"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.5,
+                "exact": "1/2"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.5,
+                "exact": "1/2"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.5,
+                "exact": "1/2"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.5,
+                "exact": "1/2"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        }
+      ],
+      "multi_memory": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ]
+    },
+    "hybrid": {
+      "aggregates": {
+        "overall": {
+          "query_count": 15,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.8,
+                "exact": "4/5"
+              },
+              "recall": {
+                "float": 0.6888888888888889,
+                "exact": "31/45"
+              },
+              "mrr": {
+                "float": 0.8,
+                "exact": "4/5"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.9333333333333333,
+                "exact": "14/15"
+              },
+              "recall": {
+                "float": 0.9111111111111111,
+                "exact": "41/45"
+              },
+              "mrr": {
+                "float": 0.8555555555555555,
+                "exact": "77/90"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.9333333333333333,
+                "exact": "14/15"
+              },
+              "recall": {
+                "float": 0.9333333333333333,
+                "exact": "14/15"
+              },
+              "mrr": {
+                "float": 0.8555555555555555,
+                "exact": "77/90"
+              }
+            }
+          }
+        },
+        "direct_fact": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.7777777777777778,
+                "exact": "7/9"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.7777777777777778,
+                "exact": "7/9"
+              }
+            }
+          }
+        },
+        "paraphrase": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            }
+          }
+        },
+        "identifier": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        "similar_records": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.8333333333333334,
+                "exact": "5/6"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.8333333333333334,
+                "exact": "5/6"
+              }
+            }
+          }
+        },
+        "multi_memory": {
+          "query_count": 3,
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.4444444444444444,
+                "exact": "4/9"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.8888888888888888,
+                "exact": "8/9"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "recall": {
+                "float": 0.0,
+                "exact": "0"
+              },
+              "mrr": {
+                "float": 0.0,
+                "exact": "0"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.5,
+                "exact": "1/2"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 0.5,
+                "exact": "1/2"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.3333333333333333,
+                "exact": "1/3"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.6666666666666666,
+                "exact": "2/3"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.5,
+                "exact": "1/2"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "metrics": {
+            "1": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 0.5,
+                "exact": "1/2"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "3": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            },
+            "5": {
+              "hit": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "recall": {
+                "float": 1.0,
+                "exact": "1"
+              },
+              "mrr": {
+                "float": 1.0,
+                "exact": "1"
+              }
+            }
+          }
+        }
+      ],
+      "multi_memory": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "verified_hashes": {
+    "apps/embedding-service-py/app/__init__.py": "eaf5da4cff79c054a4af366278b9540605cf31d747ab1e128853c559e42b594b",
+    "apps/embedding-service-py/app/config.py": "98fd1115f623124f9ba960ac78a529d9cf4fcc118017c404349fc970dc294ced",
+    "apps/embedding-service-py/app/embedder.py": "675cb56c1bd235a29b198fdb3cc3b55e223f0f34f0b3ca8c5040c867f0c543a0",
+    "apps/embedding-service-py/app/main.py": "5db80ac091a75a97efeeaab2cb7cb3919cd6d77c11617d5b8ba1bb6fda2257e1",
+    "apps/llm-service/src/main/java/org/jarvis/llm/client/LlmClient.java": "5d82f561e5d9b97af67e5eea0756e45ef2143273f3525db3c4134b0e2af05e28",
+    "apps/llm-service/src/main/java/org/jarvis/llm/client/LlmProvider.java": "d1949386693ae00e7ef24fd671126520c50c418665705ac2c2abadbacaaeb670",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/ChatMessageDto.java": "c9c4a738673d3e984b571fe2f514728aec62c63f90eaf5f9389018e45a330f81",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/ChatRequestDto.java": "3adf20144a5410a9b298de52c7327d0b47c6170e0b25f629e1ad3c24dcdb3a13",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/ChatResponseDto.java": "e2055e0cd514a7662bc7cd50985ae77a8394b811f18bf634b6f98d1b096eeba3",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/DialogRequest.java": "5643a0c30313007c3940b7adacd17b063fc5aedf715be854ed96f61ee533a99c",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/DialogResponse.java": "a4daaa2019c972ca84ca30d35888181f0a81c74873ba10d3886d40f0fd37718b",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/IntentRequest.java": "f47afce185d907ddd40542d9931fec9d664f71857e55d6b6208622cb6cb3edb4",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/IntentResponse.java": "7642eb3ac54a24a4337aaf079ac5b1c88056478235bd7cb1d862c71a97c51adc",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/UserPreferencesDto.java": "91ef308bb33d68d504eea2e85d83aea49c44b75f7e3849582f0657517fd98610",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/WebSocketChatMessage.java": "24204d1e8d551a5de5ca117fb633f5b525e2e46b709c5554faa7f882a7f99aec",
+    "apps/llm-service/src/main/java/org/jarvis/llm/dto/WebSocketChatResponse.java": "cb3907a8d67e46f5a6a2b4e7b06fb8174cb42883418d98a4b24329125e090a46",
+    "apps/llm-service/src/main/java/org/jarvis/llm/model/Emotion.java": "7856decdeafed5bd3e41c7567da233781ac19828af9d6b2b338dd6126f455071",
+    "apps/memory-service/src/main/java/org/jarvis/memory/service/ChunkingService.java": "b832c38b9170934a0d176761aec90aefef54d92bb4f9c7b22dbb27040af00903",
+    "docs/research/hcr/benchmark-review.md": "6fb62f248e0102d400c703c5b59624e2b106520abc731ae36dfd5f5c07780c0d",
+    "scripts/hcr/JarvisBridge.java": "5e56fb22af861e7214d5db84c7c11b6b6879b48b45515a72c71ea67aede5cbe0",
+    "scripts/hcr/adapter.py": "a10dd2ec8ef099a49fe301f91106590f070cd8a10477278291b531e9b0bfa70a",
+    "scripts/hcr/benchmark.json": "dd4eeb1789253ddc740f994f2a6fdff3e3fdcd6f08ce29d795529a615ba7a576",
+    "scripts/hcr/build-bridge.sh": "ad04d035cedcd353731208e74e625def3c87e7d1b963d17d42aa9f46f2b0c3ab",
+    "scripts/hcr/classification.py": "437368584b3b57c577380cf05c85583c27b8046c3461aabea9dee3b17f672ef9",
+    "scripts/hcr/metrics.py": "375aebbd8f57626236f2dfa4be0bc2f12c56b204a6dcc00444ac543ed7cd47e1",
+    "scripts/hcr/prompts.json": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e",
+    "scripts/hcr/protocol.json": "1c14647dba69561cbd29a16a62aebc11d85d53a19e165a8c8fa42b243b6ae94a",
+    "scripts/hcr/ranking.py": "8e083fad68b22b9c7eee94a4aa34b33a094b590f24f665e7b458fda719a7a32c",
+    "scripts/hcr/requirements.txt": "ff3acffd1110a95bdbd187099a5521e82f75ba5534c484d1b4e2730795c30064",
+    "scripts/hcr/run.py": "b6de34d154c232bfd4c91c64ab4b984fcbcec94886fbae591ccc3f0f48939bf7",
+    "scripts/hcr/schema.sql": "8beb3456bd78f7a0918e77580047c34ebb35a7323f4ccc28e36e56bdfa0f710f",
+    "scripts/hcr/setup.sh": "3b823eac70f3d22f0977467bb848a4f9d35eff54060fe4a2175f3412aa60efa1",
+    "scripts/hcr/test_adapter.py": "7edc11455fc4988b5bf86f1f85f713f8450932c46a574c475d11b990c688be94",
+    "scripts/hcr/test_classification.py": "8fa95b9417558a3df4ee42fd1b5cb216e8063db233595c373bfc84d7c2f2f279",
+    "scripts/hcr/test_metrics.py": "d06e8a3bb423a2239c57804c53e3b29b5cb0fd49c1836c946ea85b181adb319f",
+    "scripts/hcr/test_provenance.py": "dd1ca89256bc4acb45a6e10e4709be19706048f93ee24c2c18651b0ee037d725",
+    "scripts/hcr/test_ranking.py": "81f3089f44d8d907a1a17737c83e9798994c9a40a6cd42ef8004a40faa26b0a8",
+    "docs/research/hcr/results/frozen-v2/benchmark.json": "5c1bb2e324dd0c2979010fa36faa984f6953c453c91e6fe36805dfe0120892a2",
+    "docs/research/hcr/results/frozen-v2/java-build.json": "0ddc5d377b70c9d8a1473ccca5d8931212cf4caadd4d25cf92f1cf69d6c67c15",
+    "docs/research/hcr/results/frozen-v2/memory_inputs.json": "3e1e4621c5256ee7afaa07e7b5b6afc304d9712d1c46392b392bd173aedd9b00",
+    "docs/research/hcr/results/frozen-v2/prompts.json": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e",
+    "docs/research/hcr/results/frozen-v2/protocol.json": "1c14647dba69561cbd29a16a62aebc11d85d53a19e165a8c8fa42b243b6ae94a",
+    "docs/research/hcr/results/frozen-v2/query_inputs.json": "62d529bf5bb99fbfd70e609590df540b2390184d245db6f365d7f9e4a205de06",
+    "docs/research/hcr/results/frozen-v2/runtime.json": "1e27170adff7398163129650fbc4ae19bdeecf5ec4eebb0e634c1fd7d4001c2b",
+    "docs/research/hcr/results/frozen-v2/smoke.json": "3c748050b124dff9e1a5284fd19e3620b76c26ff0b853ebd9375cdef1f31ddbc",
+    "docs/research/hcr/results/prepared-v2/memories/m01.json": "53dbfd1c8ea7e8d8bbe40c23f50354736e32ef80a73069f42513a3f3f2034dd6",
+    "docs/research/hcr/results/prepared-v2/memories/m02.json": "e66671aaa448be725d8670bb19961ca03df52bcfb47aec7be41e9c96b6fab077",
+    "docs/research/hcr/results/prepared-v2/memories/m03.json": "90f2f1e53821a0337850b2d31aae27386c29e2e7f6a96847dde1e2dbb28a171d",
+    "docs/research/hcr/results/prepared-v2/memories/m04.json": "fbe8c8e664e67a0dfa89bc2ae84d70824060b5e674292018c46e67d3b389eab1",
+    "docs/research/hcr/results/prepared-v2/memories/m05.json": "fde3aec8ec4e4ca41c9cb066d5cabed762d39371aac7bf341120c062d0e9176c",
+    "docs/research/hcr/results/prepared-v2/memories/m06.json": "88cfd36033e33f303971f36b80dd47ee1520f27f5f4c3a104d641b08c151bc2d",
+    "docs/research/hcr/results/prepared-v2/memories/m07.json": "5a932cd05d861027e01ca10e8387a00dcd21c8f2613cbeb3165e151bd5feccac",
+    "docs/research/hcr/results/prepared-v2/memories/m08.json": "8e984e0c31598a8bd653ff3871d551f81c3cdc65d70964f50bc73bffa28d0b03",
+    "docs/research/hcr/results/prepared-v2/memories/m09.json": "b19723dac22f2f4204129d8541465ff5448a7d2f3f8196d08266e5c2c6662700",
+    "docs/research/hcr/results/prepared-v2/memories/m10.json": "b7b15a2edaa6a5d35d3367b5449682c32304e170ee6038e84a4bbefc79f294e7",
+    "docs/research/hcr/results/prepared-v2/memories/m11.json": "6126336978acd6fa3af2d010edc640165dff1c415cb9418d98fdc542c7e84e2c",
+    "docs/research/hcr/results/prepared-v2/memories/m12.json": "c75d459dc41ff7f8de4c75c7537590743368cdc5bf885d68c49c5bf65b9ef288",
+    "docs/research/hcr/results/prepared-v2/memories/m13.json": "0e48d36b2649c723a193e3bffe62652e8c4ab68a78d0884f64a6f95b33a0482a",
+    "docs/research/hcr/results/prepared-v2/memories/m14.json": "c9533ff3a358da9d852275fb3ef72e92dd12d75db0e198b2e5c9240fba6ba8e3",
+    "docs/research/hcr/results/prepared-v2/memories/m15.json": "8611994b0c20fd5a59a9c78a3ab7469a884d697e76f30dc420679f0eb75e94b6",
+    "docs/research/hcr/results/prepared-v2/memories/m16.json": "ac38958d3209893dc165fdfe6df89e226ba8bc79674fe57b80317c2a7857a1ed",
+    "docs/research/hcr/results/prepared-v2/memories/m17.json": "3ae54c8d6916fd8033df0490cba9cd143909584f1ba2b644ca8ad3eff1d6c2b7",
+    "docs/research/hcr/results/prepared-v2/memories/m18.json": "ee322a00cf6341116e252698c5b37485b2f33ff48fd261c736298b9ec00d7562",
+    "docs/research/hcr/results/prepared-v2/memories/m19.json": "64f2e053aa9c56738993c67d3c33cbee5bb6409a79775aebfde809268d265ad4",
+    "docs/research/hcr/results/prepared-v2/memories/m20.json": "8c13f7e32a108e7f22813e7271167f2abf7e5d82fa262b1bfcdb74e72d0f26a8",
+    "docs/research/hcr/results/prepared-v2/queries/q01.json": "6eb2eff462c78f338aa5bedf9bd1e6703301e9b01216753924fc3988db4ff49f",
+    "docs/research/hcr/results/prepared-v2/queries/q02.json": "e89aad9431caf90c98d7701ae607a04711f92f07c1fadb000a5ae31ef387d81b",
+    "docs/research/hcr/results/prepared-v2/queries/q03.json": "245787ff4d163c9f882bccf6007b15aeea4c53b005f58fcc78eb2d5b2e42ba62",
+    "docs/research/hcr/results/prepared-v2/queries/q04.json": "18061b3dbff79da89760b9821bbab4be2847a2bdc6d3ba1d81b4f3715bae9241",
+    "docs/research/hcr/results/prepared-v2/queries/q05.json": "01b213e6852ace17815595aaf47cca9913458e765dcfdc21e4bd615537ea8632",
+    "docs/research/hcr/results/prepared-v2/queries/q06.json": "328fead303f76369b9f5b9192db39ee2132e99732ab3c84209b1b152992ef1b3",
+    "docs/research/hcr/results/prepared-v2/queries/q07.json": "54e40ee85be2e3ab2396731c2acd9bb2e98f4eb3341cd5c488b31f3099a4ee33",
+    "docs/research/hcr/results/prepared-v2/queries/q08.json": "c3122427d3a4e9d28c6dc05bb20b9a1cfa83def4dcf52faa8c4dbc05631b10db",
+    "docs/research/hcr/results/prepared-v2/queries/q09.json": "457ac3009b93dcd7ceddbaf9cc282f4b99de9dd2253d9f329a7c631a5733f150",
+    "docs/research/hcr/results/prepared-v2/queries/q10.json": "c41a405793720155cdf58b4a31b9acaff7c9301be6af84b3d671547147aea81b",
+    "docs/research/hcr/results/prepared-v2/queries/q11.json": "f4e1eb8b182272fb4a0450fe1cb1d9bab40165514401b2a42c17dee8570dd7ab",
+    "docs/research/hcr/results/prepared-v2/queries/q12.json": "f87aca5875a4d56f0ce4e6517010af45b5845a3b78fd1a76185f1a2cca086a8d",
+    "docs/research/hcr/results/prepared-v2/queries/q13.json": "f18f7cc6442079acd7e3c883491f9918f9d6f2e6dfe2c14856369fff9a2b2cef",
+    "docs/research/hcr/results/prepared-v2/queries/q14.json": "781de0fe36345a2a103a4901ecd2a477356f0fd7611e633befdf897fdfc80e6f",
+    "docs/research/hcr/results/prepared-v2/queries/q15.json": "a6f7fc18e86eb9627739275e4cdafad0a83e3b5fd6b82ef87e1660e968153585",
+    "docs/research/hcr/results/prepared-v2/provenance.json": "196fa0e6070f1269ed1af1ff13f320579bf93144de62854d785cd6f2c19163b6",
+    "docs/research/hcr/results/run-v2/rankings.json": "f73870f5c57e9a8d4ca3f7b221c0395230e5b110c9eedf78e7062d440d2ef3c3",
+    "docs/research/hcr/results/run-v2/metrics.json": "e112de857342a96f0eb172cf3c90f06cf2dba0b1c283176767b9ba34a6a98403",
+    "docs/research/hcr/results/frozen-v1/benchmark.json": "5c1bb2e324dd0c2979010fa36faa984f6953c453c91e6fe36805dfe0120892a2",
+    "docs/research/hcr/results/frozen-v1/java-build.json": "0cddaf8fd0bf466c66cb0fd931d3d3a7e026653c5195754bcf29218c239180c8",
+    "docs/research/hcr/results/frozen-v1/memory_inputs.json": "3e1e4621c5256ee7afaa07e7b5b6afc304d9712d1c46392b392bd173aedd9b00",
+    "docs/research/hcr/results/frozen-v1/prompts.json": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e",
+    "docs/research/hcr/results/frozen-v1/protocol.json": "645b3b3c2b587b05e5c0b08ab25fe9b104ff46a105c7b2fb11307b2f0f4bde95",
+    "docs/research/hcr/results/frozen-v1/query_inputs.json": "62d529bf5bb99fbfd70e609590df540b2390184d245db6f365d7f9e4a205de06",
+    "docs/research/hcr/results/frozen-v1/runtime.json": "1e27170adff7398163129650fbc4ae19bdeecf5ec4eebb0e634c1fd7d4001c2b",
+    "docs/research/hcr/results/frozen-v1/smoke.json": "b56a1b65c199e1302fdf7f685142df57c797b303b53d8ecef6d94eb8a58b033f"
+  }
+}

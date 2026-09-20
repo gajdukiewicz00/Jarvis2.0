@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "bash",
+    "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/results/verification-20260920-main-20260920T092926Z/q13/q13.sh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:35:53.369271+00:00",
+  "elapsed_seconds": 0.021025910005846526,
+  "exit_code": 0,
+  "script_sha256": "cec4e32383d9a20901cebcabd0f88c0beec6d096ee106d31a7d206d72b6359fc",
+  "extracted_verbatim_from": "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/demo-guide.md",
+  "environment_overrides": {
+    "HCR_DEMO_DIR": "/tmp/jarvis-hcr-demo.ZnOzqE"
+  }
+}

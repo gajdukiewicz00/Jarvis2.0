@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "executed_exact_document_blocks": [
+    "startup.sh",
+    "short-demo.sh"
+  ],
+  "commands_exit_zero": true,
+  "rankings_scores_context_exact_for_45_runs": true,
+  "metrics_exact": true,
+  "temporary_output": "/tmp/jarvis-hcr-demo.Fxcq4a",
+  "archived_output": "docs/research/hcr/results/verification-20260919/short-demo/artifacts",
+  "schema": "hcr_demo_20260919_151840_978447363_1916437",
+  "presentation_helper_sha256": "9f77c98995b3caa871b568a3d626d123db6eb8be00795e4b93bd4efd0a4c6e88"
+}

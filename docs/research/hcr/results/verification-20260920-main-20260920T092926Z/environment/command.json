@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "bash",
+    "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/results/verification-20260920-main-20260920T092926Z/environment/environment.sh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:34:38.579722+00:00",
+  "elapsed_seconds": 0.3158618849993218,
+  "exit_code": 0,
+  "script_sha256": "c01e767ce023a8dba0cb02deb039f0a7962dce92dcf5525c20396c0cad02b127",
+  "extracted_verbatim_from": "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/demo-guide.md"
+}

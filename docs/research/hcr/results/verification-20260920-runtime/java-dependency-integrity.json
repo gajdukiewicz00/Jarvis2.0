@@ -1,0 +1,8 @@
+{
+  "dependency_manifest_equal": true,
+  "source_manifest_equal": true,
+  "java_dependency_files_verified": 98,
+  "runtime_packages_same_as_frozen": true,
+  "missing_required_dependencies": [],
+  "note": "Verified installed environment; setup.sh succeeded using cached model/packages. No clean-machine installation claim."
+}

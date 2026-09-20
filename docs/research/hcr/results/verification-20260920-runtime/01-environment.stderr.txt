@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/results/verification-20260920-runtime/preflight.py", line 42, in <module>
+    with psycopg.connect(config['database']['dsn']) as connection:
+  File "/home/kwaqa/Jarvis/Jarvis2.0/.venv-hcr/lib/python3.10/site-packages/psycopg/connection.py", line 120, in connect
+    raise last_ex.with_traceback(None)
+psycopg.OperationalError: connection failed: connection to server at "127.0.0.1", port 15432 failed: Connection refused
+	Is the server running on that host and accepting TCP/IP connections?

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "bash",
+    "-e",
+    "docs/research/hcr/results/verification-20260919/guide-validation/full-preflight.sh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-19T13:20:10.850256+00:00",
+  "elapsed_seconds": 0.33208157890476286,
+  "exit_code": 0
+}

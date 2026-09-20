@@ -1,0 +1,14 @@
+[1mApache Maven 3.8.7[m
+Maven home: /usr/share/maven
+Java version: 21.0.12, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en, platform encoding: UTF-8
+OS name: "linux", version: "7.0.0-31-generic", arch: "amd64", family: "unix"
+29.4.1
+Frozen sources, inputs and prepared checksums: PASS
+psycopg==3.2.12: PASS
+torch==2.6.0+cpu: PASS
+sentence-transformers==2.3.1: PASS
+huggingface-hub==0.36.2: PASS
+Pinned E5 local snapshot: /home/kwaqa/.cache/huggingface/hub/models--intfloat--multilingual-e5-small/snapshots/614241f622f53c4eeff9890bdc4f31cfecc418b3
+Local LLM alias/digest: PASS qwen3-coder:30b-16k e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e
+/var/run/postgresql:5432 - accepting connections

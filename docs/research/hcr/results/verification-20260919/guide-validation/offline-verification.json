@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "metrics_equal_within_1e_minus_12": true,
+  "temporary_output": "/tmp/jarvis-hcr-offline.ZHQ8cm/metrics.json",
+  "no_model_or_db_calls_in_executed_block": true
+}

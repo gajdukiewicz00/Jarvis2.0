@@ -1,0 +1,20 @@
+{
+  "command": [
+    ".venv-hcr/bin/python",
+    "scripts/hcr/run.py",
+    "evaluate",
+    "--frozen",
+    "docs/research/hcr/results/frozen-v2",
+    "--prepared",
+    "docs/research/hcr/results/prepared-v2",
+    "--schema",
+    "hcr_verify20260920_cached_0932",
+    "--out",
+    "docs/research/hcr/results/verification-20260920-runtime/cached-replay"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:32:10.526537+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.2302952620011638,
+  "finished_at": "2026-09-20T09:32:10.756846+00:00"
+}

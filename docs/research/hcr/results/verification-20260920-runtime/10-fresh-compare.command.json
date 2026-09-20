@@ -1,0 +1,12 @@
+{
+  "command": [
+    ".venv-hcr/bin/python",
+    "docs/research/hcr/results/verification-20260920-runtime/compare.py",
+    "fresh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:33:51.871477+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.05993568100529956,
+  "finished_at": "2026-09-20T09:33:51.931424+00:00"
+}

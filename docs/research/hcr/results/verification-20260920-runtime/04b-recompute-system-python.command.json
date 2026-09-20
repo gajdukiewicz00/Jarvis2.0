@@ -1,0 +1,18 @@
+{
+  "command": [
+    "python3",
+    "scripts/hcr/run.py",
+    "recompute",
+    "--benchmark",
+    "docs/research/hcr/results/frozen-v2/benchmark.json",
+    "--rankings",
+    "docs/research/hcr/results/run-v2/rankings.json",
+    "--out",
+    "docs/research/hcr/results/verification-20260920-runtime/recomputed-metrics-system-python.json"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:35:05.296877+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.030928520995075814,
+  "finished_at": "2026-09-20T09:35:05.327816+00:00"
+}

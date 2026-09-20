@@ -1,0 +1,16 @@
+{
+  "command": [
+    "mvn",
+    "-pl",
+    "apps/memory-service",
+    "-am",
+    "-Dtest=ChunkingServiceTest,ChunkingServiceForceSplitTest,MemoryIngestServiceTest,MemoryIngestServiceTransactionTest,EmbeddingClientTest,MemoryServiceTest,MemoryServicePrivacyTest,ReciprocalRankFusionTest",
+    "-Dsurefire.failIfNoSpecifiedTests=false",
+    "test"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:31:14.208004+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 6.071869120001793,
+  "finished_at": "2026-09-20T09:31:20.279885+00:00"
+}

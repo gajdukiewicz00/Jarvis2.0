@@ -1,0 +1,7 @@
+{
+  "source": "docs/research/hcr/demo-guide.md",
+  "blocks": {
+    "startup.sh": "2d538083d113d521a38f0bea4336ba205f027d7deab5476b7a16c5849afb63fd",
+    "short-demo.sh": "9affca4ea04189f6e36dd73eba3cc3236cbbfd3491abdc9a38c7ab5f90cff2a7"
+  }
+}

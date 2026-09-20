@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "ranked_runs": 45,
+  "ranks_scores_candidates_and_context_exact": true,
+  "cached_sql_replay_metrics_exact": true,
+  "stdlib_recompute_metrics_within_1e_minus_12": true,
+  "note": "Python3.12 sum vs Python3.10 sum produces a 1e-16 last-digit difference in classification Recall@1; no ranking or reported rounded metric changes."
+}

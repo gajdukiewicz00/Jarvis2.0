@@ -1,0 +1,5 @@
+/home/kwaqa/.cache/huggingface/hub/models--intfloat--multilingual-e5-small/snapshots/614241f622f53c4eeff9890bdc4f31cfecc418b3
+/var/run/postgresql:5432 - accepting connections
+/home/kwaqa/Jarvis/Jarvis2.0/target/hcr/java/classpath.txt
+Runtime fingerprint saved to target/hcr/runtime.json
+HCR dependencies ready; generation requires the frozen local Ollama model.

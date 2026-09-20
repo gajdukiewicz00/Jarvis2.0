@@ -1,0 +1,206 @@
+{
+  "status": "all_authorized_verification_steps_completed",
+  "original_frozen_sources_inputs_prepared_and_run_checksums_still_match": true,
+  "prototype_source_changes": false,
+  "environment_matches_original": {
+    "packages_match_frozen": true,
+    "generator_parameters_match_frozen": true,
+    "generator_template_matches_frozen": true
+  },
+  "tests": {
+    "recomputed_metrics_equal_original_frozen_python": true,
+    "system_python": "3.12.3",
+    "system_python_recompute_one_rounding_difference": 1.1102230246251565e-16,
+    "prototype_tests": {
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "pgvector_tests": 5
+    },
+    "java_tests": {
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "cached_replay": {
+    "records": 45,
+    "errors": 0,
+    "exactly_equal_ids_order_scores_context_and_metrics": true
+  },
+  "smoke": {
+    "status": "passed",
+    "schema": "hcr_verify20260919_smoke",
+    "elapsed_seconds": 10.767024861183017
+  },
+  "fresh": {
+    "full_prepare_attempts": 1,
+    "prepared_objects": 35,
+    "persisted_cache_hits": 0,
+    "generation_diagnostics": 0,
+    "records": 45,
+    "errors": 0,
+    "schema": "hcr_verify20260919_fresh",
+    "database_counts": {
+      "conversation_message": 20,
+      "hcr_memory": 20,
+      "memory_chunk": 20,
+      "hcr_classification": 60
+    },
+    "representations": {
+      "objects": 35,
+      "classifications_equal_objects": 14,
+      "raw_response_equal_objects": 13,
+      "semantic_vectors_exactly_equal_objects": 35,
+      "classification_vectors_exactly_equal_objects": 13,
+      "original_generation_seconds": 31.72974998,
+      "repeat_generation_seconds": 32.092040016
+    },
+    "mode_comparisons": {
+      "semantic": {
+        "top5_ids_and_ranks_equal": 15,
+        "candidate_ids_and_ranks_equal": 15,
+        "top5_scores_exactly_equal": 15,
+        "candidate_scores_exactly_equal": 15,
+        "context_equal": 15
+      },
+      "classification": {
+        "top5_ids_and_ranks_equal": 1,
+        "candidate_ids_and_ranks_equal": 0,
+        "top5_scores_exactly_equal": 0,
+        "candidate_scores_exactly_equal": 0,
+        "context_equal": 1
+      },
+      "hybrid": {
+        "top5_ids_and_ranks_equal": 2,
+        "candidate_ids_and_ranks_equal": 2,
+        "top5_scores_exactly_equal": 1,
+        "candidate_scores_exactly_equal": 1,
+        "context_equal": 2
+      }
+    }
+  },
+  "overall_metrics_original_and_fresh": {
+    "semantic": {
+      "original": {
+        "1": {
+          "hit": 1.0,
+          "recall": 0.888888888888889,
+          "mrr": 1.0
+        },
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      },
+      "fresh": {
+        "1": {
+          "hit": 1.0,
+          "recall": 0.888888888888889,
+          "mrr": 1.0
+        },
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 1.0
+        }
+      }
+    },
+    "classification": {
+      "original": {
+        "1": {
+          "hit": 0.6666666666666666,
+          "recall": 0.5555555555555555,
+          "mrr": 0.6666666666666666
+        },
+        "3": {
+          "hit": 0.8666666666666667,
+          "recall": 0.788888888888889,
+          "mrr": 0.7555555555555556
+        },
+        "5": {
+          "hit": 0.8666666666666667,
+          "recall": 0.8666666666666667,
+          "mrr": 0.7555555555555556
+        }
+      },
+      "fresh": {
+        "1": {
+          "hit": 0.6,
+          "recall": 0.4888888888888889,
+          "mrr": 0.6
+        },
+        "3": {
+          "hit": 0.8,
+          "recall": 0.7777777777777778,
+          "mrr": 0.6777777777777777
+        },
+        "5": {
+          "hit": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "mrr": 0.711111111111111
+        }
+      }
+    },
+    "hybrid": {
+      "original": {
+        "1": {
+          "hit": 0.8,
+          "recall": 0.6888888888888889,
+          "mrr": 0.8
+        },
+        "3": {
+          "hit": 0.9333333333333333,
+          "recall": 0.9111111111111111,
+          "mrr": 0.8555555555555556
+        },
+        "5": {
+          "hit": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "mrr": 0.8555555555555556
+        }
+      },
+      "fresh": {
+        "1": {
+          "hit": 0.7333333333333333,
+          "recall": 0.6222222222222222,
+          "mrr": 0.7333333333333333
+        },
+        "3": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.8555555555555556
+        },
+        "5": {
+          "hit": 1.0,
+          "recall": 1.0,
+          "mrr": 0.8555555555555556
+        }
+      }
+    }
+  },
+  "context_integrity": {
+    "cached_context_entries_verified": 225,
+    "fresh_context_entries_verified": 225
+  },
+  "limitations": [
+    "One independent full regeneration only; no selection of a better run or parameter/data changes.",
+    "Unchanged frozen parameters do not imply identical generation; descriptions changed for21/35 objects in this one repeat.",
+    "System Python3.12.3 recomputation differs at one floating aggregate by1.11e-16; frozen Python3.10.20 matches exactly.",
+    "Timing is auxiliary and smoke warmed generation before fresh prepare; these are not controlled latency measurements.",
+    "The initial verification recorder had a cwd typo before subprocess launch; corrected01b passed. This was not a prototype failure."
+  ]
+}

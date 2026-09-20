@@ -1,0 +1,14 @@
+{
+  "original_runtime_python": "3.10.20",
+  "system_python": "3.12.3",
+  "exact_match": false,
+  "differences": [
+    {
+      "path": "/by_mode/classification/overall/metrics/1/recall",
+      "original": 0.5555555555555555,
+      "repeat": 0.5555555555555556,
+      "absolute_delta": 1.1102230246251565e-16
+    }
+  ],
+  "note": "Floating aggregation depends on Python version; differences reported without modifying frozen code."
+}

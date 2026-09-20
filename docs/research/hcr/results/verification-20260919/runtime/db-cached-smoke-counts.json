@@ -1,0 +1,44 @@
+{
+  "hcr_verify20260919_cached": {
+    "conversation_message": 20,
+    "hcr_memory": 20,
+    "memory_chunk": 20,
+    "hcr_classification": 60,
+    "chunk_source_message_ids_lengths": [
+      [
+        1
+      ]
+    ],
+    "chunk_vector_dimensions": [
+      [
+        384
+      ]
+    ],
+    "classification_vector_dimensions": [
+      [
+        384
+      ]
+    ]
+  },
+  "hcr_verify20260919_smoke": {
+    "conversation_message": 2,
+    "hcr_memory": 2,
+    "memory_chunk": 2,
+    "hcr_classification": 6,
+    "chunk_source_message_ids_lengths": [
+      [
+        1
+      ]
+    ],
+    "chunk_vector_dimensions": [
+      [
+        384
+      ]
+    ],
+    "classification_vector_dimensions": [
+      [
+        384
+      ]
+    ]
+  }
+}

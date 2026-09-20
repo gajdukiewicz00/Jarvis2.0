@@ -1,0 +1,78 @@
+{
+  "python": {
+    "tests": 39,
+    "failures": 0,
+    "skipped": 0,
+    "real_pg_tests": 5
+  },
+  "java": {
+    "totals": {
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "suites": [
+      {
+        "class": "org.jarvis.memory.service.ChunkingServiceTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "org.jarvis.memory.service.ChunkingServiceForceSplitTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "org.jarvis.memory.service.MemoryIngestServiceTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "org.jarvis.memory.service.MemoryIngestServiceTransactionTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "org.jarvis.memory.service.EmbeddingClientTest",
+        "tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "org.jarvis.memory.service.MemoryServiceTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "org.jarvis.memory.service.MemoryServicePrivacyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "org.jarvis.memory.retrieval.ReciprocalRankFusionTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "offline_recompute": {
+    "python": "3.10.20",
+    "metrics_exactly_equal": true
+  }
+}

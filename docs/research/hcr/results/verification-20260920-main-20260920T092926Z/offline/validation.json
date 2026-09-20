@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "tolerance": 1e-12,
+  "metrics_match": true,
+  "model_or_db_calls": false
+}

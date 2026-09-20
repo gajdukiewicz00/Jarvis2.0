@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "baseline_files_checked": 333,
+  "protected_files_unchanged": 86,
+  "non_hcr_user_files_unchanged": 61,
+  "all_other_baseline_files_unchanged": 328,
+  "expected_modified_documents": [
+    "docs/research/hcr/demo-guide.md",
+    "docs/research/hcr/final-report.md",
+    "docs/research/hcr/results/diagnostic-v1.md",
+    "docs/research/hcr/verification-report.md",
+    "scripts/hcr/README.md"
+  ],
+  "manifest_sources_verified": 37,
+  "manifest_frozen_files_verified": 8,
+  "combined_code_sha256_matches": true,
+  "bash_blocks_syntax_checked": 13,
+  "executed_guide_blocks_unchanged": [
+    "start-db",
+    "short-demo",
+    "environment",
+    "offline",
+    "stop-existing-noop",
+    "fresh-presentation",
+    "q13"
+  ],
+  "documentation_links_checked": 86,
+  "short_demo_validation": {
+    "status": "passed",
+    "temporary_directory": "/tmp/jarvis-hcr-demo.ZnOzqE",
+    "schema": "hcr_demo_20260920_113438_268156336_74567",
+    "rankings": 45,
+    "all_fields_except_elapsed_ms_exactly_equal": true,
+    "metrics_exactly_equal": true,
+    "output_hashes_valid": true,
+    "errors": 0
+  },
+  "offline_validation": {
+    "status": "passed",
+    "tolerance": 1e-12,
+    "metrics_match": true,
+    "model_or_db_calls": false
+  }
+}

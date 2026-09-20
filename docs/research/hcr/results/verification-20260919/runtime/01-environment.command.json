@@ -1,0 +1,10 @@
+{
+  "status": "verification_wrapper_diagnostic",
+  "command": [
+    ".venv-hcr/bin/python",
+    "docs/research/hcr/results/verification-20260919/runtime/preflight.py"
+  ],
+  "cwd": "/home/kwaqa/Jarvis",
+  "exit_code": 1,
+  "error": "Before subprocess launch, recorder used parents[7] instead of parents[6]; FileNotFoundError .venv-hcr/bin/python. No prototype command ran, no source/artifact modified. Recorder corrected and environment attempt named01b."
+}

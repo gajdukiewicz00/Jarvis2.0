@@ -1,0 +1,45 @@
+{
+  "kind": "fresh",
+  "records": 45,
+  "queries": 15,
+  "modes": [
+    "classification",
+    "hybrid",
+    "semantic"
+  ],
+  "run_status": "technically_valid",
+  "errors": 0,
+  "metrics_exactly_equal": false,
+  "timing_scope": "Cached vector SQL only; hybrid includes both SQL durations plus fusion. Excludes generation, embeddings, insertion and context loading. Single pass, no performance claim.",
+  "timing_ms": {
+    "classification": {
+      "original_mean": 0.8866193083425363,
+      "repeat_mean": 0.8641906674408043
+    },
+    "hybrid": {
+      "original_mean": 1.2969084549695253,
+      "repeat_mean": 1.2578689352570411
+    },
+    "semantic": {
+      "original_mean": 0.39526368491351604,
+      "repeat_mean": 0.37954986716310185
+    }
+  },
+  "summary": {
+    "top5_ids_and_ranks_equal": 17,
+    "candidate_ids_and_ranks_equal": 16,
+    "top5_scores_exactly_equal": 16,
+    "candidate_scores_exactly_equal": 16,
+    "context_equal": 17,
+    "errors_equal": 45
+  },
+  "representation_summary": {
+    "objects": 35,
+    "classifications_equal_objects": 9,
+    "raw_response_equal_objects": 8,
+    "semantic_vectors_exactly_equal_objects": 35,
+    "classification_vectors_exactly_equal_objects": 8,
+    "original_generation_seconds": 31.729749980000005,
+    "repeat_generation_seconds": 30.978188872000004
+  }
+}

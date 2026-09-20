@@ -1,0 +1,44 @@
+test_aggregate_chunks_before_unique_limit_and_recover_original (test_adapter.PgVectorTests) ... ok
+test_classification_maximum_covers_all_nine_pairs (test_adapter.PgVectorTests) ... ok
+test_classification_validation_precedes_write (test_adapter.PgVectorTests) ... ok
+test_rerun_is_idempotent_and_changed_content_rejected (test_adapter.PgVectorTests) ... ok
+test_ties_have_stable_id_order_and_threshold_filters (test_adapter.PgVectorTests) ... ok
+test_digest_drift_blocks_generation_before_client_call (test_adapter.ProvenanceTests) ... ok
+test_model_digest_checked_once_and_response_model_enforced (test_adapter.ProvenanceTests) ... ok
+test_stale_java_source_is_rejected (test_adapter.ProvenanceTests) ... ok
+test_structured_format_is_forwarded_exactly_from_protocol (test_adapter.ProvenanceTests) ... ok
+test_invalid_vectors_are_rejected (test_adapter.VectorValidationTests) ... ok
+test_adapter_failure_propagates_without_retry (test_classification.ClassificationTest) ... ok
+test_blank_input_is_rejected_before_generation (test_classification.ClassificationTest) ... ok
+test_invalid_metadata_is_rejected (test_classification.ClassificationTest) ... ok
+test_valid_response_preserves_raw_metadata_and_input_boundary (test_classification.ClassificationTest) ... ok
+test_wrong_structure_fails_without_repair_or_retry (test_classification.ClassificationTest) ... ok
+test_category_balance (test_metrics.BenchmarkValidationTest) ... ok
+test_compound_queries_need_multiple_memories (test_metrics.BenchmarkValidationTest) ... ok
+test_duplicate_memory_id (test_metrics.BenchmarkValidationTest) ... ok
+test_fixed_benchmark_shape (test_metrics.BenchmarkValidationTest) ... ok
+test_unknown_gold_reference (test_metrics.BenchmarkValidationTest) ... ok
+test_bad_result_contract_rejected (test_metrics.EvaluationTest) ... ok
+test_duplicate_result_memory_rejected (test_metrics.EvaluationTest) ... ok
+test_duplicate_run_rejected (test_metrics.EvaluationTest) ... ok
+test_error_remains_in_denominator_even_with_partial_results (test_metrics.EvaluationTest) ... ok
+test_full_retrieval_and_feasibility (test_metrics.EvaluationTest) ... ok
+test_macro_averages_and_all_categories (test_metrics.EvaluationTest) ... ok
+test_missing_run_is_an_explicit_error (test_metrics.EvaluationTest) ... ok
+test_duplicates_are_not_silently_repaired (test_metrics.QueryMetricsTest) ... ok
+test_first_rank_and_empty_ranking (test_metrics.QueryMetricsTest) ... ok
+test_invalid_k (test_metrics.QueryMetricsTest) ... ok
+test_truncation_partial_recall_and_first_reciprocal_rank (test_metrics.QueryMetricsTest) ... ok
+test_modified_frozen_input_fails (test_provenance.ProvenanceTest) ... ok
+test_prepared_requires_exact_members_and_unchanged_vectors (test_provenance.ProvenanceTest) ... ok
+test_source_drift_fails_before_retrieval (test_provenance.ProvenanceTest) ... ok
+test_classification_max_all_pairs (test_ranking.RankingTest) ... ok
+test_dedup_precedes_limit_and_ties_use_id (test_ranking.RankingTest) ... ok
+test_duplicates_are_rejected (test_ranking.RankingTest) ... ok
+test_rrf_manual_answer_and_absence (test_ranking.RankingTest) ... ok
+test_stable_tie_and_no_raw_score_addition (test_ranking.RankingTest) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.186s
+
+OK

@@ -1,0 +1,4 @@
+Using Python 3.10.20 environment at: .venv-hcr
+Checked 59 packages in 31ms
+Fetching 13 files:   0%|          | 0/13 [00:00<?, ?it/s]Fetching 13 files: 100%|██████████| 13/13 [00:00<00:00, 65852.60it/s]
+Using Python 3.10.20 environment at: .venv-hcr

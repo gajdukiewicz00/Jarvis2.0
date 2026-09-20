@@ -1,0 +1,16 @@
+{
+  "command": [
+    ".venv-hcr/bin/python",
+    "scripts/hcr/run.py",
+    "smoke",
+    "--schema",
+    "hcr_verify20260919_smoke",
+    "--out",
+    "docs/research/hcr/results/verification-20260919/runtime/smoke.json"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-19T13:13:34.580184+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 11.392096212133765,
+  "finished_at": "2026-09-19T13:13:45.972294+00:00"
+}

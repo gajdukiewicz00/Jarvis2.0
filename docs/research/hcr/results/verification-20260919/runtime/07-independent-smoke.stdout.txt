@@ -1,0 +1,1 @@
+Smoke passed: docs/research/hcr/results/verification-20260919/runtime/smoke.json

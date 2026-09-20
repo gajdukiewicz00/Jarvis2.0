@@ -1,0 +1,146 @@
+{
+  "status": "passed",
+  "hash_verification": {
+    "frozen_source_files": 37,
+    "frozen_inputs": "all matched",
+    "prepared": "all matched",
+    "original_run_outputs": "all matched",
+    "active_protocol_matches_frozen": true,
+    "java_bridge_sources_match_build_manifest": true
+  },
+  "python_version": "3.10.20",
+  "java": {
+    "command": [
+      "java",
+      "-version"
+    ],
+    "stdout": "",
+    "stderr": "openjdk version \"21.0.12\" 2026-07-21\nOpenJDK Runtime Environment (build 21.0.12+8-1-24.04-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.12+8-1-24.04-Ubuntu, mixed mode, sharing)",
+    "exit_code": 0
+  },
+  "docker_version": {
+    "command": [
+      "docker",
+      "--version"
+    ],
+    "stdout": "Docker version 29.4.1, build 055a478",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "maven_version": {
+    "command": [
+      "mvn",
+      "-version"
+    ],
+    "stdout": "\u001b[1mApache Maven 3.8.7\u001b[m\nMaven home: /usr/share/maven\nJava version: 21.0.12, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64\nDefault locale: en, platform encoding: UTF-8\nOS name: \"linux\", version: \"7.0.0-30-generic\", arch: \"amd64\", family: \"unix\"",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "embedding_cache": "/home/kwaqa/.cache/huggingface/hub/models--intfloat--multilingual-e5-small/snapshots/614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "embedding_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+  "generator": {
+    "name": "qwen3-coder:30b-16k",
+    "model": "qwen3-coder:30b-16k",
+    "modified_at": "2026-08-27T18:56:55.459718617+02:00",
+    "size": 18556700444,
+    "digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e",
+    "details": {
+      "parent_model": "qwen3-coder:30b",
+      "format": "gguf",
+      "family": "qwen3moe",
+      "families": [
+        "qwen3moe"
+      ],
+      "parameter_size": "30.5B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2048
+    },
+    "capabilities": [
+      "completion",
+      "tools"
+    ]
+  },
+  "generator_version": {
+    "version": "0.33.1"
+  },
+  "generator_parameters": "stop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\nstop                           \"<|endoftext|>\"\ntemperature                    0.7\ntop_k                          20\ntop_p                          0.8\nnum_ctx                        16384\nrepeat_penalty                 1.05",
+  "generator_parameters_match_frozen": true,
+  "generator_template_matches_frozen": true,
+  "database": {
+    "database": "hcr_experiment",
+    "postgres_version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector_version": "0.8.6",
+    "image": [
+      "pgvector/pgvector@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b"
+    ],
+    "container": "/jarvis-hcr-pgvector",
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "15432"
+        }
+      ]
+    },
+    "existing_schemas": [
+      "hcr_final_v2",
+      "hcr_replay_v2",
+      "hcr_smoke_v1",
+      "hcr_smoke_v2",
+      "hcr_test_0116c049d9854d9e9c668afef81f65e7",
+      "hcr_test_078f7c376e4a452a809878b842ef492b",
+      "hcr_test_0861176a3c7244099a88843250523ccf",
+      "hcr_test_0d47aa8b145542d385321efa72d58357",
+      "hcr_test_19171ba3bae64a1a9424a7ed0c5197bb",
+      "hcr_test_252b4a9dc5e842ef8a0fa2b40f0684ae",
+      "hcr_test_27abbe82f8df4887a21394c6cdf41e0e",
+      "hcr_test_2a6ceaa98b3546579a89fcc856f47baf",
+      "hcr_test_3b91e2ff9e0a41a1a2c24b5634e0d208",
+      "hcr_test_4f366f01492e4d348bd639c58d0a560d",
+      "hcr_test_52a0218f5fee4a5b9ac7e1f01acbc5d5",
+      "hcr_test_58cfb2dd20114788bf9a867ba49faee3",
+      "hcr_test_5a74369075334de38e4f63052375ad5e",
+      "hcr_test_6edd464c5db74e678b8ab2063bc74b95",
+      "hcr_test_75f1fad47de249829585c3e306a8fb43",
+      "hcr_test_86acf03b6e6149b6b5000a1efa1d6b69",
+      "hcr_test_87ca51dac7a34f04a0d333c200ab398f",
+      "hcr_test_9411b19190a44f6198dc5766cf00712c",
+      "hcr_test_97d2db5b39454569b44d9132971bff64",
+      "hcr_test_ab8f3f41e9af4e3fb7ebb2bdb792a378",
+      "hcr_test_abacbcb3bf9a48deba24fe2b508b9da7",
+      "hcr_test_ae094a41150541078932fd2ae810057c",
+      "hcr_test_bc92258fdd1a464ab9a3f320a2118b15",
+      "hcr_test_c0f0d4d6a30344019ed953097afb54f8",
+      "hcr_test_d0012d1ca8094b09bab2fd38533502c5",
+      "hcr_test_d1abaad111c2450c9f4b40c533b34f84",
+      "hcr_test_d5ffca38fd8e4d0bae437704f20f1bcb",
+      "hcr_test_db986aa093934dccb84e66822d14fff5",
+      "hcr_test_f7ee72c4383b405fb51edbd2321a4978",
+      "hcr_test_fc7f7a48adde485ab6e2ec8a4891321f"
+    ]
+  },
+  "packages": {
+    "command": [
+      "uv",
+      "pip",
+      "freeze",
+      "--python",
+      ".venv-hcr/bin/python"
+    ],
+    "stdout": "annotated-types==0.8.0\nanyio==3.7.1\ncachetools==5.3.2\ncertifi==2022.12.7\ncharset-normalizer==2.1.1\nclick==8.5.0\ncloudpickle==3.1.2\ndefusedxml==0.7.1\nexceptiongroup==1.3.1\nfastapi==0.104.1\nfilelock==3.32.3\nfsspec==2026.7.0\nh11==0.16.0\nhf-xet==1.6.0\nhttpcore==1.0.9\nhttptools==0.8.0\nhttpx==0.25.2\nhuggingface-hub==0.36.2\nidna==3.4\niniconfig==2.3.0\njinja2==3.1.6\njoblib==1.6.0\nmarkupsafe==3.0.3\nmpmath==1.3.0\nnetworkx==3.4.2\nnltk==3.10.3\nnumpy==1.26.4\npackaging==24.1\npillow==12.3.0\npluggy==1.6.0\npsycopg==3.2.12\npsycopg-binary==3.2.12\npydantic==2.5.0\npydantic-core==2.14.1\npytest==8.3.5\npython-dotenv==1.2.3\npyyaml==6.0.3\nregex==2026.9.10\nrequests==2.28.1\nsafetensors==0.8.0\nscikit-learn==1.7.2\nscipy==1.15.3\nsentence-transformers==2.3.1\nsentencepiece==0.2.2\nsniffio==1.3.1\nstarlette==0.27.0\nsympy==1.13.1\nthreadpoolctl==3.7.0\ntokenizers==0.22.2\ntomli==2.4.1\ntorch==2.6.0+cpu\ntqdm==4.66.5\ntransformers==4.57.6\ntyping-extensions==4.16.0\nurllib3==1.26.13\nuvicorn==0.24.0\nuvloop==0.22.1\nwatchfiles==1.2.0\nwebsockets==16.1.1",
+    "stderr": "Using Python 3.10.20 environment at: .venv-hcr",
+    "exit_code": 0
+  },
+  "packages_match_frozen": true,
+  "gpu": {
+    "command": [
+      "nvidia-smi",
+      "--query-gpu=name,memory.total,memory.free,driver_version",
+      "--format=csv,noheader"
+    ],
+    "stdout": "NVIDIA GeForce RTX 5070, 12227 MiB, 11329 MiB, 595.84",
+    "stderr": "",
+    "exit_code": 0
+  }
+}

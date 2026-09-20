@@ -1,0 +1,94 @@
+{
+  "status": "all_authorized_runtime_checks_completed",
+  "checks": {
+    "original": {
+      "rows": 45,
+      "errors": 0,
+      "context_entries_verified": 225,
+      "schema": "hcr_final_v2"
+    },
+    "cached": {
+      "rows": 45,
+      "errors": 0,
+      "context_entries_verified": 225,
+      "schema": "hcr_verify20260920_cached_0932"
+    },
+    "fresh": {
+      "rows": 45,
+      "errors": 0,
+      "context_entries_verified": 225,
+      "schema": "hcr_verify20260920_fresh_0933"
+    }
+  },
+  "database_counts": {
+    "cached": {
+      "schema": "hcr_verify20260920_cached_0932",
+      "table_counts": {
+        "conversation_message": 20,
+        "hcr_memory": 20,
+        "memory_chunk": 20,
+        "hcr_classification": 60
+      }
+    },
+    "fresh": {
+      "schema": "hcr_verify20260920_fresh_0933",
+      "table_counts": {
+        "conversation_message": 20,
+        "hcr_memory": 20,
+        "memory_chunk": 20,
+        "hcr_classification": 60
+      }
+    },
+    "smoke": {
+      "schema": "hcr_verify20260920_smoke_0932",
+      "table_counts": {
+        "conversation_message": 2,
+        "hcr_memory": 2,
+        "memory_chunk": 2,
+        "hcr_classification": 6
+      }
+    }
+  },
+  "fresh": {
+    "full_prepare_attempts": 1,
+    "prepared_objects": 35,
+    "persisted_cache_hits": 0,
+    "generation_diagnostics": 0,
+    "records": 45,
+    "errors": 0,
+    "prepare_wall_seconds": 36.420781435997924,
+    "representations": {
+      "objects": 35,
+      "classifications_equal_objects": 9,
+      "raw_response_equal_objects": 8,
+      "semantic_vectors_exactly_equal_objects": 35,
+      "classification_vectors_exactly_equal_objects": 8,
+      "original_generation_seconds": 31.729749980000005,
+      "repeat_generation_seconds": 30.978188872000004
+    },
+    "mode_comparisons": {
+      "semantic": {
+        "top5_ids_and_ranks_equal": 15,
+        "candidate_ids_and_ranks_equal": 15,
+        "top5_scores_exactly_equal": 15,
+        "candidate_scores_exactly_equal": 15,
+        "context_equal": 15
+      },
+      "classification": {
+        "top5_ids_and_ranks_equal": 1,
+        "candidate_ids_and_ranks_equal": 0,
+        "top5_scores_exactly_equal": 0,
+        "candidate_scores_exactly_equal": 0,
+        "context_equal": 1
+      },
+      "hybrid": {
+        "top5_ids_and_ranks_equal": 1,
+        "candidate_ids_and_ranks_equal": 1,
+        "top5_scores_exactly_equal": 1,
+        "candidate_scores_exactly_equal": 1,
+        "context_equal": 1
+      }
+    },
+    "comparison_file": "fresh-comparison.json"
+  }
+}

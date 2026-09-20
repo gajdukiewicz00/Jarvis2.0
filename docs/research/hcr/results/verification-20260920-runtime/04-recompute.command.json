@@ -1,0 +1,18 @@
+{
+  "command": [
+    ".venv-hcr/bin/python",
+    "scripts/hcr/run.py",
+    "recompute",
+    "--benchmark",
+    "docs/research/hcr/results/frozen-v2/benchmark.json",
+    "--rankings",
+    "docs/research/hcr/results/run-v2/rankings.json",
+    "--out",
+    "docs/research/hcr/results/verification-20260920-runtime/recomputed-metrics.json"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:31:20.299458+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.029873737003072165,
+  "finished_at": "2026-09-20T09:31:20.329343+00:00"
+}

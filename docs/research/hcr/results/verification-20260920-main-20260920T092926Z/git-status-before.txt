@@ -1,0 +1,44 @@
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/agent/command/DefaultDesktopActions.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/api/ApiClient.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/controller/LoginController.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/BrainChatReadModel.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/BrainChatView.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/controlcenter/ControlCenterView.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/home/DemoMode.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/home/HomeDashboardLoader.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/panic/PanicControlService.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/onboarding/OnboardingWizardState.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/onboarding/OnboardingWizardView.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/runtime/DesktopRuntimeMonitor.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/service/PcControlWebSocketClient.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/service/SystemControlService.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/shell/ShellRoot.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/shell/ShellTopBar.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/ui/tabs/PcControlTab.kt
+ M apps/desktop-javafx/src/main/kotlin/org/jarvis/launcher/LauncherApplication.kt
+ M apps/desktop-javafx/src/main/resources/css/jarvis-design.css
+ M apps/desktop-javafx/src/test/kotlin/org/jarvis/desktop/e2e/brain/BrainChatViewE2eTest.kt
+ M remediation/reports/p0-desktop-handoff.md
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/components/Icon.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/ChatBubble.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/ChatMessage.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/ChatResponseParser.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/ChatStreamClient.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/ConversationDrawer.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/ConversationStore.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/SourceCard.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/brain/ToolExecutionCard.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/features/demo/
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/i18n/JarvisFormats.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/onboarding/OnboardingChecks.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/onboarding/OnboardingPreferences.kt
+?? apps/desktop-javafx/src/main/kotlin/org/jarvis/desktop/onboarding/OnboardingSteps.kt
+?? apps/desktop-javafx/src/main/resources/NOTICE-icons.txt
+?? apps/desktop-javafx/src/test/kotlin/org/jarvis/desktop/components/IconTest.kt
+?? apps/desktop-javafx/src/test/kotlin/org/jarvis/desktop/features/brain/ConversationStoreTest.kt
+?? apps/desktop-javafx/src/test/kotlin/org/jarvis/desktop/visual/
+?? audit/feature-matrix.md
+?? audit/final-report.md
+?? audit/reports/
+?? docs/research/
+?? scripts/hcr/

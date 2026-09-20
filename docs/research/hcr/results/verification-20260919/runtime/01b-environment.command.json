@@ -1,0 +1,11 @@
+{
+  "command": [
+    ".venv-hcr/bin/python",
+    "docs/research/hcr/results/verification-20260919/runtime/preflight.py"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-19T13:11:29.993042+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.39476911094971,
+  "finished_at": "2026-09-19T13:11:30.387823+00:00"
+}

@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "bash",
+    "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/results/verification-20260920-main-20260920T092926Z/stop-existing-noop/stop-existing-noop.sh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-20T09:34:39.050932+00:00",
+  "elapsed_seconds": 0.0011821950029116124,
+  "exit_code": 0,
+  "script_sha256": "c97ef049f62744ffdb7b04d83a1b10101afe3977b3ad2f059d4831f73ef5e417",
+  "extracted_verbatim_from": "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/demo-guide.md"
+}

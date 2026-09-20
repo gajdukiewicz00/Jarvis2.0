@@ -1,0 +1,11 @@
+{
+  "python": "3.12.3",
+  "differences": [
+    {
+      "path": "/by_mode/classification/overall/metrics/1/recall",
+      "frozen_python": 0.5555555555555555,
+      "system_python": 0.5555555555555556,
+      "absolute_delta": 1.1102230246251565e-16
+    }
+  ]
+}

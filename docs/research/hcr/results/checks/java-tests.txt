@@ -1,0 +1,13 @@
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.129 s -- in org.jarvis.memory.service.MemoryServicePrivacyTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in org.jarvis.memory.service.ChunkingServiceTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.796 s -- in org.jarvis.memory.service.MemoryIngestServiceTransactionTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in org.jarvis.memory.service.ChunkingServiceForceSplitTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in org.jarvis.memory.service.MemoryServiceTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.003 s -- in org.jarvis.memory.service.EmbeddingClientTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in org.jarvis.memory.service.MemoryIngestServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.memory.retrieval.ReciprocalRankFusionTest
+[INFO] Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  34.218 s
+[INFO] Finished at: 2026-09-17T21:49:15+02:00
+Full log SHA256: 18f3d4e7bdc29d8499f3500874db02008d2b4c3e7ede7266f284f9e5ecaa9a68

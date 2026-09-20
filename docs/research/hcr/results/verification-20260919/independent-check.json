@@ -1,0 +1,2585 @@
+{
+  "status": "passed",
+  "created_at": "2026-09-19T13:14:05.911461+00:00",
+  "python": "3.12.3",
+  "scope": "Own standard-library cosine/RRF/exact-rational metrics; no project imports, DB, models, Java or Docker",
+  "checker_sha256": "2f70d1dab4078272bfc99699b98f458ac13bd2bf38e28050c9b69cb096bcd93d",
+  "code_sha256": "6b79a8faf9ade80db393682db01ff22daf821e29400aa97eb2aa9c21fce03a56",
+  "input_manifests": {
+    "frozen": "8d82dceba949f88715b56945a70640489b700e25ea1bd64b54595d869b275435",
+    "prepared": "5334ea613c03c1efa5f5e04591fa7ee7c6f16bc4ab7572c49340b2bc3737c6da",
+    "run": "da26c1d644339f676be09e195b3a3ef9bff6c71411c5a9c9a8866d36938f1c77"
+  },
+  "checks": {
+    "hash_comparisons": 118,
+    "representations": 35,
+    "embedding_vectors": 140,
+    "runs": 45,
+    "original_contexts": 225,
+    "independent_cosine_candidates": 300,
+    "cosine_max_abs_difference": 1.6809048741794896e-07,
+    "cosine_abs_tolerance": 2e-06,
+    "independent_rrf_scores": 75,
+    "rrf_max_abs_difference": 0.0,
+    "metric_values": 567,
+    "metric_max_abs_difference": 1.1102230246251565e-16,
+    "metric_abs_tolerance": 1e-12,
+    "all_full_set_feasibility_fields_match": true,
+    "source_and_input_hashes_unchanged_during_verification": true,
+    "generation_inputs_exclude_gold": true
+  },
+  "historical_prompt_correction": {
+    "v1_v2_byte_identical": true,
+    "sha256": {
+      "docs/research/hcr/results/frozen-v1/prompts.json": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e",
+      "docs/research/hcr/results/frozen-v2/prompts.json": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e",
+      "scripts/hcr/prompts.json": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e"
+    },
+    "conclusion": "The prior claim that JSON prompt escaping changed in v2 is contradicted by saved artifacts. The documented correction is response_format transport/schema only."
+  },
+  "exact_overall_fractions": {
+    "semantic": {
+      "1": {
+        "hit": "1",
+        "recall": "8/9",
+        "mrr": "1"
+      },
+      "3": {
+        "hit": "1",
+        "recall": "1",
+        "mrr": "1"
+      },
+      "5": {
+        "hit": "1",
+        "recall": "1",
+        "mrr": "1"
+      }
+    },
+    "classification": {
+      "1": {
+        "hit": "2/3",
+        "recall": "5/9",
+        "mrr": "2/3"
+      },
+      "3": {
+        "hit": "13/15",
+        "recall": "71/90",
+        "mrr": "34/45"
+      },
+      "5": {
+        "hit": "13/15",
+        "recall": "13/15",
+        "mrr": "34/45"
+      }
+    },
+    "hybrid": {
+      "1": {
+        "hit": "4/5",
+        "recall": "31/45",
+        "mrr": "4/5"
+      },
+      "3": {
+        "hit": "14/15",
+        "recall": "41/45",
+        "mrr": "77/90"
+      },
+      "5": {
+        "hit": "14/15",
+        "recall": "14/15",
+        "mrr": "77/90"
+      }
+    }
+  },
+  "independent_results": {
+    "semantic": {
+      "overall": {
+        "query_count": 15,
+        "error_count": 0,
+        "metrics": {
+          "1": {
+            "hit": 1.0,
+            "recall": 0.8888888888888888,
+            "mrr": 1.0
+          },
+          "3": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0
+          },
+          "5": {
+            "hit": 1.0,
+            "recall": 1.0,
+            "mrr": 1.0
+          }
+        }
+      },
+      "by_category": {
+        "direct_fact": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "identifier": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "multi_memory": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.4444444444444444,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "paraphrase": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "similar_records": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m01"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m05",
+            "m16",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m08"
+          ],
+          "retrieved_memory_ids": [
+            "m08",
+            "m12",
+            "m09",
+            "m16",
+            "m06"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13"
+          ],
+          "retrieved_memory_ids": [
+            "m13",
+            "m14",
+            "m01",
+            "m18",
+            "m02"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m15"
+          ],
+          "retrieved_memory_ids": [
+            "m15",
+            "m17",
+            "m07",
+            "m03",
+            "m20"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m03"
+          ],
+          "retrieved_memory_ids": [
+            "m03",
+            "m04",
+            "m15",
+            "m06",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m18"
+          ],
+          "retrieved_memory_ids": [
+            "m18",
+            "m04",
+            "m07",
+            "m15",
+            "m06"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m05"
+          ],
+          "retrieved_memory_ids": [
+            "m05",
+            "m10",
+            "m01",
+            "m07",
+            "m02"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m10"
+          ],
+          "retrieved_memory_ids": [
+            "m10",
+            "m05",
+            "m01",
+            "m16",
+            "m02"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m04"
+          ],
+          "retrieved_memory_ids": [
+            "m04",
+            "m03",
+            "m06",
+            "m15",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m06"
+          ],
+          "retrieved_memory_ids": [
+            "m06",
+            "m07",
+            "m10",
+            "m15",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09"
+          ],
+          "retrieved_memory_ids": [
+            "m09",
+            "m12",
+            "m11",
+            "m10",
+            "m08"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m02"
+          ],
+          "retrieved_memory_ids": [
+            "m02",
+            "m01",
+            "m05",
+            "m07",
+            "m11"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09",
+            "m10",
+            "m11"
+          ],
+          "retrieved_memory_ids": [
+            "m11",
+            "m09",
+            "m10",
+            "m12",
+            "m08"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13",
+            "m14"
+          ],
+          "retrieved_memory_ids": [
+            "m13",
+            "m14",
+            "m18",
+            "m03",
+            "m02"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m16",
+            "m17"
+          ],
+          "retrieved_memory_ids": [
+            "m16",
+            "m17",
+            "m19",
+            "m20",
+            "m01"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      ],
+      "multi_memory": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ]
+    },
+    "classification": {
+      "overall": {
+        "query_count": 15,
+        "error_count": 0,
+        "metrics": {
+          "1": {
+            "hit": 0.6666666666666666,
+            "recall": 0.5555555555555556,
+            "mrr": 0.6666666666666666
+          },
+          "3": {
+            "hit": 0.8666666666666667,
+            "recall": 0.7888888888888889,
+            "mrr": 0.7555555555555555
+          },
+          "5": {
+            "hit": 0.8666666666666667,
+            "recall": 0.8666666666666667,
+            "mrr": 0.7555555555555555
+          }
+        }
+      },
+      "by_category": {
+        "direct_fact": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "3": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "5": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            }
+          }
+        },
+        "identifier": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "multi_memory": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.4444444444444444,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.6111111111111112,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "paraphrase": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "3": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "5": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            }
+          }
+        },
+        "similar_records": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.4444444444444444
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.4444444444444444
+            }
+          }
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m01"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m18",
+            "m14",
+            "m11"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m08"
+          ],
+          "retrieved_memory_ids": [
+            "m08",
+            "m09",
+            "m12",
+            "m04",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m15",
+            "m01",
+            "m05",
+            "m14"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m15"
+          ],
+          "retrieved_memory_ids": [
+            "m15",
+            "m03",
+            "m06",
+            "m07",
+            "m05"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m03"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m11",
+            "m18",
+            "m09",
+            "m08"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m18"
+          ],
+          "retrieved_memory_ids": [
+            "m18",
+            "m07",
+            "m06",
+            "m03",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m05"
+          ],
+          "retrieved_memory_ids": [
+            "m05",
+            "m14",
+            "m06",
+            "m07",
+            "m12"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m10"
+          ],
+          "retrieved_memory_ids": [
+            "m10",
+            "m17",
+            "m16",
+            "m04",
+            "m14"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m04"
+          ],
+          "retrieved_memory_ids": [
+            "m04",
+            "m07",
+            "m18",
+            "m06",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m06"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m06",
+            "m18",
+            "m03",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09"
+          ],
+          "retrieved_memory_ids": [
+            "m11",
+            "m09",
+            "m08",
+            "m16",
+            "m14"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m02"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m06",
+            "m02",
+            "m18",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09",
+            "m10",
+            "m11"
+          ],
+          "retrieved_memory_ids": [
+            "m11",
+            "m08",
+            "m12",
+            "m09",
+            "m10"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13",
+            "m14"
+          ],
+          "retrieved_memory_ids": [
+            "m14",
+            "m05",
+            "m13",
+            "m20",
+            "m01"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m16",
+            "m17"
+          ],
+          "retrieved_memory_ids": [
+            "m16",
+            "m10",
+            "m11",
+            "m17",
+            "m20"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      ],
+      "multi_memory": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ]
+    },
+    "hybrid": {
+      "overall": {
+        "query_count": 15,
+        "error_count": 0,
+        "metrics": {
+          "1": {
+            "hit": 0.8,
+            "recall": 0.6888888888888889,
+            "mrr": 0.8
+          },
+          "3": {
+            "hit": 0.9333333333333333,
+            "recall": 0.9111111111111111,
+            "mrr": 0.8555555555555555
+          },
+          "5": {
+            "hit": 0.9333333333333333,
+            "recall": 0.9333333333333333,
+            "mrr": 0.8555555555555555
+          }
+        }
+      },
+      "by_category": {
+        "direct_fact": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.7777777777777778
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.7777777777777778
+            }
+          }
+        },
+        "identifier": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "multi_memory": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.4444444444444444,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.8888888888888888,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        "paraphrase": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "3": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "5": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            }
+          }
+        },
+        "similar_records": {
+          "query_count": 3,
+          "error_count": 0,
+          "metrics": {
+            "1": {
+              "hit": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "mrr": 0.6666666666666666
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.8333333333333334
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.8333333333333334
+            }
+          }
+        }
+      },
+      "per_query": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m01"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m05",
+            "m04",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m08"
+          ],
+          "retrieved_memory_ids": [
+            "m08",
+            "m09",
+            "m12",
+            "m16",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m14",
+            "m13",
+            "m15",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m15"
+          ],
+          "retrieved_memory_ids": [
+            "m15",
+            "m03",
+            "m07",
+            "m06",
+            "m20"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m03"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m04",
+            "m15",
+            "m08",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m18"
+          ],
+          "retrieved_memory_ids": [
+            "m18",
+            "m07",
+            "m04",
+            "m06",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m05"
+          ],
+          "retrieved_memory_ids": [
+            "m05",
+            "m07",
+            "m06",
+            "m15",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m10"
+          ],
+          "retrieved_memory_ids": [
+            "m10",
+            "m16",
+            "m17",
+            "m08",
+            "m12"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m04"
+          ],
+          "retrieved_memory_ids": [
+            "m04",
+            "m03",
+            "m06",
+            "m07",
+            "m15"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m06"
+          ],
+          "retrieved_memory_ids": [
+            "m06",
+            "m07",
+            "m18",
+            "m04",
+            "m15"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09"
+          ],
+          "retrieved_memory_ids": [
+            "m09",
+            "m11",
+            "m12",
+            "m08",
+            "m16"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m02"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m07",
+            "m06",
+            "m11"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09",
+            "m10",
+            "m11"
+          ],
+          "retrieved_memory_ids": [
+            "m11",
+            "m09",
+            "m08",
+            "m12",
+            "m10"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.6666666666666666,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13",
+            "m14"
+          ],
+          "retrieved_memory_ids": [
+            "m14",
+            "m13",
+            "m03",
+            "m20",
+            "m01"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m16",
+            "m17"
+          ],
+          "retrieved_memory_ids": [
+            "m16",
+            "m17",
+            "m10",
+            "m20",
+            "m09"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      ],
+      "multi_memory": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "verified_files": [
+    {
+      "file": "apps/embedding-service-py/app/__init__.py",
+      "sha256": "eaf5da4cff79c054a4af366278b9540605cf31d747ab1e128853c559e42b594b"
+    },
+    {
+      "file": "apps/embedding-service-py/app/config.py",
+      "sha256": "98fd1115f623124f9ba960ac78a529d9cf4fcc118017c404349fc970dc294ced"
+    },
+    {
+      "file": "apps/embedding-service-py/app/embedder.py",
+      "sha256": "675cb56c1bd235a29b198fdb3cc3b55e223f0f34f0b3ca8c5040c867f0c543a0"
+    },
+    {
+      "file": "apps/embedding-service-py/app/main.py",
+      "sha256": "5db80ac091a75a97efeeaab2cb7cb3919cd6d77c11617d5b8ba1bb6fda2257e1"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/client/LlmClient.java",
+      "sha256": "5d82f561e5d9b97af67e5eea0756e45ef2143273f3525db3c4134b0e2af05e28"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/client/LlmProvider.java",
+      "sha256": "d1949386693ae00e7ef24fd671126520c50c418665705ac2c2abadbacaaeb670"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/ChatMessageDto.java",
+      "sha256": "c9c4a738673d3e984b571fe2f514728aec62c63f90eaf5f9389018e45a330f81"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/ChatRequestDto.java",
+      "sha256": "3adf20144a5410a9b298de52c7327d0b47c6170e0b25f629e1ad3c24dcdb3a13"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/ChatResponseDto.java",
+      "sha256": "e2055e0cd514a7662bc7cd50985ae77a8394b811f18bf634b6f98d1b096eeba3"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/DialogRequest.java",
+      "sha256": "5643a0c30313007c3940b7adacd17b063fc5aedf715be854ed96f61ee533a99c"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/DialogResponse.java",
+      "sha256": "a4daaa2019c972ca84ca30d35888181f0a81c74873ba10d3886d40f0fd37718b"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/IntentRequest.java",
+      "sha256": "f47afce185d907ddd40542d9931fec9d664f71857e55d6b6208622cb6cb3edb4"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/IntentResponse.java",
+      "sha256": "7642eb3ac54a24a4337aaf079ac5b1c88056478235bd7cb1d862c71a97c51adc"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/UserPreferencesDto.java",
+      "sha256": "91ef308bb33d68d504eea2e85d83aea49c44b75f7e3849582f0657517fd98610"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/WebSocketChatMessage.java",
+      "sha256": "24204d1e8d551a5de5ca117fb633f5b525e2e46b709c5554faa7f882a7f99aec"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/dto/WebSocketChatResponse.java",
+      "sha256": "cb3907a8d67e46f5a6a2b4e7b06fb8174cb42883418d98a4b24329125e090a46"
+    },
+    {
+      "file": "apps/llm-service/src/main/java/org/jarvis/llm/model/Emotion.java",
+      "sha256": "7856decdeafed5bd3e41c7567da233781ac19828af9d6b2b338dd6126f455071"
+    },
+    {
+      "file": "apps/memory-service/src/main/java/org/jarvis/memory/service/ChunkingService.java",
+      "sha256": "b832c38b9170934a0d176761aec90aefef54d92bb4f9c7b22dbb27040af00903"
+    },
+    {
+      "file": "docs/research/hcr/benchmark-review.md",
+      "sha256": "6fb62f248e0102d400c703c5b59624e2b106520abc731ae36dfd5f5c07780c0d"
+    },
+    {
+      "file": "scripts/hcr/JarvisBridge.java",
+      "sha256": "5e56fb22af861e7214d5db84c7c11b6b6879b48b45515a72c71ea67aede5cbe0"
+    },
+    {
+      "file": "scripts/hcr/adapter.py",
+      "sha256": "a10dd2ec8ef099a49fe301f91106590f070cd8a10477278291b531e9b0bfa70a"
+    },
+    {
+      "file": "scripts/hcr/benchmark.json",
+      "sha256": "dd4eeb1789253ddc740f994f2a6fdff3e3fdcd6f08ce29d795529a615ba7a576"
+    },
+    {
+      "file": "scripts/hcr/build-bridge.sh",
+      "sha256": "ad04d035cedcd353731208e74e625def3c87e7d1b963d17d42aa9f46f2b0c3ab"
+    },
+    {
+      "file": "scripts/hcr/classification.py",
+      "sha256": "437368584b3b57c577380cf05c85583c27b8046c3461aabea9dee3b17f672ef9"
+    },
+    {
+      "file": "scripts/hcr/metrics.py",
+      "sha256": "375aebbd8f57626236f2dfa4be0bc2f12c56b204a6dcc00444ac543ed7cd47e1"
+    },
+    {
+      "file": "scripts/hcr/prompts.json",
+      "sha256": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e"
+    },
+    {
+      "file": "scripts/hcr/protocol.json",
+      "sha256": "1c14647dba69561cbd29a16a62aebc11d85d53a19e165a8c8fa42b243b6ae94a"
+    },
+    {
+      "file": "scripts/hcr/ranking.py",
+      "sha256": "8e083fad68b22b9c7eee94a4aa34b33a094b590f24f665e7b458fda719a7a32c"
+    },
+    {
+      "file": "scripts/hcr/requirements.txt",
+      "sha256": "ff3acffd1110a95bdbd187099a5521e82f75ba5534c484d1b4e2730795c30064"
+    },
+    {
+      "file": "scripts/hcr/run.py",
+      "sha256": "b6de34d154c232bfd4c91c64ab4b984fcbcec94886fbae591ccc3f0f48939bf7"
+    },
+    {
+      "file": "scripts/hcr/schema.sql",
+      "sha256": "8beb3456bd78f7a0918e77580047c34ebb35a7323f4ccc28e36e56bdfa0f710f"
+    },
+    {
+      "file": "scripts/hcr/setup.sh",
+      "sha256": "3b823eac70f3d22f0977467bb848a4f9d35eff54060fe4a2175f3412aa60efa1"
+    },
+    {
+      "file": "scripts/hcr/test_adapter.py",
+      "sha256": "7edc11455fc4988b5bf86f1f85f713f8450932c46a574c475d11b990c688be94"
+    },
+    {
+      "file": "scripts/hcr/test_classification.py",
+      "sha256": "8fa95b9417558a3df4ee42fd1b5cb216e8063db233595c373bfc84d7c2f2f279"
+    },
+    {
+      "file": "scripts/hcr/test_metrics.py",
+      "sha256": "d06e8a3bb423a2239c57804c53e3b29b5cb0fd49c1836c946ea85b181adb319f"
+    },
+    {
+      "file": "scripts/hcr/test_provenance.py",
+      "sha256": "dd1ca89256bc4acb45a6e10e4709be19706048f93ee24c2c18651b0ee037d725"
+    },
+    {
+      "file": "scripts/hcr/test_ranking.py",
+      "sha256": "81f3089f44d8d907a1a17737c83e9798994c9a40a6cd42ef8004a40faa26b0a8"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/benchmark.json",
+      "sha256": "5c1bb2e324dd0c2979010fa36faa984f6953c453c91e6fe36805dfe0120892a2"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/java-build.json",
+      "sha256": "0ddc5d377b70c9d8a1473ccca5d8931212cf4caadd4d25cf92f1cf69d6c67c15"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/memory_inputs.json",
+      "sha256": "3e1e4621c5256ee7afaa07e7b5b6afc304d9712d1c46392b392bd173aedd9b00"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/prompts.json",
+      "sha256": "5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/protocol.json",
+      "sha256": "1c14647dba69561cbd29a16a62aebc11d85d53a19e165a8c8fa42b243b6ae94a"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/query_inputs.json",
+      "sha256": "62d529bf5bb99fbfd70e609590df540b2390184d245db6f365d7f9e4a205de06"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/runtime.json",
+      "sha256": "1e27170adff7398163129650fbc4ae19bdeecf5ec4eebb0e634c1fd7d4001c2b"
+    },
+    {
+      "file": "docs/research/hcr/results/frozen-v2/smoke.json",
+      "sha256": "3c748050b124dff9e1a5284fd19e3620b76c26ff0b853ebd9375cdef1f31ddbc"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m01.json",
+      "sha256": "53dbfd1c8ea7e8d8bbe40c23f50354736e32ef80a73069f42513a3f3f2034dd6"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m02.json",
+      "sha256": "e66671aaa448be725d8670bb19961ca03df52bcfb47aec7be41e9c96b6fab077"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m03.json",
+      "sha256": "90f2f1e53821a0337850b2d31aae27386c29e2e7f6a96847dde1e2dbb28a171d"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m04.json",
+      "sha256": "fbe8c8e664e67a0dfa89bc2ae84d70824060b5e674292018c46e67d3b389eab1"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m05.json",
+      "sha256": "fde3aec8ec4e4ca41c9cb066d5cabed762d39371aac7bf341120c062d0e9176c"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m06.json",
+      "sha256": "88cfd36033e33f303971f36b80dd47ee1520f27f5f4c3a104d641b08c151bc2d"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m07.json",
+      "sha256": "5a932cd05d861027e01ca10e8387a00dcd21c8f2613cbeb3165e151bd5feccac"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m08.json",
+      "sha256": "8e984e0c31598a8bd653ff3871d551f81c3cdc65d70964f50bc73bffa28d0b03"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m09.json",
+      "sha256": "b19723dac22f2f4204129d8541465ff5448a7d2f3f8196d08266e5c2c6662700"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m10.json",
+      "sha256": "b7b15a2edaa6a5d35d3367b5449682c32304e170ee6038e84a4bbefc79f294e7"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m11.json",
+      "sha256": "6126336978acd6fa3af2d010edc640165dff1c415cb9418d98fdc542c7e84e2c"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m12.json",
+      "sha256": "c75d459dc41ff7f8de4c75c7537590743368cdc5bf885d68c49c5bf65b9ef288"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m13.json",
+      "sha256": "0e48d36b2649c723a193e3bffe62652e8c4ab68a78d0884f64a6f95b33a0482a"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m14.json",
+      "sha256": "c9533ff3a358da9d852275fb3ef72e92dd12d75db0e198b2e5c9240fba6ba8e3"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m15.json",
+      "sha256": "8611994b0c20fd5a59a9c78a3ab7469a884d697e76f30dc420679f0eb75e94b6"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m16.json",
+      "sha256": "ac38958d3209893dc165fdfe6df89e226ba8bc79674fe57b80317c2a7857a1ed"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m17.json",
+      "sha256": "3ae54c8d6916fd8033df0490cba9cd143909584f1ba2b644ca8ad3eff1d6c2b7"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m18.json",
+      "sha256": "ee322a00cf6341116e252698c5b37485b2f33ff48fd261c736298b9ec00d7562"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m19.json",
+      "sha256": "64f2e053aa9c56738993c67d3c33cbee5bb6409a79775aebfde809268d265ad4"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m20.json",
+      "sha256": "8c13f7e32a108e7f22813e7271167f2abf7e5d82fa262b1bfcdb74e72d0f26a8"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q01.json",
+      "sha256": "6eb2eff462c78f338aa5bedf9bd1e6703301e9b01216753924fc3988db4ff49f"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q02.json",
+      "sha256": "e89aad9431caf90c98d7701ae607a04711f92f07c1fadb000a5ae31ef387d81b"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q03.json",
+      "sha256": "245787ff4d163c9f882bccf6007b15aeea4c53b005f58fcc78eb2d5b2e42ba62"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q04.json",
+      "sha256": "18061b3dbff79da89760b9821bbab4be2847a2bdc6d3ba1d81b4f3715bae9241"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q05.json",
+      "sha256": "01b213e6852ace17815595aaf47cca9913458e765dcfdc21e4bd615537ea8632"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q06.json",
+      "sha256": "328fead303f76369b9f5b9192db39ee2132e99732ab3c84209b1b152992ef1b3"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q07.json",
+      "sha256": "54e40ee85be2e3ab2396731c2acd9bb2e98f4eb3341cd5c488b31f3099a4ee33"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q08.json",
+      "sha256": "c3122427d3a4e9d28c6dc05bb20b9a1cfa83def4dcf52faa8c4dbc05631b10db"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q09.json",
+      "sha256": "457ac3009b93dcd7ceddbaf9cc282f4b99de9dd2253d9f329a7c631a5733f150"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q10.json",
+      "sha256": "c41a405793720155cdf58b4a31b9acaff7c9301be6af84b3d671547147aea81b"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q11.json",
+      "sha256": "f4e1eb8b182272fb4a0450fe1cb1d9bab40165514401b2a42c17dee8570dd7ab"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q12.json",
+      "sha256": "f87aca5875a4d56f0ce4e6517010af45b5845a3b78fd1a76185f1a2cca086a8d"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q13.json",
+      "sha256": "f18f7cc6442079acd7e3c883491f9918f9d6f2e6dfe2c14856369fff9a2b2cef"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q14.json",
+      "sha256": "781de0fe36345a2a103a4901ecd2a477356f0fd7611e633befdf897fdfc80e6f"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q15.json",
+      "sha256": "a6f7fc18e86eb9627739275e4cdafad0a83e3b5fd6b82ef87e1660e968153585"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/provenance.json",
+      "sha256": "196fa0e6070f1269ed1af1ff13f320579bf93144de62854d785cd6f2c19163b6"
+    },
+    {
+      "file": "docs/research/hcr/results/run-v2/rankings.json",
+      "sha256": "f73870f5c57e9a8d4ca3f7b221c0395230e5b110c9eedf78e7062d440d2ef3c3"
+    },
+    {
+      "file": "docs/research/hcr/results/run-v2/metrics.json",
+      "sha256": "e112de857342a96f0eb172cf3c90f06cf2dba0b1c283176767b9ba34a6a98403"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m01.json",
+      "sha256": "53dbfd1c8ea7e8d8bbe40c23f50354736e32ef80a73069f42513a3f3f2034dd6"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m02.json",
+      "sha256": "e66671aaa448be725d8670bb19961ca03df52bcfb47aec7be41e9c96b6fab077"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m03.json",
+      "sha256": "90f2f1e53821a0337850b2d31aae27386c29e2e7f6a96847dde1e2dbb28a171d"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m04.json",
+      "sha256": "fbe8c8e664e67a0dfa89bc2ae84d70824060b5e674292018c46e67d3b389eab1"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m05.json",
+      "sha256": "fde3aec8ec4e4ca41c9cb066d5cabed762d39371aac7bf341120c062d0e9176c"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m06.json",
+      "sha256": "88cfd36033e33f303971f36b80dd47ee1520f27f5f4c3a104d641b08c151bc2d"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m07.json",
+      "sha256": "5a932cd05d861027e01ca10e8387a00dcd21c8f2613cbeb3165e151bd5feccac"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m08.json",
+      "sha256": "8e984e0c31598a8bd653ff3871d551f81c3cdc65d70964f50bc73bffa28d0b03"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m09.json",
+      "sha256": "b19723dac22f2f4204129d8541465ff5448a7d2f3f8196d08266e5c2c6662700"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m10.json",
+      "sha256": "b7b15a2edaa6a5d35d3367b5449682c32304e170ee6038e84a4bbefc79f294e7"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m11.json",
+      "sha256": "6126336978acd6fa3af2d010edc640165dff1c415cb9418d98fdc542c7e84e2c"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m12.json",
+      "sha256": "c75d459dc41ff7f8de4c75c7537590743368cdc5bf885d68c49c5bf65b9ef288"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m13.json",
+      "sha256": "0e48d36b2649c723a193e3bffe62652e8c4ab68a78d0884f64a6f95b33a0482a"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m14.json",
+      "sha256": "c9533ff3a358da9d852275fb3ef72e92dd12d75db0e198b2e5c9240fba6ba8e3"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m15.json",
+      "sha256": "8611994b0c20fd5a59a9c78a3ab7469a884d697e76f30dc420679f0eb75e94b6"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m16.json",
+      "sha256": "ac38958d3209893dc165fdfe6df89e226ba8bc79674fe57b80317c2a7857a1ed"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m17.json",
+      "sha256": "3ae54c8d6916fd8033df0490cba9cd143909584f1ba2b644ca8ad3eff1d6c2b7"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m18.json",
+      "sha256": "ee322a00cf6341116e252698c5b37485b2f33ff48fd261c736298b9ec00d7562"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m19.json",
+      "sha256": "64f2e053aa9c56738993c67d3c33cbee5bb6409a79775aebfde809268d265ad4"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/memories/m20.json",
+      "sha256": "8c13f7e32a108e7f22813e7271167f2abf7e5d82fa262b1bfcdb74e72d0f26a8"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q01.json",
+      "sha256": "6eb2eff462c78f338aa5bedf9bd1e6703301e9b01216753924fc3988db4ff49f"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q02.json",
+      "sha256": "e89aad9431caf90c98d7701ae607a04711f92f07c1fadb000a5ae31ef387d81b"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q03.json",
+      "sha256": "245787ff4d163c9f882bccf6007b15aeea4c53b005f58fcc78eb2d5b2e42ba62"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q04.json",
+      "sha256": "18061b3dbff79da89760b9821bbab4be2847a2bdc6d3ba1d81b4f3715bae9241"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q05.json",
+      "sha256": "01b213e6852ace17815595aaf47cca9913458e765dcfdc21e4bd615537ea8632"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q06.json",
+      "sha256": "328fead303f76369b9f5b9192db39ee2132e99732ab3c84209b1b152992ef1b3"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q07.json",
+      "sha256": "54e40ee85be2e3ab2396731c2acd9bb2e98f4eb3341cd5c488b31f3099a4ee33"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q08.json",
+      "sha256": "c3122427d3a4e9d28c6dc05bb20b9a1cfa83def4dcf52faa8c4dbc05631b10db"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q09.json",
+      "sha256": "457ac3009b93dcd7ceddbaf9cc282f4b99de9dd2253d9f329a7c631a5733f150"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q10.json",
+      "sha256": "c41a405793720155cdf58b4a31b9acaff7c9301be6af84b3d671547147aea81b"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q11.json",
+      "sha256": "f4e1eb8b182272fb4a0450fe1cb1d9bab40165514401b2a42c17dee8570dd7ab"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q12.json",
+      "sha256": "f87aca5875a4d56f0ce4e6517010af45b5845a3b78fd1a76185f1a2cca086a8d"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q13.json",
+      "sha256": "f18f7cc6442079acd7e3c883491f9918f9d6f2e6dfe2c14856369fff9a2b2cef"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q14.json",
+      "sha256": "781de0fe36345a2a103a4901ecd2a477356f0fd7611e633befdf897fdfc80e6f"
+    },
+    {
+      "file": "docs/research/hcr/results/prepared-v2/queries/q15.json",
+      "sha256": "a6f7fc18e86eb9627739275e4cdafad0a83e3b5fd6b82ef87e1660e968153585"
+    }
+  ]
+}

@@ -1,0 +1,5699 @@
+{
+  "kind": "fresh",
+  "records": 45,
+  "queries": 15,
+  "modes": [
+    "classification",
+    "hybrid",
+    "semantic"
+  ],
+  "run_status": "technically_valid",
+  "errors": 0,
+  "metrics_exactly_equal": false,
+  "metric_differences": [
+    {
+      "path": "/by_mode/classification/overall/metrics/1/hit",
+      "original": 0.6666666666666666,
+      "repeat": 0.5333333333333333
+    },
+    {
+      "path": "/by_mode/classification/overall/metrics/1/recall",
+      "original": 0.5555555555555555,
+      "repeat": 0.4222222222222222
+    },
+    {
+      "path": "/by_mode/classification/overall/metrics/1/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.5333333333333333
+    },
+    {
+      "path": "/by_mode/classification/overall/metrics/3/hit",
+      "original": 0.8666666666666667,
+      "repeat": 0.7333333333333333
+    },
+    {
+      "path": "/by_mode/classification/overall/metrics/3/recall",
+      "original": 0.788888888888889,
+      "repeat": 0.6777777777777777
+    },
+    {
+      "path": "/by_mode/classification/overall/metrics/3/mrr",
+      "original": 0.7555555555555556,
+      "repeat": 0.611111111111111
+    },
+    {
+      "path": "/by_mode/classification/overall/metrics/5/recall",
+      "original": 0.8666666666666667,
+      "repeat": 0.8111111111111111
+    },
+    {
+      "path": "/by_mode/classification/overall/metrics/5/mrr",
+      "original": 0.7555555555555556,
+      "repeat": 0.6444444444444444
+    },
+    {
+      "path": "/by_mode/classification/by_category/direct_fact/metrics/1/hit",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/direct_fact/metrics/1/recall",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/direct_fact/metrics/1/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/direct_fact/metrics/3/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.5
+    },
+    {
+      "path": "/by_mode/classification/by_category/direct_fact/metrics/5/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.5
+    },
+    {
+      "path": "/by_mode/classification/by_category/paraphrase/metrics/1/hit",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/paraphrase/metrics/1/recall",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/paraphrase/metrics/1/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/paraphrase/metrics/3/hit",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/paraphrase/metrics/3/recall",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/paraphrase/metrics/3/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/classification/by_category/paraphrase/metrics/5/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.4166666666666667
+    },
+    {
+      "path": "/by_mode/classification/by_category/similar_records/metrics/3/hit",
+      "original": 1.0,
+      "repeat": 0.6666666666666666
+    },
+    {
+      "path": "/by_mode/classification/by_category/similar_records/metrics/3/recall",
+      "original": 1.0,
+      "repeat": 0.6666666666666666
+    },
+    {
+      "path": "/by_mode/classification/by_category/similar_records/metrics/3/mrr",
+      "original": 0.4444444444444444,
+      "repeat": 0.2222222222222222
+    },
+    {
+      "path": "/by_mode/classification/by_category/similar_records/metrics/5/mrr",
+      "original": 0.4444444444444444,
+      "repeat": 0.3055555555555555
+    },
+    {
+      "path": "/by_mode/classification/by_category/multi_memory/metrics/3/recall",
+      "original": 0.611111111111111,
+      "repeat": 0.7222222222222222
+    },
+    {
+      "path": "/by_mode/classification/by_category/multi_memory/metrics/5/recall",
+      "original": 1.0,
+      "repeat": 0.7222222222222222
+    },
+    {
+      "path": "/by_mode/classification/per_query",
+      "original": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m01"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m18",
+            "m14",
+            "m11"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m08"
+          ],
+          "retrieved_memory_ids": [
+            "m08",
+            "m09",
+            "m12",
+            "m04",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m15",
+            "m01",
+            "m05",
+            "m14"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m15"
+          ],
+          "retrieved_memory_ids": [
+            "m15",
+            "m03",
+            "m06",
+            "m07",
+            "m05"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m03"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m11",
+            "m18",
+            "m09",
+            "m08"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m18"
+          ],
+          "retrieved_memory_ids": [
+            "m18",
+            "m07",
+            "m06",
+            "m03",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m05"
+          ],
+          "retrieved_memory_ids": [
+            "m05",
+            "m14",
+            "m06",
+            "m07",
+            "m12"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m10"
+          ],
+          "retrieved_memory_ids": [
+            "m10",
+            "m17",
+            "m16",
+            "m04",
+            "m14"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m04"
+          ],
+          "retrieved_memory_ids": [
+            "m04",
+            "m07",
+            "m18",
+            "m06",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m06"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m06",
+            "m18",
+            "m03",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09"
+          ],
+          "retrieved_memory_ids": [
+            "m11",
+            "m09",
+            "m08",
+            "m16",
+            "m14"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m02"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m06",
+            "m02",
+            "m18",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09",
+            "m10",
+            "m11"
+          ],
+          "retrieved_memory_ids": [
+            "m11",
+            "m08",
+            "m12",
+            "m09",
+            "m10"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13",
+            "m14"
+          ],
+          "retrieved_memory_ids": [
+            "m14",
+            "m05",
+            "m13",
+            "m20",
+            "m01"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m16",
+            "m17"
+          ],
+          "retrieved_memory_ids": [
+            "m16",
+            "m10",
+            "m11",
+            "m17",
+            "m20"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      ],
+      "repeat": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m01"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m05",
+            "m16",
+            "m19",
+            "m02"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m08"
+          ],
+          "retrieved_memory_ids": [
+            "m09",
+            "m08",
+            "m11",
+            "m12",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m15",
+            "m01",
+            "m04",
+            "m05"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m15"
+          ],
+          "retrieved_memory_ids": [
+            "m03",
+            "m04",
+            "m05",
+            "m11",
+            "m20"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m03"
+          ],
+          "retrieved_memory_ids": [
+            "m15",
+            "m14",
+            "m20",
+            "m03",
+            "m05"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.25
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m18"
+          ],
+          "retrieved_memory_ids": [
+            "m18",
+            "m07",
+            "m06",
+            "m03",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m05"
+          ],
+          "retrieved_memory_ids": [
+            "m05",
+            "m06",
+            "m10",
+            "m08",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m10"
+          ],
+          "retrieved_memory_ids": [
+            "m10",
+            "m17",
+            "m13",
+            "m12",
+            "m11"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m04"
+          ],
+          "retrieved_memory_ids": [
+            "m04",
+            "m03",
+            "m15",
+            "m18",
+            "m06"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m06"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m18",
+            "m06",
+            "m03",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09"
+          ],
+          "retrieved_memory_ids": [
+            "m19",
+            "m08",
+            "m14",
+            "m09",
+            "m11"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.25
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m02"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m06",
+            "m02",
+            "m07",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09",
+            "m10",
+            "m11"
+          ],
+          "retrieved_memory_ids": [
+            "m09",
+            "m11",
+            "m12",
+            "m16",
+            "m05"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.6666666666666666,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 0.6666666666666666,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13",
+            "m14"
+          ],
+          "retrieved_memory_ids": [
+            "m14",
+            "m01",
+            "m11",
+            "m03",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m16",
+            "m17"
+          ],
+          "retrieved_memory_ids": [
+            "m16",
+            "m11",
+            "m17",
+            "m20",
+            "m19"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/by_mode/classification/multi_memory",
+      "original": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ],
+      "repeat": [
+        {
+          "query_id": "q13",
+          "relevant_count": 3,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": false,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": false,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": false,
+              "feasible": true
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "relevant_count": 2,
+          "at_k": {
+            "1": {
+              "all_retrieved": false,
+              "feasible": false
+            },
+            "3": {
+              "all_retrieved": true,
+              "feasible": true
+            },
+            "5": {
+              "all_retrieved": true,
+              "feasible": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/1/hit",
+      "original": 0.8,
+      "repeat": 0.6666666666666666
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/1/recall",
+      "original": 0.6888888888888889,
+      "repeat": 0.5555555555555555
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/1/mrr",
+      "original": 0.8,
+      "repeat": 0.6666666666666666
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/3/hit",
+      "original": 0.9333333333333333,
+      "repeat": 1.0
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/3/recall",
+      "original": 0.9111111111111111,
+      "repeat": 0.9777777777777777
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/3/mrr",
+      "original": 0.8555555555555556,
+      "repeat": 0.8222222222222223
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/5/hit",
+      "original": 0.9333333333333333,
+      "repeat": 1.0
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/5/recall",
+      "original": 0.9333333333333333,
+      "repeat": 1.0
+    },
+    {
+      "path": "/by_mode/hybrid/overall/metrics/5/mrr",
+      "original": 0.8555555555555556,
+      "repeat": 0.8222222222222223
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/direct_fact/metrics/3/mrr",
+      "original": 0.7777777777777778,
+      "repeat": 0.8333333333333334
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/direct_fact/metrics/5/mrr",
+      "original": 0.7777777777777778,
+      "repeat": 0.8333333333333334
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/1/hit",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/1/recall",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/1/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/3/hit",
+      "original": 0.6666666666666666,
+      "repeat": 1.0
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/3/recall",
+      "original": 0.6666666666666666,
+      "repeat": 1.0
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/3/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.611111111111111
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/5/hit",
+      "original": 0.6666666666666666,
+      "repeat": 1.0
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/5/recall",
+      "original": 0.6666666666666666,
+      "repeat": 1.0
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/paraphrase/metrics/5/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.611111111111111
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/similar_records/metrics/1/hit",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/similar_records/metrics/1/recall",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/similar_records/metrics/1/mrr",
+      "original": 0.6666666666666666,
+      "repeat": 0.3333333333333333
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/similar_records/metrics/3/mrr",
+      "original": 0.8333333333333334,
+      "repeat": 0.6666666666666666
+    },
+    {
+      "path": "/by_mode/hybrid/by_category/similar_records/metrics/5/mrr",
+      "original": 0.8333333333333334,
+      "repeat": 0.6666666666666666
+    },
+    {
+      "path": "/by_mode/hybrid/per_query",
+      "original": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m01"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m05",
+            "m04",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m08"
+          ],
+          "retrieved_memory_ids": [
+            "m08",
+            "m09",
+            "m12",
+            "m16",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m14",
+            "m13",
+            "m15",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m15"
+          ],
+          "retrieved_memory_ids": [
+            "m15",
+            "m03",
+            "m07",
+            "m06",
+            "m20"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m03"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m04",
+            "m15",
+            "m08",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "5": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m18"
+          ],
+          "retrieved_memory_ids": [
+            "m18",
+            "m07",
+            "m04",
+            "m06",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m05"
+          ],
+          "retrieved_memory_ids": [
+            "m05",
+            "m07",
+            "m06",
+            "m15",
+            "m04"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m10"
+          ],
+          "retrieved_memory_ids": [
+            "m10",
+            "m16",
+            "m17",
+            "m08",
+            "m12"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m04"
+          ],
+          "retrieved_memory_ids": [
+            "m04",
+            "m03",
+            "m06",
+            "m07",
+            "m15"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m06"
+          ],
+          "retrieved_memory_ids": [
+            "m06",
+            "m07",
+            "m18",
+            "m04",
+            "m15"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09"
+          ],
+          "retrieved_memory_ids": [
+            "m09",
+            "m11",
+            "m12",
+            "m08",
+            "m16"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m02"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m07",
+            "m06",
+            "m11"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09",
+            "m10",
+            "m11"
+          ],
+          "retrieved_memory_ids": [
+            "m11",
+            "m09",
+            "m08",
+            "m12",
+            "m10"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.6666666666666666,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13",
+            "m14"
+          ],
+          "retrieved_memory_ids": [
+            "m14",
+            "m13",
+            "m03",
+            "m20",
+            "m01"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m16",
+            "m17"
+          ],
+          "retrieved_memory_ids": [
+            "m16",
+            "m17",
+            "m10",
+            "m20",
+            "m09"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      ],
+      "repeat": [
+        {
+          "query_id": "q01",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m01"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m05",
+            "m02",
+            "m16",
+            "m19"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q02",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m08"
+          ],
+          "retrieved_memory_ids": [
+            "m08",
+            "m09",
+            "m12",
+            "m17",
+            "m16"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q03",
+          "category": "direct_fact",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m13",
+            "m14",
+            "m15",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q04",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m15"
+          ],
+          "retrieved_memory_ids": [
+            "m03",
+            "m04",
+            "m15",
+            "m17",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.3333333333333333
+            }
+          }
+        },
+        {
+          "query_id": "q05",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m03"
+          ],
+          "retrieved_memory_ids": [
+            "m15",
+            "m03",
+            "m04",
+            "m17",
+            "m01"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q06",
+          "category": "paraphrase",
+          "error": null,
+          "relevant_memory_ids": [
+            "m18"
+          ],
+          "retrieved_memory_ids": [
+            "m18",
+            "m07",
+            "m04",
+            "m06",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q07",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m05"
+          ],
+          "retrieved_memory_ids": [
+            "m05",
+            "m10",
+            "m07",
+            "m06",
+            "m17"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q08",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m10"
+          ],
+          "retrieved_memory_ids": [
+            "m10",
+            "m17",
+            "m16",
+            "m12",
+            "m09"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q09",
+          "category": "identifier",
+          "error": null,
+          "relevant_memory_ids": [
+            "m04"
+          ],
+          "retrieved_memory_ids": [
+            "m04",
+            "m03",
+            "m15",
+            "m06",
+            "m07"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q10",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m06"
+          ],
+          "retrieved_memory_ids": [
+            "m07",
+            "m06",
+            "m18",
+            "m04",
+            "m03"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q11",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09"
+          ],
+          "retrieved_memory_ids": [
+            "m09",
+            "m08",
+            "m12",
+            "m11",
+            "m14"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q12",
+          "category": "similar_records",
+          "error": null,
+          "relevant_memory_ids": [
+            "m02"
+          ],
+          "retrieved_memory_ids": [
+            "m01",
+            "m02",
+            "m07",
+            "m06",
+            "m05"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 0.0,
+              "recall": 0.0,
+              "mrr": 0.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 0.5
+            }
+          }
+        },
+        {
+          "query_id": "q13",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m09",
+            "m10",
+            "m11"
+          ],
+          "retrieved_memory_ids": [
+            "m09",
+            "m11",
+            "m12",
+            "m10",
+            "m05"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.3333333333333333,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 0.6666666666666666,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q14",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m13",
+            "m14"
+          ],
+          "retrieved_memory_ids": [
+            "m14",
+            "m03",
+            "m13",
+            "m01",
+            "m18"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        },
+        {
+          "query_id": "q15",
+          "category": "multi_memory",
+          "error": null,
+          "relevant_memory_ids": [
+            "m16",
+            "m17"
+          ],
+          "retrieved_memory_ids": [
+            "m16",
+            "m17",
+            "m19",
+            "m20",
+            "m10"
+          ],
+          "metrics": {
+            "1": {
+              "hit": 1.0,
+              "recall": 0.5,
+              "mrr": 1.0
+            },
+            "3": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            },
+            "5": {
+              "hit": 1.0,
+              "recall": 1.0,
+              "mrr": 1.0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "per_query": [
+    {
+      "mode": "classification",
+      "query_id": "q01",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.0062719229608774,
+      "repeat_elapsed_ms": 1.043648000631947,
+      "original_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.8787749554187175
+        },
+        {
+          "memory_id": "m02",
+          "rank": 2,
+          "score": 0.8699024397192947
+        },
+        {
+          "memory_id": "m18",
+          "rank": 3,
+          "score": 0.8521252274513245
+        },
+        {
+          "memory_id": "m14",
+          "rank": 4,
+          "score": 0.8483765125274658
+        },
+        {
+          "memory_id": "m11",
+          "rank": 5,
+          "score": 0.8469135943754202
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.8704908721761352
+        },
+        {
+          "memory_id": "m05",
+          "rank": 2,
+          "score": 0.8697879055205646
+        },
+        {
+          "memory_id": "m16",
+          "rank": 3,
+          "score": 0.8630622788593436
+        },
+        {
+          "memory_id": "m19",
+          "rank": 4,
+          "score": 0.8589503849178338
+        },
+        {
+          "memory_id": "m02",
+          "rank": 5,
+          "score": 0.857515181747346
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q02",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8812218438833952,
+      "repeat_elapsed_ms": 0.8898699961719103,
+      "original_results": [
+        {
+          "memory_id": "m08",
+          "rank": 1,
+          "score": 0.9102582388962381
+        },
+        {
+          "memory_id": "m09",
+          "rank": 2,
+          "score": 0.8878516621678093
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.8690503473787894
+        },
+        {
+          "memory_id": "m04",
+          "rank": 4,
+          "score": 0.8541553877314247
+        },
+        {
+          "memory_id": "m17",
+          "rank": 5,
+          "score": 0.8480743350894112
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m09",
+          "rank": 1,
+          "score": 0.9056591560258006
+        },
+        {
+          "memory_id": "m08",
+          "rank": 2,
+          "score": 0.8889255656092748
+        },
+        {
+          "memory_id": "m11",
+          "rank": 3,
+          "score": 0.8729460986916964
+        },
+        {
+          "memory_id": "m12",
+          "rank": 4,
+          "score": 0.8690503991782251
+        },
+        {
+          "memory_id": "m17",
+          "rank": 5,
+          "score": 0.8480743350894112
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q03",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8423500694334507,
+      "repeat_elapsed_ms": 0.8650279996800236,
+      "original_results": [
+        {
+          "memory_id": "m07",
+          "rank": 1,
+          "score": 0.878304786783173
+        },
+        {
+          "memory_id": "m15",
+          "rank": 2,
+          "score": 0.874286726202163
+        },
+        {
+          "memory_id": "m01",
+          "rank": 3,
+          "score": 0.8678565182856958
+        },
+        {
+          "memory_id": "m05",
+          "rank": 4,
+          "score": 0.8618960545186931
+        },
+        {
+          "memory_id": "m14",
+          "rank": 5,
+          "score": 0.8613787972105281
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m07",
+          "rank": 1,
+          "score": 0.8783047533540537
+        },
+        {
+          "memory_id": "m15",
+          "rank": 2,
+          "score": 0.8721162233214113
+        },
+        {
+          "memory_id": "m01",
+          "rank": 3,
+          "score": 0.8690566498603449
+        },
+        {
+          "memory_id": "m04",
+          "rank": 4,
+          "score": 0.8642953038215698
+        },
+        {
+          "memory_id": "m05",
+          "rank": 5,
+          "score": 0.8618960545186931
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q04",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8540099952369928,
+      "repeat_elapsed_ms": 0.8627229981357232,
+      "original_results": [
+        {
+          "memory_id": "m15",
+          "rank": 1,
+          "score": 0.9008643627166812
+        },
+        {
+          "memory_id": "m03",
+          "rank": 2,
+          "score": 0.8718990163863307
+        },
+        {
+          "memory_id": "m06",
+          "rank": 3,
+          "score": 0.8625628270246298
+        },
+        {
+          "memory_id": "m07",
+          "rank": 4,
+          "score": 0.8565977726338981
+        },
+        {
+          "memory_id": "m05",
+          "rank": 5,
+          "score": 0.8550667253096879
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m03",
+          "rank": 1,
+          "score": 0.8674322704245998
+        },
+        {
+          "memory_id": "m04",
+          "rank": 2,
+          "score": 0.8628424148904592
+        },
+        {
+          "memory_id": "m05",
+          "rank": 3,
+          "score": 0.861375425416967
+        },
+        {
+          "memory_id": "m11",
+          "rank": 4,
+          "score": 0.8599469405428521
+        },
+        {
+          "memory_id": "m20",
+          "rank": 5,
+          "score": 0.8584255235918026
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q05",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8604030590504408,
+      "repeat_elapsed_ms": 0.8412169991061091,
+      "original_results": [
+        {
+          "memory_id": "m07",
+          "rank": 1,
+          "score": 0.8535484075546265
+        },
+        {
+          "memory_id": "m11",
+          "rank": 2,
+          "score": 0.8511260240598918
+        },
+        {
+          "memory_id": "m18",
+          "rank": 3,
+          "score": 0.84940505027771
+        },
+        {
+          "memory_id": "m09",
+          "rank": 4,
+          "score": 0.8491013050079346
+        },
+        {
+          "memory_id": "m08",
+          "rank": 5,
+          "score": 0.8476836176107173
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m15",
+          "rank": 1,
+          "score": 0.8642236590385437
+        },
+        {
+          "memory_id": "m14",
+          "rank": 2,
+          "score": 0.862414129828566
+        },
+        {
+          "memory_id": "m20",
+          "rank": 3,
+          "score": 0.8596864426322927
+        },
+        {
+          "memory_id": "m03",
+          "rank": 4,
+          "score": 0.8586323005368655
+        },
+        {
+          "memory_id": "m05",
+          "rank": 5,
+          "score": 0.8523357598581472
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q06",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8747170213609934,
+      "repeat_elapsed_ms": 0.8797019982011989
+    },
+    {
+      "mode": "classification",
+      "query_id": "q07",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8208048529922962,
+      "repeat_elapsed_ms": 0.8178260031854734,
+      "original_results": [
+        {
+          "memory_id": "m05",
+          "rank": 1,
+          "score": 0.8885460760756162
+        },
+        {
+          "memory_id": "m14",
+          "rank": 2,
+          "score": 0.8581216335296631
+        },
+        {
+          "memory_id": "m06",
+          "rank": 3,
+          "score": 0.8531062602996826
+        },
+        {
+          "memory_id": "m07",
+          "rank": 4,
+          "score": 0.8531062602996826
+        },
+        {
+          "memory_id": "m12",
+          "rank": 5,
+          "score": 0.8419272899627686
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m05",
+          "rank": 1,
+          "score": 0.8758909963336888
+        },
+        {
+          "memory_id": "m06",
+          "rank": 2,
+          "score": 0.8578695058822632
+        },
+        {
+          "memory_id": "m10",
+          "rank": 3,
+          "score": 0.8432579133952922
+        },
+        {
+          "memory_id": "m08",
+          "rank": 4,
+          "score": 0.8404468297958374
+        },
+        {
+          "memory_id": "m07",
+          "rank": 5,
+          "score": 0.8384114503860474
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q08",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.9266701526939869,
+      "repeat_elapsed_ms": 0.7984359981492162,
+      "original_results": [
+        {
+          "memory_id": "m10",
+          "rank": 1,
+          "score": 0.8829460213812592
+        },
+        {
+          "memory_id": "m17",
+          "rank": 2,
+          "score": 0.8495175332118566
+        },
+        {
+          "memory_id": "m16",
+          "rank": 3,
+          "score": 0.8492301196318809
+        },
+        {
+          "memory_id": "m04",
+          "rank": 4,
+          "score": 0.8470626564584595
+        },
+        {
+          "memory_id": "m14",
+          "rank": 5,
+          "score": 0.8391355276107788
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m10",
+          "rank": 1,
+          "score": 0.8976014317511675
+        },
+        {
+          "memory_id": "m17",
+          "rank": 2,
+          "score": 0.8516093492507935
+        },
+        {
+          "memory_id": "m13",
+          "rank": 3,
+          "score": 0.8379113271342126
+        },
+        {
+          "memory_id": "m12",
+          "rank": 4,
+          "score": 0.8373367287315903
+        },
+        {
+          "memory_id": "m11",
+          "rank": 5,
+          "score": 0.8367904175284414
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q09",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8786008693277836,
+      "repeat_elapsed_ms": 0.8229509985540062,
+      "original_results": [
+        {
+          "memory_id": "m04",
+          "rank": 1,
+          "score": 0.8799408221315358
+        },
+        {
+          "memory_id": "m07",
+          "rank": 2,
+          "score": 0.8725613431595971
+        },
+        {
+          "memory_id": "m18",
+          "rank": 3,
+          "score": 0.8710289597511292
+        },
+        {
+          "memory_id": "m06",
+          "rank": 4,
+          "score": 0.8673934936523438
+        },
+        {
+          "memory_id": "m03",
+          "rank": 5,
+          "score": 0.8662963589253228
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m04",
+          "rank": 1,
+          "score": 0.8695349848824757
+        },
+        {
+          "memory_id": "m03",
+          "rank": 2,
+          "score": 0.8662963748640359
+        },
+        {
+          "memory_id": "m15",
+          "rank": 3,
+          "score": 0.8658767502454817
+        },
+        {
+          "memory_id": "m18",
+          "rank": 4,
+          "score": 0.863930769924477
+        },
+        {
+          "memory_id": "m06",
+          "rank": 5,
+          "score": 0.8635711236511322
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q10",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8841520175337791,
+      "repeat_elapsed_ms": 0.802238006144762,
+      "original_results": [
+        {
+          "memory_id": "m07",
+          "rank": 1,
+          "score": 0.9522118029341933
+        },
+        {
+          "memory_id": "m06",
+          "rank": 2,
+          "score": 0.9512165813913016
+        },
+        {
+          "memory_id": "m18",
+          "rank": 3,
+          "score": 0.9342829624245802
+        },
+        {
+          "memory_id": "m03",
+          "rank": 4,
+          "score": 0.8942738238409879
+        },
+        {
+          "memory_id": "m04",
+          "rank": 5,
+          "score": 0.8701135074957004
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m07",
+          "rank": 1,
+          "score": 0.9173299221998609
+        },
+        {
+          "memory_id": "m18",
+          "rank": 2,
+          "score": 0.9169466594521278
+        },
+        {
+          "memory_id": "m06",
+          "rank": 3,
+          "score": 0.9158157806616156
+        },
+        {
+          "memory_id": "m03",
+          "rank": 4,
+          "score": 0.88526406639479
+        },
+        {
+          "memory_id": "m04",
+          "rank": 5,
+          "score": 0.8789972139002694
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q11",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.9221339132636786,
+      "repeat_elapsed_ms": 0.9737520013004541,
+      "original_results": [
+        {
+          "memory_id": "m11",
+          "rank": 1,
+          "score": 0.8936709964577291
+        },
+        {
+          "memory_id": "m09",
+          "rank": 2,
+          "score": 0.8776928375088761
+        },
+        {
+          "memory_id": "m08",
+          "rank": 3,
+          "score": 0.8675755937352438
+        },
+        {
+          "memory_id": "m16",
+          "rank": 4,
+          "score": 0.858699636614366
+        },
+        {
+          "memory_id": "m14",
+          "rank": 5,
+          "score": 0.85580974817276
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m19",
+          "rank": 1,
+          "score": 0.8807550810867452
+        },
+        {
+          "memory_id": "m08",
+          "rank": 2,
+          "score": 0.8698939162555999
+        },
+        {
+          "memory_id": "m14",
+          "rank": 3,
+          "score": 0.8613507747650146
+        },
+        {
+          "memory_id": "m09",
+          "rank": 4,
+          "score": 0.8613428473472595
+        },
+        {
+          "memory_id": "m11",
+          "rank": 5,
+          "score": 0.8595491391554766
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q12",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.87909703142941,
+      "repeat_elapsed_ms": 0.8921780026867054,
+      "original_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.8677434044496048
+        },
+        {
+          "memory_id": "m06",
+          "rank": 2,
+          "score": 0.8629103302955627
+        },
+        {
+          "memory_id": "m02",
+          "rank": 3,
+          "score": 0.857515181747346
+        },
+        {
+          "memory_id": "m18",
+          "rank": 4,
+          "score": 0.8402323722839355
+        },
+        {
+          "memory_id": "m03",
+          "rank": 5,
+          "score": 0.8399869203567505
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.8704908721761352
+        },
+        {
+          "memory_id": "m06",
+          "rank": 2,
+          "score": 0.8629102870332914
+        },
+        {
+          "memory_id": "m02",
+          "rank": 3,
+          "score": 0.857515181747346
+        },
+        {
+          "memory_id": "m07",
+          "rank": 4,
+          "score": 0.841969753562503
+        },
+        {
+          "memory_id": "m04",
+          "rank": 5,
+          "score": 0.8385861804629257
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q13",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.8573029190301895,
+      "repeat_elapsed_ms": 0.8327050018124282,
+      "original_results": [
+        {
+          "memory_id": "m11",
+          "rank": 1,
+          "score": 0.933204714464862
+        },
+        {
+          "memory_id": "m08",
+          "rank": 2,
+          "score": 0.9036381244659424
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.8982055308573805
+        },
+        {
+          "memory_id": "m09",
+          "rank": 4,
+          "score": 0.8954741421059301
+        },
+        {
+          "memory_id": "m10",
+          "rank": 5,
+          "score": 0.8798944425645818
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m09",
+          "rank": 1,
+          "score": 0.9337294737261864
+        },
+        {
+          "memory_id": "m11",
+          "rank": 2,
+          "score": 0.9301290789285032
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.9054991602897644
+        },
+        {
+          "memory_id": "m16",
+          "rank": 4,
+          "score": 0.8624517403571775
+        },
+        {
+          "memory_id": "m05",
+          "rank": 5,
+          "score": 0.861396576803821
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q14",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.869713956490159,
+      "repeat_elapsed_ms": 0.7942610027384944,
+      "original_results": [
+        {
+          "memory_id": "m14",
+          "rank": 1,
+          "score": 0.8649973273277283
+        },
+        {
+          "memory_id": "m05",
+          "rank": 2,
+          "score": 0.8593093156814575
+        },
+        {
+          "memory_id": "m13",
+          "rank": 3,
+          "score": 0.8466929884735964
+        },
+        {
+          "memory_id": "m20",
+          "rank": 4,
+          "score": 0.8414562940597534
+        },
+        {
+          "memory_id": "m01",
+          "rank": 5,
+          "score": 0.8398394775582042
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m14",
+          "rank": 1,
+          "score": 0.8666491508483887
+        },
+        {
+          "memory_id": "m01",
+          "rank": 2,
+          "score": 0.8629182658840274
+        },
+        {
+          "memory_id": "m11",
+          "rank": 3,
+          "score": 0.8481541366485291
+        },
+        {
+          "memory_id": "m03",
+          "rank": 4,
+          "score": 0.8476284327950022
+        },
+        {
+          "memory_id": "m17",
+          "rank": 5,
+          "score": 0.8455078601837158
+        }
+      ]
+    },
+    {
+      "mode": "classification",
+      "query_id": "q15",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.9418400004506111,
+      "repeat_elapsed_ms": 0.8463250051136129,
+      "original_results": [
+        {
+          "memory_id": "m16",
+          "rank": 1,
+          "score": 0.9071196428394743
+        },
+        {
+          "memory_id": "m10",
+          "rank": 2,
+          "score": 0.882000472605243
+        },
+        {
+          "memory_id": "m11",
+          "rank": 3,
+          "score": 0.8751934841159905
+        },
+        {
+          "memory_id": "m17",
+          "rank": 4,
+          "score": 0.870557214932359
+        },
+        {
+          "memory_id": "m20",
+          "rank": 5,
+          "score": 0.868784971905652
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m16",
+          "rank": 1,
+          "score": 0.9170437554068857
+        },
+        {
+          "memory_id": "m11",
+          "rank": 2,
+          "score": 0.8929717668328563
+        },
+        {
+          "memory_id": "m17",
+          "rank": 3,
+          "score": 0.8732097744941711
+        },
+        {
+          "memory_id": "m20",
+          "rank": 4,
+          "score": 0.868784971905652
+        },
+        {
+          "memory_id": "m19",
+          "rank": 5,
+          "score": 0.862587579334524
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q01",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.7232038080692291,
+      "repeat_elapsed_ms": 1.8099579974659719,
+      "original_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m02",
+          "rank": 2,
+          "score": 0.03225806451612903
+        },
+        {
+          "memory_id": "m05",
+          "rank": 3,
+          "score": 0.031024531024531024
+        },
+        {
+          "memory_id": "m04",
+          "rank": 4,
+          "score": 0.02967032967032967
+        },
+        {
+          "memory_id": "m07",
+          "rank": 5,
+          "score": 0.028991596638655463
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m05",
+          "rank": 2,
+          "score": 0.03200204813108039
+        },
+        {
+          "memory_id": "m02",
+          "rank": 3,
+          "score": 0.0315136476426799
+        },
+        {
+          "memory_id": "m16",
+          "rank": 4,
+          "score": 0.03149801587301587
+        },
+        {
+          "memory_id": "m19",
+          "rank": 5,
+          "score": 0.03055037313432836
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q02",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.298805931583047,
+      "repeat_elapsed_ms": 1.3181550020817667,
+      "original_results": [
+        {
+          "memory_id": "m08",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m09",
+          "rank": 2,
+          "score": 0.03200204813108039
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.03200204813108039
+        },
+        {
+          "memory_id": "m16",
+          "rank": 4,
+          "score": 0.030776515151515152
+        },
+        {
+          "memory_id": "m17",
+          "rank": 5,
+          "score": 0.030536130536130537
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m08",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m09",
+          "rank": 2,
+          "score": 0.032266458495966696
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.031754032258064516
+        },
+        {
+          "memory_id": "m17",
+          "rank": 4,
+          "score": 0.030536130536130537
+        },
+        {
+          "memory_id": "m16",
+          "rank": 5,
+          "score": 0.029910714285714284
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q03",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.2490050867199898,
+      "repeat_elapsed_ms": 1.274097005079966,
+      "original_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.031746031746031744
+        },
+        {
+          "memory_id": "m14",
+          "rank": 2,
+          "score": 0.0315136476426799
+        },
+        {
+          "memory_id": "m13",
+          "rank": 3,
+          "score": 0.03131881575727918
+        },
+        {
+          "memory_id": "m15",
+          "rank": 4,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m07",
+          "rank": 5,
+          "score": 0.030886196246139225
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.031746031746031744
+        },
+        {
+          "memory_id": "m13",
+          "rank": 2,
+          "score": 0.03131881575727918
+        },
+        {
+          "memory_id": "m14",
+          "rank": 3,
+          "score": 0.03128054740957967
+        },
+        {
+          "memory_id": "m15",
+          "rank": 4,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m07",
+          "rank": 5,
+          "score": 0.030886196246139225
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q04",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.2577972374856472,
+      "repeat_elapsed_ms": 1.3168799996492453,
+      "original_results": [
+        {
+          "memory_id": "m15",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m03",
+          "rank": 2,
+          "score": 0.031754032258064516
+        },
+        {
+          "memory_id": "m07",
+          "rank": 3,
+          "score": 0.03149801587301587
+        },
+        {
+          "memory_id": "m06",
+          "rank": 4,
+          "score": 0.03036576949620428
+        },
+        {
+          "memory_id": "m20",
+          "rank": 5,
+          "score": 0.030309988518943745
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m03",
+          "rank": 1,
+          "score": 0.032018442622950824
+        },
+        {
+          "memory_id": "m04",
+          "rank": 2,
+          "score": 0.03128054740957967
+        },
+        {
+          "memory_id": "m15",
+          "rank": 3,
+          "score": 0.031099324975891997
+        },
+        {
+          "memory_id": "m17",
+          "rank": 4,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m07",
+          "rank": 5,
+          "score": 0.031024531024531024
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q05",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.2635448947548866,
+      "repeat_elapsed_ms": 1.259341006516479,
+      "original_results": [
+        {
+          "memory_id": "m07",
+          "rank": 1,
+          "score": 0.031099324975891997
+        },
+        {
+          "memory_id": "m04",
+          "rank": 2,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m15",
+          "rank": 3,
+          "score": 0.03036576949620428
+        },
+        {
+          "memory_id": "m08",
+          "rank": 4,
+          "score": 0.02967032967032967
+        },
+        {
+          "memory_id": "m17",
+          "rank": 5,
+          "score": 0.02967032967032967
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m15",
+          "rank": 1,
+          "score": 0.032266458495966696
+        },
+        {
+          "memory_id": "m03",
+          "rank": 2,
+          "score": 0.032018442622950824
+        },
+        {
+          "memory_id": "m04",
+          "rank": 3,
+          "score": 0.030834914611005692
+        },
+        {
+          "memory_id": "m17",
+          "rank": 4,
+          "score": 0.030536130536130537
+        },
+        {
+          "memory_id": "m01",
+          "rank": 5,
+          "score": 0.03007688828584351
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q06",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.287402119487524,
+      "repeat_elapsed_ms": 1.290816995606292,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q07",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.1942628771066666,
+      "repeat_elapsed_ms": 1.227380009368062,
+      "original_results": [
+        {
+          "memory_id": "m05",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m07",
+          "rank": 2,
+          "score": 0.03125
+        },
+        {
+          "memory_id": "m06",
+          "rank": 3,
+          "score": 0.03036576949620428
+        },
+        {
+          "memory_id": "m15",
+          "rank": 4,
+          "score": 0.029437229437229435
+        },
+        {
+          "memory_id": "m04",
+          "rank": 5,
+          "score": 0.029411764705882353
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m05",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m10",
+          "rank": 2,
+          "score": 0.03200204813108039
+        },
+        {
+          "memory_id": "m07",
+          "rank": 3,
+          "score": 0.031009615384615385
+        },
+        {
+          "memory_id": "m06",
+          "rank": 4,
+          "score": 0.030621785881252923
+        },
+        {
+          "memory_id": "m17",
+          "rank": 5,
+          "score": 0.028991596638655463
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q08",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.294122077524662,
+      "repeat_elapsed_ms": 1.156126003479585,
+      "original_results": [
+        {
+          "memory_id": "m10",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m16",
+          "rank": 2,
+          "score": 0.03149801587301587
+        },
+        {
+          "memory_id": "m17",
+          "rank": 3,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m08",
+          "rank": 4,
+          "score": 0.029437229437229435
+        },
+        {
+          "memory_id": "m12",
+          "rank": 5,
+          "score": 0.028991596638655463
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m10",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m17",
+          "rank": 2,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m16",
+          "rank": 3,
+          "score": 0.030117753623188408
+        },
+        {
+          "memory_id": "m12",
+          "rank": 4,
+          "score": 0.029910714285714284
+        },
+        {
+          "memory_id": "m09",
+          "rank": 5,
+          "score": 0.029631255487269532
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q09",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.3013610150665045,
+      "repeat_elapsed_ms": 1.1669099912978709,
+      "original_results": [
+        {
+          "memory_id": "m04",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m03",
+          "rank": 2,
+          "score": 0.0315136476426799
+        },
+        {
+          "memory_id": "m06",
+          "rank": 3,
+          "score": 0.03149801587301587
+        },
+        {
+          "memory_id": "m07",
+          "rank": 4,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m15",
+          "rank": 5,
+          "score": 0.03055037313432836
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m04",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m03",
+          "rank": 2,
+          "score": 0.03225806451612903
+        },
+        {
+          "memory_id": "m15",
+          "rank": 3,
+          "score": 0.03149801587301587
+        },
+        {
+          "memory_id": "m06",
+          "rank": 4,
+          "score": 0.03125763125763126
+        },
+        {
+          "memory_id": "m07",
+          "rank": 5,
+          "score": 0.03007688828584351
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q10",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.2990310788154602,
+      "repeat_elapsed_ms": 1.1638320065685548,
+      "original_results": [
+        {
+          "memory_id": "m06",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m07",
+          "rank": 2,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m18",
+          "rank": 3,
+          "score": 0.031024531024531024
+        },
+        {
+          "memory_id": "m04",
+          "rank": 4,
+          "score": 0.03076923076923077
+        },
+        {
+          "memory_id": "m15",
+          "rank": 5,
+          "score": 0.03055037313432836
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m07",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m06",
+          "rank": 2,
+          "score": 0.032266458495966696
+        },
+        {
+          "memory_id": "m18",
+          "rank": 3,
+          "score": 0.03128054740957967
+        },
+        {
+          "memory_id": "m04",
+          "rank": 4,
+          "score": 0.03076923076923077
+        },
+        {
+          "memory_id": "m03",
+          "rank": 5,
+          "score": 0.030330882352941176
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q11",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.3540878426283598,
+      "repeat_elapsed_ms": 1.3205680006649345,
+      "original_results": [
+        {
+          "memory_id": "m09",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m11",
+          "rank": 2,
+          "score": 0.032266458495966696
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.03128054740957967
+        },
+        {
+          "memory_id": "m08",
+          "rank": 4,
+          "score": 0.03125763125763126
+        },
+        {
+          "memory_id": "m16",
+          "rank": 5,
+          "score": 0.030330882352941176
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m09",
+          "rank": 1,
+          "score": 0.032018442622950824
+        },
+        {
+          "memory_id": "m08",
+          "rank": 2,
+          "score": 0.0315136476426799
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.03128054740957967
+        },
+        {
+          "memory_id": "m11",
+          "rank": 4,
+          "score": 0.03125763125763126
+        },
+        {
+          "memory_id": "m14",
+          "rank": 5,
+          "score": 0.030158730158730156
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q12",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.2359931133687496,
+      "repeat_elapsed_ms": 1.2225680038682185,
+      "original_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m02",
+          "rank": 2,
+          "score": 0.032266458495966696
+        },
+        {
+          "memory_id": "m07",
+          "rank": 3,
+          "score": 0.030776515151515152
+        },
+        {
+          "memory_id": "m06",
+          "rank": 4,
+          "score": 0.0304147465437788
+        },
+        {
+          "memory_id": "m11",
+          "rank": 5,
+          "score": 0.02967032967032967
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m01",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m02",
+          "rank": 2,
+          "score": 0.032266458495966696
+        },
+        {
+          "memory_id": "m07",
+          "rank": 3,
+          "score": 0.03125
+        },
+        {
+          "memory_id": "m06",
+          "rank": 4,
+          "score": 0.0304147465437788
+        },
+        {
+          "memory_id": "m05",
+          "rank": 5,
+          "score": 0.030158730158730156
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q13",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.19497487321496,
+      "repeat_elapsed_ms": 1.1234119956498034,
+      "original_results": [
+        {
+          "memory_id": "m11",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m09",
+          "rank": 2,
+          "score": 0.031754032258064516
+        },
+        {
+          "memory_id": "m08",
+          "rank": 3,
+          "score": 0.0315136476426799
+        },
+        {
+          "memory_id": "m12",
+          "rank": 4,
+          "score": 0.03149801587301587
+        },
+        {
+          "memory_id": "m10",
+          "rank": 5,
+          "score": 0.03125763125763126
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m09",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m11",
+          "rank": 2,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m12",
+          "rank": 3,
+          "score": 0.03149801587301587
+        },
+        {
+          "memory_id": "m10",
+          "rank": 4,
+          "score": 0.03057889822595705
+        },
+        {
+          "memory_id": "m05",
+          "rank": 5,
+          "score": 0.030536130536130537
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q14",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.2195170857012272,
+      "repeat_elapsed_ms": 1.0859120011446066,
+      "original_results": [
+        {
+          "memory_id": "m14",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m13",
+          "rank": 2,
+          "score": 0.032266458495966696
+        },
+        {
+          "memory_id": "m03",
+          "rank": 3,
+          "score": 0.030117753623188408
+        },
+        {
+          "memory_id": "m20",
+          "rank": 4,
+          "score": 0.029910714285714284
+        },
+        {
+          "memory_id": "m01",
+          "rank": 5,
+          "score": 0.029877369007803793
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m14",
+          "rank": 1,
+          "score": 0.03252247488101534
+        },
+        {
+          "memory_id": "m03",
+          "rank": 2,
+          "score": 0.03125
+        },
+        {
+          "memory_id": "m13",
+          "rank": 3,
+          "score": 0.031099324975891997
+        },
+        {
+          "memory_id": "m01",
+          "rank": 4,
+          "score": 0.030621785881252923
+        },
+        {
+          "memory_id": "m18",
+          "rank": 5,
+          "score": 0.030158730158730156
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "query_id": "q15",
+      "top5_ids_and_ranks_equal": false,
+      "candidate_ids_and_ranks_equal": false,
+      "top5_scores_exactly_equal": false,
+      "candidate_scores_exactly_equal": false,
+      "context_equal": false,
+      "errors_equal": true,
+      "original_elapsed_ms": 1.2805177830159664,
+      "repeat_elapsed_ms": 1.1320780104142614,
+      "original_results": [
+        {
+          "memory_id": "m16",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m17",
+          "rank": 2,
+          "score": 0.031754032258064516
+        },
+        {
+          "memory_id": "m10",
+          "rank": 3,
+          "score": 0.031054405392392875
+        },
+        {
+          "memory_id": "m20",
+          "rank": 4,
+          "score": 0.031009615384615385
+        },
+        {
+          "memory_id": "m09",
+          "rank": 5,
+          "score": 0.029418126757516764
+        }
+      ],
+      "repeat_results": [
+        {
+          "memory_id": "m16",
+          "rank": 1,
+          "score": 0.03278688524590164
+        },
+        {
+          "memory_id": "m17",
+          "rank": 2,
+          "score": 0.03200204813108039
+        },
+        {
+          "memory_id": "m19",
+          "rank": 3,
+          "score": 0.03125763125763126
+        },
+        {
+          "memory_id": "m20",
+          "rank": 4,
+          "score": 0.03125
+        },
+        {
+          "memory_id": "m10",
+          "rank": 5,
+          "score": 0.03007688828584351
+        }
+      ]
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q01",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.6991040427237749,
+      "repeat_elapsed_ms": 0.7477159961126745,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q02",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.4025520756840706,
+      "repeat_elapsed_ms": 0.4129630033276044,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q03",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.39236806333065033,
+      "repeat_elapsed_ms": 0.3942840048694052,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q04",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.3899501170963049,
+      "repeat_elapsed_ms": 0.44044500100426376,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q05",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.3899519797414541,
+      "repeat_elapsed_ms": 0.40518600144423544,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q06",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.398644944652915,
+      "repeat_elapsed_ms": 0.39802800165489316,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q07",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.35898410715162754,
+      "repeat_elapsed_ms": 0.3958260058425367,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q08",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.3520119935274124,
+      "repeat_elapsed_ms": 0.3444009998929687,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q09",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.40765502490103245,
+      "repeat_elapsed_ms": 0.33061499561881647,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q10",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.39979605935513973,
+      "repeat_elapsed_ms": 0.3480599989416078,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q11",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.4163470584899187,
+      "repeat_elapsed_ms": 0.33083900052588433,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q12",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.3411599900573492,
+      "repeat_elapsed_ms": 0.3159990010317415,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q13",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.3221959341317415,
+      "repeat_elapsed_ms": 0.2778779962682165,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q14",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.3347480669617653,
+      "repeat_elapsed_ms": 0.2783919990179129,
+      "max_absolute_score_delta": 0.0
+    },
+    {
+      "mode": "semantic",
+      "query_id": "q15",
+      "top5_ids_and_ranks_equal": true,
+      "candidate_ids_and_ranks_equal": true,
+      "top5_scores_exactly_equal": true,
+      "candidate_scores_exactly_equal": true,
+      "context_equal": true,
+      "errors_equal": true,
+      "original_elapsed_ms": 0.32348581589758396,
+      "repeat_elapsed_ms": 0.2726160018937662,
+      "max_absolute_score_delta": 0.0
+    }
+  ],
+  "timing_scope": "Cached vector SQL only; hybrid includes both SQL durations plus fusion. Excludes generation, embeddings, insertion and context loading. Single pass, no performance claim.",
+  "timing_ms": {
+    "classification": {
+      "original_mean": 0.8866193083425363,
+      "repeat_mean": 0.8641906674408043
+    },
+    "hybrid": {
+      "original_mean": 1.2969084549695253,
+      "repeat_mean": 1.2578689352570411
+    },
+    "semantic": {
+      "original_mean": 0.39526368491351604,
+      "repeat_mean": 0.37954986716310185
+    }
+  },
+  "summary": {
+    "top5_ids_and_ranks_equal": 17,
+    "candidate_ids_and_ranks_equal": 16,
+    "top5_scores_exactly_equal": 16,
+    "candidate_scores_exactly_equal": 16,
+    "context_equal": 17,
+    "errors_equal": 45
+  },
+  "representation_comparison": [
+    {
+      "file": "memories/m01.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Бюджетный отчёт",
+        "Сбор данных",
+        "Назначение ответственного"
+      ],
+      "classifications_repeat": [
+        "бюджетный отчёт",
+        "ответственность за проекты",
+        "сбор данных по расходам"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.084144102409482
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 918.295556,
+      "repeat_generation_elapsed_ms": 949.911643,
+      "repeat_generation_usage": {
+        "prompt": 333,
+        "completion": 28,
+        "total": 361
+      }
+    },
+    {
+      "file": "memories/m02.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "продажи и клиенты",
+        "отчётность",
+        "документооборот"
+      ],
+      "classifications_repeat": [
+        "продажи и клиенты",
+        "отчётность",
+        "документооборот"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 766.787366,
+      "repeat_generation_elapsed_ms": 752.439736,
+      "repeat_generation_usage": {
+        "prompt": 327,
+        "completion": 20,
+        "total": 347
+      }
+    },
+    {
+      "file": "memories/m03.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "локальное хранение данных",
+        "отложенная синхронизация",
+        "ограничение функционала"
+      ],
+      "classifications_repeat": [
+        "локальное хранение данных",
+        "откладывание синхронизации",
+        "ограничение функционала"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1066,
+        "max_absolute_delta": 0.0362352654337883
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 898.790533,
+      "repeat_generation_elapsed_ms": 899.935964,
+      "repeat_generation_usage": {
+        "prompt": 333,
+        "completion": 31,
+        "total": 364
+      }
+    },
+    {
+      "file": "memories/m04.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "исправление потери данных",
+        "локальное хранение кэша",
+        "восстановление после сбоя"
+      ],
+      "classifications_repeat": [
+        "исправление потери данных",
+        "локальное хранение заметок",
+        "восстановление после сбоя"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 384,
+        "max_absolute_delta": 0.046110402792692184
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1085.344038,
+      "repeat_generation_elapsed_ms": 1051.050946,
+      "repeat_generation_usage": {
+        "prompt": 329,
+        "completion": 41,
+        "total": 370
+      }
+    },
+    {
+      "file": "memories/m05.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "установка датчика влажности",
+        "планирование калибровки",
+        "передача оборудования"
+      ],
+      "classifications_repeat": [
+        "установка датчика влажности",
+        "планирование калибровки",
+        "передача оборудования инженеру"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 384,
+        "max_absolute_delta": 0.028340164572000504
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 968.978009,
+      "repeat_generation_elapsed_ms": 1207.55447,
+      "repeat_generation_usage": {
+        "prompt": 342,
+        "completion": 47,
+        "total": 389
+      }
+    },
+    {
+      "file": "memories/m06.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "резервное копирование баз данных",
+        "управление сроками хранения",
+        "проверка восстановления"
+      ],
+      "classifications_repeat": [
+        "резервное копирование баз данных",
+        "управление сроками хранения",
+        "проверка восстановления данных"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 384,
+        "max_absolute_delta": 0.03805323829874396
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1128.906712,
+      "repeat_generation_elapsed_ms": 1137.380813,
+      "repeat_generation_usage": {
+        "prompt": 337,
+        "completion": 44,
+        "total": 381
+      }
+    },
+    {
+      "file": "memories/m07.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "резервное копирование базы данных",
+        "проверка восстановления",
+        "хранение рабочих копий"
+      ],
+      "classifications_repeat": [
+        "резервное копирование базы данных",
+        "проверка восстановления",
+        "хранение рабочих копий"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 332,
+        "max_absolute_delta": 3.725290298461914e-08
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 964.707653,
+      "repeat_generation_elapsed_ms": 962.80323,
+      "repeat_generation_usage": {
+        "prompt": 336,
+        "completion": 33,
+        "total": 369
+      }
+    },
+    {
+      "file": "memories/m08.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "поездка в Порту",
+        "бронирование отеля",
+        "условия заселения"
+      ],
+      "classifications_repeat": [
+        "бронирование отеля в Порту",
+        "условия заселения и хранения багажа",
+        "поездка на двадцать шесть год"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.07311348244547844
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 860.083659,
+      "repeat_generation_elapsed_ms": 1298.482792,
+      "repeat_generation_usage": {
+        "prompt": 335,
+        "completion": 55,
+        "total": 390
+      }
+    },
+    {
+      "file": "memories/m09.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "бронирование отеля в Лионе",
+        "подготовка к поездке",
+        "условия проживания"
+      ],
+      "classifications_repeat": [
+        "Поездка в Лион",
+        "Бронирование отеля",
+        "Условия проживания"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.08433915302157402
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1073.347318,
+      "repeat_generation_elapsed_ms": 809.635607,
+      "repeat_generation_usage": {
+        "prompt": 339,
+        "completion": 24,
+        "total": 363
+      }
+    },
+    {
+      "file": "memories/m10.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Встреча с коллегой в Лондоне",
+        "Подготовка к встрече с охраной",
+        "Организация встречи в корпусе B"
+      ],
+      "classifications_repeat": [
+        "Встреча с коллегой в Лондоне",
+        "Ожидание на собрании",
+        "Подготовка к встрече"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1089,
+        "max_absolute_delta": 0.06799039244651794
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1097.349175,
+      "repeat_generation_elapsed_ms": 993.644295,
+      "repeat_generation_usage": {
+        "prompt": 348,
+        "completion": 34,
+        "total": 382
+      }
+    },
+    {
+      "file": "memories/m11.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "поездка в Лион декабрь 2026",
+        "билет вылет Варшава 08:20",
+        "планирование багажа"
+      ],
+      "classifications_repeat": [
+        "Путешествие в Лион",
+        "Бронирование авиабилета",
+        "Ограничения по багажу"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.0854250118136406
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1176.446393,
+      "repeat_generation_elapsed_ms": 956.174605,
+      "repeat_generation_usage": {
+        "prompt": 348,
+        "completion": 32,
+        "total": 380
+      }
+    },
+    {
+      "file": "memories/m12.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "пребывание в отеле Лион",
+        "перемещение на трамвае",
+        "вечерние прогулки возле парка"
+      ],
+      "classifications_repeat": [
+        "пребывание в отеле Лион",
+        "перемещение из аэропорта",
+        "вечерние прогулки возле парка"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 718,
+        "max_absolute_delta": 0.06045982614159584
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1010.605562,
+      "repeat_generation_elapsed_ms": 1010.515806,
+      "repeat_generation_usage": {
+        "prompt": 343,
+        "completion": 37,
+        "total": 380
+      }
+    },
+    {
+      "file": "memories/m13.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "Монитор 27 дюймов 2560x1440",
+        "Бюджет до 260 евро",
+        "Подставка с регулировкой высоты"
+      ],
+      "classifications_repeat": [
+        "Монитор 27 дюймов 2560x1440",
+        "Бюджет до 260 евро",
+        "Подставка с регулировкой высоты"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1308.854392,
+      "repeat_generation_elapsed_ms": 1289.000963,
+      "repeat_generation_usage": {
+        "prompt": 354,
+        "completion": 53,
+        "total": 407
+      }
+    },
+    {
+      "file": "memories/m14.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Офисное оборудование",
+        "Покупка монитора",
+        "Технические требования"
+      ],
+      "classifications_repeat": [
+        "Офисное оборудование",
+        "Закупка монитора",
+        "Технические требования"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 384,
+        "max_absolute_delta": 0.010392138501629233
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1080.306424,
+      "repeat_generation_elapsed_ms": 1063.773141,
+      "repeat_generation_usage": {
+        "prompt": 348,
+        "completion": 39,
+        "total": 387
+      }
+    },
+    {
+      "file": "memories/m15.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Режим «Не беспокоить»",
+        "Блоки работы над кодом",
+        "Организация рабочего дня"
+      ],
+      "classifications_repeat": [
+        "Режим «Не беспокоить»",
+        "Блок работы над кодом",
+        "Обработка сообщений"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1108,
+        "max_absolute_delta": 0.07035706751048565
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 944.07667,
+      "repeat_generation_elapsed_ms": 858.20614,
+      "repeat_generation_usage": {
+        "prompt": 341,
+        "completion": 28,
+        "total": 369
+      }
+    },
+    {
+      "file": "memories/m16.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Вегетарианское меню на ужин",
+        "Приглашение на субботний ужин",
+        "Состав гостей и диетические ограничения"
+      ],
+      "classifications_repeat": [
+        "Планирование ужина",
+        "Вегетарианская кухня",
+        "Состав гостей"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.07096032612025738
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1141.382938,
+      "repeat_generation_elapsed_ms": 896.17209,
+      "repeat_generation_usage": {
+        "prompt": 348,
+        "completion": 30,
+        "total": 378
+      }
+    },
+    {
+      "file": "memories/m17.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "Подтверждение участия на ужине",
+        "Уведомление об аллергии",
+        "Специальные условия питания"
+      ],
+      "classifications_repeat": [
+        "Подтверждение участия на ужине",
+        "Уведомление об аллергии",
+        "Специальные условия питания"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 972.872983,
+      "repeat_generation_elapsed_ms": 962.835609,
+      "repeat_generation_usage": {
+        "prompt": 345,
+        "completion": 34,
+        "total": 379
+      }
+    },
+    {
+      "file": "memories/m18.json",
+      "classifications_equal": true,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "резервное копирование данных",
+        "обеспечение безопасности информации",
+        "организация хранения данных"
+      ],
+      "classifications_repeat": [
+        "резервное копирование данных",
+        "обеспечение безопасности информации",
+        "организация хранения данных"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1031.50969,
+      "repeat_generation_elapsed_ms": 811.723406,
+      "repeat_generation_usage": {
+        "prompt": 333,
+        "completion": 28,
+        "total": 361
+      }
+    },
+    {
+      "file": "memories/m19.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Сбор бегунов у парка",
+        "Пробежка 8 км",
+        "Послепробежечный чай"
+      ],
+      "classifications_repeat": [
+        "Сбор бегунов у парка",
+        "Пробежка и чаепитие",
+        "Планы на воскресенье"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 768,
+        "max_absolute_delta": 0.08050334639847279
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 987.310838,
+      "repeat_generation_elapsed_ms": 964.332281,
+      "repeat_generation_usage": {
+        "prompt": 349,
+        "completion": 35,
+        "total": 384
+      }
+    },
+    {
+      "file": "memories/m20.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "Покупка продуктов для завтрака",
+        "Хранение продуктов в холодильнике",
+        "Изменение списка покупок"
+      ],
+      "classifications_repeat": [
+        "Покупка продуктов для завтрака",
+        "Хранение продуктов в холодильнике",
+        "Изменение списка покупок"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 954.336315,
+      "repeat_generation_elapsed_ms": 922.642261,
+      "repeat_generation_usage": {
+        "prompt": 340,
+        "completion": 34,
+        "total": 374
+      }
+    },
+    {
+      "file": "queries/q01.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Финансовая отчетность",
+        "Руководитель проекта",
+        "Бюджетирование"
+      ],
+      "classifications_repeat": [
+        "финансовая отчетность",
+        "бюджетное планирование",
+        "управление командой"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.10085132531821728
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 581.517486,
+      "repeat_generation_elapsed_ms": 571.365062,
+      "repeat_generation_usage": {
+        "prompt": 288,
+        "completion": 28,
+        "total": 316
+      }
+    },
+    {
+      "file": "queries/q02.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "заселение в отель",
+        "бронирование проживания",
+        "время заезда в Порту"
+      ],
+      "classifications_repeat": [
+        "заселение в отель",
+        "бронирование номера",
+        "время заезда в Порту"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 384,
+        "max_absolute_delta": 0.04924176773056388
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 805.526024,
+      "repeat_generation_elapsed_ms": 780.729131,
+      "repeat_generation_usage": {
+        "prompt": 294,
+        "completion": 29,
+        "total": 323
+      }
+    },
+    {
+      "file": "queries/q03.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "Бюджет на компьютерную технику",
+        "Домашний офис",
+        "Настройка рабочего места"
+      ],
+      "classifications_repeat": [
+        "Бюджет на компьютерную технику",
+        "Домашний офис",
+        "Настройка рабочего места"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 834.457107,
+      "repeat_generation_elapsed_ms": 814.2325,
+      "repeat_generation_usage": {
+        "prompt": 296,
+        "completion": 31,
+        "total": 327
+      }
+    },
+    {
+      "file": "queries/q04.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Управление утренними перерывами",
+        "Оптимизация рабочего дня",
+        "Снижение уровня дистракции"
+      ],
+      "classifications_repeat": [
+        "Управление утренними уведомлениями",
+        "Оптимизация рабочего дня",
+        "Снижение дистракций в начале дня"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 768,
+        "max_absolute_delta": 0.06223496049642563
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 712.976948,
+      "repeat_generation_elapsed_ms": 773.281305,
+      "repeat_generation_usage": {
+        "prompt": 293,
+        "completion": 40,
+        "total": 333
+      }
+    },
+    {
+      "file": "queries/q05.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Издание книги",
+        "Публикация",
+        "Редактирование"
+      ],
+      "classifications_repeat": [
+        "Разработка программного обеспечения",
+        "Выпуск продукта",
+        "Оптимизация процессов"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.10044889320852235
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 736.300383,
+      "repeat_generation_elapsed_ms": 747.074654,
+      "repeat_generation_usage": {
+        "prompt": 298,
+        "completion": 25,
+        "total": 323
+      }
+    },
+    {
+      "file": "queries/q06.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "восстановление семейных снимков",
+        "резервное копирование данных",
+        "защита персональной информации"
+      ],
+      "classifications_repeat": [
+        "восстановление семейных снимков",
+        "резервное копирование данных",
+        "защита персональной информации"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 676.469561,
+      "repeat_generation_elapsed_ms": 661.495532,
+      "repeat_generation_usage": {
+        "prompt": 293,
+        "completion": 33,
+        "total": 326
+      }
+    },
+    {
+      "file": "queries/q07.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "прибор QX-17",
+        "калибровка оборудования",
+        "техническое обслуживание"
+      ],
+      "classifications_repeat": [
+        "прибор QX-17",
+        "калибровка设备",
+        "время обслуживания"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 768,
+        "max_absolute_delta": 0.06807511299848557
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 607.734703,
+      "repeat_generation_elapsed_ms": 538.002916,
+      "repeat_generation_usage": {
+        "prompt": 292,
+        "completion": 25,
+        "total": 317
+      }
+    },
+    {
+      "file": "queries/q08.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "корпус для встречи с Инес Ковач",
+        "назначение переговоров",
+        "поиск локации собрания"
+      ],
+      "classifications_repeat": [
+        "встреча с Инес Ковач",
+        "назначение встречи",
+        "корпус мероприятия"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.08826005086302757
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 735.796503,
+      "repeat_generation_elapsed_ms": 556.684687,
+      "repeat_generation_usage": {
+        "prompt": 287,
+        "completion": 28,
+        "total": 315
+      }
+    },
+    {
+      "file": "queries/q09.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Проблемы с кэшированием данных",
+        "Исправление багов ветки",
+        "Оптимизация работы с данными"
+      ],
+      "classifications_repeat": [
+        "Проблемы с кэшированием данных",
+        "Исправление багов в коде",
+        "Работа с веткой atlas/offline-cache"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1101,
+        "max_absolute_delta": 0.0768426638096571
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 748.4137,
+      "repeat_generation_elapsed_ms": 783.736955,
+      "repeat_generation_usage": {
+        "prompt": 286,
+        "completion": 42,
+        "total": 328
+      }
+    },
+    {
+      "file": "queries/q10.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Резервное копирование баз данных",
+        "Политика хранения данных",
+        "Автоматизация резервного копирования"
+      ],
+      "classifications_repeat": [
+        "Ночная копия базы данных",
+        "Хранение резервных копий",
+        "Расписание резервного копирования"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.07630299963057041
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 969.606114,
+      "repeat_generation_elapsed_ms": 970.232361,
+      "repeat_generation_usage": {
+        "prompt": 295,
+        "completion": 39,
+        "total": 334
+      }
+    },
+    {
+      "file": "queries/q11.json",
+      "classifications_equal": true,
+      "raw_response_equal": true,
+      "classifications_original": [
+        "туризм и путешествия",
+        "поиск жилья",
+        "декабрьская поездка"
+      ],
+      "classifications_repeat": [
+        "туризм и путешествия",
+        "поиск жилья",
+        "декабрьская поездка"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 1152,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 603.847763,
+      "repeat_generation_elapsed_ms": 589.909083,
+      "repeat_generation_usage": {
+        "prompt": 294,
+        "completion": 29,
+        "total": 323
+      }
+    },
+    {
+      "file": "queries/q12.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "финансовая отчетность",
+        "сроки выполнения задач",
+        "аналитические отчеты"
+      ],
+      "classifications_repeat": [
+        "финансовая отчетность",
+        "сроки выполнения задач",
+        "бухгалтерский учет"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1055,
+        "max_absolute_delta": 0.07099206745624542
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 571.046882,
+      "repeat_generation_elapsed_ms": 536.023197,
+      "repeat_generation_usage": {
+        "prompt": 290,
+        "completion": 26,
+        "total": 316
+      }
+    },
+    {
+      "file": "queries/q13.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Путешествие в Лион декабря",
+        "Бронирование отеля и перелета",
+        "Организация встречи в лаборатории"
+      ],
+      "classifications_repeat": [
+        "Планирование поездки в Лион",
+        "Поиск информации о перелете из Варшавы",
+        "Определение места встречи в лаборатории"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 1152,
+        "max_absolute_delta": 0.07217246759682894
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 1015.685947,
+      "repeat_generation_elapsed_ms": 1056.718356,
+      "repeat_generation_usage": {
+        "prompt": 310,
+        "completion": 44,
+        "total": 354
+      }
+    },
+    {
+      "file": "queries/q14.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "мониторы для дома и офиса",
+        "диагональ экрана",
+        "стоимость техники"
+      ],
+      "classifications_repeat": [
+        "мониторы для дома и офиса",
+        "диагональ экрана",
+        "допустимая стоимость"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 384,
+        "max_absolute_delta": 0.07482058997265995
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 841.282652,
+      "repeat_generation_elapsed_ms": 848.252905,
+      "repeat_generation_usage": {
+        "prompt": 301,
+        "completion": 30,
+        "total": 331
+      }
+    },
+    {
+      "file": "queries/q15.json",
+      "classifications_equal": false,
+      "raw_response_equal": false,
+      "classifications_original": [
+        "Планирование ужина",
+        "Ограничения по составу блюд",
+        "Координация с участниками"
+      ],
+      "classifications_repeat": [
+        "Планирование ужина на 21 ноября",
+        "Ограничения по составу блюд",
+        "Командный подход к меню"
+      ],
+      "classification_vectors": {
+        "same_shape": true,
+        "exactly_equal": false,
+        "coordinates": 1152,
+        "changed_coordinates": 768,
+        "max_absolute_delta": 0.08706416189670563
+      },
+      "semantic_vectors": {
+        "same_shape": true,
+        "exactly_equal": true,
+        "coordinates": 384,
+        "changed_coordinates": 0,
+        "max_absolute_delta": 0.0
+      },
+      "original_generation_elapsed_ms": 918.795983,
+      "repeat_generation_elapsed_ms": 952.23443,
+      "repeat_generation_usage": {
+        "prompt": 306,
+        "completion": 37,
+        "total": 343
+      }
+    }
+  ],
+  "representation_summary": {
+    "objects": 35,
+    "classifications_equal_objects": 9,
+    "raw_response_equal_objects": 8,
+    "semantic_vectors_exactly_equal_objects": 35,
+    "classification_vectors_exactly_equal_objects": 8,
+    "original_generation_seconds": 31.729749980000005,
+    "repeat_generation_seconds": 30.978188872000004
+  }
+}

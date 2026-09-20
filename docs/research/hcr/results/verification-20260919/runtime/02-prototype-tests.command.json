@@ -1,0 +1,20 @@
+{
+  "command": [
+    "env",
+    "HCR_TEST_DSN=postgresql://hcr:hcr_local_only@127.0.0.1:15432/hcr_experiment",
+    ".venv-hcr/bin/python",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/hcr",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at": "2026-09-19T13:11:47.834269+00:00",
+  "exit_code": 0,
+  "elapsed_seconds": 0.24794619507156312,
+  "finished_at": "2026-09-19T13:11:48.082230+00:00"
+}

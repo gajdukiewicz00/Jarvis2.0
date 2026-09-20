@@ -1,0 +1,45 @@
+[
+  {
+    "command": [
+      "python3",
+      "scripts/hcr/present.py",
+      "example",
+      "--prepared",
+      "docs/research/hcr/results/verification-20260919/runtime/fresh-prepared",
+      "--query",
+      "q05",
+      "--memory",
+      "m03"
+    ],
+    "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+    "exit_code": 0,
+    "elapsed_seconds": 0.023409099085256457
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/hcr/present.py",
+      "results",
+      "--run",
+      "docs/research/hcr/results/verification-20260919/runtime/fresh-run",
+      "--query",
+      "q05"
+    ],
+    "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+    "exit_code": 0,
+    "elapsed_seconds": 0.022453446174040437
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/hcr/present.py",
+      "metrics",
+      "--run",
+      "docs/research/hcr/results/verification-20260919/runtime/fresh-run",
+      "--categories"
+    ],
+    "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+    "exit_code": 0,
+    "elapsed_seconds": 0.020525583066046238
+  }
+]

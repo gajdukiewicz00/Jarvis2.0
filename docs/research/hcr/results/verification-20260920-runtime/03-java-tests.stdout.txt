@@ -1,0 +1,219 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1mReactor Build Order:[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] jarvis-root                                                        [pom]
+[[1;34mINFO[m] Jarvis Command Schema                                              [jar]
+[[1;34mINFO[m] Jarvis Event Schema                                                [jar]
+[[1;34mINFO[m] Jarvis Common                                                      [jar]
+[[1;34mINFO[m] Jarvis Memory Service                                              [jar]
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-----------------------< [0;36morg.jarvis:jarvis-root[0;1m >-----------------------[m
+[[1;34mINFO[m] [1mBuilding jarvis-root 1.0.0                                         [1/5][m
+[[1;34mINFO[m] [1m--------------------------------[ pom ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:prepare-agent[m [1m(jacoco-prepare-agent)[m @ [36mjarvis-root[0;1m ---[m
+[[1;34mINFO[m] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/target/jacoco.exec
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:report[m [1m(jacoco-report)[m @ [36mjarvis-root[0;1m ---[m
+[[1;34mINFO[m] Skipping JaCoCo execution due to missing execution data file.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m---------------------< [0;36morg.jarvis:command-schema[0;1m >----------------------[m
+[[1;34mINFO[m] [1mBuilding Jarvis Command Schema 1.0.0                               [2/5][m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:prepare-agent[m [1m(jacoco-prepare-agent)[m @ [36mcommand-schema[0;1m ---[m
+[[1;34mINFO[m] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/target/jacoco.exec
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mcommand-schema[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/main/resources
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/main/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mcommand-schema[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mcommand-schema[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mcommand-schema[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.2.5:test[m [1m(default-test)[m @ [36mcommand-schema[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:report[m [1m(jacoco-report)[m @ [36mcommand-schema[0;1m ---[m
+[[1;34mINFO[m] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/target/jacoco.exec
+[[1;34mINFO[m] Analyzed bundle 'Jarvis Command Schema' with 18 classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------------< [0;36morg.jarvis:event-schema[0;1m >-----------------------[m
+[[1;34mINFO[m] [1mBuilding Jarvis Event Schema 1.0.0                                 [3/5][m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:prepare-agent[m [1m(jacoco-prepare-agent)[m @ [36mevent-schema[0;1m ---[m
+[[1;34mINFO[m] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/target/jacoco.exec
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mevent-schema[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/main/resources
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/main/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mevent-schema[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mevent-schema[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mevent-schema[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.2.5:test[m [1m(default-test)[m @ [36mevent-schema[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:report[m [1m(jacoco-report)[m @ [36mevent-schema[0;1m ---[m
+[[1;34mINFO[m] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/target/jacoco.exec
+[[1;34mINFO[m] Analyzed bundle 'Jarvis Event Schema' with 5 classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m----------------------< [0;36morg.jarvis:jarvis-common[0;1m >----------------------[m
+[[1;34mINFO[m] [1mBuilding Jarvis Common 1.0.0                                       [4/5][m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:prepare-agent[m [1m(jacoco-prepare-agent)[m @ [36mjarvis-common[0;1m ---[m
+[[1;34mINFO[m] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jacoco.exec
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mjarvis-common[0;1m ---[m
+[[1;34mINFO[m] Copying 0 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 3 resources from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.11.0:compile[m [1m(default-compile)[m @ [36mjarvis-common[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mjarvis-common[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.11.0:testCompile[m [1m(default-testCompile)[m @ [36mjarvis-common[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.2.5:test[m [1m(default-test)[m @ [36mjarvis-common[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:report[m [1m(jacoco-report)[m @ [36mjarvis-common[0;1m ---[m
+[[1;34mINFO[m] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jacoco.exec
+[[1;34mINFO[m] Analyzed bundle 'Jarvis Common' with 23 classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m---------------------< [0;36morg.jarvis:memory-service[0;1m >----------------------[m
+[[1;34mINFO[m] [1mBuilding Jarvis Memory Service 1.0.0                               [5/5][m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:prepare-agent[m [1m(jacoco-prepare-agent)[m @ [36mmemory-service[0;1m ---[m
+[[1;34mINFO[m] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mmemory-service[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 10 resources from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mmemory-service[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mmemory-service[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mmemory-service[0;1m ---[m
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.2.5:test[m [1m(default-test)[m @ [36mmemory-service[0;1m ---[m
+[[1;34mINFO[m] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[[1;34mINFO[m] 
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m]  T E S T S
+[[1;34mINFO[m] -------------------------------------------------------
+[[1;34mINFO[m] Running org.jarvis.memory.service.[1mMemoryServicePrivacyTest[m
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m3[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.133 s -- in org.jarvis.memory.service.[1mMemoryServicePrivacyTest[m
+[[1;34mINFO[m] Running org.jarvis.memory.service.[1mChunkingServiceTest[m
+11:31:16.576 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:16.582 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:16.584 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:16.586 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:16.588 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:16.588 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:16.589 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:16.589 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=100, overlap=20, minSize=50
+11:31:16.591 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m8[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in org.jarvis.memory.service.[1mChunkingServiceTest[m
+[[1;34mINFO[m] Running org.jarvis.memory.service.[1mMemoryIngestServiceTransactionTest[m
+11:31:17.152 [main] INFO org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseFactory -- Starting embedded database: url='jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+11:31:18.433 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-rollback] Ingesting 1 messages for user=user-1, session=session-1
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m1[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.911 s -- in org.jarvis.memory.service.[1mMemoryIngestServiceTransactionTest[m
+[[1;34mINFO[m] Running org.jarvis.memory.service.[1mChunkingServiceForceSplitTest[m
+11:31:18.530 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=10, overlap=2, minSize=5
+11:31:18.539 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:18.545 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=5, overlap=2, minSize=50
+11:31:18.547 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:18.548 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+11:31:18.549 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m6[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in org.jarvis.memory.service.[1mChunkingServiceForceSplitTest[m
+[[1;34mINFO[m] Running org.jarvis.memory.service.[1mMemoryServiceTest[m
+11:31:18.650 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Searching memory for user=user-123, query='lights timer'
+11:31:18.654 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Search complete: 0 results in 3ms (total chunks: 0, privacyExcluded=0)
+11:31:18.656 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Semantic search returned no results, falling back to lexical ranking
+11:31:18.661 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Lexical search complete: 3 results in 10ms (candidates: 3)
+11:31:18.668 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-summary] Summarizing session=session-9 for user=user-123
+11:31:18.670 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-summary] Session summary saved: 3 messages, 5 topics
+11:31:18.679 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Searching memory for user=user-123, query='lights timer'
+11:31:18.683 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-semantic] Searching memory for user=user-123, query='who is denis'
+11:31:18.684 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-semantic] Search complete: 1 results in 1ms (total chunks: 1, privacyExcluded=0)
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m4[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.130 s -- in org.jarvis.memory.service.[1mMemoryServiceTest[m
+[[1;34mINFO[m] Running org.jarvis.memory.service.[1mEmbeddingClientTest[m
+11:31:19.148 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:44323, timeout=5000ms
+11:31:19.499 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-6] Batch embedding failed: Empty response from embedding service
+11:31:19.501 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:38499, timeout=5000ms
+11:31:19.512 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:45627, timeout=5000ms
+11:31:19.517 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-3] Embedding failed: Empty response from embedding service
+11:31:19.518 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:39247, timeout=5000ms
+11:31:19.534 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-2] Embedding service returned 500 INTERNAL_SERVER_ERROR: {"error":"boom"}
+11:31:19.536 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:34549, timeout=5000ms
+11:31:19.586 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:38907, timeout=5000ms
+11:31:19.594 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-5] Batch embedding service returned 503 SERVICE_UNAVAILABLE: {"error":"unavailable"}
+11:31:19.595 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:1, timeout=500ms
+11:31:19.599 [main] WARN org.jarvis.memory.service.EmbeddingClient -- Embedding service health check failed: finishConnect(..) failed with error(-111): Connection refused: /127.0.0.1:1
+11:31:19.600 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:45491, timeout=5000ms
+11:31:19.605 [main] WARN org.jarvis.memory.service.EmbeddingClient -- Embedding service health check returned 500 INTERNAL_SERVER_ERROR: {"error":"boom"}
+11:31:19.607 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:45267, timeout=5000ms
+11:31:19.615 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:42813, timeout=5000ms
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m10[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.974 s -- in org.jarvis.memory.service.[1mEmbeddingClientTest[m
+[[1;34mINFO[m] Running org.jarvis.memory.service.[1mMemoryIngestServiceTest[m
+11:31:19.664 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingesting 0 messages for user=user-4, session=session-4
+11:31:19.665 [main] WARN org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingest produced no chunks and no content — nothing stored
+11:31:19.665 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingest complete in 1ms
+11:31:19.666 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-3] Ingesting 1 messages for user=user-1, session=session-1
+11:31:19.667 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-3] Ingest complete in 1ms
+11:31:19.672 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-1] Ingesting 2 messages for user=user-1, session=session-1
+11:31:19.672 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-1] Ingest complete in 0ms
+11:31:19.674 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-2] Ingesting 1 messages for user=user-1, session=session-1
+11:31:19.674 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-2] Ingest complete in 0ms
+11:31:19.677 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-4] Ingesting 1 messages for user=user-2, session=session-2
+11:31:19.677 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-4] Ingest complete in 0ms
+11:31:19.685 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-5] Ingesting 1 messages for user=user-3, session=session-3
+11:31:19.685 [main] WARN org.jarvis.memory.service.MemoryIngestService -- [corr-5] Chunker returned 0 chunks (text below threshold); storing 1 fallback chunk so the memory stays recallable
+11:31:19.685 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-5] Ingest complete in 0ms
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m6[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.jarvis.memory.service.[1mMemoryIngestServiceTest[m
+[[1;34mINFO[m] Running org.jarvis.memory.retrieval.[1mReciprocalRankFusionTest[m
+[[1;34mINFO[m] [1;32mTests run: [0;1;32m8[m, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.memory.retrieval.[1mReciprocalRankFusionTest[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] Results:
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1;32mTests run: 46, Failures: 0, Errors: 0, Skipped: 0[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mjacoco-maven-plugin:0.8.12:report[m [1m(jacoco-report)[m @ [36mmemory-service[0;1m ---[m
+[[1;34mINFO[m] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[[1;34mINFO[m] Analyzed bundle 'Jarvis Memory Service' with 70 classes
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1mReactor Summary for jarvis-root 1.0.0:[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] jarvis-root ........................................ [1;32mSUCCESS[m [  0.113 s]
+[[1;34mINFO[m] Jarvis Command Schema .............................. [1;32mSUCCESS[m [  0.370 s]
+[[1;34mINFO[m] Jarvis Event Schema ................................ [1;32mSUCCESS[m [  0.041 s]
+[[1;34mINFO[m] Jarvis Common ...................................... [1;32mSUCCESS[m [  0.233 s]
+[[1;34mINFO[m] Jarvis Memory Service .............................. [1;32mSUCCESS[m [  4.592 s]
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  5.588 s
+[[1;34mINFO[m] Finished at: 2026-09-20T11:31:20+02:00
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m

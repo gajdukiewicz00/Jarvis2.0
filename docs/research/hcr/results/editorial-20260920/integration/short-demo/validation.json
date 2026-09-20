@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "rows": 45,
+  "quality_and_context_exactly_equal": true,
+  "metrics_exactly_equal": true,
+  "ignored_only": [
+    "elapsed_ms",
+    "run metadata timestamp/schema"
+  ],
+  "generation_executed": false,
+  "temporary_directory": "/tmp/jarvis-hcr-demo.neOGAP"
+}

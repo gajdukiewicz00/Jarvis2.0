@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "bash",
+    "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/results/editorial-20260920/integration/guarded-start/commands.sh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at_utc": "2026-09-20T13:49:19.062657+00:00",
+  "elapsed_seconds": 0.19018351199338213,
+  "exit_code": 0,
+  "script_sha256": "2d538083d113d521a38f0bea4336ba205f027d7deab5476b7a16c5849afb63fd",
+  "source": "docs/research/hcr/demo-guide.md",
+  "marker": "HCR_IMAGE="
+}

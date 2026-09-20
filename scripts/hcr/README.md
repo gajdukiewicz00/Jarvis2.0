@@ -1,175 +1,82 @@
-# HCR: воспроизводимый исследовательский прототип
+# HCR: исследовательский адаптер Jarvis
 
-Три режима: Semantic — контролируемое семантическое ядро существующего
-Jarvis; Classification — максимум cosine по девяти парам трёх свободных
-описаний запроса и записи; Hybrid — equal-weight RRF двух top10,
-`1/(60+rank)`, затем top5. `memory_id` уникальны, max выполняется до LIMIT,
-равенства разрешаются по ID. Все ветви используют E5 small 384 и threshold 0.5.
+HCR — рабочее обозначение поиска по трём свободным смысловым описаниям
+памяти и запроса. Реализованы Semantic, Classification и Hybrid.
+Прототип использует компоненты Jarvis, но не подключён к production API.
 
-Рабочий `/memory/search` дополнительно использует lexical fallback, notes,
-RRF и token budget. Они исключены из всех экспериментальных режимов.
-Подробнее: [аудит](../../docs/research/hcr/audit-components.md),
-[промежуточный отчёт](../../docs/research/hcr/intermediate-report.md),
-[итоговый отчёт](../../docs/research/hcr/final-report.md).
-Порядок показа с живым SQL, полный технический сценарий и offline-резерв:
-[demo-guide](../../docs/research/hcr/demo-guide.md).
+Начать с [обзора исследования](../../docs/research/hcr/README.md).
+Проверенные команды короткого SQL-показа, новой подготовки и офлайн-резерва
+даны последовательно в [demo-guide.md](../../docs/research/hcr/demo-guide.md).
+[Основной отчёт](../../docs/research/hcr/final-report.md) содержит результаты,
+[архитектура](../../docs/research/hcr/architecture.md) — границы адаптера,
+[материалы защиты](../../docs/research/hcr/defense-notes.md) — объяснения и ответы.
 
-## Артефакты
+## Устройство каталога
 
-- `benchmark.json`: 20 синтетических memories, 15 размеченных questions.
-- `prompts.json`, `protocol.json`: зафиксированные до оценки параметры.
-- `schema.sql`: экспериментальные таблицы messages, chunks, mapping и classifications.
-- `adapter.py`: существующий Python Embedder и настоящий pgvector;
-  `JarvisBridge.java`: существующие Java ChunkingService и LlmClient.
-- `classification.py`: строгий JSON, ровно три непустых разных описания;
-  при ошибке — диагностика, без ремонта ответа и замены модели.
-- `ranking.py`, `metrics.py`, `run.py`: ranking/RRF, метрики и CLI.
-- `present.py`: чтение примеров, выдач и метрик для демонстрации без
-  изменения файлов и алгоритмов.
-- `../../docs/research/hcr/results/frozen-v2/`: immutable snapshots,
-  SHA-256 manifest, git HEAD плюс hashes фактического рабочего кода,
-  версии Python/Java/Ollama/PostgreSQL/pgvector и digest моделей.
-- `../../docs/research/hcr/results/prepared-v2/`: исходные ответы модели,
-  классификации, vectors, chunks и query embeddings; 20+15 JSON-файлов.
-- `../../docs/research/hcr/results/run-v2/`: исходные top10 candidates,
-  top5 результатов, исходный контекст, времена/ошибки и метрики.
+| Файл | Назначение |
+| --- | --- |
+| [run.py](run.py) | CLI: freeze, prepare, evaluate, recompute, smoke |
+| [adapter.py](adapter.py) | Прямой вызов Python Embedder, Java bridge и экспериментальный pgvector store |
+| [JarvisBridge.java](JarvisBridge.java) | Существующие Java ChunkingService и LlmClient; JSON schema в экспериментальном transport |
+| [classification.py](classification.py) | Ровно три непустых различных описания; строгая проверка и диагностика |
+| [ranking.py](ranking.py), [metrics.py](metrics.py) | Агрегация, RRF, метрики по уникальным memory_id |
+| [schema.sql](schema.sql) | Изолированные таблицы исходного текста, chunks и классификаций |
+| [present.py](present.py) | Просмотр сохранённых примеров, выдач и таблиц без изменения данных |
+| [setup.sh](setup.sh), [build-bridge.sh](build-bridge.sh) | Подготовка зависимостей, экспериментальной БД и Java bridge |
+| [benchmark.json](benchmark.json), [prompts.json](prompts.json), [protocol.json](protocol.json) | Исходные данные и параметры; воспроизведение v2 использует frozen-копии |
 
-`frozen-v1/` и `prepared-v1/` сохранены как диагностическая подготовка:
-модель выдала невалидный JSON до первого retrieval. В v2 добавлена явная
-JSON schema в transport существующего клиента. Сохранённые `prompts.json`
-в frozen-v1 и frozen-v2 побайтово одинаковы; прежнее описание изменения
-экранирования промптов между этими версиями не подтверждается артефактами
-и исправлено при документальной сверке 2026-09-19. Независимая повторная
-сверка 2026-09-20 подтвердила одинаковый SHA-256
-`5365808b5705b483178af9f08b50a52a4bbccc7335b9d0bbe18b9328cf31fd7e`.
-Поисковые параметры и benchmark не менялись;
-все 35 объектов подготовлены заново. Причина и старые исходники:
-`docs/research/hcr/results/diagnostic-v1.md`.
+## Поисковый контракт
 
-Пользовательские данные и production-сервисы не изменяются. DSN допускает
-только loopback и БД `hcr_*`; схемы тоже имеют префикс `hcr_`. Тестовая БД
-использует публичные экспериментальные credentials из protocol.json.
+Semantic берёт максимум cosine по chunks каждой записи; Classification —
+по всем девяти парам описаний. Агрегация по memory_id предшествует LIMIT,
+порог обеих ветвей — 0,5, кандидатов — до 10. Hybrid использует равные
+веса RRF: `1/(60+rank)`, ранги от 1. Итог — top5 уникальных записей;
+равные scores разрешаются по ID. Все ветви используют E5 small, 384 координаты.
 
-## Быстро пересчитать метрики без моделей и БД
+Это контролируемое семантическое ядро. Lexical fallback, notes fusion,
+recency, pinned и token budget рабочего поиска в эксперимент не входят.
+Контекст возвращается из исходного текста по найденному memory_id.
 
-Из корня репозитория; нужен только Python 3:
+## Зависимости по сценарию
 
-```bash
-python3 scripts/hcr/run.py recompute \
-  --benchmark docs/research/hcr/results/frozen-v2/benchmark.json \
-  --rankings docs/research/hcr/results/run-v2/rankings.json \
-  --out /tmp/hcr-metrics-recomputed.json
-```
+| Сценарий | Необходимое окружение |
+| --- | --- |
+| Офлайн-пересчёт | Python 3 и сохранённые benchmark/rankings |
+| SQL replay | Python с psycopg, PostgreSQL/pgvector, frozen и prepared; модели не вызываются |
+| Новая подготовка и smoke | Также Java bridge, закреплённая E5 и локальный Ollama с точным model digest |
+| Полный setup | Docker, uv, Python, JDK 21+, Maven; доступ к открытым зависимостям и уже доступная локальная LLM |
 
-Выберите другой output path, если файл уже существует: CLI сохраняет
-свидетельства и запрещает их неявную перезапись.
+В проверенном окружении используется `.venv-hcr`, БД
+`127.0.0.1:15432/hcr_experiment`, контейнер `jarvis-hcr-pgvector`.
+Точные версии и digest находятся в
+[frozen-v2](../../docs/research/hcr/results/frozen-v2/protocol.json) и
+[отчёте runtime-проверки](../../docs/research/hcr/verification-report.md).
+Повторный setup готового окружения проверен; чистая установка на другом
+компьютере не проверялась. Платные API не используются.
 
-## Повторить retrieval с сохранёнными представлениями
+## Артефакты и защита результата
 
-Предпосылки полного setup: Docker, `uv`, Python 3, JDK21+, Maven, локальный
-Ollama на 11434 с `qwen3-coder:30b-16k` и digest из protocol.json. Setup
-скачивает открытые зависимости, pinned E5 snapshot и pgvector image;
-платные API отсутствуют. На этой машине всё подготовлено и проверено.
-Для чистого SQL replay сама модель генерации не вызывается: достаточно
-установленного psycopg и запущенной экспериментальной БД.
+[frozen-v2](../../docs/research/hcr/results/frozen-v2/manifest.json)
+содержит контрольные суммы входов и исходников.
+[prepared-v2](../../docs/research/hcr/results/prepared-v2/prepared-manifest.json)
+фиксирует тексты, chunks, ответы генератора, классификации и embeddings.
+[run-v2](../../docs/research/hcr/results/run-v2/run.json) связывает их с
+кандидатами, выдачами, контекстом и метриками.
 
-В уже подготовленном окружении этого репозитория:
+Эти каталоги уже заполнены. Не повторяйте freeze или prepare с их именами;
+в руководстве используются новые каталоги и схемы. CLI проверяет hashes
+и запрещает неявную перезапись outputs. DSN ограничен loopback и БД
+`hcr_*`, схемы — безопасным префиксом `hcr_`. Исходные ответы модели не
+исправляются вручную, подмена модели при несовпадении digest недопустима.
 
-```bash
-HCR_REPEAT="$(date +%Y%m%d_%H%M%S_%N)_$$"
-.venv-hcr/bin/python scripts/hcr/run.py evaluate \
-  --frozen docs/research/hcr/results/frozen-v2 \
-  --prepared docs/research/hcr/results/prepared-v2 \
-  --schema "hcr_replay_${HCR_REPEAT}" \
-  --out "/tmp/jarvis-hcr-${HCR_REPEAT}"
-```
+SQL replay повторяет поиск по прежним представлениям; новая prepare
+вызывает модели заново. Temperature=0 без явно переданного seed не
+гарантирует идентичные тексты. Точная история v1/v2, одинаковых prompts,
+добавления JSON schema и новых генераций 19/20 сентября вынесена в
+[историю экспериментов](../../docs/research/hcr/experiment-history.md).
 
-Результаты создаются в новой схеме, embeddings и классификации не
-перегенерируются. Стабильные IDs/ranks/scores и метрики должны повториться;
-измерения времени и timestamp будут другими. Frozen checksums блокируют
-использование изменённых кода, корпуса, промптов или представлений.
-
-Для отдельной чистой машины можно подготовить **только SQL replay**, без
-Ollama, E5 и Java. Следующие команды предполагают свободный порт15432 и
-отсутствие контейнера с указанным именем; существующий экспериментальный
-контейнер повторно создавать не нужно.
-
-```bash
-uv venv .venv-hcr-replay --python python3
-uv pip install --python .venv-hcr-replay/bin/python 'psycopg[binary]==3.2.12'
-docker run -d --name jarvis-hcr-pgvector \
-  --label org.jarvis.purpose=hcr-synthetic-experiment \
-  -p 127.0.0.1:15432:5432 \
-  -e POSTGRES_USER=hcr -e POSTGRES_PASSWORD=hcr_local_only \
-  -e POSTGRES_DB=hcr_experiment \
-  pgvector/pgvector@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b
-docker exec jarvis-hcr-pgvector pg_isready -U hcr -d hcr_experiment
-```
-
-После готовности БД выполните `evaluate` из предыдущего блока, заменив
-интерпретатор на `.venv-hcr-replay/bin/python`. Полный `setup.sh` нужен
-для подготовки новых embeddings/классификаций и проверяет наличие LLM;
-его не требуется запускать для cached SQL replay.
-
-## Полная последовательность, использованная для основного прогона
-
-Эти output paths уже заполнены. Для нового самостоятельного эксперимента
-выберите новые имена, сохраните прежние артефакты и опишите причину новой
-версии; не меняйте параметры после просмотра результатов ради улучшения.
-
-```bash
-bash scripts/hcr/setup.sh
-HCR_TEST_DSN=postgresql://hcr:hcr_local_only@127.0.0.1:15432/hcr_experiment \
-  .venv-hcr/bin/python -m unittest discover -s scripts/hcr -p 'test_*.py' -v
-.venv-hcr/bin/python scripts/hcr/run.py smoke \
-  --schema hcr_smoke_v2 --out docs/research/hcr/results/smoke-v2.json
-python3 scripts/hcr/run.py freeze \
-  --smoke docs/research/hcr/results/smoke-v2.json \
-  --out docs/research/hcr/results/frozen-v2
-.venv-hcr/bin/python scripts/hcr/run.py prepare \
-  --frozen docs/research/hcr/results/frozen-v2 \
-  --out docs/research/hcr/results/prepared-v2
-.venv-hcr/bin/python scripts/hcr/run.py evaluate \
-  --frozen docs/research/hcr/results/frozen-v2 \
-  --prepared docs/research/hcr/results/prepared-v2 \
-  --schema hcr_final_v2 --out docs/research/hcr/results/run-v2
-```
-
-`prepare` получает отдельные memory/query inputs без gold, вызывает модель
-для каждой записи независимо, сначала готовит memories, затем queries.
-При повторе использует защищённый checksums кэш. Ошибки генерации сохраняет
-как diagnostic; итоговая оценка начинается только после подготовки всех
-35 объектов. Никаких результатов retrieval при разработке benchmark и
-настройке промптов не использовалось.
-
-Для новой генерации по прежнему протоколу используйте `prepare` с новым
-output directory, затем `evaluate` с новой схемой. Temperature0 не даёт
-гарантии побитовой идентичности на другом backend/hardware; клиент не
-отправляет seed. Имя и digest локальной LLM проверяются, автоматической
-подмены/загрузки другой модели нет. Новая машина должна иметь именно
-зафиксированный локальный model artifact; сохранённые vectors позволяют
-повторить основное сравнение без него.
-
-## Область проверки и ограничения
-
-39 Python-тестов, включая пять с настоящим pgvector; дополнительно
-46 существующих Java-тестов памяти. Команды/вывод сохранены в
-`docs/research/hcr/results/checks/`. Smoke использует независимые от
-benchmark примеры и настоящие модели.
-
-Это экспериментальный модуль, не подключённый к production retrieval API.
-Он повторно использует production chunker/embedding/generation components,
-но сохранение и retrieval выполняет в изолированных SQL-таблицах.
-HTTP ingress, authentication, async ingest, Obsidian и формирование ответа
-ассистентом не входят в экспериментальный smoke.
-
-Пилот мал: 20 коротких записей, три вопроса на категорию. Отрицательные и
-нейтральные результаты допустимы; универсальное преимущество HCR не
-предполагается. Runtime latency в rankings — только cached-vector SQL/RRF,
-без генерации, embedding, вставок и загрузки исходного контекста. Стоимость
-подготовки классификаций сохранена отдельно в prepared JSON.
-
-Контейнер `jarvis-hcr-pgvector` оставлен для воспроизведения. Он существовал
-до повторной проверки 2026-09-19; эта проверка не даёт основания останавливать
-его или локальный Ollama. Условная остановка контейнера, созданного именно
-в текущей сессии, описана в [demo-guide](../../docs/research/hcr/demo-guide.md).
+39 Python-тестов, включая 5 с реальной БД, и 46 Java-тестов памяти
+подтверждены [сохранёнными журналами](../../docs/research/hcr/verification-report.md).
+Это проверки адаптера и отдельных компонентов; они не заменяют запуск
+полного HTTP/Spring pipeline. `elapsed_ms` в rankings измеряет cached
+SQL/RRF без генерации, embeddings, вставки и чтения исходного контекста.

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "bash",
+    "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/results/editorial-20260920/integration/short-demo/commands.sh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at_utc": "2026-09-20T13:49:19.253199+00:00",
+  "elapsed_seconds": 0.2768510940077249,
+  "exit_code": 0,
+  "script_sha256": "9affca4ea04189f6e36dd73eba3cc3236cbbfd3491abdc9a38c7ab5f90cff2a7",
+  "source": "docs/research/hcr/demo-guide.md",
+  "marker": "HCR_DEMO_ID="
+}

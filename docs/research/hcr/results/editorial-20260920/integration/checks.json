@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "checked_at_utc": "2026-09-20T14:11:51.739627+00:00",
+  "document_files": 9,
+  "local_links_checked": 156,
+  "bash_blocks_checked": 13,
+  "baseline_files_checked": 535,
+  "existing_evidence_files_unchanged": 446,
+  "unrelated_user_files_unchanged": 61,
+  "changed_baseline_documents": [
+    "docs/research/hcr/demo-guide.md",
+    "docs/research/hcr/final-report.md",
+    "scripts/hcr/README.md"
+  ],
+  "manifest_sources_unchanged": 37,
+  "frozen_input_checks": 16,
+  "semantic_at_all_selected_metric_ceilings": true,
+  "overall_table_rows_checked": 36,
+  "rounded_metric_values_in_tables_checked": 108,
+  "macro_recall_ceilings": {
+    "1": {
+      "fraction": "8/9",
+      "decimal": 0.8888888888888888
+    },
+    "3": {
+      "fraction": "1",
+      "decimal": 1.0
+    },
+    "5": {
+      "fraction": "1",
+      "decimal": 1.0
+    }
+  },
+  "short_demo": {
+    "status": "passed",
+    "rows": 45,
+    "quality_and_context_exactly_equal": true,
+    "metrics_exactly_equal": true,
+    "ignored_only": [
+      "elapsed_ms",
+      "run metadata timestamp/schema"
+    ],
+    "generation_executed": false,
+    "temporary_directory": "/tmp/jarvis-hcr-demo.neOGAP"
+  },
+  "fact_check_status": "passed",
+  "offline": {
+    "status": "passed",
+    "metrics_match_with_tolerance": 1e-12,
+    "model_or_database_calls": false
+  },
+  "document_sha256": {
+    "docs/research/hcr/README.md": "8e93e2cd322957b95bbc10492351c5b21ee1b4024bc7c0ccbeb0778b55c589fa",
+    "docs/research/hcr/final-report.md": "b71ca818747ee56c53bc1bbdb0f02813885fa848cae2e3e54d12da3d89c91061",
+    "docs/research/hcr/architecture.md": "91dfd7ac8e9f08c73b7a75f897eaee5c871a4d5d3d709b94295a46b8e0d45f42",
+    "docs/research/hcr/demo-guide.md": "0cd4c9f7f49fb68085cc95ee216e89addb7adaaecaa7fa247dac5e95a7533042",
+    "docs/research/hcr/defense-notes.md": "eebe16e4ac996122c4d612fd89cc898136af35823b924bfb7373b5877f9ad54e",
+    "docs/research/hcr/experiment-history.md": "1b9cd8c9c104bca6655375b77f0ba74acb3360ff092e447d171e1537ed356b8f",
+    "docs/research/hcr/references.md": "a47bec20c81bf930783e48810cda6a2ac70628501666b1886d62307cdd8c8558",
+    "scripts/hcr/README.md": "782e4cb93365fc62e85bd659c8c8900295a74a4784b13674f3c066e3208216af"
+  },
+  "note": "Historical evidence preserved. No model generation during this editorial task."
+}

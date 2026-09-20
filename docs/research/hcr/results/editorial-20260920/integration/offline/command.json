@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "bash",
+    "/home/kwaqa/Jarvis/Jarvis2.0/docs/research/hcr/results/editorial-20260920/integration/offline/commands.sh"
+  ],
+  "cwd": "/home/kwaqa/Jarvis/Jarvis2.0",
+  "started_at_utc": "2026-09-20T13:49:19.534302+00:00",
+  "elapsed_seconds": 0.09084387400071137,
+  "exit_code": 0,
+  "script_sha256": "d4c781f560fcc90ed4d74ff6b6cee1bb826576661c749b1904a8c492d01acdfe",
+  "source": "docs/research/hcr/demo-guide.md",
+  "marker": "HCR_OFFLINE_DIR="
+}

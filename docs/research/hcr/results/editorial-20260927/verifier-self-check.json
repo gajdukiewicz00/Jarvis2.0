@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "verifier_sha256": "2eeafbde22e9a4a85a32406a85127573e80bc0b5679647dd78db96842566bbc8",
+  "scope": "Known answers and deliberately corrupted copies in a temporary directory; original artifacts were never mutated",
+  "checks": [
+    {
+      "check": "multiple relevant IDs, first relevant rank 2, truncated at k=1",
+      "status": "PASS"
+    },
+    {
+      "check": "partial recall at k=3",
+      "status": "PASS"
+    },
+    {
+      "check": "complete recall at k=5",
+      "status": "PASS"
+    },
+    {
+      "check": "no relevant results",
+      "status": "PASS"
+    },
+    {
+      "check": "unchanged temporary fixture passes full audit",
+      "status": "PASS"
+    },
+    {
+      "check": "changed metric rejected even with matching output checksum",
+      "status": "PASS",
+      "diagnostic": "Metric mismatch hit@1: 0.0 != 1"
+    },
+    {
+      "check": "changed frozen input rejected",
+      "status": "PASS",
+      "diagnostic": "Frozen hash mismatch: v2/query_inputs.json"
+    }
+  ]
+}

@@ -52,7 +52,35 @@ recency, pinned и token budget рабочего поиска в экспери�
 [frozen-v2](../../docs/research/hcr/results/frozen-v2/protocol.json) и
 [отчёте runtime-проверки](../../docs/research/hcr/verification-report.md).
 Повторный setup готового окружения проверен; чистая установка на другом
-компьютере не проверялась. Платные API не используются.
+компьютере не проверялась. Генерация выполняется локально.
+
+## Минимальная офлайн-проверка
+
+Из корня репозитория; БД, модели и Java для этого блока не требуются:
+
+```bash
+set -euo pipefail
+test -f scripts/hcr/run.py
+HCR_CHECK_DIR="$(mktemp -d /tmp/jarvis-hcr-check.XXXXXX)"
+python3 scripts/hcr/run.py recompute \
+  --benchmark docs/research/hcr/results/frozen-v2/benchmark.json \
+  --rankings docs/research/hcr/results/run-v2/rankings.json \
+  --out "$HCR_CHECK_DIR/metrics.json"
+python3 scripts/hcr/present.py metrics --run "$HCR_CHECK_DIR" --categories
+```
+
+Ожидаемый Hit@1: Semantic `1.0000`, Classification `0.6667`, Hybrid
+`0.8000`. Это пересчёт сохранённых выдач; новый SQL-поиск запускается
+командой `evaluate` из [короткого сценария](../../docs/research/hcr/demo-guide.md).
+
+Для сверки сохранённых метрик отдельной реализацией формул:
+
+```bash
+python3 scripts/hcr/verify_saved_results.py
+```
+
+Только стандартная библиотека Python 3.10+; проверяются три набора
+генераций, шесть исторических replay и контрольные суммы. Это не новый поиск.
 
 ## Артефакты и защита результата
 

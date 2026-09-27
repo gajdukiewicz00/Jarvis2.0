@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "mermaid_cli_package_version": "11.15.0",
+  "renderer": "Bundled Mermaid browser library via Puppeteer, local headless Firefox",
+  "charts": [
+    {
+      "source": "docs/research/hcr/final-report.md",
+      "block": 1,
+      "sha256": "42671b32625d510840fac52dd66b4a97cde8f67c650b4376a71129b2ce9b726f",
+      "rendered": true,
+      "visually_reviewed": true
+    },
+    {
+      "source": "docs/research/hcr/final-report.md",
+      "block": 2,
+      "sha256": "8ad7d8056749411e6b4e81e60dae44e9d867e03f47d096c947cd85b6f2b43407",
+      "rendered": true,
+      "visually_reviewed": true
+    },
+    {
+      "source": "docs/research/hcr/architecture.md",
+      "block": 1,
+      "sha256": "6ad44b08ee7ec616a7bfb6535012670738ef42aa7b88aad08e32fdec40cbf003",
+      "rendered": true,
+      "visually_reviewed": true
+    },
+    {
+      "source": "docs/research/hcr/architecture.md",
+      "block": 2,
+      "sha256": "dd46e98cafd389396ac66bc3433055147d08848465d3e63de82cb71852901cfe",
+      "rendered": true,
+      "visually_reviewed": true
+    }
+  ],
+  "note": "Default CLI Chrome was unavailable; local Firefox rendered via an in-memory page. Diagrams were inspected for readable labels and unclipped nodes."
+}

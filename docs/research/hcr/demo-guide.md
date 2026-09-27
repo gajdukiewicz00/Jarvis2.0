@@ -4,9 +4,12 @@
 Semantic, Classification и Hybrid. [Заметки для защиты](defense-notes.md)
 содержат речь, план выступления, термины и ответы на вопросы.
 [Итоговый отчёт](final-report.md) объясняет методику и результаты;
-[отчёт проверки](verification-report.md) подтверждает исполнение команд.
+[отчёт runtime-проверки](verification-report.md) описывает проверки 20 сентября;
+[редакторская сверка](editorial-review.md) — исполнение текущего короткого
+и офлайн-сценариев 27 сентября.
 
-Все команды выполнять в **Bash из `/home/kwaqa/Jarvis/Jarvis2.0`**.
+Все команды выполнять в **Bash из корня своей копии репозитория Jarvis2.0**.
+Проверка `test -f scripts/hcr/run.py` останавливает блок при неверном каталоге.
 Новые опыты получают отдельные каталоги и схемы. Сохранённые `frozen-v2`,
 `prepared-v2` и `run-v2` служат входными свидетельствами и не перезаписываются.
 
@@ -23,9 +26,9 @@ Semantic, Classification и Hybrid. [Заметки для защиты](defense
 
 <!-- hcr-command: guarded-start -->
 ```bash
-cd /home/kwaqa/Jarvis/Jarvis2.0
 bash <<'SH'
 set -euo pipefail
+test -f scripts/hcr/run.py
 HCR_IMAGE='pgvector/pgvector@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b'
 test "$(docker inspect --format '{{index .Config.Labels "org.jarvis.purpose"}}' jarvis-hcr-pgvector)" = hcr-synthetic-experiment
 test "$(docker inspect --format '{{.Image}}' jarvis-hcr-pgvector)" = "$(docker image inspect --format '{{.Id}}' "$HCR_IMAGE")"
@@ -54,7 +57,7 @@ label/image — причина остановиться, а не переисп�
 <!-- hcr-command: short-demo -->
 ```bash
 set -euo pipefail
-cd /home/kwaqa/Jarvis/Jarvis2.0
+test -f scripts/hcr/run.py
 HCR_DEMO_ID="$(date +%Y%m%d_%H%M%S_%N)_$$"
 HCR_DEMO_DIR="$(mktemp -d /tmp/jarvis-hcr-demo.XXXXXX)"
 python3 scripts/hcr/present.py example \
@@ -67,7 +70,9 @@ python3 scripts/hcr/present.py example \
   --out "$HCR_DEMO_DIR/replay" > "$HCR_DEMO_DIR/evaluate.log" 2>&1
 python3 scripts/hcr/present.py results \
   --run "$HCR_DEMO_DIR/replay" --query q05
-python3 scripts/hcr/present.py metrics --run "$HCR_DEMO_DIR/replay"
+python3 scripts/hcr/present.py results \
+  --run "$HCR_DEMO_DIR/replay" --query q13
+python3 scripts/hcr/present.py metrics --run "$HCR_DEMO_DIR/replay" --categories
 printf 'Результаты: %s\n' "$HCR_DEMO_DIR"
 ```
 
@@ -81,7 +86,11 @@ printf 'Результаты: %s\n' "$HCR_DEMO_DIR"
    `replay/{rankings.json,metrics.json,run.json}`. Новая схема — `hcr_demo_...`.
 3. `results`: у Semantic m03 стоит первой; у Classification и Hybrid её
    нет в top5. Исходный текст возвращается по найденному `memory_id`.
-4. `metrics`: в каждом режиме `n=15`, `errors=0`; ожидается таблица ниже.
+4. `results` для q13: эталоны m09, m10 и m11. В top3 Semantic находит
+   3/3, Classification — 1/3, Hybrid — 2/3. Hit@3 у всех равен 1, но
+   Recall@3 равен соответственно 1, 1/3 и 2/3.
+5. `metrics --categories`: общая таблица с `n=15`, `errors=0` в каждом
+   режиме, затем пять категорий по три вопроса. Общие значения — ниже.
 
 | Метод | k | Hit@k | Recall@k | MRR@k |
 |---|---:|---:|---:|---:|
@@ -99,17 +108,6 @@ printf 'Результаты: %s\n' "$HCR_DEMO_DIR"
 ухудшило поиск. Это не общий вывод о любых данных. Время и timestamp нового
 поиска будут другими; измеренное время SQL/RRF не включает генерацию,
 embeddings, вставку и загрузку исходного контекста.
-
-Дополнительный пример нескольких релевантных записей:
-
-```bash
-python3 scripts/hcr/present.py results \
-  --run "$HCR_DEMO_DIR/replay" --query q13
-```
-
-Успех — выдачи q13 на экране; файлы не меняются. Нужны m09, m10 и m11.
-В top3 Semantic находит 3/3, Classification — 1/3, Hybrid — 2/3.
-Hit@3 у всех равен 1, но полнота отличается.
 
 ## Полный технический запуск
 
@@ -130,7 +128,7 @@ Hit@3 у всех равен 1, но полнота отличается.
 <!-- hcr-command: full-init -->
 ```bash
 set -euo pipefail
-cd /home/kwaqa/Jarvis/Jarvis2.0
+test -f scripts/hcr/run.py
 HCR_FULL_ID="$(date +%Y%m%d_%H%M%S_%N)_$$"
 HCR_FULL_DIR="$(mktemp -d /tmp/jarvis-hcr-full.XXXXXX)"
 printf 'Полный запуск: %s\n' "$HCR_FULL_DIR"
@@ -141,7 +139,7 @@ printf 'Полный запуск: %s\n' "$HCR_FULL_DIR"
 
 **2. Подготовка окружения.** Setup устанавливает Python-зависимости и E5,
 запускает экспериментальную БД, собирает Java bridge и проверяет локальную LLM.
-Для открытых зависимостей может требоваться сеть; платных API нет.
+Для загрузки зависимостей и E5 может требоваться сеть; генерация выполняется локально.
 
 <!-- hcr-command: setup -->
 ```bash
@@ -158,7 +156,7 @@ cat "$HCR_FULL_DIR/setup.log"
 <!-- hcr-command: full-preflight -->
 ```bash
 set -euo pipefail
-cd /home/kwaqa/Jarvis/Jarvis2.0
+test -f scripts/hcr/run.py
 test -x .venv-hcr/bin/python
 java -version
 mvn -version
@@ -311,12 +309,14 @@ fi
 <!-- hcr-command: offline -->
 ```bash
 set -euo pipefail
-cd /home/kwaqa/Jarvis/Jarvis2.0
+test -f scripts/hcr/run.py
 HCR_OFFLINE_DIR="$(mktemp -d /tmp/jarvis-hcr-offline.XXXXXX)"
 python3 scripts/hcr/present.py example \
   --prepared docs/research/hcr/results/prepared-v2 --query q05 --memory m03
 python3 scripts/hcr/present.py results \
   --run docs/research/hcr/results/run-v2 --query q05
+python3 scripts/hcr/present.py results \
+  --run docs/research/hcr/results/run-v2 --query q13
 python3 scripts/hcr/run.py recompute \
   --benchmark docs/research/hcr/results/frozen-v2/benchmark.json \
   --rankings docs/research/hcr/results/run-v2/rankings.json \
@@ -342,7 +342,7 @@ printf 'Новый offline-пересчёт: %s\n' "$HCR_OFFLINE_DIR/metrics.jso
 | Output или схема уже существуют | Начать новый блок с `mktemp` и новым ID; не удалять старый результат. |
 | Невалидный JSON генератора | Сохранить diagnostic; не исправлять ответ вручную. |
 
-Короткий и офлайн-сценарии повторно выполнены из этого текста при
+Предыдущие версии короткого и офлайн-сценариев выполнены при
 редакторской проверке 20.09.2026: [точные команды](results/editorial-20260920/integration/short-demo/commands.sh),
 [сверка 45 выдач с run-v2](results/editorial-20260920/integration/short-demo/validation.json),
 [офлайн-сверка](results/editorial-20260920/integration/offline/validation.json).
@@ -350,3 +350,7 @@ printf 'Новый offline-пересчёт: %s\n' "$HCR_OFFLINE_DIR/metrics.jso
 [сохранён](results/editorial-20260920/integration/guarded-start/commands.sh).
 Полные runtime-проверки и отдельные генерации описаны в
 [историческом отчёте проверки](verification-report.md).
+
+Текущие блоки повторно выполнены 27.09.2026 без вызова моделей:
+[короткий сценарий и сверка 45 выдач](results/editorial-20260927/integration/short-demo/validation.json),
+[офлайн-сверка](results/editorial-20260927/integration/offline/validation.json).

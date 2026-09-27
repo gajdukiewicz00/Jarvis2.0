@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "metrics_equal_within": 1e-12,
+  "float_differences": [
+    {
+      "path": "/by_mode/classification/overall/metrics/1/recall",
+      "difference": 1.1102230246251565e-16
+    }
+  ],
+  "model_or_database_calls": false
+}

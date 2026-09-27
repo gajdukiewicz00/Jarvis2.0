@@ -1,0 +1,12 @@
+{
+  "created_at": "2026-09-27T15:20:38.652304+00:00",
+  "status": "technically_valid",
+  "schema": "hcr_demo_20260927_172038_335574137_26237",
+  "frozen_manifest_sha256": "8d82dceba949f88715b56945a70640489b700e25ea1bd64b54595d869b275435",
+  "prepared_manifest_sha256": "5334ea613c03c1efa5f5e04591fa7ee7c6f16bc4ab7572c49340b2bc3737c6da",
+  "timing": "Cached vector SQL only; hybrid includes both SQL durations plus fusion. Excludes generation, embeddings, insertion and context loading. Single pass, no performance claim.",
+  "outputs": {
+    "rankings.json": "566645aeac27187915a3f603e4b53ef1ad7c7d548ce10f7d525ba99b83668e10",
+    "metrics.json": "e112de857342a96f0eb172cf3c90f06cf2dba0b1c283176767b9ba34a6a98403"
+  }
+}

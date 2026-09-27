@@ -1,15 +1,21 @@
-# Аудит компонентов памяти перед экспериментом HCR
+# Аудит компонентов памяти и границ прототипа HCR
 
-Дата: 2026-09-17. Исходный commit: `5f75641b3656b736ac41292bdfa1f4768eb3302c`.
-Проверены текущие исходники, а не только описание развёрнутой системы. Изменённые пользователем файлы desktop и audit не затрагивались.
+Исходная карта составлена 17.09.2026 для commit
+`5f75641b3656b736ac41292bdfa1f4768eb3302c`; описание повторно сверено
+с исходниками 27.09.2026. Здесь разделены существующая система Jarvis
+и фактически реализованный экспериментальный адаптер. Это аудит кода,
+а не проверка работающего production API.
 
-## Короткий промежуточный результат
+## Основной результат аудита
 
 Путь «сообщения → chunks → embeddings → PostgreSQL/pgvector → retrieval → контекст» существует. Это не единый поиск по объектам с `memory_id`: разговоры хранятся через UUID сообщений и chunks, а отдельные заметки имеют строковый `memory_id`. Публичный `/memory/search` уже объединяет несколько механизмов, поэтому его нельзя без оговорки назвать чистым Semantic baseline.
 
 Для сравнения трёх исследовательских режимов подходит выделенное **семантическое ядро существующего поиска**: тот же chunker, E5 query/passage embeddings и cosine в pgvector; точная агрегация по исходной записи, без lexical fallback, заметок, pinned, recency и обрезки token budget. Это контролируемая экспериментальная адаптация существующего ядра, не неизменённый production endpoint. Каждая синтетическая запись загружается отдельно, поэтому источник каждого chunk однозначен.
 
-Запущены восемь существующих классов unit-тестов: **46 тестов, 0 failures, 0 errors, 0 skipped**. На момент составления этой карты новый сквозной запуск с настоящими embeddings ещё выполняется отдельным экспериментальным адаптером. Unit-тесты не являются доказательством готовности real-model baseline; результат smoke должен быть приложен отдельно до benchmark.
+Сохранённые проверки 20 сентября подтверждают **46 Java-тестов без
+failures/errors/skipped** и отдельный smoke с настоящими моделями в адаптере.
+Ссылки и границы этих свидетельств приведены ниже. При сверке документации
+27 сентября Java-тесты, smoke и генерация повторно не запускались.
 
 ## Карта реализации
 
@@ -37,7 +43,12 @@
 
 `memory_chunk`: `id UUID PK`, `user_id`, `source_message_ids UUID[] NOT NULL`, `chunk_text`, `embedding vector(384)`, `created_at`, `metadata JSONB`, `privacy`. Миграция V2 создаёт IVFFlat cosine index с `lists=100`; массив источников не имеет внешних ключей на каждый элемент. В каждом chunk лежат **все UUID сообщений ingest-батча**, а не точное подмножество сообщений данного chunk.
 
-Для benchmark необходима отдельная таблица/схема с явным `memory_id`, mapping к одному исходному сообщению и `memory_id` в классификациях. Ограничивать topK нужно после `max(similarity)` по записи. Для 20 записей целесообразен точный просмотр всех кандидатов, чтобы поведение малого IVFFlat индекса не смешивалось с проверяемой гипотезой.
+В прототипе добавлены [изолированная схема](../../../scripts/hcr/schema.sql)
+и mapping `hcr_memory.memory_id → conversation_message.id`. Одна запись
+соответствует одному сообщению, классификации ссылаются на тот же
+`memory_id`. В [PgVectorStore](../../../scripts/hcr/adapter.py) topK
+ограничивается после `max(similarity)` по записи. В экспериментальной схеме
+нет ANN-индекса: используется точный cosine-поиск по всем 20 записям.
 
 Параллельный store `memory_notes` (миграции V5, V9, V10) хранит `memory_id TEXT PK`, title/body/summary, vector(384), privacy, status, scope, content_hash, TTL и pinned. `MemoryNoteService.writeWithOutcome` также зеркалирует заметки в Obsidian. **Этот путь нельзя запускать с дефолтным vault в эксперименте**: он изменяет пользовательское хранилище и выполняет dedup/upsert. Изолированный эксперимент выбирает разговорный путь без заметок.
 
@@ -46,38 +57,44 @@
 1. При пустом semantic результате `MemoryService.buildLexicalFallbackResponse` ищет chunks и session summaries по словам/подстрокам и topic aliases. Добавляет recency `0.1/(1+days)`; summary получает topic boost до 0.35. Это отдельный алгоритм, а не cosine.
 2. `MemoryNoteService.searchHybrid` объединяет semantic и keyword выдачи через existing `ReciprocalRankFusion`. Semantic notes используют distance ≤0.75 и `pinned DESC` перед cosine. Keyword использует `LIKE %полный запрос%`, `pinned DESC`, `createdAt DESC`. Исключается `DELETED`, затем применяется privacy.
 3. `MemoryService.mergeWithNotes` ещё раз применяет RRF к conversation chunks и заметкам. UUID заметки синтетический; настоящий ID передаётся как `sourceId`.
-4. `ReciprocalRankFusion.fuseWithScores` уже реализует `1/(60+rank)`, но разрешает равенства порядком первого появления. Для HCR нужна дополнительная сортировка равных scores по `memory_id`.
+4. `ReciprocalRankFusion.fuseWithScores` уже реализует `1/(60+rank)`, но разрешает равенства порядком первого появления. В HCR формула реализована отдельно в [ranking.py](../../../scripts/hcr/ranking.py), а равные scores сортируются по `memory_id`. Production RRF-класс адаптер не вызывает.
 5. `LlmService` и `TokenBudgetManager` дополнительно ограничивают контекст; это не часть retrieval-метрик.
 
-В эксперименте эти сигналы отключены для всех методов. Сходство не округляется перед сортировкой, равенства разрешаются `memory_id`, Semantic и Classification дают по 10 уникальных кандидатов для Hybrid RRF. Минимальное similarity и окончательные параметры должны быть зафиксированы протоколом до первого оценочного запуска.
+В эксперименте эти дополнительные сигналы отсутствуют во всех режимах.
+Сходство не округляется перед сортировкой, равенства разрешаются по
+`memory_id`. Semantic и Classification дают **до 10** уникальных кандидатов
+после порога `score ≥ 0,5`; Hybrid объединяет их через RRF и возвращает
+top5. Параметры зафиксированы в [frozen-v2/protocol.json](results/frozen-v2/protocol.json).
+Одинаковый числовой порог не доказывает одинаковой строгости отбора для
+исходных текстов и коротких классификаций; распределения score отдельно не калибровались.
 
 ## Обнаруженные проблемы и влияние
 
 | Приоритет | Наблюдение по исходникам | Влияние / решение для пилота |
 | --- | --- | --- |
-| Блокер методологии | `/memory/search` смешивает cosine, lexical, summaries, notes и RRF | Явно выделить контролируемое semantic ядро, не называть весь endpoint baseline. |
-| Блокер идентичности | API возвращает chunk UUID, а все chunks одного batch получают все source UUID | Одна синтетическая память = один ingest; сохранять mapping и получать исходный текст по нему. |
-| Блокер topK-контракта | Chunk limit применяется до агрегации уникальных памятей; стабильный tie-break отсутствует | Изолированный SQL/адаптер агрегирует max до limit и сортирует по ID. |
-| Условная потеря содержания | `ChunkingService.chunkText` оставляет одно предложение >500 символов целиком; `forceSplit` тогда не достигается, worker режет до512 | Зафиксировать ограничения корпуса и проверить длины; не утверждать покрытие длинных документов. Если корпус превышает предел — исправить до freeze одинаково для всех методов. |
+| Граница baseline | `/memory/search` смешивает cosine, lexical, summaries, notes и RRF | Выделено контролируемое семантическое ядро; endpoint не использован как baseline. |
+| Идентичность | API возвращает chunk UUID, а все chunks одного batch получают все source UUID | В адаптере одна память = одно сообщение; сохранён mapping и возврат исходного текста. |
+| Агрегация | Chunk limit применяется до агрегации уникальных памятей; стабильный tie-break отсутствует | Изолированный SQL агрегирует max до limit и сортирует по ID. |
+| Условная потеря содержания | `ChunkingService.chunkText` оставляет одно предложение >500 символов целиком; `forceSplit` тогда не достигается, worker режет до512 | Проверенный корпус содержит по одному короткому chunk на запись; перенос результата на длинные документы не проверен. |
 | Производственная privacy-проблема | Lexical fallback не вызывает `privacyAllowed`; recency может дать положительный score без лексического совпадения | Не вызывается в изолированном synthetic baseline. Отдельный production fix вне текущей задачи. |
-| Производственная несогласованность notes | `MemoryEmbeddingClient.embed` всегда шлёт `passage`, включая query в `semanticNoteHits` | Не использовать note-store query path в эксперименте; основной `EmbeddingClient.embed` корректно использует `query`. |
-| Недостаточная валидация embeddings | `EmbeddingClient.embedBatch` проверяет наличие массива, но не cardinality/dimension/finite; ingest индексирует ответ по chunk index | Адаптер должен проверять count=числу входов, dim=384, finite и ненулевую норму; ошибка должна прерывать индексирование, без fallback. |
-| Ограничения воспроизводимости | Python зависимости частично диапазонные, имя модели не фиксирует revision; cache — LRU, TTL config фактически не используется | Manifest фиксирует реальные versions/model revision или artifact hash; embeddings сохраняются; latency описывает кэш. |
+| Производственная несогласованность notes | `MemoryEmbeddingClient.embed` всегда шлёт `passage`, включая query в `semanticNoteHits` | Note-store не используется. Адаптер напрямую вызывает Python Embedder с `query` для запросов; Java `EmbeddingClient` остаётся за границей этого пути. |
+| Недостаточная валидация embeddings | `EmbeddingClient.embedBatch` проверяет наличие массива, но не cardinality/dimension/finite; ingest индексирует ответ по chunk index | Адаптер проверяет число векторов, dim=384, конечность координат и ненулевую норму; при ошибке подготовка прерывается. |
+| Ограничения воспроизводимости | Python зависимости частично диапазонные, имя модели не фиксирует revision; cache — LRU, TTL config фактически не используется | Manifest фиксирует версии, E5 revision и digest генератора; embeddings сохранены. Время SQL/RRF не является end-to-end latency. |
 
 Обнаруженные production-проблемы не исправлялись в рамках аудита: экспериментальная изоляция исключает эти пути. Это не заключение о полной production readiness.
 
-## Подключение HCR без расширения архитектуры
+## Что фактически переиспользует адаптер
 
-- Генерация: существующий `apps/llm-service/src/main/java/org/jarvis/llm/client/LlmClient.java`, метод `chat`, через локальный OpenAI-compatible endpoint. Клиент сам добавляет `/no_think` последнему user message. Не вызывать `LlmService`, поскольку тот сам читает/сохраняет память и добавляет профиль пользователя.
-- Chunking: существующий `ChunkingService`; один bridge может компилировать этот класс и `LlmClient` непосредственно из актуальных исходников.
-- Embeddings: основной `EmbeddingClient` и существующий Python `Embedder`; одинаковая модель и query/passage convention для Semantic и Classification.
+- Генерация: существующий `apps/llm-service/src/main/java/org/jarvis/llm/client/LlmClient.java`, метод `chat`, через локальный OpenAI-compatible endpoint. Клиент сам добавляет `/no_think` последнему user message. `LlmService`, который читает/сохраняет память и добавляет профиль, не вызывается.
+- Chunking: существующий `ChunkingService`; [Java bridge](../../../scripts/hcr/JarvisBridge.java) компилирует и вызывает этот класс и `LlmClient` непосредственно из исходников.
+- Embeddings: прямой импорт существующего Python `Embedder`; одинаковые E5-модель и query/passage-префиксы для Semantic и Classification. Java `EmbeddingClient` и HTTP embedding-service здесь не вызываются.
 - Persistence: отдельная экспериментальная схема с исходными записями, chunk mapping и ровно тремя classification rows на memory ID. Никакой фоновой очереди, автоматического обновления или Obsidian mirror.
-- Retrieval: cosine, max по всем парам query classification × memory classification, затем unique memory IDs; RRF поверх двух top10. По memory IDs возвращать исходные тексты, не сгенерированные описания, для контекста.
+- Retrieval: cosine, max по всем парам query classification × memory classification, затем unique memory IDs; RRF поверх двух top10. По memory IDs возвращаются исходные тексты для контекста; сгенерированные описания остаются поисковыми представлениями.
 - Экспорт: frozen corpus/prompts/config, manifest checksums, classifications, исходные выдачи, ошибки и времена. Метрики пересчитываются без генерации.
 
-## Проверки и готовность
+## Проверки и доступные свидетельства
 
-Команда, фактически выполненная на этой ревизии:
+Команда восьми Java-классов сохранена в [журнале запуска 20 сентября](results/verification-20260920-runtime/03-java-tests.command.json):
 
 ```bash
 mvn -pl apps/memory-service -am \
@@ -85,10 +102,24 @@ mvn -pl apps/memory-service -am \
   -Dsurefire.failIfNoSpecifiedTests=false test
 ```
 
-Результат: `BUILD SUCCESS`, 46 тестов, 0 failures/errors/skipped, 34.218 s. Локальный raw log: `/tmp/jarvis-hcr-audit-tests.log`; Maven XML: `apps/memory-service/target/surefire-reports/`.
+[Вывод Maven](results/verification-20260920-runtime/03-java-tests.stdout.txt)
+и [XML-отчёты](results/verification-20260920-runtime/java-test-reports/)
+подтверждают 46 тестов без failures/errors/skipped. Это сохранённое
+свидетельство 20 сентября, а не заявление о новом запуске при редактуре.
 
-Существующий `MemoryServicePgvectorIntegrationTest` исследован, но здесь не запускался: он использует настоящий PostgreSQL через Testcontainers, однако embeddings подменяет HTTP stub. Поэтому даже его успешный запуск не подтвердил бы требуемое качество real-model retrieval.
+[Smoke 20 сентября](results/verification-20260920-runtime/smoke.json)
+подтверждает цепочку адаптера: исходная запись → Java chunker → настоящие
+E5-векторы → pgvector → `memory_id` → исходный текст. Генератор создаёт
+классификации, три выдачи сохранены. Smoke использует две отдельные записи
+вне benchmark. Он не проверяет HTTP ingress памяти, auth, Spring/JPA
+транзакции, Kafka, Obsidian и генерацию конечного ответа пользователю.
 
-Оценка готовности аудита к выбору baseline: **100% для ограниченного перечня шести звеньев pipeline** — все шесть установлены по исходникам; это не процент production readiness. Готовность эмпирического baseline на момент карты: **не подтверждена**, пока отдельный isolated smoke не завершил save → chunk → real embedding → pgvector → memory_id → исходный контекст. Итоговый статус smoke и реальные версии моделей следует читать в промежуточном отчёте и run manifest.
+Существующий [MemoryServicePgvectorIntegrationTest](../../../apps/memory-service/src/test/java/org/jarvis/memory/service/MemoryServicePgvectorIntegrationTest.java)
+использует PostgreSQL через Testcontainers, но подменяет embeddings HTTP
+stub. Он не включён в указанную команду из восьми классов; эта работа не
+ссылается на него как на проверку качества поиска с настоящей моделью.
 
-Документационный drift: `docs/services/memory-service.md` не перечисляет полноценный notes/store-fusion путь; `SearchResponse` описывает retrievalMode только semantic/lexical-fallback, хотя реализация возвращает также hybrid. README-статус READY не заменяет текущую экспериментальную проверку.
+Карта достаточна для обоснования границ сравнения. Процент «готовности»
+не вычислялся. Runtime-свидетельства и их ограничения собраны в
+[verification-report.md](verification-report.md), точный путь прототипа —
+в [architecture.md](architecture.md).

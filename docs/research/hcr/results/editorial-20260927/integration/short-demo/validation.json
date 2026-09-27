@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "rankings_equal": 45,
+  "metrics_equal_within": 1e-12,
+  "float_differences": [],
+  "models_called": false,
+  "schema": "hcr_demo_20260927_172038_335574137_26237"
+}

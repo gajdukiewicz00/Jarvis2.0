@@ -1,0 +1,8 @@
+{
+  "source": "docs/research/hcr/demo-guide.md",
+  "block": "short-demo",
+  "shell": "bash",
+  "cwd": "repository root",
+  "command_sha256": "e941cb296f066f7559de22d81c577ac89aa8183e3d1e21d899d0cdad81759f6f",
+  "exit_code": 0
+}

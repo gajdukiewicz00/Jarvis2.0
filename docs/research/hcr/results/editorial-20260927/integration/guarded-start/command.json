@@ -1,0 +1,8 @@
+{
+  "source": "docs/research/hcr/demo-guide.md",
+  "block": "guarded-start",
+  "shell": "bash",
+  "cwd": "repository root",
+  "command_sha256": "f9fd5c0ff2cac53d005c11a930931e3b2981804b7617da2ecfaafd17897752a4",
+  "exit_code": 0
+}

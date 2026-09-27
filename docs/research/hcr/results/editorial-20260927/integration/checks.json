@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "documents": 16,
+  "relative_links_and_anchors_checked": 275,
+  "bash_blocks_syntax_checked": 22,
+  "table_values_compared": 198,
+  "original_result_files_preserved": 472,
+  "unrelated_user_files_preserved": 61,
+  "frozen_v2_source_files_preserved": 37,
+  "executed_demo_blocks_unchanged": [
+    "guarded-start",
+    "short-demo",
+    "offline"
+  ],
+  "cli_help_passed": [
+    "run.py freeze --help",
+    "run.py prepare --help",
+    "run.py evaluate --help",
+    "run.py recompute --help",
+    "run.py smoke --help",
+    "present.py example --help",
+    "present.py results --help",
+    "present.py metrics --help"
+  ],
+  "historical_java_test_xml_counts": {
+    "tests": 46,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "historical_python_log": "Ran 39 tests; OK",
+  "scope": "Current top-level HCR Markdown and scripts README; archived evidence retains historical text"
+}

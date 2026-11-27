@@ -39,6 +39,7 @@ def main():
     result = {"java_memory_unit": test_counts((module / "surefire-reports").glob("TEST-*.xml")),
         "java_diploma_unit": test_counts((module / "surefire-reports").glob("TEST-org.jarvis.memory.hcr.*.xml")),
         "java_diploma_integration": test_counts((module / "failsafe-reports").glob("TEST-org.jarvis.memory.hcr.*.xml")),
+        "java_memory_integration_all": test_counts((module / "failsafe-reports").glob("TEST-*.xml")),
         "python": test_counts([ROOT / "target/stage3/python-tests.xml"]),
         "java_diploma_coverage": java_coverage(module / "site/jacoco-stage3/jacoco.xml"),
         "java_memory_module_coverage": java_coverage(module / "site/jacoco/jacoco.xml")}
@@ -46,7 +47,7 @@ def main():
     covered, total = int(python.get("lines-covered")), int(python.get("lines-valid"))
     result["python_diploma_coverage"] = {"covered": covered, "total": total, "percent": covered / total * 100}
     if args.check:
-        for name in ("java_memory_unit", "java_diploma_unit", "java_diploma_integration", "python"):
+        for name in ("java_memory_unit", "java_diploma_unit", "java_diploma_integration", "java_memory_integration_all", "python"):
             tests = result[name]
             assert tests["tests"] > 0 and not any(tests[k] for k in ("failures", "errors", "skipped")), (name, tests)
         assert result["java_diploma_coverage"]["line"]["percent"] >= 70

@@ -170,7 +170,11 @@
                     <groupId>org.apache.maven.plugins</groupId><artifactId>maven-failsafe-plugin</artifactId>
                     <configuration>
                         <groups>integration</groups>
-                        <includes combine.self="override"><include>**/hcr/*IntegrationTest.java</include></includes>
+                        <includes combine.self="override">
+                            <include>**/hcr/*IntegrationTest.java</include>
+                            <include>**/service/*IntegrationTest.java</include>
+                            <include>**/service/*Startup*Test.java</include>
+                        </includes>
                         <failIfNoTests>true</failIfNoTests>
                     </configuration>
                     <executions><execution><id>default</id><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions>

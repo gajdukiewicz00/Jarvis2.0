@@ -136,6 +136,13 @@
     </dependencyManagement>
 
     <build>
+        <resources>
+            <resource><directory>src/main/resources</directory></resource>
+            <resource>
+                <directory>../../scripts/hcr</directory><targetPath>hcr</targetPath>
+                <includes><include>prompts.json</include><include>protocol.json</include></includes>
+            </resource>
+        </resources>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
@@ -155,4 +162,48 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>stage3</id>
+            <build><plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId><artifactId>maven-failsafe-plugin</artifactId>
+                    <configuration>
+                        <groups>integration</groups>
+                        <includes combine.self="override"><include>**/hcr/*IntegrationTest.java</include></includes>
+                        <failIfNoTests>true</failIfNoTests>
+                    </configuration>
+                    <executions><execution><id>default</id><goals><goal>integration-test</goal><goal>verify</goal></goals></execution></executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.jacoco</groupId><artifactId>jacoco-maven-plugin</artifactId>
+                    <executions>
+                        <execution><id>stage3-report</id><phase>verify</phase><goals><goal>report</goal></goals>
+                            <configuration>
+                                <outputDirectory>${project.build.directory}/site/jacoco-stage3</outputDirectory>
+                                <includes>
+                                    <include>org/jarvis/memory/hcr/**</include>
+                                    <include>org/jarvis/memory/service/EmbeddingClient*</include>
+                                    <include>org/jarvis/memory/service/ChunkingService*</include>
+                                </includes>
+                            </configuration>
+                        </execution>
+                        <execution><id>stage3-coverage-check</id><phase>verify</phase><goals><goal>check</goal></goals>
+                            <configuration>
+                                <includes>
+                                    <include>org/jarvis/memory/hcr/**</include>
+                                    <include>org/jarvis/memory/service/EmbeddingClient*</include>
+                                    <include>org/jarvis/memory/service/ChunkingService*</include>
+                                </includes>
+                                <rules><rule><element>BUNDLE</element><limits><limit>
+                                    <counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.70</minimum>
+                                </limit></limits></rule></rules>
+                            </configuration>
+                        </execution>
+                        <execution><id>stage3-module-report</id><phase>verify</phase><goals><goal>report</goal></goals></execution>
+                    </executions>
+                </plugin>
+            </plugins></build>
+        </profile>
+    </profiles>
 </project>

@@ -1,0 +1,674 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Jarvis diploma retrieval API",
+    "version": "1.0.0",
+    "description": "A Long-Term Memory Retrieval Method for an AI Assistant Based on Hypothetical Semantic Classifications. Scope: Semantic, Classification, Hybrid and necessary source-record operations only."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18093",
+      "description": "Isolated local Stage3 demonstration"
+    }
+  ],
+  "security": [
+    {
+      "ServiceToken": []
+    }
+  ],
+  "paths": {
+    "/api/v1/memory/hcr/memories": {
+      "post": {
+        "operationId": "createHcrMemory",
+        "summary": "Create source memory and its searchable representations",
+        "description": "Generates three memory classifications; stores source chunks, their passage embeddings and three classification passage embeddings in one transaction. Scoped to the authenticated owner. Existing conversation/note stores are not automatically imported.",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Delegated owner; accepted only with a valid internal service token carrying SVC_INTERNAL. Omit to use token subject. Never expose internal service tokens to untrusted end users."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WriteRequest"
+              },
+              "example": {
+                "memory_id": "tutorial-key",
+                "text": "The spare workshop key is in the green box."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created with all representations committed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Memory"
+                },
+                "example": {
+                  "memory_id": "tutorial-key",
+                  "text": "The spare workshop key is in the green box.",
+                  "version": 1
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "INVALID_REQUEST",
+                  "message": "Request failed validation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required. Security-filter responses may have an empty body."
+          },
+          "403": {
+            "description": "Missing, invalid or expired service JWT rejected by the existing security chain. Body is framework-dependent."
+          },
+          "409": {
+            "description": "Duplicate memory_id or stale update version.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "VERSION_CONFLICT",
+                  "message": "Memory changed; read the current version and retry"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Malformed classification or invalid embedding output; no repair/fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "INVALID_MODEL_OUTPUT",
+                  "message": "Model output failed validation"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "LLM, embedding provider or database failure; no hidden fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "DEPENDENCY_UNAVAILABLE",
+                  "message": "Database is unavailable"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected framework/server error (for example unsupported method or media type)."
+          }
+        }
+      }
+    },
+    "/api/v1/memory/hcr/memories/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Memory ID belonging to the authenticated owner."
+        },
+        {
+          "name": "X-User-Id",
+          "in": "header",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Delegated owner; accepted only with a valid internal service token carrying SVC_INTERNAL. Omit to use token subject. Never expose internal service tokens to untrusted end users."
+        }
+      ],
+      "get": {
+        "operationId": "getHcrMemory",
+        "summary": "Read original memory and update version",
+        "responses": {
+          "200": {
+            "description": "Original memory.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Memory"
+                },
+                "example": {
+                  "memory_id": "tutorial-key",
+                  "text": "The spare workshop key is in the green box.",
+                  "version": 1
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required. Security-filter responses may have an empty body."
+          },
+          "403": {
+            "description": "Missing, invalid or expired service JWT rejected by the existing security chain. Body is framework-dependent."
+          },
+          "404": {
+            "description": "Missing record, including records owned by another user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "MEMORY_NOT_FOUND",
+                  "message": "Memory not found"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "LLM, embedding provider or database failure; no hidden fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "DEPENDENCY_UNAVAILABLE",
+                  "message": "Database is unavailable"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected framework/server error (for example unsupported method or media type)."
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateHcrMemory",
+        "summary": "Replace memory and regenerate all representations atomically",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRequest"
+              },
+              "example": {
+                "text": "The spare workshop key is now in the blue box.",
+                "version": 1
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated. Old representations are replaced in the same transaction.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Memory"
+                },
+                "example": {
+                  "memory_id": "tutorial-key",
+                  "text": "The spare workshop key is now in the blue box.",
+                  "version": 2
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "INVALID_REQUEST",
+                  "message": "Request failed validation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required. Security-filter responses may have an empty body."
+          },
+          "403": {
+            "description": "Missing, invalid or expired service JWT rejected by the existing security chain. Body is framework-dependent."
+          },
+          "404": {
+            "description": "Missing record, including records owned by another user.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "MEMORY_NOT_FOUND",
+                  "message": "Memory not found"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Duplicate memory_id or stale update version.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "VERSION_CONFLICT",
+                  "message": "Memory changed; read the current version and retry"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Malformed classification or invalid embedding output; no repair/fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "INVALID_MODEL_OUTPUT",
+                  "message": "Model output failed validation"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "LLM, embedding provider or database failure; no hidden fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "DEPENDENCY_UNAVAILABLE",
+                  "message": "Database is unavailable"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected framework/server error (for example unsupported method or media type)."
+          }
+        }
+      }
+    },
+    "/api/v1/memory/hcr/search": {
+      "post": {
+        "operationId": "searchHcrMemory",
+        "summary": "Search with Semantic, Classification or Hybrid",
+        "description": "Protocol v2: Semantic=max cosine over original chunks; Classification=max of all 3x3 description-vector pairs; threshold 0.5; aggregate by memory_id before top10. Hybrid uses equal-weight RRF of the two top10 lists, k=60. Final top_k 1..5. Equal scores use ASCII memory_id ascending (PostgreSQL C collation). Empty matches return 200/results=[]. Component errors fail Hybrid; it does not return a partial fallback. A repeatable-read snapshot keeps branches and original texts consistent.",
+        "parameters": [
+          {
+            "name": "X-User-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Delegated owner; accepted only with a valid internal service token carrying SVC_INTERNAL. Omit to use token subject. Never expose internal service tokens to untrusted end users."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              },
+              "examples": {
+                "semantic": {
+                  "value": {
+                    "query": "Where is the spare workshop key?",
+                    "mode": "semantic",
+                    "top_k": 5
+                  }
+                },
+                "classification": {
+                  "value": {
+                    "query": "Where is the spare workshop key?",
+                    "mode": "classification",
+                    "top_k": 5
+                  }
+                },
+                "hybrid": {
+                  "value": {
+                    "query": "Where is the spare workshop key?",
+                    "mode": "hybrid",
+                    "top_k": 5
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Unique source records ordered by score. These scores illustrate deterministic integration fixtures; live model scores vary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                },
+                "examples": {
+                  "semantic": {
+                    "value": {
+                      "mode": "semantic",
+                      "top_k": 5,
+                      "results": [
+                        {
+                          "memory_id": "tutorial-key",
+                          "text": "The spare workshop key is in the green box.",
+                          "rank": 1,
+                          "score": 1.0
+                        }
+                      ]
+                    }
+                  },
+                  "classification": {
+                    "value": {
+                      "mode": "classification",
+                      "top_k": 5,
+                      "results": [
+                        {
+                          "memory_id": "tutorial-key",
+                          "text": "The spare workshop key is in the green box.",
+                          "rank": 1,
+                          "score": 1.0
+                        }
+                      ]
+                    }
+                  },
+                  "hybrid": {
+                    "value": {
+                      "mode": "hybrid",
+                      "top_k": 5,
+                      "results": [
+                        {
+                          "memory_id": "tutorial-key",
+                          "text": "The spare workshop key is in the green box.",
+                          "rank": 1,
+                          "score": 0.03278688524590164
+                        }
+                      ]
+                    }
+                  },
+                  "empty": {
+                    "value": {
+                      "mode": "semantic",
+                      "top_k": 5,
+                      "results": []
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON or validation failure.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "INVALID_REQUEST",
+                  "message": "Request failed validation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Authentication required. Security-filter responses may have an empty body."
+          },
+          "403": {
+            "description": "Missing, invalid or expired service JWT rejected by the existing security chain. Body is framework-dependent."
+          },
+          "502": {
+            "description": "Malformed classification or invalid embedding output; no repair/fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "INVALID_MODEL_OUTPUT",
+                  "message": "Model output failed validation"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "LLM, embedding provider or database failure; no hidden fallback.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "code": "DEPENDENCY_UNAVAILABLE",
+                  "message": "Database is unavailable"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Unexpected framework/server error (for example unsupported method or media type)."
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ServiceToken": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Service-Token",
+        "description": "Existing Jarvis internal signed service JWT. On a trusted local demonstration, generate a short-lived token with scripts/stage3/create_service_token.py; normal users authenticate at the existing gateway."
+      }
+    },
+    "schemas": {
+      "WriteRequest": {
+        "type": "object",
+        "required": [
+          "memory_id",
+          "text"
+        ],
+        "properties": {
+          "memory_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,64}$",
+            "maxLength": 64
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": ".*\\S.*",
+            "description": "Must contain a non-whitespace character. Original text is returned unchanged."
+          }
+        }
+      },
+      "UpdateRequest": {
+        "type": "object",
+        "required": [
+          "text",
+          "version"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": ".*\\S.*",
+            "description": "Must contain a non-whitespace character. Original text is returned unchanged."
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1,
+            "description": "Last observed version; conflicting updates return 409."
+          }
+        }
+      },
+      "SearchRequest": {
+        "type": "object",
+        "required": [
+          "query",
+          "mode"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000,
+            "pattern": ".*\\S.*",
+            "description": "Must contain a non-whitespace character. Original text is returned unchanged."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "semantic",
+              "classification",
+              "hybrid"
+            ]
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "default": 5,
+            "nullable": true
+          }
+        }
+      },
+      "Memory": {
+        "type": "object",
+        "required": [
+          "memory_id",
+          "text",
+          "version"
+        ],
+        "properties": {
+          "memory_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      },
+      "Hit": {
+        "type": "object",
+        "required": [
+          "memory_id",
+          "text",
+          "rank",
+          "score"
+        ],
+        "properties": {
+          "memory_id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "description": "Original source memory, never generated classifications."
+          },
+          "rank": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "score": {
+            "type": "number",
+            "format": "double",
+            "description": "Semantic/Classification: max cosine >=0.5; Hybrid: sum 1/(60+rank), no score normalization."
+          }
+        }
+      },
+      "SearchResponse": {
+        "type": "object",
+        "required": [
+          "mode",
+          "top_k",
+          "results"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "semantic",
+              "classification",
+              "hybrid"
+            ]
+          },
+          "top_k": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "results": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "$ref": "#/components/schemas/Hit"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

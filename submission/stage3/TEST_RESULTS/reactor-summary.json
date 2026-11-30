@@ -1,0 +1,787 @@
+{
+  "scope": "All 23 Maven modules (Java and JVM Kotlin); excludes Python services, Android/Gradle and non-JVM files. Not a whole multilingual repository percentage.",
+  "coverage_note": "Latest module XML after the clean reactor and scoped Stage3 rechecks; JaCoCo counters are summed, not percentages averaged.",
+  "command": "mvn -B -ntp -fae clean verify -Pstage3",
+  "unit_tests": {
+    "tests": 6139,
+    "failures": 5,
+    "errors": 0,
+    "skipped": 13,
+    "passed": 6121
+  },
+  "failures": [
+    {
+      "class": "org.jarvis.desktop.e2e.accessibility.ControlCenterAccessibilityE2eTest",
+      "test": "a recurring task's glyph-only marker has an accessible name",
+      "kind": "failure",
+      "message": "recurring task should render its glyph marker ==> expected: <true> but was: <false>"
+    },
+    {
+      "class": "org.jarvis.desktop.e2e.launcher.LogViewerE2eTest",
+      "test": "switching the file selector loads the backend launch log",
+      "kind": "failure",
+      "message": "Timed out after 10000ms waiting for: backend log status"
+    },
+    {
+      "class": "org.jarvis.desktop.e2e.shellnav.ShellScreensE2eTest",
+      "test": "onboarding wizard advances through steps and finishes on the last step",
+      "kind": "failure",
+      "message": "should start on the first step ==> expected: <true> but was: <false>"
+    },
+    {
+      "class": "org.jarvis.desktop.runtime.DesktopRuntimeMonitorTest",
+      "test": "pc error status records actionable error event",
+      "kind": "failure",
+      "message": "expected: <ERROR> but was: <UNKNOWN>"
+    },
+    {
+      "class": "org.jarvis.desktop.service.PcControlWebSocketClientMessageTest",
+      "test": "routesPingAckAndActionFailures",
+      "kind": "failure",
+      "message": "a failure status should be published ==> expected: <true> but was: <false>"
+    }
+  ],
+  "coverage": {
+    "covered_lines": 45606,
+    "missed_lines": 10481,
+    "percent": 81.31296022251145
+  },
+  "per_module": {
+    "apps/agent-service": {
+      "instruction": {
+        "covered": 7824,
+        "missed": 740,
+        "percent": 91.359177954227
+      },
+      "branch": {
+        "covered": 532,
+        "missed": 154,
+        "percent": 77.55102040816327
+      },
+      "line": {
+        "covered": 1480,
+        "missed": 142,
+        "percent": 91.24537607891492
+      },
+      "complexity": {
+        "covered": 557,
+        "missed": 157,
+        "percent": 78.01120448179272
+      },
+      "method": {
+        "covered": 353,
+        "missed": 14,
+        "percent": 96.18528610354224
+      },
+      "class": {
+        "covered": 82,
+        "missed": 1,
+        "percent": 98.79518072289157
+      }
+    },
+    "apps/analytics-service": {
+      "instruction": {
+        "covered": 6114,
+        "missed": 310,
+        "percent": 95.17434620174346
+      },
+      "branch": {
+        "covered": 437,
+        "missed": 148,
+        "percent": 74.7008547008547
+      },
+      "line": {
+        "covered": 1167,
+        "missed": 51,
+        "percent": 95.8128078817734
+      },
+      "complexity": {
+        "covered": 372,
+        "missed": 160,
+        "percent": 69.92481203007519
+      },
+      "method": {
+        "covered": 222,
+        "missed": 17,
+        "percent": 92.88702928870293
+      },
+      "class": {
+        "covered": 35,
+        "missed": 1,
+        "percent": 97.22222222222223
+      }
+    },
+    "apps/api-gateway": {
+      "instruction": {
+        "covered": 8557,
+        "missed": 1332,
+        "percent": 86.53048842147841
+      },
+      "branch": {
+        "covered": 603,
+        "missed": 301,
+        "percent": 66.70353982300885
+      },
+      "line": {
+        "covered": 1722,
+        "missed": 279,
+        "percent": 86.05697151424287
+      },
+      "complexity": {
+        "covered": 513,
+        "missed": 294,
+        "percent": 63.56877323420074
+      },
+      "method": {
+        "covered": 315,
+        "missed": 35,
+        "percent": 90.0
+      },
+      "class": {
+        "covered": 70,
+        "missed": 12,
+        "percent": 85.36585365853658
+      }
+    },
+    "apps/cloud-relay": {
+      "instruction": {
+        "covered": 384,
+        "missed": 26,
+        "percent": 93.65853658536585
+      },
+      "branch": {
+        "covered": 17,
+        "missed": 5,
+        "percent": 77.27272727272727
+      },
+      "line": {
+        "covered": 87,
+        "missed": 6,
+        "percent": 93.54838709677419
+      },
+      "complexity": {
+        "covered": 39,
+        "missed": 10,
+        "percent": 79.59183673469387
+      },
+      "method": {
+        "covered": 33,
+        "missed": 5,
+        "percent": 86.84210526315789
+      },
+      "class": {
+        "covered": 7,
+        "missed": 1,
+        "percent": 87.5
+      }
+    },
+    "apps/desktop-javafx": {
+      "instruction": {
+        "covered": 139901,
+        "missed": 53257,
+        "percent": 72.4282711562555
+      },
+      "branch": {
+        "covered": 6573,
+        "missed": 6286,
+        "percent": 51.11594991834513
+      },
+      "line": {
+        "covered": 19417,
+        "missed": 7407,
+        "percent": 72.38666865493587
+      },
+      "complexity": {
+        "covered": 6121,
+        "missed": 5952,
+        "percent": 50.69990888760043
+      },
+      "method": {
+        "covered": 4037,
+        "missed": 1409,
+        "percent": 74.12780022034521
+      },
+      "class": {
+        "covered": 844,
+        "missed": 340,
+        "percent": 71.28378378378379
+      }
+    },
+    "apps/jarvis-common": {
+      "instruction": {
+        "covered": 2290,
+        "missed": 192,
+        "percent": 92.26430298146656
+      },
+      "branch": {
+        "covered": 215,
+        "missed": 43,
+        "percent": 83.33333333333333
+      },
+      "line": {
+        "covered": 481,
+        "missed": 37,
+        "percent": 92.85714285714286
+      },
+      "complexity": {
+        "covered": 209,
+        "missed": 56,
+        "percent": 78.86792452830188
+      },
+      "method": {
+        "covered": 121,
+        "missed": 15,
+        "percent": 88.97058823529412
+      },
+      "class": {
+        "covered": 21,
+        "missed": 2,
+        "percent": 91.30434782608695
+      }
+    },
+    "apps/life-tracker": {
+      "instruction": {
+        "covered": 9369,
+        "missed": 747,
+        "percent": 92.61565836298932
+      },
+      "branch": {
+        "covered": 720,
+        "missed": 197,
+        "percent": 78.51690294438386
+      },
+      "line": {
+        "covered": 1780,
+        "missed": 166,
+        "percent": 91.46968139773895
+      },
+      "complexity": {
+        "covered": 620,
+        "missed": 210,
+        "percent": 74.6987951807229
+      },
+      "method": {
+        "covered": 338,
+        "missed": 33,
+        "percent": 91.10512129380054
+      },
+      "class": {
+        "covered": 86,
+        "missed": 6,
+        "percent": 93.47826086956522
+      }
+    },
+    "apps/llm-service": {
+      "instruction": {
+        "covered": 9947,
+        "missed": 575,
+        "percent": 94.53525945637712
+      },
+      "branch": {
+        "covered": 843,
+        "missed": 214,
+        "percent": 79.75402081362347
+      },
+      "line": {
+        "covered": 2012,
+        "missed": 139,
+        "percent": 93.53788935378894
+      },
+      "complexity": {
+        "covered": 606,
+        "missed": 227,
+        "percent": 72.74909963985594
+      },
+      "method": {
+        "covered": 275,
+        "missed": 22,
+        "percent": 92.5925925925926
+      },
+      "class": {
+        "covered": 59,
+        "missed": 10,
+        "percent": 85.5072463768116
+      }
+    },
+    "apps/media-service": {
+      "instruction": {
+        "covered": 6587,
+        "missed": 946,
+        "percent": 87.4419222089473
+      },
+      "branch": {
+        "covered": 425,
+        "missed": 182,
+        "percent": 70.0164744645799
+      },
+      "line": {
+        "covered": 1288,
+        "missed": 215,
+        "percent": 85.69527611443779
+      },
+      "complexity": {
+        "covered": 461,
+        "missed": 190,
+        "percent": 70.81413210445469
+      },
+      "method": {
+        "covered": 314,
+        "missed": 30,
+        "percent": 91.27906976744185
+      },
+      "class": {
+        "covered": 95,
+        "missed": 8,
+        "percent": 92.23300970873787
+      }
+    },
+    "apps/memory-service": {
+      "instruction": {
+        "covered": 10332,
+        "missed": 823,
+        "percent": 92.62214253697893
+      },
+      "branch": {
+        "covered": 817,
+        "missed": 215,
+        "percent": 79.16666666666667
+      },
+      "line": {
+        "covered": 2014,
+        "missed": 151,
+        "percent": 93.02540415704388
+      },
+      "complexity": {
+        "covered": 645,
+        "missed": 226,
+        "percent": 74.05281285878301
+      },
+      "method": {
+        "covered": 335,
+        "missed": 19,
+        "percent": 94.63276836158192
+      },
+      "class": {
+        "covered": 86,
+        "missed": 3,
+        "percent": 96.62921348314607
+      }
+    },
+    "apps/nlp-service": {
+      "instruction": {
+        "covered": 3045,
+        "missed": 214,
+        "percent": 93.43356857931882
+      },
+      "branch": {
+        "covered": 255,
+        "missed": 88,
+        "percent": 74.34402332361516
+      },
+      "line": {
+        "covered": 565,
+        "missed": 51,
+        "percent": 91.72077922077922
+      },
+      "complexity": {
+        "covered": 152,
+        "missed": 76,
+        "percent": 66.66666666666667
+      },
+      "method": {
+        "covered": 52,
+        "missed": 3,
+        "percent": 94.54545454545455
+      },
+      "class": {
+        "covered": 14,
+        "missed": 1,
+        "percent": 93.33333333333333
+      }
+    },
+    "apps/orchestrator": {
+      "instruction": {
+        "covered": 12309,
+        "missed": 1046,
+        "percent": 92.16772744290527
+      },
+      "branch": {
+        "covered": 615,
+        "missed": 290,
+        "percent": 67.95580110497238
+      },
+      "line": {
+        "covered": 1904,
+        "missed": 188,
+        "percent": 91.01338432122371
+      },
+      "complexity": {
+        "covered": 520,
+        "missed": 283,
+        "percent": 64.75716064757161
+      },
+      "method": {
+        "covered": 261,
+        "missed": 37,
+        "percent": 87.58389261744966
+      },
+      "class": {
+        "covered": 66,
+        "missed": 9,
+        "percent": 88.0
+      }
+    },
+    "apps/pc-control": {
+      "instruction": {
+        "covered": 8151,
+        "missed": 1229,
+        "percent": 86.89765458422175
+      },
+      "branch": {
+        "covered": 688,
+        "missed": 245,
+        "percent": 73.7406216505895
+      },
+      "line": {
+        "covered": 1563,
+        "missed": 260,
+        "percent": 85.73779484366429
+      },
+      "complexity": {
+        "covered": 622,
+        "missed": 259,
+        "percent": 70.60158910329172
+      },
+      "method": {
+        "covered": 329,
+        "missed": 53,
+        "percent": 86.12565445026178
+      },
+      "class": {
+        "covered": 60,
+        "missed": 4,
+        "percent": 93.75
+      }
+    },
+    "apps/planner-service": {
+      "instruction": {
+        "covered": 6918,
+        "missed": 746,
+        "percent": 90.26617954070981
+      },
+      "branch": {
+        "covered": 459,
+        "missed": 168,
+        "percent": 73.20574162679426
+      },
+      "line": {
+        "covered": 1373,
+        "missed": 156,
+        "percent": 89.79725310660562
+      },
+      "complexity": {
+        "covered": 438,
+        "missed": 181,
+        "percent": 70.75928917609046
+      },
+      "method": {
+        "covered": 262,
+        "missed": 33,
+        "percent": 88.8135593220339
+      },
+      "class": {
+        "covered": 74,
+        "missed": 4,
+        "percent": 94.87179487179488
+      }
+    },
+    "apps/security-service": {
+      "instruction": {
+        "covered": 2963,
+        "missed": 73,
+        "percent": 97.59552042160738
+      },
+      "branch": {
+        "covered": 177,
+        "missed": 25,
+        "percent": 87.62376237623762
+      },
+      "line": {
+        "covered": 640,
+        "missed": 14,
+        "percent": 97.85932721712538
+      },
+      "complexity": {
+        "covered": 214,
+        "missed": 28,
+        "percent": 88.4297520661157
+      },
+      "method": {
+        "covered": 138,
+        "missed": 3,
+        "percent": 97.87234042553192
+      },
+      "class": {
+        "covered": 37,
+        "missed": 1,
+        "percent": 97.36842105263158
+      }
+    },
+    "apps/smart-home-service": {
+      "instruction": {
+        "covered": 4963,
+        "missed": 314,
+        "percent": 94.04964942202008
+      },
+      "branch": {
+        "covered": 357,
+        "missed": 110,
+        "percent": 76.44539614561027
+      },
+      "line": {
+        "covered": 806,
+        "missed": 43,
+        "percent": 94.93521790341579
+      },
+      "complexity": {
+        "covered": 362,
+        "missed": 107,
+        "percent": 77.18550106609808
+      },
+      "method": {
+        "covered": 214,
+        "missed": 10,
+        "percent": 95.53571428571429
+      },
+      "class": {
+        "covered": 54,
+        "missed": 2,
+        "percent": 96.42857142857143
+      }
+    },
+    "apps/sync-service": {
+      "instruction": {
+        "covered": 2975,
+        "missed": 87,
+        "percent": 97.15871979098628
+      },
+      "branch": {
+        "covered": 137,
+        "missed": 21,
+        "percent": 86.70886075949367
+      },
+      "line": {
+        "covered": 596,
+        "missed": 25,
+        "percent": 95.97423510466989
+      },
+      "complexity": {
+        "covered": 214,
+        "missed": 27,
+        "percent": 88.79668049792531
+      },
+      "method": {
+        "covered": 153,
+        "missed": 6,
+        "percent": 96.22641509433963
+      },
+      "class": {
+        "covered": 35,
+        "missed": 0,
+        "percent": 100.0
+      }
+    },
+    "apps/user-profile": {
+      "instruction": {
+        "covered": 1203,
+        "missed": 51,
+        "percent": 95.93301435406698
+      },
+      "branch": {
+        "covered": 50,
+        "missed": 16,
+        "percent": 75.75757575757575
+      },
+      "line": {
+        "covered": 304,
+        "missed": 10,
+        "percent": 96.81528662420382
+      },
+      "complexity": {
+        "covered": 83,
+        "missed": 20,
+        "percent": 80.58252427184466
+      },
+      "method": {
+        "covered": 63,
+        "missed": 7,
+        "percent": 90.0
+      },
+      "class": {
+        "covered": 12,
+        "missed": 2,
+        "percent": 85.71428571428571
+      }
+    },
+    "apps/vision-security-service": {
+      "instruction": {
+        "covered": 11049,
+        "missed": 1514,
+        "percent": 87.94873835867229
+      },
+      "branch": {
+        "covered": 698,
+        "missed": 277,
+        "percent": 71.58974358974359
+      },
+      "line": {
+        "covered": 2134,
+        "missed": 338,
+        "percent": 86.32686084142395
+      },
+      "complexity": {
+        "covered": 629,
+        "missed": 262,
+        "percent": 70.59483726150393
+      },
+      "method": {
+        "covered": 364,
+        "missed": 38,
+        "percent": 90.54726368159204
+      },
+      "class": {
+        "covered": 103,
+        "missed": 5,
+        "percent": 95.37037037037037
+      }
+    },
+    "apps/voice-gateway": {
+      "instruction": {
+        "covered": 22639,
+        "missed": 3014,
+        "percent": 88.25088683584767
+      },
+      "branch": {
+        "covered": 1834,
+        "missed": 773,
+        "percent": 70.34906022247795
+      },
+      "line": {
+        "covered": 3989,
+        "missed": 625,
+        "percent": 86.4542696142176
+      },
+      "complexity": {
+        "covered": 1198,
+        "missed": 725,
+        "percent": 62.29849193967759
+      },
+      "method": {
+        "covered": 528,
+        "missed": 37,
+        "percent": 93.45132743362832
+      },
+      "class": {
+        "covered": 101,
+        "missed": 7,
+        "percent": 93.51851851851852
+      }
+    },
+    "libs/command-schema": {
+      "instruction": {
+        "covered": 282,
+        "missed": 503,
+        "percent": 35.92356687898089
+      },
+      "branch": {
+        "covered": 22,
+        "missed": 8,
+        "percent": 73.33333333333333
+      },
+      "line": {
+        "covered": 74,
+        "missed": 120,
+        "percent": 38.144329896907216
+      },
+      "complexity": {
+        "covered": 17,
+        "missed": 26,
+        "percent": 39.53488372093023
+      },
+      "method": {
+        "covered": 10,
+        "missed": 18,
+        "percent": 35.714285714285715
+      },
+      "class": {
+        "covered": 6,
+        "missed": 12,
+        "percent": 33.333333333333336
+      }
+    },
+    "libs/event-schema": {
+      "instruction": {
+        "covered": 336,
+        "missed": 0,
+        "percent": 100.0
+      },
+      "branch": {
+        "covered": 7,
+        "missed": 0,
+        "percent": 100.0
+      },
+      "line": {
+        "covered": 64,
+        "missed": 0,
+        "percent": 100.0
+      },
+      "complexity": {
+        "covered": 13,
+        "missed": 0,
+        "percent": 100.0
+      },
+      "method": {
+        "covered": 7,
+        "missed": 0,
+        "percent": 100.0
+      },
+      "class": {
+        "covered": 5,
+        "missed": 0,
+        "percent": 100.0
+      }
+    },
+    "libs/sync-protocol": {
+      "instruction": {
+        "covered": 671,
+        "missed": 225,
+        "percent": 74.88839285714286
+      },
+      "branch": {
+        "covered": 39,
+        "missed": 25,
+        "percent": 60.9375
+      },
+      "line": {
+        "covered": 146,
+        "missed": 58,
+        "percent": 71.56862745098039
+      },
+      "complexity": {
+        "covered": 47,
+        "missed": 36,
+        "percent": 56.626506024096386
+      },
+      "method": {
+        "covered": 38,
+        "missed": 13,
+        "percent": 74.50980392156863
+      },
+      "class": {
+        "covered": 7,
+        "missed": 2,
+        "percent": 77.77777777777777
+      }
+    }
+  }
+}

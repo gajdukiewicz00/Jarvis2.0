@@ -1,0 +1,249 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-failsafe-plugin/xsd/failsafe-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest" time="3.87" tests="2" errors="0" skipped="0" failures="0">
+  <testcase name="savedNoteIsFoundBySemanticParaphraseCrossLingual" classname="org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest" time="1.264">
+    <system-out>2026-11-27 02:05:32,945 [main] INFO  [traceId=] [spanId=] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest]: MemoryNoteSemanticSearchPgvectorIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-27 02:05:32,947 [main] INFO  [traceId=] [spanId=] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.jarvis.memory.MemoryServiceApplication for test class org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest
+02:05:32,959 |-INFO in ConfigurationWatchList(mainURL=jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/logback-spring.xml, fileWatchList={}, urlWatchList=[}) - URL [jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/logback-spring.xml] is not of type file
+02:05:32,960 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@5f171392 - Adding [jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/jarvis-logback-base.xml] to configuration watch list.
+02:05:32,960 |-INFO in ConfigurationWatchList(mainURL=jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/logback-spring.xml, fileWatchList={}, urlWatchList=[}) - Cannot watch [jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/jarvis-logback-base.xml] as its protocol is not one of file, http or https.
+02:05:32,962 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE_PLAIN]
+02:05:32,962 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:05:32,962 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:05:32,962 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@65f72647 - value "%d{ISO8601} [%thread] %-5level [traceId=%X{traceId:-}] [spanId=%X{spanId:-}] %logger{36} - %msg%n" substituted for "${PLAIN_PATTERN}"
+02:05:32,962 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+02:05:32,962 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - console in production environments, especially in high volume systems.
+02:05:32,962 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - See also https://logback.qos.ch/codes.html#slowConsole
+02:05:32,962 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [CONSOLE_JSON] not referenced. Skipping further processing.
+02:05:32,962 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:05:32,962 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@78def240 - Propagating INFO level on Logger[ROOT] onto the JUL framework
+02:05:32,962 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE_PLAIN] to Logger[ROOT]
+02:05:32,962 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@7abaec8c - End of configuration.
+02:05:32,962 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@228d695b - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.3.13)
+
+2026-11-27 02:05:32,964 [main] INFO  [traceId=] [spanId=] tc.pgvector/pgvector:pg16 - Creating container for image: pgvector/pgvector:pg16
+2026-11-27 02:05:32,985 [main] INFO  [traceId=] [spanId=] tc.pgvector/pgvector:pg16 - Container pgvector/pgvector:pg16 is starting: 625f18bfd10e5697be887137268b25fbfb6c470e5d6ffacc66917a564bb2fdbc
+2026-11-27 02:05:33,721 [main] INFO  [traceId=] [spanId=] tc.pgvector/pgvector:pg16 - Container pgvector/pgvector:pg16 started in PT0.756899541S
+2026-11-27 02:05:33,721 [main] INFO  [traceId=] [spanId=] tc.pgvector/pgvector:pg16 - Container is started (JDBC URL: jdbc:postgresql://localhost:32791/test?loggerLevel=OFF)
+2026-11-27 02:05:33,723 [main] INFO  [traceId=] [spanId=] o.j.m.s.MemoryNoteSemanticSearchPgvectorIntegrationTest - Starting MemoryNoteSemanticSearchPgvectorIntegrationTest using Java 21.0.13.1 with PID 391158 (started by kwaqa in /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service)
+2026-11-27 02:05:33,723 [main] INFO  [traceId=] [spanId=] o.j.m.s.MemoryNoteSemanticSearchPgvectorIntegrationTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-27 02:05:33,811 [main] INFO  [traceId=] [spanId=] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-27 02:05:33,816 [main] INFO  [traceId=] [spanId=] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 5 ms. Found 7 JPA repository interfaces.
+2026-11-27 02:05:33,857 [main] INFO  [traceId=] [spanId=] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 0 (http)
+2026-11-27 02:05:33,857 [main] INFO  [traceId=] [spanId=] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-auto-3"]
+2026-11-27 02:05:33,857 [main] INFO  [traceId=] [spanId=] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-27 02:05:33,858 [main] INFO  [traceId=] [spanId=] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.52]
+2026-11-27 02:05:33,864 [main] INFO  [traceId=] [spanId=] o.a.c.c.C.[Tomcat-2].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-11-27 02:05:33,864 [main] INFO  [traceId=] [spanId=] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 140 ms
+2026-11-27 02:05:33,889 [main] INFO  [traceId=] [spanId=] o.s.b.web.servlet.RegistrationBean - Filter serviceJwtFilterRegistration was not registered (disabled)
+2026-11-27 02:05:33,903 [main] INFO  [traceId=] [spanId=] com.zaxxer.hikari.HikariDataSource - memory-service-pool - Starting...
+2026-11-27 02:05:33,909 [main] INFO  [traceId=] [spanId=] com.zaxxer.hikari.pool.HikariPool - memory-service-pool - Added connection org.postgresql.jdbc.PgConnection@2902b586
+2026-11-27 02:05:33,909 [main] INFO  [traceId=] [spanId=] com.zaxxer.hikari.HikariDataSource - memory-service-pool - Start completed.
+2026-11-27 02:05:33,909 [main] INFO  [traceId=] [spanId=] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32791/test (PostgreSQL 16.15)
+2026-11-27 02:05:33,912 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history_memory" does not exist yet
+2026-11-27 02:05:33,913 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbValidate - Successfully validated 11 migrations (execution time 00:00.001s)
+2026-11-27 02:05:33,917 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history_memory" ...
+2026-11-27 02:05:33,929 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Current version of schema "public": &lt;&lt; Empty Schema &gt;&gt;
+2026-11-27 02:05:33,930 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - create conversation message"
+2026-11-27 02:05:33,934 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - create memory chunk"
+2026-11-27 02:05:33,945 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: ivfflat index created with little data
+2026-11-27 02:05:33,950 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - create session summary"
+2026-11-27 02:05:33,952 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: trigger "trigger_update_session_summary" for relation "session_summary" does not exist, skipping
+2026-11-27 02:05:33,954 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - add audit events"
+2026-11-27 02:05:33,958 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - add memory notes"
+2026-11-27 02:05:33,958 [main] WARN  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: extension "vector" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-11-27 02:05:33,963 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: ivfflat index created with little data
+2026-11-27 02:05:33,967 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - add memory search audit"
+2026-11-27 02:05:33,974 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - add screen context observation"
+2026-11-27 02:05:33,979 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: ivfflat index created with little data
+2026-11-27 02:05:33,983 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - add chunk privacy"
+2026-11-27 02:05:33,986 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - add memory note scope dedup ttl"
+2026-11-27 02:05:33,990 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - add memory note pinned"
+2026-11-27 02:05:33,992 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - add hcr retrieval"
+2026-11-27 02:05:33,995 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Successfully applied 11 migrations to schema "public", now at version v11 (execution time 00:00.035s)
+2026-11-27 02:05:34,004 [main] INFO  [traceId=] [spanId=] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-27 02:05:34,005 [main] INFO  [traceId=] [spanId=] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-11-27 02:05:34,010 [main] INFO  [traceId=] [spanId=] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-27 02:05:34,081 [main] INFO  [traceId=] [spanId=] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-27 02:05:34,088 [main] INFO  [traceId=] [spanId=] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-27 02:05:34,129 [main] INFO  [traceId=] [spanId=] o.j.memory.service.EmbeddingClient - EmbeddingClient initialized: url=http://127.0.0.1:35105, timeout=30000ms
+2026-11-27 02:05:34,150 [main] INFO  [traceId=] [spanId=] o.j.memory.service.ChunkingService - ChunkingService: size=500, overlap=50, minSize=100
+2026-11-27 02:05:34,168 [main] INFO  [traceId=] [spanId=] o.j.m.obsidian.MemoryEmbeddingClient - MemoryEmbeddingClient init: url=http://127.0.0.1:35105/embed enabled=true timeout=5000ms
+2026-11-27 02:05:34,197 [main] WARN  [traceId=] [spanId=] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: [REDACTED ephemeral test password]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-27 02:05:34,198 [main] INFO  [traceId=] [spanId=] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-27 02:05:34,235 [main] INFO  [traceId=] [spanId=] o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
+2026-11-27 02:05:34,270 [main] INFO  [traceId=] [spanId=] o.j.c.safety.ToolPermissionPolicy - ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+2026-11-27 02:05:34,322 [main] INFO  [traceId=] [spanId=] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-auto-3"]
+2026-11-27 02:05:34,323 [main] INFO  [traceId=] [spanId=] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 34085 (http) with context path '/'
+2026-11-27 02:05:34,326 [main] INFO  [traceId=] [spanId=] o.j.m.s.MemoryNoteSemanticSearchPgvectorIntegrationTest - Started MemoryNoteSemanticSearchPgvectorIntegrationTest in 1.377 seconds (process running for 30.726)
+2026-11-27 02:05:34,335 [main] INFO  [traceId=] [spanId=] o.j.m.service.MemoryStartupValidator - memory-service dependencies validated successfully.
+2026-11-27 02:05:34,355 [main] INFO  [traceId=] [spanId=] o.j.m.obsidian.ObsidianVaultWriter - [mem-b226350d-7b09-4dd9-9393-44dd6c194979] obsidian writer disabled — skipping vault write
+2026-11-27 02:05:34,382 [main] INFO  [traceId=] [spanId=] o.a.k.c.producer.ProducerConfig - ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [127.0.0.1:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = memory-service-producer-1
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 1000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-11-27 02:05:34,410 [main] INFO  [traceId=] [spanId=] o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+2026-11-27 02:05:34,421 [main] INFO  [traceId=] [spanId=] o.a.k.clients.producer.KafkaProducer - [Producer clientId=memory-service-producer-1] Instantiated an idempotent producer.
+2026-11-27 02:05:34,451 [main] INFO  [traceId=] [spanId=] o.a.kafka.common.utils.AppInfoParser - Kafka version: 3.9.2
+2026-11-27 02:05:34,451 [main] INFO  [traceId=] [spanId=] o.a.kafka.common.utils.AppInfoParser - Kafka commitId: 5e9866f43ab8e7e4
+2026-11-27 02:05:34,451 [main] INFO  [traceId=] [spanId=] o.a.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1795741534450
+2026-11-27 02:05:34,683 [kafka-producer-network-thread | memory-service-producer-1] INFO  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Node -1 disconnected.
+2026-11-27 02:05:34,684 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Connection to node -1 (/127.0.0.1:9092) could not be established. Node may not be available.
+2026-11-27 02:05:34,684 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Bootstrap broker 127.0.0.1:9092 (id: -1 rack: null) disconnected
+2026-11-27 02:05:34,785 [kafka-producer-network-thread | memory-service-producer-1] INFO  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Node -1 disconnected.
+2026-11-27 02:05:34,785 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Connection to node -1 (/127.0.0.1:9092) could not be established. Node may not be available.
+2026-11-27 02:05:34,785 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Bootstrap broker 127.0.0.1:9092 (id: -1 rack: null) disconnected
+2026-11-27 02:05:34,936 [kafka-producer-network-thread | memory-service-producer-1] INFO  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Node -1 disconnected.
+2026-11-27 02:05:34,936 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Connection to node -1 (/127.0.0.1:9092) could not be established. Node may not be available.
+2026-11-27 02:05:34,936 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Bootstrap broker 127.0.0.1:9092 (id: -1 rack: null) disconnected
+2026-11-27 02:05:35,166 [kafka-producer-network-thread | memory-service-producer-1] INFO  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Node -1 disconnected.
+2026-11-27 02:05:35,166 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Connection to node -1 (/127.0.0.1:9092) could not be established. Node may not be available.
+2026-11-27 02:05:35,166 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Bootstrap broker 127.0.0.1:9092 (id: -1 rack: null) disconnected
+2026-11-27 02:05:35,458 [main] ERROR [traceId=] [spanId=] o.s.k.s.LoggingProducerListener - Exception thrown when sending a message with key='mem-b226350d-7b09-4dd9-9393-44dd6c194979' and payload='{"eventId":"evt-1e997a6d-be23-4ee1-994e-126d47b978be","eventType":"MEMORY_WRITTEN","category":"AUDIT...' to topic jarvis.audit.events:
+org.apache.kafka.common.errors.TimeoutException: Topic jarvis.audit.events not present in metadata after 1000 ms.
+2026-11-27 02:05:35,459 [main] WARN  [traceId=] [spanId=] o.j.common.eventbus.AuditPublisher - audit publish failed for event evt-1e997a6d-be23-4ee1-994e-126d47b978be on topic jarvis.audit.events: Send failed
+2026-11-27 02:05:35,468 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Searching memory for user=canary-user, query='what time does the elephant dance'
+2026-11-27 02:05:35,476 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Search complete: 0 results in 6ms (total chunks: 0, privacyExcluded=0)
+2026-11-27 02:05:35,476 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Semantic search returned no results, falling back to lexical ranking
+2026-11-27 02:05:35,480 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Lexical search complete: 0 results in 12ms (candidates: 0)
+2026-11-27 02:05:35,482 [main] INFO  [traceId=] [spanId=] o.j.m.obsidian.MemoryNoteService - searchUnified diag: query='what time does the elephant dance' qvLen=384
+2026-11-27 02:05:35,487 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Hybrid search complete: 1 results (0 chunk, 1 note) in 19ms (noteMode=semantic)
+2026-11-27 02:05:35,490 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Searching memory for user=canary-user, query='во сколько танцует слон'
+2026-11-27 02:05:35,537 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Search complete: 0 results in 46ms (total chunks: 0, privacyExcluded=0)
+2026-11-27 02:05:35,537 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Semantic search returned no results, falling back to lexical ranking
+2026-11-27 02:05:35,539 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Lexical search complete: 0 results in 49ms (candidates: 0)
+2026-11-27 02:05:35,541 [main] INFO  [traceId=] [spanId=] o.j.m.obsidian.MemoryNoteService - searchUnified diag: query='во сколько танцует слон' qvLen=384
+2026-11-27 02:05:35,544 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Hybrid search complete: 1 results (0 chunk, 1 note) in 54ms (noteMode=semantic)
+2026-11-27 02:05:35,545 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Searching memory for user=canary-user, query='o której tańczy słoń'
+2026-11-27 02:05:35,592 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Search complete: 0 results in 46ms (total chunks: 0, privacyExcluded=0)
+2026-11-27 02:05:35,592 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Semantic search returned no results, falling back to lexical ranking
+2026-11-27 02:05:35,594 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Lexical search complete: 0 results in 49ms (candidates: 0)
+2026-11-27 02:05:35,596 [main] INFO  [traceId=] [spanId=] o.j.m.obsidian.MemoryNoteService - searchUnified diag: query='o której tańczy słoń' qvLen=384
+2026-11-27 02:05:35,598 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Hybrid search complete: 1 results (0 chunk, 1 note) in 53ms (noteMode=semantic)
+</system-out>
+  </testcase>
+  <testcase name="localOnlyNoteExcludedForRemoteProvider" classname="org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest" time="1.021">
+    <system-out>2026-11-27 02:05:35,606 [kafka-producer-network-thread | memory-service-producer-1] INFO  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Node -1 disconnected.
+2026-11-27 02:05:35,606 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Connection to node -1 (/127.0.0.1:9092) could not be established. Node may not be available.
+2026-11-27 02:05:35,606 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Bootstrap broker 127.0.0.1:9092 (id: -1 rack: null) disconnected
+2026-11-27 02:05:36,560 [kafka-producer-network-thread | memory-service-producer-1] INFO  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Node -1 disconnected.
+2026-11-27 02:05:36,561 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Connection to node -1 (/127.0.0.1:9092) could not be established. Node may not be available.
+2026-11-27 02:05:36,561 [kafka-producer-network-thread | memory-service-producer-1] WARN  [traceId=] [spanId=] o.apache.kafka.clients.NetworkClient - [Producer clientId=memory-service-producer-1] Bootstrap broker 127.0.0.1:9092 (id: -1 rack: null) disconnected
+2026-11-27 02:05:36,606 [main] ERROR [traceId=] [spanId=] o.s.k.s.LoggingProducerListener - Exception thrown when sending a message with key='mem-b226350d-7b09-4dd9-9393-44dd6c194979' and payload='{"eventId":"evt-d71603e9-fc6c-4a46-96c8-d2df76e0cec5","eventType":"MEMORY_WRITTEN","category":"AUDIT...' to topic jarvis.audit.events:
+org.apache.kafka.common.errors.TimeoutException: Topic jarvis.audit.events not present in metadata after 1000 ms.
+2026-11-27 02:05:36,606 [main] WARN  [traceId=] [spanId=] o.j.common.eventbus.AuditPublisher - audit publish failed for event evt-d71603e9-fc6c-4a46-96c8-d2df76e0cec5 on topic jarvis.audit.events: Send failed
+2026-11-27 02:05:36,608 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Searching memory for user=canary-user, query='what time does the elephant dance'
+2026-11-27 02:05:36,613 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Search complete: 0 results in 4ms (total chunks: 0, privacyExcluded=0)
+2026-11-27 02:05:36,613 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Semantic search returned no results, falling back to lexical ranking
+2026-11-27 02:05:36,615 [main] INFO  [traceId=] [spanId=] o.j.memory.service.MemoryService - [gate8-it] Lexical search complete: 0 results in 7ms (candidates: 0)
+2026-11-27 02:05:36,617 [main] INFO  [traceId=] [spanId=] o.j.m.obsidian.MemoryNoteService - searchUnified diag: query='what time does the elephant dance' qvLen=384
+</system-out>
+  </testcase>
+</testsuite>

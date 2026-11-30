@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.3.5, pluggy-1.7.0
+rootdir: /home/kwaqa/Jarvis/Jarvis2.0
+plugins: cov-5.0.0
+collected 57 items
+
+scripts/hcr/test_adapter.py ..........                                   [ 17%]
+scripts/hcr/test_classification.py .....                                 [ 26%]
+scripts/hcr/test_metrics.py ................                             [ 54%]
+scripts/hcr/test_provenance.py ...                                       [ 59%]
+scripts/hcr/test_ranking.py .....                                        [ 68%]
+scripts/stage3/test_hcr_workflow.py ..................                   [100%]
+
+- generated xml file: /home/kwaqa/Jarvis/Jarvis2.0/target/stage3/python-tests.xml -
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                                  Stmts   Miss   Cover   Missing
+--------------------------------------------------------------------
+scripts/hcr/adapter.py                  209     40  80.86%   45, 57, 69, 72-73, 75, 92-125, 158-160, 186-187
+scripts/hcr/classification.py            49      0 100.00%
+scripts/hcr/metrics.py                  146     28  80.82%   30, 39, 41, 54, 59, 63, 67, 73, 103, 122, 154, 156, 158, 165, 216-229, 233
+scripts/hcr/present.py                   84      2  97.62%   50, 106
+scripts/hcr/ranking.py                   29      0 100.00%
+scripts/hcr/run.py                      233     61  73.82%   40-49, 53-80, 96-97, 103-136, 149, 162, 177, 193, 215, 247, 310
+scripts/hcr/verify_saved_results.py     159      2  98.74%   42, 253
+--------------------------------------------------------------------
+TOTAL                                   909    133  85.37%
+Coverage HTML written to dir target/stage3/python-coverage
+Coverage XML written to file target/stage3/python-coverage.xml
+
+Required test coverage of 70.0% reached. Total coverage: 85.37%
+============================== 57 passed in 2.38s ==============================

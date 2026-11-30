@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HcrRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.hcr</a> &gt; <span class="el_source">HcrRepository.java</span></div><h1>HcrRepository.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.hcr;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.*;
+
+/** Exact pgvector search with owner isolation and aggregation before candidate LIMIT. */
+@Repository
+public class HcrRepository {
+    private final JdbcTemplate jdbc;
+<span class="fc" id="L12">    public HcrRepository(JdbcTemplate jdbc) { this.jdbc = jdbc; }</span>
+    public HcrApi.Memory get(String owner, String id) {
+<span class="fc" id="L14">        return jdbc.query(&quot;SELECT memory_id, original_text, version FROM hcr_memory_record WHERE owner_id=? AND memory_id=?&quot;,</span>
+<span class="fc" id="L15">                (r, n) -&gt; new HcrApi.Memory(r.getString(1), r.getString(2), r.getLong(3)), owner, id)</span>
+<span class="fc" id="L16">                .stream().findFirst().orElseThrow(HcrException::notFound);</span>
+    }
+    @Transactional
+    public HcrApi.Memory create(String owner, String id, String text, List&lt;String&gt; chunks, List&lt;String&gt; labels,
+                                List&lt;List&lt;Float&gt;&gt; chunkVectors, List&lt;List&lt;Float&gt;&gt; labelVectors) {
+<span class="fc" id="L21">        jdbc.update(&quot;INSERT INTO hcr_memory_record(owner_id,memory_id,original_text,version) VALUES (?,?,?,1)&quot;, owner, id, text);</span>
+<span class="fc" id="L22">        replace(owner, id, chunks, labels, chunkVectors, labelVectors);</span>
+<span class="fc" id="L23">        return new HcrApi.Memory(id, text, 1);</span>
+    }
+    @Transactional
+    public HcrApi.Memory update(String owner, String id, String text, long version, List&lt;String&gt; chunks, List&lt;String&gt; labels,
+                                List&lt;List&lt;Float&gt;&gt; chunkVectors, List&lt;List&lt;Float&gt;&gt; labelVectors) {
+<span class="fc" id="L28">        int changed = jdbc.update(&quot;UPDATE hcr_memory_record SET original_text=?,version=version+1 WHERE owner_id=? AND memory_id=? AND version=?&quot;,</span>
+<span class="fc" id="L29">                text, owner, id, version);</span>
+<span class="fc bfc" id="L30" title="All 2 branches covered.">        if (changed == 0) { get(owner, id); throw HcrException.conflict(); }</span>
+<span class="fc" id="L31">        replace(owner, id, chunks, labels, chunkVectors, labelVectors);</span>
+<span class="fc" id="L32">        return new HcrApi.Memory(id, text, version + 1);</span>
+    }
+    private void replace(String owner, String id, List&lt;String&gt; chunks, List&lt;String&gt; labels,
+                          List&lt;List&lt;Float&gt;&gt; chunkVectors, List&lt;List&lt;Float&gt;&gt; labelVectors) {
+<span class="pc bpc" id="L36" title="4 of 8 branches missed.">        if (chunks.isEmpty() || chunks.size() != chunkVectors.size() || labels.size() != 3 || labelVectors.size() != 3) {</span>
+<span class="nc" id="L37">            throw HcrException.invalidModelOutput();</span>
+        }
+<span class="fc" id="L39">        jdbc.update(&quot;DELETE FROM hcr_memory_representation WHERE owner_id=? AND memory_id=?&quot;, owner, id);</span>
+<span class="fc" id="L40">        insert(owner, id, &quot;original&quot;, chunks, chunkVectors);</span>
+<span class="fc" id="L41">        insert(owner, id, &quot;classification&quot;, labels, labelVectors);</span>
+<span class="fc" id="L42">    }</span>
+    private void insert(String owner, String id, String kind, List&lt;String&gt; texts, List&lt;List&lt;Float&gt;&gt; vectors) {
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        for (int i = 0; i &lt; texts.size(); i++) {</span>
+<span class="fc" id="L45">            jdbc.update(&quot;INSERT INTO hcr_memory_representation(owner_id,memory_id,kind,ordinal,description,embedding) VALUES (?,?,?,?,?,CAST(? AS vector))&quot;,</span>
+<span class="fc" id="L46">                    owner, id, kind, i, texts.get(i), HcrEmbeddings.literal(vectors.get(i)));</span>
+        }
+<span class="fc" id="L48">    }</span>
+    public List&lt;HcrApi.Candidate&gt; search(String owner, List&lt;List&lt;Float&gt;&gt; queries, boolean classifiedMemory) {
+<span class="fc bfc" id="L50" title="All 4 branches covered.">        if (queries.size() != (classifiedMemory ? 3 : 1)) { throw new IllegalArgumentException(&quot;Wrong query vector count&quot;); }</span>
+<span class="fc" id="L51">        String placeholders = String.join(&quot;,&quot;, Collections.nCopies(queries.size(), &quot;(CAST(? AS vector))&quot;));</span>
+<span class="fc" id="L52">        List&lt;Object&gt; args = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L53">        queries.forEach(v -&gt; args.add(HcrEmbeddings.literal(v)));</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        args.add(owner); args.add(classifiedMemory ? &quot;classification&quot; : &quot;original&quot;);</span>
+<span class="fc" id="L55">        return jdbc.query(&quot;&quot;&quot;</span>
+                WITH query_vectors(embedding) AS (VALUES %s), scores AS (
+                    SELECT memory_id, MAX(1 - (r.embedding &lt;=&gt; q.embedding)) AS score
+                    FROM hcr_memory_representation r CROSS JOIN query_vectors q
+                    WHERE owner_id=? AND kind=? GROUP BY memory_id)
+                SELECT memory_id,score FROM scores WHERE score &gt;= 0.5
+                ORDER BY score DESC,memory_id COLLATE &quot;C&quot; ASC LIMIT 10
+<span class="fc" id="L62">                &quot;&quot;&quot;.formatted(placeholders), (r, n) -&gt; new HcrApi.Candidate(r.getString(1), r.getDouble(2)), args.toArray());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

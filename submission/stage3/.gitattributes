@@ -1,0 +1,3 @@
+# Preserve generated reports verbatim, including source/log whitespace.
+COVERAGE_REPORT/** -whitespace linguist-generated=true
+TEST_RESULTS/** -whitespace linguist-generated=true

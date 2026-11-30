@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.045" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="duplicateEventIsNotPersistedAgain" classname="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.038" />
+  <testcase name="storesRawScreenshotWhenReadableAndWithinCap(Path)" classname="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.003">
+    <system-out>02:05:01.124 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=3cba9046-93c8-4671-ab83-2da65d4e1995 user=owner chars=11 tags=2 ui=0 obj=0 hasImage=true embedded=false
+</system-out>
+  </testcase>
+  <testcase name="idempotencyKeyIsDeterministicAndDependsOnInputs" classname="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.0" />
+  <testcase name="skipsRawScreenshotWhenOverCap(Path)" classname="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.001">
+    <system-out>02:05:01.126 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screenshot /tmp/junit9358055101530612285/big.png exceeds cap (100 &gt; 10); storing path only
+02:05:01.126 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=5be8a336-135c-489e-a851-e88896e65b0a user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=false
+</system-out>
+  </testcase>
+  <testcase name="persistsNewObservationWithMappedFields" classname="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.0">
+    <system-out>02:05:01.127 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=7903a85c-ed9e-4281-82d1-5dd96767d9cd user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=false
+</system-out>
+  </testcase>
+  <testcase name="degradesGracefullyWhenEmbeddingServiceDown" classname="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.001">
+    <system-out>02:05:01.128 [main] WARN org.jarvis.memory.cv.ScreenContextPersistenceService -- embedding skipped for screen-context 4e49c7ba-bbfc-42f7-a344-58b39f2f3aa0 (row still persisted): connection refused
+02:05:01.128 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=4e49c7ba-bbfc-42f7-a344-58b39f2f3aa0 user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=false
+</system-out>
+  </testcase>
+  <testcase name="storesEmbeddingWhenServiceAvailable" classname="org.jarvis.memory.cv.ScreenContextPersistenceServiceTest" time="0.001">
+    <system-out>02:05:01.129 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=8bcc3c8f-add7-4396-9148-b8f9f49699b7 user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=true
+</system-out>
+  </testcase>
+</testsuite>

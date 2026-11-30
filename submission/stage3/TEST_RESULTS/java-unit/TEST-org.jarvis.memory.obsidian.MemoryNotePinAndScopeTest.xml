@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.006" tests="9" errors="0" skipped="0" failures="0">
+  <testcase name="changeScopeToFinanceReappliesLocalOnlyPrivacyGuard" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.001" />
+  <testcase name="setPinnedReturnsNullWhenNoteMissing" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.0" />
+  <testcase name="changeScopeUpdatesScopeAndRewritesVault" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.001" />
+  <testcase name="setPinnedFalseUnmarksNote" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.0" />
+  <testcase name="changeScopeReturnsNullWhenNoteMissing" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.001" />
+  <testcase name="changeScopeRejectsNullScope" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.0" />
+  <testcase name="changeScopeToHealthReappliesLocalOnlyPrivacyGuard" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.001" />
+  <testcase name="changeScopeToNonSensitiveScopeLeavesPrivacyUntouched" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.0" />
+  <testcase name="setPinnedTrueMarksNotePinned" classname="org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest" time="0.001" />
+</testsuite>

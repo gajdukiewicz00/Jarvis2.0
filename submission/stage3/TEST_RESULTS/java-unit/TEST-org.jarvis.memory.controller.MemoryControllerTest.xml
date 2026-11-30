@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.controller.MemoryControllerTest" time="0.097" tests="9" errors="0" skipped="0" failures="0">
+  <testcase name="ingestThrowsUnauthorizedWhenNoAuthentication" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.058" />
+  <testcase name="ingestStampsUserIdAndReturnsProcessingSummary" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.033">
+    <system-out>02:05:01.231 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-1] POST /memory/ingest: userId=user-1, sessionId=session-1, messages=1
+</system-out>
+  </testcase>
+  <testcase name="ingestThrowsUnauthorizedWhenAuthenticationNotAuthenticated" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.0" />
+  <testcase name="summarizeSessionStampsUserIdAndReturnsSummary" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.001">
+    <system-out>02:05:01.233 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-4] POST /memory/summarize-session: sessionId=session-4, userId=user-4
+</system-out>
+  </testcase>
+  <testcase name="healthReturnsServiceUnavailableWhenDegradedAndDefaultsUnknownFields" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.0" />
+  <testcase name="searchStampsUserIdAndDelegatesToService" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.001">
+    <system-out>02:05:01.235 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-3] POST /memory/search: userId=user-3, query='find me something', topK=5
+</system-out>
+  </testcase>
+  <testcase name="ingestAsyncStampsUserIdAndReturnsAccepted" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.001">
+    <system-out>02:05:01.235 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-2] POST /memory/ingest/async: userId=user-2, sessionId=session-2
+</system-out>
+  </testcase>
+  <testcase name="healthReturnsOkWhenDependenciesHealthy" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.0" />
+  <testcase name="ingestGeneratesCorrelationIdWhenHeaderMissing" classname="org.jarvis.memory.controller.MemoryControllerTest" time="0.001">
+    <system-out>02:05:01.237 [main] INFO org.jarvis.memory.controller.MemoryController -- [63f10ab7] POST /memory/ingest: userId=user-1, sessionId=session-1, messages=1
+</system-out>
+  </testcase>
+</testsuite>

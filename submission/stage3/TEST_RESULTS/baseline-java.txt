@@ -1,0 +1,766 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] jarvis-root                                                        [pom]
+[INFO] Jarvis Command Schema                                              [jar]
+[INFO] Jarvis Event Schema                                                [jar]
+[INFO] Jarvis Common                                                      [jar]
+[INFO] Jarvis Memory Service                                              [jar]
+[INFO] 
+[INFO] -----------------------< org.jarvis:jarvis-root >-----------------------
+[INFO] Building jarvis-root 1.0.0                                         [1/5]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ jarvis-root ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/target/jacoco.exec
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ jarvis-root ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] ---------------------< org.jarvis:command-schema >----------------------
+[INFO] Building Jarvis Command Schema 1.0.0                               [2/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ command-schema ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ command-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/main/resources
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ command-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ command-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ command-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ command-schema ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.commands.CommandEnvelopeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.394 s -- in org.jarvis.commands.CommandEnvelopeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ command-schema ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Command Schema' with 18 classes
+[INFO] 
+[INFO] ----------------------< org.jarvis:event-schema >-----------------------
+[INFO] Building Jarvis Event Schema 1.0.0                                 [3/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ event-schema ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ event-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/main/resources
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ event-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ event-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ event-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ event-schema ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.events.JarvisEventTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.384 s -- in org.jarvis.events.JarvisEventTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ event-schema ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Event Schema' with 5 classes
+[INFO] 
+[INFO] ----------------------< org.jarvis:jarvis-common >----------------------
+[INFO] Building Jarvis Common 1.0.0                                       [4/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ jarvis-common ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ jarvis-common ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ jarvis-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ jarvis-common ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ jarvis-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ jarvis-common ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.common.JarvisCommonAutoConfigurationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.300 s -- in org.jarvis.common.JarvisCommonAutoConfigurationTest
+[INFO] Running org.jarvis.common.feign.ServiceFeignAutoConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in org.jarvis.common.feign.ServiceFeignAutoConfigurationTest
+[INFO] Running org.jarvis.common.security.GatewayAuthFilterTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.jarvis.common.security.GatewayAuthFilterTest
+[INFO] Running org.jarvis.common.security.ServiceJwtProviderTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in org.jarvis.common.security.ServiceJwtProviderTest
+[INFO] Running org.jarvis.common.security.BaseSecurityConfigTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.common.security.BaseSecurityConfigTest
+[INFO] Running org.jarvis.common.security.ServiceJwtFilterTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jarvis.common.security.ServiceJwtFilterTest
+[INFO] Running org.jarvis.common.util.StringUtilsTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.common.util.StringUtilsTest
+[INFO] Running org.jarvis.common.logging.LogSanitizerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jarvis.common.logging.LogSanitizerTest
+[INFO] Running org.jarvis.common.logging.PiiLoggingGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in org.jarvis.common.logging.PiiLoggingGuardTest
+[INFO] Running org.jarvis.common.filter.TracePropagationFilterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jarvis.common.filter.TracePropagationFilterTest
+[INFO] Running org.jarvis.common.eventbus.KafkaTopologyConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.common.eventbus.KafkaTopologyConfigTest
+[INFO] Running org.jarvis.common.eventbus.AuditPublisherTest
+20:17:05.301 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-cf204c8c-b210-44a3-8785-05c05c8da37e] type=COMMAND_QUEUED source=test-service agent=agent-99 user=null cmd=null trace=null
+20:17:05.307 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-4aeb7531-39e6-4909-8fac-77c76d82d98d] type=VOICE_SESSION_STARTED source=test-service agent=null user=null cmd=null trace=null
+20:17:05.307 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-791a0397-f038-499a-8ace-6bd8fe012af2] type=MEMORY_WRITTEN source=test-service agent=null user=null cmd=null trace=null
+20:17:05.311 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-985cbb6f-316b-470b-8008-819040819910] type=COMMAND_QUEUED source=default-source agent=null user=null cmd=null trace=null
+20:17:05.315 [main] WARN org.jarvis.common.eventbus.AuditPublisher -- audit publish failed for event evt-bfff3a53-50dc-4cf0-9b46-bc69c553936a on topic jarvis.audit.events: broker unavailable
+20:17:05.319 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-0b6757d2-9b2c-453a-b55c-9f07412b6b7e] type=COMMAND_QUEUED source=test-service agent=agent-1 user=null cmd=cmd-42 trace=null
+20:17:05.322 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-3f1f32d9-bf67-460b-9163-6627fda5ac5c] type=COMMAND_FAILED source=test-service agent=null user=null cmd=null trace=null
+20:17:05.322 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-d5a46a42-00d7-42ee-b6ca-5b106a756d2f] type=CONFIRMATION_DENIED source=test-service agent=null user=null cmd=null trace=null
+20:17:05.322 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-0ed0ad4e-0a67-40e8-8fea-1a46ad5c2587] type=KILL_SWITCH_ENGAGED source=test-service agent=null user=null cmd=null trace=null
+20:17:05.322 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-715be5f6-07a8-4db6-bb93-1d3d541ee19e] type=MEMORY_WRITTEN source=test-service agent=null user=null cmd=null trace=null
+20:17:05.325 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-cbd5ed93-09c1-4f8e-b813-5e06b537b5d6] type=COMMAND_EXECUTED source=test-service agent=agent-1 user=user-1 cmd=cmd-1 trace=trace-1
+20:17:05.328 [main] INFO org.jarvis.common.eventbus.AuditPublisher -- AUDIT [evt-fixed-id] type=COMMAND_QUEUED source=test-service agent=null user=null cmd=null trace=null
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.089 s -- in org.jarvis.common.eventbus.AuditPublisherTest
+[INFO] Running org.jarvis.common.messaging.RabbitTopologyConfigTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in org.jarvis.common.messaging.RabbitTopologyConfigTest
+[INFO] Running org.jarvis.common.safety.ToolPermissionPolicyTest
+20:17:05.375 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+20:17:05.376 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+20:17:05.376 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+20:17:05.377 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [FINANCE_ACCESS]
+20:17:05.378 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+20:17:05.378 [main] WARN org.jarvis.common.safety.ToolPermissionPolicy -- Unknown ToolPermission in config, ignoring: BOGUS_PERMISSION
+20:17:05.378 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [RUN_SHELL, FINANCE_ACCESS, MEDIA_ACCESS]
+20:17:05.379 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+20:17:05.379 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+20:17:05.380 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+20:17:05.380 [main] INFO org.jarvis.common.safety.ToolPermissionPolicy -- ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.common.safety.ToolPermissionPolicyTest
+[INFO] Running org.jarvis.common.safety.ToolPermissionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.common.safety.ToolPermissionTest
+[INFO] Running org.jarvis.common.safety.SystemPanicStateTest
+20:17:05.383 [main] WARN org.jarvis.common.safety.SystemPanicState -- 🚨 SYSTEM PANIC ENGAGED actor=owner reason=emergency stop — all action paths blocked
+20:17:05.384 [main] WARN org.jarvis.common.safety.SystemPanicState -- 🚨 SYSTEM PANIC ENGAGED actor=owner reason=first reason — all action paths blocked
+20:17:05.385 [main] WARN org.jarvis.common.safety.SystemPanicState -- 🚨 SYSTEM PANIC ENGAGED actor=owner reason=reason — all action paths blocked
+20:17:05.385 [main] WARN org.jarvis.common.safety.SystemPanicState -- ✅ SYSTEM PANIC CLEARED actor=null — action paths restored
+20:17:05.386 [main] WARN org.jarvis.common.safety.SystemPanicState -- 🚨 SYSTEM PANIC ENGAGED actor=owner reason=reason — all action paths blocked
+20:17:05.386 [main] WARN org.jarvis.common.safety.SystemPanicState -- ✅ SYSTEM PANIC CLEARED actor=owner — action paths restored
+20:17:05.387 [main] WARN org.jarvis.common.safety.SystemPanicState -- 🚨 SYSTEM PANIC ENGAGED actor=null reason=null — all action paths blocked
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.common.safety.SystemPanicStateTest
+[INFO] Running org.jarvis.common.ratelimit.RateLimitInterceptorTest
+20:17:05.418 [main] INFO org.jarvis.common.ratelimit.RateLimitInterceptor -- RateLimitInterceptor initialized: 1 requests per 3600 seconds, perEndpoint=true
+20:17:05.429 [main] WARN org.jarvis.common.ratelimit.RateLimitInterceptor -- Rate limit exceeded for key: user-2:/api/a (user: user-2, endpoint: /api/a)
+20:17:05.432 [main] INFO org.jarvis.common.ratelimit.RateLimitInterceptor -- RateLimitInterceptor initialized: 1 requests per 3600 seconds, perEndpoint=false
+20:17:05.432 [main] WARN org.jarvis.common.ratelimit.RateLimitInterceptor -- Rate limit exceeded for key: user-3 (user: user-3, endpoint: /api/b)
+20:17:05.433 [main] INFO org.jarvis.common.ratelimit.RateLimitInterceptor -- RateLimitInterceptor initialized: 1 requests per 3600 seconds, perEndpoint=true
+20:17:05.433 [main] INFO org.jarvis.common.ratelimit.RateLimitInterceptor -- RateLimitInterceptor initialized: 1 requests per 3600 seconds, perEndpoint=true
+20:17:05.434 [main] INFO org.jarvis.common.ratelimit.RateLimitInterceptor -- RateLimitInterceptor initialized: 10 requests per 60 seconds, perEndpoint=true
+20:17:05.434 [main] INFO org.jarvis.common.ratelimit.RateLimitInterceptor -- RateLimitInterceptor initialized: 10 requests per 60 seconds, perEndpoint=true
+20:17:05.435 [main] INFO org.jarvis.common.ratelimit.RateLimitInterceptor -- RateLimitInterceptor initialized: 10 requests per 60 seconds, perEndpoint=true
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in org.jarvis.common.ratelimit.RateLimitInterceptorTest
+[INFO] Running org.jarvis.common.exception.BaseToolExceptionHandlerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in org.jarvis.common.exception.BaseToolExceptionHandlerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 104, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ jarvis-common ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Common' with 23 classes
+[INFO] 
+[INFO] ---------------------< org.jarvis:memory-service >----------------------
+[INFO] Building Jarvis Memory Service 1.0.0                               [5/5]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ memory-service ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ memory-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 10 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ memory-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ memory-service ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ memory-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ memory-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.memory.service.MemoryServicePrivacyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.117 s -- in org.jarvis.memory.service.MemoryServicePrivacyTest
+[INFO] Running org.jarvis.memory.service.ChunkingServiceTest
+20:17:06.489 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:06.497 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:06.499 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:06.502 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:06.503 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:06.503 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:06.504 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:06.504 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=100, overlap=20, minSize=50
+20:17:06.505 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in org.jarvis.memory.service.ChunkingServiceTest
+[INFO] Running org.jarvis.memory.service.MemoryIngestServiceTransactionTest
+20:17:07.047 [main] INFO org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseFactory -- Starting embedded database: url='jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/kwaqa/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+20:17:08.315 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-rollback] Ingesting 1 messages for user=user-1, session=session-1
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.880 s -- in org.jarvis.memory.service.MemoryIngestServiceTransactionTest
+[INFO] Running org.jarvis.memory.service.MemoryServiceNoteRetrievalTest
+20:17:08.520 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Searching memory for user=canary-user, query='what time does the elephant dance'
+20:17:08.524 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Search complete: 0 results in 3ms (total chunks: 0, privacyExcluded=0)
+20:17:08.524 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Semantic search returned no results, falling back to lexical ranking
+20:17:08.527 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Lexical search complete: 0 results in 6ms (candidates: 0)
+20:17:08.531 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Hybrid search complete: 1 results (0 chunk, 1 note) in 10ms (noteMode=hybrid)
+20:17:08.546 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Searching memory for user=canary-user, query='elephant'
+20:17:08.546 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+20:17:08.546 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Semantic search returned no results, falling back to lexical ranking
+20:17:08.546 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Lexical search complete: 0 results in 0ms (candidates: 0)
+20:17:08.547 [main] WARN org.jarvis.memory.service.MemoryService -- [corr-fail] note-store hybrid search failed, returning chunk-only results: note store down
+20:17:08.551 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Searching memory for user=canary-user, query='what time does the elephant dance'
+20:17:08.551 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+20:17:08.551 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Semantic search returned no results, falling back to lexical ranking
+20:17:08.552 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Lexical search complete: 0 results in 1ms (candidates: 0)
+20:17:08.555 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Searching memory for user=canary-user, query='elephant'
+20:17:08.556 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+20:17:08.556 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Semantic search returned no results, falling back to lexical ranking
+20:17:08.556 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Lexical search complete: 0 results in 0ms (candidates: 0)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.159 s -- in org.jarvis.memory.service.MemoryServiceNoteRetrievalTest
+[INFO] Running org.jarvis.memory.service.ChunkingServiceForceSplitTest
+20:17:08.570 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=10, overlap=2, minSize=5
+20:17:08.573 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:08.576 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=5, overlap=2, minSize=50
+20:17:08.578 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:08.579 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+20:17:08.580 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.jarvis.memory.service.ChunkingServiceForceSplitTest
+[INFO] Running org.jarvis.memory.service.MemoryServiceTest
+20:17:08.605 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Searching memory for user=user-123, query='lights timer'
+20:17:08.606 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+20:17:08.606 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Semantic search returned no results, falling back to lexical ranking
+20:17:08.608 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Lexical search complete: 3 results in 2ms (candidates: 3)
+20:17:08.615 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-summary] Summarizing session=session-9 for user=user-123
+20:17:08.618 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-summary] Session summary saved: 3 messages, 5 topics
+20:17:08.622 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Searching memory for user=user-123, query='lights timer'
+20:17:08.626 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-semantic] Searching memory for user=user-123, query='who is denis'
+20:17:08.627 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-semantic] Search complete: 1 results in 1ms (total chunks: 1, privacyExcluded=0)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in org.jarvis.memory.service.MemoryServiceTest
+[INFO] Running org.jarvis.memory.service.MemoryDependencyStatusServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s -- in org.jarvis.memory.service.MemoryDependencyStatusServiceTest
+[INFO] Running org.jarvis.memory.service.EmbeddingClientTest
+20:17:09.213 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:44475, timeout=5000ms
+20:17:09.591 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-6] Batch embedding failed: Empty response from embedding service
+20:17:09.594 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:36525, timeout=5000ms
+20:17:09.604 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:41615, timeout=5000ms
+20:17:09.609 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-3] Embedding failed: Empty response from embedding service
+20:17:09.610 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:37845, timeout=5000ms
+20:17:09.624 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-2] Embedding service returned 500 INTERNAL_SERVER_ERROR: {"error":"boom"}
+20:17:09.626 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:44173, timeout=5000ms
+20:17:09.676 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:39985, timeout=5000ms
+20:17:09.683 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-5] Batch embedding service returned 503 SERVICE_UNAVAILABLE: {"error":"unavailable"}
+20:17:09.684 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:1, timeout=500ms
+20:17:09.688 [main] WARN org.jarvis.memory.service.EmbeddingClient -- Embedding service health check failed: finishConnect(..) failed with error(-111): Connection refused: /127.0.0.1:1
+20:17:09.689 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:34643, timeout=5000ms
+20:17:09.694 [main] WARN org.jarvis.memory.service.EmbeddingClient -- Embedding service health check returned 500 INTERNAL_SERVER_ERROR: {"error":"boom"}
+20:17:09.695 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:37433, timeout=5000ms
+20:17:09.701 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:41665, timeout=5000ms
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.003 s -- in org.jarvis.memory.service.EmbeddingClientTest
+[INFO] Running org.jarvis.memory.service.MemoryIngestServiceTest
+20:17:09.750 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingesting 0 messages for user=user-4, session=session-4
+20:17:09.751 [main] WARN org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingest produced no chunks and no content — nothing stored
+20:17:09.751 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingest complete in 1ms
+20:17:09.753 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-3] Ingesting 1 messages for user=user-1, session=session-1
+20:17:09.753 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-3] Ingest complete in 0ms
+20:17:09.758 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-1] Ingesting 2 messages for user=user-1, session=session-1
+20:17:09.758 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-1] Ingest complete in 0ms
+20:17:09.761 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-2] Ingesting 1 messages for user=user-1, session=session-1
+20:17:09.761 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-2] Ingest complete in 0ms
+20:17:09.763 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-4] Ingesting 1 messages for user=user-2, session=session-2
+20:17:09.763 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-4] Ingest complete in 0ms
+20:17:09.771 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-5] Ingesting 1 messages for user=user-3, session=session-3
+20:17:09.771 [main] WARN org.jarvis.memory.service.MemoryIngestService -- [corr-5] Chunker returned 0 chunks (text below threshold); storing 1 fallback chunk so the memory stays recallable
+20:17:09.772 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-5] Ingest complete in 1ms
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in org.jarvis.memory.service.MemoryIngestServiceTest
+[INFO] Running org.jarvis.memory.config.SecurityConfigTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.memory.config.SecurityConfigTest
+[INFO] Running org.jarvis.memory.config.PgvectorHealthIndicatorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.memory.config.PgvectorHealthIndicatorTest
+[INFO] Running org.jarvis.memory.config.AsyncConfigTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.jarvis.memory.config.AsyncConfigTest
+[INFO] Running org.jarvis.memory.audit.MemorySearchAuditServiceTest
+20:17:09.849 [main] WARN org.jarvis.memory.audit.MemorySearchAuditService -- [null] memory_search_audit unexpected error: Cannot invoke "org.jarvis.memory.dto.SearchRequest.getQuery()" because "request" is null
+java.lang.NullPointerException: Cannot invoke "org.jarvis.memory.dto.SearchRequest.getQuery()" because "request" is null
+	at org.jarvis.memory.audit.MemorySearchAuditService.record(MemorySearchAuditService.java:56)
+	at org.jarvis.memory.audit.MemorySearchAuditServiceTest.recordIsNoOpWhenRequestIsNullSafe(MemorySearchAuditServiceTest.java:197)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+20:17:09.856 [main] WARN org.jarvis.memory.audit.MemorySearchAuditService -- [corr-3] memory_search_audit insert failed: simulated
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in org.jarvis.memory.audit.MemorySearchAuditServiceTest
+[INFO] Running org.jarvis.memory.audit.JarvisLoopJournalerTest
+20:17:09.888 [main] INFO org.jarvis.memory.audit.JarvisLoopJournaler -- loop-journal wrote 01_Daily/2026-05-08-jarvis-loop-cmd-abc.md for cmd=cmd-abc intent=OPEN_URL
+20:17:09.895 [main] WARN org.jarvis.memory.audit.JarvisLoopJournaler -- loop-journal got malformed event (key=key): Unexpected character ('n' (code 110)): was expecting double-quote to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]
+20:17:09.902 [main] INFO org.jarvis.memory.audit.JarvisLoopJournaler -- loop-journal wrote 01_Daily/2026-05-08-jarvis-loop-cmd-with-bad-chars-.md for cmd=cmd/with bad chars*? intent=OPEN_URL
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in org.jarvis.memory.audit.JarvisLoopJournalerTest
+[INFO] Running org.jarvis.memory.audit.AuditEventConsumerTest
+20:17:10.069 [main] WARN org.jarvis.memory.audit.AuditEventConsumer -- audit projector got malformed event (key=some-key): null
+20:17:10.080 [main] INFO org.jarvis.memory.audit.AuditEventConsumer -- AUDIT projected eventId=evt-38bcc422-ee9d-4100-a79e-5d66d1f8a6e0 type=MEMORY_WRITTEN src=unknown agent=null cmd=null
+20:17:10.083 [main] ERROR org.jarvis.memory.audit.AuditEventConsumer -- audit projector failed to persist evt-4: db is down
+java.lang.RuntimeException: db is down
+	at org.jarvis.memory.audit.AuditEventConsumer.onAuditEvent(AuditEventConsumer.java:70)
+	at org.jarvis.memory.audit.AuditEventConsumerTest.unexpectedPersistenceFailureIsLoggedAndSwallowed(AuditEventConsumerTest.java:156)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+20:17:10.086 [main] INFO org.jarvis.memory.audit.AuditEventConsumer -- AUDIT projected eventId=evt-2 type=MEMORY_WRITTEN src=memory-service agent=agent-1 cmd=cmd-1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.176 s -- in org.jarvis.memory.audit.AuditEventConsumerTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryForgetServiceTest
+20:17:10.174 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-1] memory FORGOTTEN by owner reason='user requested forget' tombstone=06_System/deleted-memory-log/2026-05-01/mem-1.md
+20:17:10.175 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-1] memory FORGOTTEN by owner reason='no-vault' tombstone=null
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in org.jarvis.memory.obsidian.MemoryForgetServiceTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryEmbeddingClientTest
+20:17:10.194 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:1/embed enabled=true timeout=2000ms
+20:17:10.196 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:35549/embed enabled=true timeout=2000ms
+20:17:10.216 [main] WARN org.jarvis.memory.obsidian.MemoryEmbeddingClient -- embedding-service error, embedding skipped: 500 Internal Server Error: "{"error":"boom"}"
+20:17:10.218 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:1/embed enabled=true timeout=2000ms
+20:17:10.221 [main] WARN org.jarvis.memory.obsidian.MemoryEmbeddingClient -- embedding-service unreachable, embedding skipped: I/O error on POST request for "http://127.0.0.1:1/embed": Connection refused (connect failed)
+20:17:10.223 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:44783/embed enabled=true timeout=2000ms
+20:17:10.229 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:34425/embed enabled=true timeout=2000ms
+20:17:10.233 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:45897/embed enabled=true timeout=2000ms
+20:17:10.237 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:35893/embed enabled=true timeout=2000ms
+20:17:10.240 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:33117/embed enabled=true timeout=2000ms
+20:17:10.243 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:1/embed enabled=false timeout=2000ms
+20:17:10.245 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:37931/embed enabled=true timeout=2000ms
+20:17:10.248 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:46515/embed enabled=true timeout=2000ms
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in org.jarvis.memory.obsidian.MemoryEmbeddingClientTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryExportServiceTest
+20:17:10.315 [main] WARN org.jarvis.memory.obsidian.MemoryExportService -- bulk import (conflict resolution): failed to write note 'Failing': boom
+20:17:10.317 [main] WARN org.jarvis.memory.obsidian.MemoryExportService -- bulk import: failed to write note 'Failing': title is required
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.067 s -- in org.jarvis.memory.obsidian.MemoryExportServiceTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceSemanticSearchStatusFilterTest
+20:17:10.362 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='find my forgotten note' qvLen=2
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceSemanticSearchStatusFilterTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceExtraTest
+20:17:10.367 [main] WARN org.jarvis.memory.obsidian.MemoryNoteService -- note semantic search failed, falling back to keyword: embedding-service down
+20:17:10.369 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='query text' qvLen=-1
+20:17:10.372 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='query text' qvLen=1
+20:17:10.373 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='query text' qvLen=1
+20:17:10.381 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=-1
+20:17:10.384 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='find health notes' qvLen=2
+20:17:10.386 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='query text' qvLen=0
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceExtraTest
+[INFO] Running org.jarvis.memory.obsidian.ImportConflictModeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.memory.obsidian.ImportConflictModeTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryExpiryCleanupServiceTest
+20:17:10.440 [main] INFO org.jarvis.memory.obsidian.MemoryExpiryCleanupService -- memory TTL sweep: forgot 1 expired note(s)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in org.jarvis.memory.obsidian.MemoryExpiryCleanupServiceTest
+[INFO] Running org.jarvis.memory.obsidian.ObsidianMarkdownRendererTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jarvis.memory.obsidian.ObsidianMarkdownRendererTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryForgetByQueryTest
+20:17:10.449 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-c] memory FORGOTTEN by owner reason='cleanup' tombstone=null
+20:17:10.451 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-a] memory FORGOTTEN by owner reason='voice forget' tombstone=null
+20:17:10.451 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-b] memory FORGOTTEN by owner reason='voice forget' tombstone=null
+20:17:10.452 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-a] memory FORGOTTEN by owner reason='voice forget' tombstone=null
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.memory.obsidian.MemoryForgetByQueryTest
+[INFO] Running org.jarvis.memory.obsidian.ObsidianVaultWriterTest
+20:17:10.455 [main] INFO org.jarvis.memory.obsidian.ObsidianVaultWriter -- [mem-3] obsidian writer disabled — skipping vault write
+20:17:10.458 [main] INFO org.jarvis.memory.obsidian.ObsidianVaultWriter -- [mem-4] vault note written: 03_Memory/Projects/2026-05-01-secret.md
+20:17:10.459 [main] INFO org.jarvis.memory.obsidian.ObsidianVaultWriter -- [mem-4] tombstone written: 06_System/deleted-memory-log/2026-11-26/mem-4.md
+20:17:10.461 [main] INFO org.jarvis.memory.obsidian.ObsidianVaultWriter -- [mem-5] vault note written: 03_Memory/Projects/2026-05-01-doomed.md
+20:17:10.462 [main] INFO org.jarvis.memory.obsidian.ObsidianVaultWriter -- [mem-2] vault note written: 03_Memory/Projects/2026-05-01-reminder.md
+20:17:10.462 [main] INFO org.jarvis.memory.obsidian.ObsidianVaultWriter -- [mem-2] vault note written: 03_Memory/Projects/2026-05-01-reminder.md
+20:17:10.465 [main] INFO org.jarvis.memory.obsidian.ObsidianVaultWriter -- [mem-1] vault note written: 03_Memory/Projects/2026-05-01-diploma-kickoff.md
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.jarvis.memory.obsidian.ObsidianVaultWriterTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceHybridSearchTest
+20:17:10.468 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=3
+20:17:10.469 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=3
+20:17:10.469 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=3
+20:17:10.471 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=3
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceHybridSearchTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteMergeDuplicatePrivacyGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.memory.obsidian.MemoryNoteMergeDuplicatePrivacyGuardTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteRepositoryQueryLiteralTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.memory.obsidian.MemoryNoteRepositoryQueryLiteralTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteControllerTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in org.jarvis.memory.obsidian.MemoryNoteControllerTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest
+20:17:10.535 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=-1
+20:17:10.543 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=-1
+20:17:10.552 [main] INFO org.jarvis.memory.obsidian.MemoryNoteService -- searchUnified diag: query='q' qvLen=-1
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryScopeTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.memory.obsidian.MemoryScopeTest
+[INFO] Running org.jarvis.memory.obsidian.WhyRememberedResponseTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.memory.obsidian.WhyRememberedResponseTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest
+[INFO] Running org.jarvis.memory.cv.ScreenContextPersistenceServiceTest
+20:17:10.607 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=6a3c97c8-9931-4f95-a0fd-1ec8f5990780 user=owner chars=11 tags=2 ui=0 obj=0 hasImage=true embedded=false
+20:17:10.610 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screenshot /tmp/junit11533478822530619196/big.png exceeds cap (100 > 10); storing path only
+20:17:10.610 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=98cbdc0f-f72c-4b77-aabd-275eac1b03b4 user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=false
+20:17:10.611 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=8b909567-84fb-4881-ad10-534385a0bcee user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=false
+20:17:10.612 [main] WARN org.jarvis.memory.cv.ScreenContextPersistenceService -- embedding skipped for screen-context 72123bce-b62a-45e7-81fe-0398ca77f4e3 (row still persisted): connection refused
+20:17:10.612 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=72123bce-b62a-45e7-81fe-0398ca77f4e3 user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=false
+20:17:10.612 [main] INFO org.jarvis.memory.cv.ScreenContextPersistenceService -- screen-context persisted id=0f77a620-3a86-48b3-8859-551d2a8239b3 user=owner chars=11 tags=2 ui=0 obj=0 hasImage=false embedded=true
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in org.jarvis.memory.cv.ScreenContextPersistenceServiceTest
+[INFO] Running org.jarvis.memory.cv.ScreenContextEventDeserializationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.jarvis.memory.cv.ScreenContextEventDeserializationTest
+[INFO] Running org.jarvis.memory.controller.MemoryControllerTest
+20:17:10.703 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-1] POST /memory/ingest: userId=user-1, sessionId=session-1, messages=1
+20:17:10.706 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-4] POST /memory/summarize-session: sessionId=session-4, userId=user-4
+20:17:10.707 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-3] POST /memory/search: userId=user-3, query='find me something', topK=5
+20:17:10.708 [main] INFO org.jarvis.memory.controller.MemoryController -- [corr-2] POST /memory/ingest/async: userId=user-2, sessionId=session-2
+20:17:10.709 [main] INFO org.jarvis.memory.controller.MemoryController -- [c0440bc4] POST /memory/ingest: userId=user-1, sessionId=session-1, messages=1
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in org.jarvis.memory.controller.MemoryControllerTest
+[INFO] Running org.jarvis.memory.controller.GlobalExceptionHandlerTest
+20:17:10.739 [main] WARN org.jarvis.memory.controller.GlobalExceptionHandler -- Memory export/import encryption unavailable: encryption key not configured
+20:17:10.740 [main] INFO org.jarvis.memory.controller.GlobalExceptionHandler -- Duplicate memory rejected: a near-identical memory note already exists: mem-existing
+20:17:10.741 [main] WARN org.jarvis.memory.controller.GlobalExceptionHandler -- Memory dependency unavailable [embedding-service]: embedding-service timed out
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in org.jarvis.memory.controller.GlobalExceptionHandlerTest
+[INFO] Running org.jarvis.memory.controller.ToolMemoryControllerNegativeWebSliceTest
+20:17:10.752 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [org.jarvis.memory.controller.ToolMemoryControllerNegativeWebSliceTest]: ToolMemoryControllerNegativeWebSliceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+20:17:10.792 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration org.jarvis.memory.MemoryServiceApplication for test class org.jarvis.memory.controller.ToolMemoryControllerNegativeWebSliceTest
+20:17:06,400 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.18
+20:17:06,401 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Here is a list of configurators discovered as a service, by rank: 
+20:17:06,401 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+20:17:06,401 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+20:17:06,401 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+20:17:06,405 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+20:17:06,405 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+20:17:06,406 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+20:17:06,407 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+20:17:06,407 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+20:17:06,407 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+20:17:06,407 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+20:17:06,408 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+20:17:06,408 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+20:17:06,408 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
+20:17:06,408 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+20:17:06,408 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+20:17:06,409 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+20:17:06,409 |-INFO in ch.qos.logback.classic.BasicConfigurator@27b6b0de - Setting up default configuration.
+20:17:06,420 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+20:17:06,420 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - console in production environments, especially in high volume systems.
+20:17:06,420 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - See also https://logback.qos.ch/codes.html#slowConsole
+20:17:06,421 |-INFO in ch.qos.logback.classic.util.ContextInitializer@11d0a25e - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 12 milliseconds. ExecutionStatus=NEUTRAL
+20:17:11,008 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@6852cf21 - Adding [file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/classes/jarvis-logback-base.xml] to configuration watch list.
+20:17:11,013 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE_PLAIN]
+20:17:11,014 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+20:17:11,016 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+20:17:11,016 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@54a32e35 - value "%d{ISO8601} [%thread] %-5level [traceId=%X{traceId:-}] [spanId=%X{spanId:-}] %logger{36} - %msg%n" substituted for "${PLAIN_PATTERN}"
+20:17:11,029 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+20:17:11,029 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - console in production environments, especially in high volume systems.
+20:17:11,029 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - See also https://logback.qos.ch/codes.html#slowConsole
+20:17:11,029 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [CONSOLE_JSON] not referenced. Skipping further processing.
+20:17:11,029 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+20:17:11,029 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@40f5b4ad - Propagating INFO level on Logger[ROOT] onto the JUL framework
+20:17:11,029 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE_PLAIN] to Logger[ROOT]
+20:17:11,029 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@52d7dc2d - End of configuration.
+20:17:11,029 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@2c822a91 - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.3.13)
+
+2026-11-26 20:17:11,050 [main] INFO  [traceId=] [spanId=] o.j.m.c.ToolMemoryControllerNegativeWebSliceTest - Starting ToolMemoryControllerNegativeWebSliceTest using Java 21.0.13.1 with PID 337795 (started by kwaqa in /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service)
+2026-11-26 20:17:11,051 [main] INFO  [traceId=] [spanId=] o.j.m.c.ToolMemoryControllerNegativeWebSliceTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-26 20:17:11,058 [background-preinit] INFO  [traceId=] [spanId=] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.2.Final
+2026-11-26 20:17:11,629 [main] WARN  [traceId=] [spanId=] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: [REDACTED ephemeral test password] ephemeral test password]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-26 20:17:11,639 [main] INFO  [traceId=] [spanId=] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-26 20:17:11,724 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:11,724 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:11,724 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-26 20:17:11,742 [main] INFO  [traceId=] [spanId=] o.j.m.c.ToolMemoryControllerNegativeWebSliceTest - Started ToolMemoryControllerNegativeWebSliceTest in 0.924 seconds (process running for 6.036)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.143 s -- in org.jarvis.memory.controller.ToolMemoryControllerNegativeWebSliceTest
+[INFO] Running org.jarvis.memory.controller.UnifiedSearchControllerTest
+2026-11-26 20:17:11,892 [main] WARN  [traceId=] [spanId=] o.j.m.c.UnifiedSearchController - [4f944bcd] unified search: note-store failed: note store down
+2026-11-26 20:17:11,895 [main] WARN  [traceId=] [spanId=] o.j.m.c.UnifiedSearchController - [442b2808] unified search: chunk-store failed: chunk store down
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jarvis.memory.controller.UnifiedSearchControllerTest
+[INFO] Running org.jarvis.memory.controller.MemoryControllerSecurityTest
+2026-11-26 20:17:11,898 [main] INFO  [traceId=] [spanId=] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.jarvis.memory.controller.MemoryControllerSecurityTest]: MemoryControllerSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26 20:17:11,906 [main] INFO  [traceId=] [spanId=] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.jarvis.memory.MemoryServiceApplication for test class org.jarvis.memory.controller.MemoryControllerSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.3.13)
+
+2026-11-26 20:17:11,923 [main] INFO  [traceId=] [spanId=] o.j.m.c.MemoryControllerSecurityTest - Starting MemoryControllerSecurityTest using Java 21.0.13.1 with PID 337795 (started by kwaqa in /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service)
+2026-11-26 20:17:11,923 [main] INFO  [traceId=] [spanId=] o.j.m.c.MemoryControllerSecurityTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-26 20:17:12,017 [main] WARN  [traceId=] [spanId=] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: [REDACTED ephemeral test password] ephemeral test password]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-26 20:17:12,018 [main] INFO  [traceId=] [spanId=] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-26 20:17:12,121 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:12,121 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:12,121 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-26 20:17:12,124 [main] INFO  [traceId=] [spanId=] o.j.m.c.MemoryControllerSecurityTest - Started MemoryControllerSecurityTest in 0.217 seconds (process running for 6.418)
+2026-11-26 20:17:12,128 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:12,128 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:12,128 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-26 20:17:12,140 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:12,140 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:12,141 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.247 s -- in org.jarvis.memory.controller.MemoryControllerSecurityTest
+[INFO] Running org.jarvis.memory.controller.ToolMemoryControllerSecurityTest
+2026-11-26 20:17:12,144 [main] INFO  [traceId=] [spanId=] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [org.jarvis.memory.controller.ToolMemoryControllerSecurityTest]: ToolMemoryControllerSecurityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-26 20:17:12,148 [main] INFO  [traceId=] [spanId=] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration org.jarvis.memory.MemoryServiceApplication for test class org.jarvis.memory.controller.ToolMemoryControllerSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.3.13)
+
+2026-11-26 20:17:12,161 [main] INFO  [traceId=] [spanId=] o.j.m.c.ToolMemoryControllerSecurityTest - Starting ToolMemoryControllerSecurityTest using Java 21.0.13.1 with PID 337795 (started by kwaqa in /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service)
+2026-11-26 20:17:12,161 [main] INFO  [traceId=] [spanId=] o.j.m.c.ToolMemoryControllerSecurityTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-26 20:17:12,230 [main] WARN  [traceId=] [spanId=] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: [REDACTED ephemeral test password] ephemeral test password]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-26 20:17:12,231 [main] INFO  [traceId=] [spanId=] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-26 20:17:12,265 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:12,265 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:12,265 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-26 20:17:12,268 [main] INFO  [traceId=] [spanId=] o.j.m.c.ToolMemoryControllerSecurityTest - Started ToolMemoryControllerSecurityTest in 0.119 seconds (process running for 6.561)
+2026-11-26 20:17:12,271 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:12,271 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:12,271 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-26 20:17:12,313 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:12,313 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:12,313 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-26 20:17:12,315 [main] INFO  [traceId=] [spanId=] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-26 20:17:12,315 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-26 20:17:12,315 [main] INFO  [traceId=] [spanId=] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-26 20:17:12,317 [main] WARN  [traceId=] [spanId=] o.j.memory.tooling.ToolUserIdFilter - Tool request missing X-User-Id: /api/v1/tools/memory/search
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s -- in org.jarvis.memory.controller.ToolMemoryControllerSecurityTest
+[INFO] Running org.jarvis.memory.retrieval.ReciprocalRankFusionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.memory.retrieval.ReciprocalRankFusionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 282, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ memory-service ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Memory Service' with 70 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for jarvis-root 1.0.0:
+[INFO] 
+[INFO] jarvis-root ........................................ SUCCESS [  0.107 s]
+[INFO] Jarvis Command Schema .............................. SUCCESS [  1.246 s]
+[INFO] Jarvis Event Schema ................................ SUCCESS [  0.828 s]
+[INFO] Jarvis Common ...................................... SUCCESS [  1.535 s]
+[INFO] Jarvis Memory Service .............................. SUCCESS [  7.351 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.304 s
+[INFO] Finished at: 2026-11-26T20:17:12+01:00
+[INFO] ------------------------------------------------------------------------

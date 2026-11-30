@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.obsidian.MemoryForgetServiceTest" time="0.098" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="forgetMissingReturnsNotFound" classname="org.jarvis.memory.obsidian.MemoryForgetServiceTest" time="0.093" />
+  <testcase name="forgetActiveTombstonesAndSoftDeletes" classname="org.jarvis.memory.obsidian.MemoryForgetServiceTest" time="0.002">
+    <system-out>02:05:00.691 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-1] memory FORGOTTEN by owner reason='user requested forget' tombstone=06_System/deleted-memory-log/2026-05-01/mem-1.md
+</system-out>
+  </testcase>
+  <testcase name="forgetSurvivesTombstoneFailure" classname="org.jarvis.memory.obsidian.MemoryForgetServiceTest" time="0.001">
+    <system-out>02:05:00.692 [main] INFO org.jarvis.memory.obsidian.MemoryForgetService -- [mem-1] memory FORGOTTEN by owner reason='no-vault' tombstone=null
+</system-out>
+  </testcase>
+  <testcase name="forgetAlreadyDeletedIsIdempotent" classname="org.jarvis.memory.obsidian.MemoryForgetServiceTest" time="0.001" />
+</testsuite>

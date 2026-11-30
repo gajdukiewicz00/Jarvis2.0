@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.hcr.HcrRankingTest" time="0.008" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="tiesUseAscendingIdAndTopK" classname="org.jarvis.memory.hcr.HcrRankingTest" time="0.002" />
+  <testcase name="rejectsDuplicateIdsWithinBranchAndNonfiniteScores" classname="org.jarvis.memory.hcr.HcrRankingTest" time="0.001" />
+  <testcase name="onlyTenCandidatesPerBranchParticipate" classname="org.jarvis.memory.hcr.HcrRankingTest" time="0.0" />
+  <testcase name="usesRanksNotRawScoresAndDeduplicatesAcrossBranches" classname="org.jarvis.memory.hcr.HcrRankingTest" time="0.003" />
+  <testcase name="handlesEmptyComponents" classname="org.jarvis.memory.hcr.HcrRankingTest" time="0.001" />
+</testsuite>

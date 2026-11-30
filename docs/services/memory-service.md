@@ -38,6 +38,11 @@ Important settings include:
 
 ## 7. API / WebSocket Surface
 
+The diploma's controlled Semantic/Classification/Hybrid retrieval API is documented separately in
+[submission/stage3/API_REFERENCE.md](../../submission/stage3/API_REFERENCE.md). Its four operations under
+`/api/v1/memory/hcr` use the existing service authentication and V11-owned tables; they do not change
+the legacy search contract listed below.
+
 REST endpoints:
 
 - `POST /memory/ingest`

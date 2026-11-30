@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.service.MemoryIngestServiceTest" time="0.02" tests="6" errors="0" skipped="0" failures="0">
+  <testcase name="ingestStoresNothingWhenChunkerDropsEverythingAndJoinedTextIsBlank" classname="org.jarvis.memory.service.MemoryIngestServiceTest" time="0.003">
+    <system-out>02:05:00.272 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingesting 0 messages for user=user-4, session=session-4
+02:05:00.272 [main] WARN org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingest produced no chunks and no content — nothing stored
+02:05:00.272 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-6] Ingest complete in 0ms
+</system-out>
+  </testcase>
+  <testcase name="ingestHandlesNullMetadataOnBothSides" classname="org.jarvis.memory.service.MemoryIngestServiceTest" time="0.005">
+    <system-out>02:05:00.274 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-3] Ingesting 1 messages for user=user-1, session=session-1
+02:05:00.274 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-3] Ingest complete in 0ms
+</system-out>
+  </testcase>
+  <testcase name="ingestSavesEachMessageAndSkipsChunkingWhenNotRequested" classname="org.jarvis.memory.service.MemoryIngestServiceTest" time="0.002">
+    <system-out>02:05:00.279 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-1] Ingesting 2 messages for user=user-1, session=session-1
+02:05:00.279 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-1] Ingest complete in 0ms
+</system-out>
+  </testcase>
+  <testcase name="ingestMergesRequestAndMessageMetadataWithMessageWinningOnConflict" classname="org.jarvis.memory.service.MemoryIngestServiceTest" time="0.001">
+    <system-out>02:05:00.280 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-2] Ingesting 1 messages for user=user-1, session=session-1
+02:05:00.281 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-2] Ingest complete in 1ms
+</system-out>
+  </testcase>
+  <testcase name="ingestCreatesChunksAndEmbeddingsWhenChunkerReturnsResults" classname="org.jarvis.memory.service.MemoryIngestServiceTest" time="0.007">
+    <system-out>02:05:00.282 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-4] Ingesting 1 messages for user=user-2, session=session-2
+02:05:00.283 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-4] Ingest complete in 1ms
+</system-out>
+  </testcase>
+  <testcase name="ingestFallsBackToSingleRawChunkWhenChunkerDropsShortText" classname="org.jarvis.memory.service.MemoryIngestServiceTest" time="0.001">
+    <system-out>02:05:00.289 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-5] Ingesting 1 messages for user=user-3, session=session-3
+02:05:00.290 [main] WARN org.jarvis.memory.service.MemoryIngestService -- [corr-5] Chunker returned 0 chunks (text below threshold); storing 1 fallback chunk so the memory stays recallable
+02:05:00.290 [main] INFO org.jarvis.memory.service.MemoryIngestService -- [corr-5] Ingest complete in 0ms
+</system-out>
+  </testcase>
+</testsuite>

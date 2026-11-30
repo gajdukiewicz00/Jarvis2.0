@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.audit.JarvisLoopJournalerTest" time="0.05" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="writesDailyMarkdownForCommandExecuted" classname="org.jarvis.memory.audit.JarvisLoopJournalerTest" time="0.03">
+    <system-out>02:05:00.389 [main] INFO org.jarvis.memory.audit.JarvisLoopJournaler -- loop-journal wrote 01_Daily/2026-05-08-jarvis-loop-cmd-abc.md for cmd=cmd-abc intent=OPEN_URL
+</system-out>
+  </testcase>
+  <testcase name="malformedJsonIsIgnored" classname="org.jarvis.memory.audit.JarvisLoopJournalerTest" time="0.004">
+    <system-out>02:05:00.396 [main] WARN org.jarvis.memory.audit.JarvisLoopJournaler -- loop-journal got malformed event (key=key): Unexpected character ('n' (code 110)): was expecting double-quote to start field name
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 2]
+</system-out>
+  </testcase>
+  <testcase name="sanitisesCommandIdInFilename" classname="org.jarvis.memory.audit.JarvisLoopJournalerTest" time="0.007">
+    <system-out>02:05:00.402 [main] INFO org.jarvis.memory.audit.JarvisLoopJournaler -- loop-journal wrote 01_Daily/2026-05-08-jarvis-loop-cmd-with-bad-chars-.md for cmd=cmd/with bad chars*? intent=OPEN_URL
+</system-out>
+  </testcase>
+  <testcase name="noOpWhenVaultDisabled" classname="org.jarvis.memory.audit.JarvisLoopJournalerTest" time="0.003" />
+  <testcase name="ignoresNonExecutedAuditEvents" classname="org.jarvis.memory.audit.JarvisLoopJournalerTest" time="0.005" />
+</testsuite>

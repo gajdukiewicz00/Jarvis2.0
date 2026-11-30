@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.service.EmbeddingClientTest" time="0.631" tests="10" errors="0" skipped="0" failures="0">
+  <testcase name="embedBatchThrowsWhenResponseHasNoEmbeddingsField" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.467">
+    <system-out>02:04:59.790 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:42859, timeout=5000ms
+02:05:00.105 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-6] Batch embedding failed: Empty response from embedding service
+</system-out>
+  </testcase>
+  <testcase name="embedReturnsVectorOnSuccess" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.009">
+    <system-out>02:05:00.107 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:32909, timeout=5000ms
+</system-out>
+  </testcase>
+  <testcase name="embedThrowsWhenResponseHasNoEmbeddingField" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.008">
+    <system-out>02:05:00.116 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:34307, timeout=5000ms
+02:05:00.122 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-3] Embedding failed: Empty response from embedding service
+</system-out>
+  </testcase>
+  <testcase name="embedThrowsWrappedExceptionWhenServiceReturnsErrorStatus" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.018">
+    <system-out>02:05:00.124 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:41009, timeout=5000ms
+02:05:00.142 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-2] Embedding service returned 500 INTERNAL_SERVER_ERROR: {"error":"boom"}
+</system-out>
+  </testcase>
+  <testcase name="getHealthReturnsUnhealthyWhenStatusIsNotHealthy" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.057">
+    <system-out>02:05:00.149 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:33299, timeout=5000ms
+</system-out>
+  </testcase>
+  <testcase name="embedBatchThrowsWrappedExceptionWhenServiceReturnsErrorStatus" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.006">
+    <system-out>02:05:00.200 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:36501, timeout=5000ms
+02:05:00.205 [main] ERROR org.jarvis.memory.service.EmbeddingClient -- [corr-5] Batch embedding service returned 503 SERVICE_UNAVAILABLE: {"error":"unavailable"}
+</system-out>
+  </testcase>
+  <testcase name="getHealthReturnsGenericErrorDetailWhenServiceUnreachable" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.006">
+    <system-out>02:05:00.206 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:1, timeout=500ms
+02:05:00.212 [main] WARN org.jarvis.memory.service.EmbeddingClient -- Embedding service health check failed: finishConnect(..) failed with error(-111): Connection refused: /127.0.0.1:1
+</system-out>
+  </testcase>
+  <testcase name="getHealthReturnsHttpErrorDetailOnServerError" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.004">
+    <system-out>02:05:00.213 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:36679, timeout=5000ms
+02:05:00.217 [main] WARN org.jarvis.memory.service.EmbeddingClient -- Embedding service health check returned 500 INTERNAL_SERVER_ERROR: {"error":"boom"}
+</system-out>
+  </testcase>
+  <testcase name="embedBatchReturnsEmbeddingsOnSuccess" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.005">
+    <system-out>02:05:00.218 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:33223, timeout=5000ms
+</system-out>
+  </testcase>
+  <testcase name="isHealthyReturnsTrueAndGetHealthPopulatesDetailsWhenStatusHealthy" classname="org.jarvis.memory.service.EmbeddingClientTest" time="0.046">
+    <system-out>02:05:00.223 [main] INFO org.jarvis.memory.service.EmbeddingClient -- EmbeddingClient initialized: url=http://127.0.0.1:33981, timeout=5000ms
+</system-out>
+  </testcase>
+</testsuite>

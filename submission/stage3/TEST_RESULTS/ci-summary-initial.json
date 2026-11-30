@@ -1,0 +1,99 @@
+{
+  "java_memory_unit": {
+    "tests": 313,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 313
+  },
+  "java_diploma_unit": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 31
+  },
+  "java_diploma_integration": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 24
+  },
+  "python": {
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 57
+  },
+  "java_diploma_coverage": {
+    "instruction": {
+      "covered": 1906,
+      "missed": 32,
+      "percent": 98.34881320949432
+    },
+    "branch": {
+      "covered": 138,
+      "missed": 19,
+      "percent": 87.89808917197452
+    },
+    "line": {
+      "covered": 293,
+      "missed": 4,
+      "percent": 98.65319865319866
+    },
+    "complexity": {
+      "covered": 133,
+      "missed": 20,
+      "percent": 86.9281045751634
+    },
+    "method": {
+      "covered": 73,
+      "missed": 1,
+      "percent": 98.64864864864865
+    },
+    "class": {
+      "covered": 22,
+      "missed": 0,
+      "percent": 100.0
+    }
+  },
+  "java_memory_module_coverage": {
+    "instruction": {
+      "covered": 10298,
+      "missed": 857,
+      "percent": 92.31734648139847
+    },
+    "branch": {
+      "covered": 812,
+      "missed": 220,
+      "percent": 78.68217054263566
+    },
+    "line": {
+      "covered": 2005,
+      "missed": 160,
+      "percent": 92.60969976905312
+    },
+    "complexity": {
+      "covered": 639,
+      "missed": 232,
+      "percent": 73.36394948335247
+    },
+    "method": {
+      "covered": 333,
+      "missed": 21,
+      "percent": 94.0677966101695
+    },
+    "class": {
+      "covered": 85,
+      "missed": 4,
+      "percent": 95.50561797752809
+    }
+  },
+  "python_diploma_coverage": {
+    "covered": 776,
+    "total": 909,
+    "percent": 85.36853685368537
+  }
+}

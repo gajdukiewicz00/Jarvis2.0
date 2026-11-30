@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.service.MemoryServiceNoteRetrievalTest" time="0.128" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="savedNoteIsReturnedBySemanticSearch" classname="org.jarvis.memory.service.MemoryServiceNoteRetrievalTest" time="0.116">
+    <system-out>02:04:59.481 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Searching memory for user=canary-user, query='what time does the elephant dance'
+02:04:59.483 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Search complete: 0 results in 2ms (total chunks: 0, privacyExcluded=0)
+02:04:59.483 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Semantic search returned no results, falling back to lexical ranking
+02:04:59.485 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Lexical search complete: 0 results in 4ms (candidates: 0)
+02:04:59.487 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-note] Hybrid search complete: 1 results (0 chunk, 1 note) in 6ms (noteMode=hybrid)
+</system-out>
+  </testcase>
+  <testcase name="noteStoreFailureDoesNotBreakSearch" classname="org.jarvis.memory.service.MemoryServiceNoteRetrievalTest" time="0.004">
+    <system-out>02:04:59.489 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Searching memory for user=canary-user, query='elephant'
+02:04:59.490 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+02:04:59.490 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Semantic search returned no results, falling back to lexical ranking
+02:04:59.490 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-fail] Lexical search complete: 0 results in 0ms (candidates: 0)
+02:04:59.490 [main] WARN org.jarvis.memory.service.MemoryService -- [corr-fail] note-store hybrid search failed, returning chunk-only results: note store down
+</system-out>
+  </testcase>
+  <testcase name="withoutNoteServiceSearchStaysChunkOnly" classname="org.jarvis.memory.service.MemoryServiceNoteRetrievalTest" time="0.003">
+    <system-out>02:04:59.493 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Searching memory for user=canary-user, query='what time does the elephant dance'
+02:04:59.493 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+02:04:59.493 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Semantic search returned no results, falling back to lexical ranking
+02:04:59.493 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-legacy] Lexical search complete: 0 results in 0ms (candidates: 0)
+</system-out>
+  </testcase>
+  <testcase name="privacyFlagsArePassedThrough" classname="org.jarvis.memory.service.MemoryServiceNoteRetrievalTest" time="0.004">
+    <system-out>02:04:59.496 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Searching memory for user=canary-user, query='elephant'
+02:04:59.496 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+02:04:59.496 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Semantic search returned no results, falling back to lexical ranking
+02:04:59.496 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-priv] Lexical search complete: 0 results in 0ms (candidates: 0)
+</system-out>
+  </testcase>
+</testsuite>

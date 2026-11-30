@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HcrService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.hcr</a> &gt; <span class="el_source">HcrService.java</span></div><h1>HcrService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.hcr;
+
+import org.jarvis.memory.service.ChunkingService;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Transactional;
+import java.util.*;
+
+/** Orchestrates the same three algorithms as the frozen research protocol. */
+@Service
+public class HcrService {
+    private final ClassificationClient classifications;
+    private final HcrEmbeddings embeddings;
+    private final HcrRepository repository;
+    private final ChunkingService chunker;
+<span class="fc" id="L16">    public HcrService(ClassificationClient classifications, HcrEmbeddings embeddings, HcrRepository repository, ChunkingService chunker) {</span>
+<span class="fc" id="L17">        this.classifications = classifications; this.embeddings = embeddings; this.repository = repository; this.chunker = chunker;</span>
+<span class="fc" id="L18">    }</span>
+    public HcrApi.Memory create(String owner, HcrApi.WriteRequest request) {
+<span class="fc" id="L20">        var chunks = chunks(request.text());</span>
+<span class="fc" id="L21">        var labels = classifications.classify(request.text(), false);</span>
+<span class="fc" id="L22">        return repository.create(owner, request.memoryId(), request.text(), chunks, labels,</span>
+<span class="fc" id="L23">                embeddings.passages(chunks), embeddings.passages(labels));</span>
+    }
+    public HcrApi.Memory update(String owner, String id, HcrApi.UpdateRequest request) {
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (repository.get(owner, id).version() != request.version()) { throw HcrException.conflict(); }</span>
+<span class="fc" id="L27">        var chunks = chunks(request.text());</span>
+<span class="fc" id="L28">        var labels = classifications.classify(request.text(), false);</span>
+<span class="fc" id="L29">        return repository.update(owner, id, request.text(), request.version(), chunks, labels,</span>
+<span class="fc" id="L30">                embeddings.passages(chunks), embeddings.passages(labels));</span>
+    }
+<span class="fc" id="L32">    public HcrApi.Memory get(String owner, String id) { return repository.get(owner, id); }</span>
+    // A single snapshot keeps both branches and original texts on the same committed revision.
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
+    public HcrApi.SearchResponse search(String owner, HcrApi.SearchRequest request) {
+<span class="fc" id="L36">        List&lt;HcrApi.Candidate&gt; semantic = List.of();</span>
+<span class="fc" id="L37">        List&lt;HcrApi.Candidate&gt; classified = List.of();</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (request.mode() != HcrApi.Mode.classification) {</span>
+<span class="fc" id="L39">            semantic = repository.search(owner, List.of(embeddings.query(request.query())), false);</span>
+        }
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (request.mode() != HcrApi.Mode.semantic) {</span>
+<span class="fc" id="L42">            var vectors = classifications.classify(request.query(), true).stream().map(embeddings::query).toList();</span>
+<span class="fc" id="L43">            classified = repository.search(owner, vectors, true);</span>
+        }
+<span class="fc bfc" id="L45" title="All 3 branches covered.">        var candidates = switch (request.mode()) {</span>
+<span class="fc" id="L46">            case semantic -&gt; semantic.stream().limit(request.limit()).toList();</span>
+<span class="fc" id="L47">            case classification -&gt; classified.stream().limit(request.limit()).toList();</span>
+<span class="fc" id="L48">            case hybrid -&gt; HcrRanking.fuse(semantic, classified, request.limit());</span>
+        };
+<span class="fc" id="L50">        List&lt;HcrApi.Hit&gt; hits = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        for (var candidate : candidates) {</span>
+<span class="fc" id="L52">            var memory = repository.get(owner, candidate.memoryId());</span>
+<span class="fc" id="L53">            hits.add(new HcrApi.Hit(memory.memoryId(), memory.text(), hits.size() + 1, candidate.score()));</span>
+<span class="fc" id="L54">        }</span>
+<span class="fc" id="L55">        return new HcrApi.SearchResponse(request.mode(), request.limit(), hits);</span>
+    }
+    private List&lt;String&gt; chunks(String text) {
+<span class="fc" id="L58">        String source = &quot;user: &quot; + text;</span>
+<span class="fc" id="L59">        var chunks = chunker.chunkConversation(List.of(source));</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">        return chunks.isEmpty() ? List.of(source.trim()) : chunks;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

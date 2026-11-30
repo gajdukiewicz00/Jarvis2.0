@@ -1,0 +1,183 @@
+{
+  "started_at": "2026-11-26T19:37:56.021985+00:00",
+  "owner": "stage3-demo-79a68de8af864168877d92aeb0738440",
+  "api": "http://127.0.0.1:18093",
+  "scope": "Live HTTP, database and configured model providers; synthetic records only",
+  "calls": [
+    {
+      "method": "POST",
+      "path": "/memories",
+      "request": {
+        "memory_id": "tutorial-key",
+        "text": "Запасной ключ от мастерской лежит в зелёной коробке на верхней полке шкафа."
+      },
+      "status": 201,
+      "response": {
+        "text": "Запасной ключ от мастерской лежит в зелёной коробке на верхней полке шкафа.",
+        "version": 1,
+        "memory_id": "tutorial-key"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/memories",
+      "request": {
+        "memory_id": "tutorial-choir",
+        "text": "Репетиция школьного хора состоится в четверг вечером в большом зале."
+      },
+      "status": 201,
+      "response": {
+        "text": "Репетиция школьного хора состоится в четверг вечером в большом зале.",
+        "version": 1,
+        "memory_id": "tutorial-choir"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "request": {
+        "query": "Где находится запасной ключ от мастерской?",
+        "mode": "semantic",
+        "top_k": 5
+      },
+      "status": 200,
+      "response": {
+        "mode": "semantic",
+        "results": [
+          {
+            "text": "Запасной ключ от мастерской лежит в зелёной коробке на верхней полке шкафа.",
+            "rank": 1,
+            "score": 0.8714962678255891,
+            "memory_id": "tutorial-key"
+          },
+          {
+            "text": "Репетиция школьного хора состоится в четверг вечером в большом зале.",
+            "rank": 2,
+            "score": 0.7417768989934399,
+            "memory_id": "tutorial-choir"
+          }
+        ],
+        "top_k": 5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "request": {
+        "query": "Где находится запасной ключ от мастерской?",
+        "mode": "classification",
+        "top_k": 5
+      },
+      "status": 200,
+      "response": {
+        "mode": "classification",
+        "results": [
+          {
+            "text": "Запасной ключ от мастерской лежит в зелёной коробке на верхней полке шкафа.",
+            "rank": 1,
+            "score": 0.9054054078218113,
+            "memory_id": "tutorial-key"
+          },
+          {
+            "text": "Репетиция школьного хора состоится в четверг вечером в большом зале.",
+            "rank": 2,
+            "score": 0.8307688337106223,
+            "memory_id": "tutorial-choir"
+          }
+        ],
+        "top_k": 5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "request": {
+        "query": "Где находится запасной ключ от мастерской?",
+        "mode": "hybrid",
+        "top_k": 5
+      },
+      "status": 200,
+      "response": {
+        "mode": "hybrid",
+        "results": [
+          {
+            "text": "Запасной ключ от мастерской лежит в зелёной коробке на верхней полке шкафа.",
+            "rank": 1,
+            "score": 0.03278688524590164,
+            "memory_id": "tutorial-key"
+          },
+          {
+            "text": "Репетиция школьного хора состоится в четверг вечером в большом зале.",
+            "rank": 2,
+            "score": 0.03225806451612903,
+            "memory_id": "tutorial-choir"
+          }
+        ],
+        "top_k": 5
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/search",
+      "request": {
+        "query": "",
+        "mode": "semantic"
+      },
+      "status": 400,
+      "response": {
+        "code": "INVALID_REQUEST",
+        "message": "Request failed validation"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/memories/tutorial-key",
+      "request": null,
+      "status": 404,
+      "response": {
+        "code": "MEMORY_NOT_FOUND",
+        "message": "Memory not found"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/memories/tutorial-key",
+      "request": {
+        "text": "Запасной ключ от мастерской теперь хранится в синей коробке.",
+        "version": 1
+      },
+      "status": 200,
+      "response": {
+        "text": "Запасной ключ от мастерской теперь хранится в синей коробке.",
+        "version": 2,
+        "memory_id": "tutorial-key"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/memories/tutorial-key",
+      "request": null,
+      "status": 200,
+      "response": {
+        "text": "Запасной ключ от мастерской теперь хранится в синей коробке.",
+        "version": 2,
+        "memory_id": "tutorial-key"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/memories/tutorial-key",
+      "request": {
+        "text": "Запасной ключ от мастерской лежит в зелёной коробке на верхней полке шкафа.",
+        "version": 1
+      },
+      "status": 409,
+      "response": {
+        "code": "VERSION_CONFLICT",
+        "message": "Memory changed; read the current version and retry"
+      }
+    }
+  ],
+  "status": "PASS",
+  "finished_at": "2026-11-26T19:38:17.344111+00:00"
+}

@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.046" tests="27" errors="0" skipped="0" failures="0">
+  <testcase name="writeDelegatesToServiceAndReturnsOk" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.029" />
+  <testcase name="importNotesDelegatesToExportService" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="updateReturnsNotFoundWhenMissing" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="exportDelegatesToServiceExportAllWhenScopeAbsent" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="whyReturnsExplanationWhenNoteFound" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.002" />
+  <testcase name="whyReturnsNotFoundWhenMissing" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="importEncryptedWithConflictResolutionParsesModeAndDelegates" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="listDelegatesCategoryAndScopeToServiceWhenScopePresent" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="pinDelegatesToServiceAndReturnsOk" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="changeScopeDelegatesToServiceAndReturnsOk" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="unpinReturnsNotFoundWhenMissing" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="changeScopeReturnsNotFoundWhenMissing" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="forgetByQueryDelegatesToForgetService" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="importEncryptedDelegatesToExportService" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="exportEncryptedDelegatesToExportService" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="updateReturnsUpdatedNoteWhenFound" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="pinReturnsNotFoundWhenMissing" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="importWithConflictResolutionParsesModeAndDelegates" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="forgetReturnsOkWhenRemoved" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="unpinDelegatesToServiceAndReturnsOk" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="listDelegatesCategoryAndLimitToServiceWhenScopeAbsent" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="importWithConflictResolutionDefaultsModeToSkip" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="exportEncryptedOrPlainDelegatesToExportService" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.001" />
+  <testcase name="getReturnsNotFoundWhenMissing" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="forgetReturnsNotFoundWhenNotRemoved" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="getReturnsNoteWhenPresent" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+  <testcase name="pendingDelegatesScopeAndLimitToService" classname="org.jarvis.memory.obsidian.MemoryNoteControllerTest" time="0.0" />
+</testsuite>

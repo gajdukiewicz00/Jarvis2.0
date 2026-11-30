@@ -1,0 +1,16 @@
+Initial integration attempt, stopped after identifying unrelated Kafka startup/metadata waits. No passing claim.
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.737 s <<< FAILURE! -- in org.jarvis.memory.service.MemoryServiceStartupFailureTest
+[ERROR] org.jarvis.memory.service.MemoryServiceStartupFailureTest.startupFailsFastWhenEmbeddingDependencyIsUnavailable -- Time elapsed: 2.825 s <<< FAILURE!
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.368 s <<< FAILURE! -- in org.jarvis.memory.service.MemoryServicePgvectorIntegrationTest
+[ERROR] org.jarvis.memory.service.MemoryServicePgvectorIntegrationTest -- Time elapsed: 1.368 s <<< ERROR!
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.401 s <<< FAILURE! -- in org.jarvis.memory.service.MemoryServiceSharedSchemaStartupTest
+[ERROR] org.jarvis.memory.service.MemoryServiceSharedSchemaStartupTest.startupCreatesMemoryTablesEvenWhenSharedSchemaIsAlreadyNonEmpty -- Time elapsed: 0.477 s <<< ERROR!
+Caused by: org.apache.kafka.common.config.ConfigException: No resolvable bootstrap urls given in bootstrap.servers

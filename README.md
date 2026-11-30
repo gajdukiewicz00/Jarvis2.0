@@ -1,5 +1,7 @@
 # Jarvis 2.0
 
+Diploma Stage 3 (Semantic, Classification, Hybrid only): [submission and reproducible API/test guide](submission/stage3/README.md). Jarvis remains the supporting experimental platform; the diploma does not cover the whole assistant.
+
 [![Reactor Test Suite](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/reactor-tests.yml/badge.svg?branch=main)](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/reactor-tests.yml)
 [![Quality Gate](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/quality.yml)
 

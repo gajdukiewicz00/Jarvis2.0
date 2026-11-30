@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.065" tests="11" errors="0" skipped="0" failures="0">
+  <testcase name="embedReturnsNullForBlankOrNullText" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.008">
+    <system-out>02:05:00.703 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:1/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedReturnsNullOnServerError" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.01">
+    <system-out>02:05:00.706 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:44161/embed enabled=true timeout=2000ms
+02:05:00.713 [main] WARN org.jarvis.memory.obsidian.MemoryEmbeddingClient -- embedding-service error, embedding skipped: 500 Internal Server Error: "{"error":"boom"}"
+</system-out>
+  </testcase>
+  <testcase name="embedReturnsNullWhenServiceUnreachable" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.004">
+    <system-out>02:05:00.715 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:1/embed enabled=true timeout=2000ms
+02:05:00.717 [main] WARN org.jarvis.memory.obsidian.MemoryEmbeddingClient -- embedding-service unreachable, embedding skipped: I/O error on POST request for "http://127.0.0.1:1/embed": Connection refused (connect failed)
+</system-out>
+  </testcase>
+  <testcase name="embedFallsBackToSingularEmbeddingKey" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    <system-out>02:05:00.719 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:33177/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedReturnsNullWhenAnElementIsNotANumber" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    <system-out>02:05:00.725 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:40981/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedParsesBatchEmbeddingsShape" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.006">
+    <system-out>02:05:00.731 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:35207/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedReturnsNullWhenEmbeddingsOuterListIsEmpty" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.006">
+    <system-out>02:05:00.738 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:46229/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedReturnsNullWhenResponseBodyIsJsonNull" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    <system-out>02:05:00.744 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:33521/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedReturnsNullWhenDisabled" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.001">
+    <system-out>02:05:00.748 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:1/embed enabled=false timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedFallsBackToVectorKey" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    <system-out>02:05:00.750 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:40213/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+  <testcase name="embedFallsBackToDataKey" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    <system-out>02:05:00.756 [main] INFO org.jarvis.memory.obsidian.MemoryEmbeddingClient -- MemoryEmbeddingClient init: url=http://127.0.0.1:38415/embed enabled=true timeout=2000ms
+</system-out>
+  </testcase>
+</testsuite>

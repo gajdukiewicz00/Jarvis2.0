@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.service.ChunkingServiceTest" time="0.01" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="chunkText_shortText_returnsEmpty" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.003">
+    <system-out>02:04:58.511 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="chunkConversation_multipleMessages_chunksCorrectly" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.001">
+    <system-out>02:04:58.515 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="chunkText_mediumText_returnsSingleChunk" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.002">
+    <system-out>02:04:58.516 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="chunkText_emptyText_returnsEmpty" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.0">
+    <system-out>02:04:58.518 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="chunkText_nullText_returnsEmpty" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.0">
+    <system-out>02:04:58.519 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="estimateTokens_variousTexts_estimatesCorrectly" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.0">
+    <system-out>02:04:58.519 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="chunkText_preservesSentences" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.0">
+    <system-out>02:04:58.520 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+02:04:58.520 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=100, overlap=20, minSize=50
+</system-out>
+  </testcase>
+  <testcase name="chunkText_longText_splitsIntoMultipleChunks" classname="org.jarvis.memory.service.ChunkingServiceTest" time="0.001">
+    <system-out>02:04:58.521 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+</testsuite>

@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.hcr.ClassificationClientTest" time="0.563" tests="17" errors="0" skipped="0" failures="0">
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[1]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.205" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[2]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.007" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[3]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.008" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[4]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.006" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[5]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.006" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[6]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.008" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[7]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.006" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[8]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.005" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[9]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.006" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[10]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.005" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[11]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.005" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[12]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.004" />
+  <testcase name="rejectsMalformedOutputWithoutRepair(String)[13]" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.004" />
+  <testcase name="rejectsUnexpectedModel" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.004" />
+  <testcase name="mapsProviderFailureTo503" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.009" />
+  <testcase name="mapsConnectionFailureTo503" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.003" />
+  <testcase name="sendsFrozenPromptsSchemaAndDecodingParameters" classname="org.jarvis.memory.hcr.ClassificationClientTest" time="0.047" />
+</testsuite>

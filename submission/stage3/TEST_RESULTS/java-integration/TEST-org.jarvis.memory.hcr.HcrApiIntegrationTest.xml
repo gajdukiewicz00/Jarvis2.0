@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-failsafe-plugin/xsd/failsafe-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="19.871" tests="24" errors="0" skipped="0" failures="0">
+  <testcase name="aggregatesBeforeLimitAndChecksAllNinePairsWithHandCalculatedCosine" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.391">
+    <system-out>02:05:04.157 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+02:05:04.162 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+02:05:04.359 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.20.6
+02:05:04.511 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+02:05:04.764 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+02:05:04.765 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+02:05:04.776 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.4.1
+  API Version: 1.54
+  Operating System: Ubuntu 24.04.4 LTS
+  Total Memory: 47879 MB
+02:05:04.794 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Creating container for image: testcontainers/ryuk:0.11.0
+02:05:04.798 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Failure when attempting to lookup auth config. Please ignore if you don't have images in an authenticated registry. Details: (dockerImageName: testcontainers/ryuk:0.11.0, configFile: /home/kwaqa/.docker/config.json, configEnv: DOCKER_AUTH_CONFIG). Falling back to docker-java default behaviour. Exception message: Status 404: No config supplied. Checked in order: /home/kwaqa/.docker/config.json (file not found), DOCKER_AUTH_CONFIG (not set)
+02:05:04.962 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 is starting: c60fcef7ce1040bc82fcaa4577f55bda2c794e2594f263eb027c31231985565a
+02:05:05.117 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 started in PT0.323003768S
+02:05:05.121 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+02:05:05.121 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+02:05:05.121 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+02:05:05.122 [main] INFO tc.pgvector/pgvector:pg16 -- Creating container for image: pgvector/pgvector:pg16
+02:05:05.146 [main] INFO tc.pgvector/pgvector:pg16 -- Container pgvector/pgvector:pg16 is starting: 295f85ca7ad60eb23f9d4a048f4f5ecb1ca3078799bf2432fc0d339a35a03f1c
+02:05:05.890 [main] INFO tc.pgvector/pgvector:pg16 -- Container pgvector/pgvector:pg16 started in PT0.768351139S
+02:05:05.891 [main] INFO tc.pgvector/pgvector:pg16 -- Container is started (JDBC URL: jdbc:postgresql://localhost:32787/test?loggerLevel=OFF)
+02:05:04,109 |-INFO in ch.qos.logback.classic.LoggerContext[default] - This is logback-classic version 1.5.18
+02:05:04,110 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Here is a list of configurators discovered as a service, by rank: 
+02:05:04,111 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f -   org.springframework.boot.logging.logback.RootLogLevelConfigurator
+02:05:04,111 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - They will be invoked in order until ExecutionStatus.DO_NOT_INVOKE_NEXT_IF_ANY is returned.
+02:05:04,111 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Constructed configurator of type class org.springframework.boot.logging.logback.RootLogLevelConfigurator
+02:05:04,115 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - org.springframework.boot.logging.logback.RootLogLevelConfigurator.configure() call lasted 0 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+02:05:04,115 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Trying to configure with ch.qos.logback.classic.joran.SerializedModelConfigurator
+02:05:04,116 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Constructed configurator of type class ch.qos.logback.classic.joran.SerializedModelConfigurator
+02:05:04,117 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.scmo]
+02:05:04,118 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.scmo]
+02:05:04,118 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - ch.qos.logback.classic.joran.SerializedModelConfigurator.configure() call lasted 2 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+02:05:04,118 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Trying to configure with ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:05:04,118 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Constructed configurator of type class ch.qos.logback.classic.util.DefaultJoranConfigurator
+02:05:04,119 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback-test.xml]
+02:05:04,119 |-INFO in ch.qos.logback.classic.LoggerContext[default] - Could NOT find resource [logback.xml]
+02:05:04,119 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - ch.qos.logback.classic.util.DefaultJoranConfigurator.configure() call lasted 1 milliseconds. ExecutionStatus=INVOKE_NEXT_IF_ANY
+02:05:04,119 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Trying to configure with ch.qos.logback.classic.BasicConfigurator
+02:05:04,120 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - Constructed configurator of type class ch.qos.logback.classic.BasicConfigurator
+02:05:04,120 |-INFO in ch.qos.logback.classic.BasicConfigurator@6eaa8abf - Setting up default configuration.
+02:05:04,134 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+02:05:04,134 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - console in production environments, especially in high volume systems.
+02:05:04,134 |-INFO in ch.qos.logback.core.ConsoleAppender[console] - See also https://logback.qos.ch/codes.html#slowConsole
+02:05:04,134 |-INFO in ch.qos.logback.classic.util.ContextInitializer@46c5747f - ch.qos.logback.classic.BasicConfigurator.configure() call lasted 14 milliseconds. ExecutionStatus=NEUTRAL
+02:05:06,268 |-INFO in ConfigurationWatchList(mainURL=jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/logback-spring.xml, fileWatchList={}, urlWatchList=[}) - URL [jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/logback-spring.xml] is not of type file
+02:05:06,311 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@5f171392 - Adding [jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/jarvis-logback-base.xml] to configuration watch list.
+02:05:06,311 |-INFO in ConfigurationWatchList(mainURL=jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/logback-spring.xml, fileWatchList={}, urlWatchList=[}) - Cannot watch [jar:file:/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jarvis-common-1.0.0.jar!/jarvis-logback-base.xml] as its protocol is not one of file, http or https.
+02:05:06,317 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [CONSOLE_PLAIN]
+02:05:06,317 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+02:05:06,320 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+02:05:06,320 |-INFO in ch.qos.logback.core.model.processor.ModelInterpretationContext@655295bd - value "%d{ISO8601} [%thread] %-5level [traceId=%X{traceId:-}] [spanId=%X{spanId:-}] %logger{36} - %msg%n" substituted for "${PLAIN_PATTERN}"
+02:05:06,333 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - BEWARE: Writing to the console can be very slow. Avoid logging to the 
+02:05:06,333 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - console in production environments, especially in high volume systems.
+02:05:06,333 |-INFO in ch.qos.logback.core.ConsoleAppender[CONSOLE_PLAIN] - See also https://logback.qos.ch/codes.html#slowConsole
+02:05:06,334 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [CONSOLE_JSON] not referenced. Skipping further processing.
+02:05:06,334 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+02:05:06,334 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@62cbe18c - Propagating INFO level on Logger[ROOT] onto the JUL framework
+02:05:06,334 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [CONSOLE_PLAIN] to Logger[ROOT]
+02:05:06,334 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@377b7798 - End of configuration.
+02:05:06,334 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@50177966 - Registering current configuration as safe fallback point
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.3.13)
+
+2026-11-27 02:05:06,380 [background-preinit] INFO  [traceId=] [spanId=] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.2.Final
+2026-11-27 02:05:06,417 [main] INFO  [traceId=] [spanId=] o.j.memory.hcr.HcrApiIntegrationTest - Starting HcrApiIntegrationTest using Java 21.0.13.1 with PID 391158 (started by kwaqa in /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service)
+2026-11-27 02:05:06,418 [main] INFO  [traceId=] [spanId=] o.j.memory.hcr.HcrApiIntegrationTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-27 02:05:07,131 [main] INFO  [traceId=] [spanId=] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-27 02:05:07,236 [main] INFO  [traceId=] [spanId=] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 99 ms. Found 7 JPA repository interfaces.
+2026-11-27 02:05:07,660 [main] INFO  [traceId=] [spanId=] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 0 (http)
+2026-11-27 02:05:07,671 [main] INFO  [traceId=] [spanId=] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-auto-1"]
+2026-11-27 02:05:07,672 [main] INFO  [traceId=] [spanId=] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-27 02:05:07,672 [main] INFO  [traceId=] [spanId=] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.52]
+2026-11-27 02:05:07,700 [main] INFO  [traceId=] [spanId=] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-11-27 02:05:07,703 [main] INFO  [traceId=] [spanId=] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1268 ms
+2026-11-27 02:05:07,893 [main] INFO  [traceId=] [spanId=] o.s.b.web.servlet.RegistrationBean - Filter serviceJwtFilterRegistration was not registered (disabled)
+2026-11-27 02:05:08,043 [main] INFO  [traceId=] [spanId=] com.zaxxer.hikari.HikariDataSource - memory-service-pool - Starting...
+2026-11-27 02:05:08,152 [main] INFO  [traceId=] [spanId=] com.zaxxer.hikari.pool.HikariPool - memory-service-pool - Added connection org.postgresql.jdbc.PgConnection@4305d2ec
+2026-11-27 02:05:08,153 [main] INFO  [traceId=] [spanId=] com.zaxxer.hikari.HikariDataSource - memory-service-pool - Start completed.
+2026-11-27 02:05:08,176 [main] INFO  [traceId=] [spanId=] org.flywaydb.core.FlywayExecutor - Database: jdbc:postgresql://localhost:32787/test (PostgreSQL 16.15)
+2026-11-27 02:05:08,198 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.JdbcTableSchemaHistory - Schema history table "public"."flyway_schema_history_memory" does not exist yet
+2026-11-27 02:05:08,201 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbValidate - Successfully validated 11 migrations (execution time 00:00.012s)
+2026-11-27 02:05:08,207 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.JdbcTableSchemaHistory - Creating Schema History table "public"."flyway_schema_history_memory" ...
+2026-11-27 02:05:08,238 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Current version of schema "public": &lt;&lt; Empty Schema &gt;&gt;
+2026-11-27 02:05:08,243 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "1 - create conversation message"
+2026-11-27 02:05:08,258 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "2 - create memory chunk"
+2026-11-27 02:05:08,272 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: ivfflat index created with little data
+2026-11-27 02:05:08,280 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "3 - create session summary"
+2026-11-27 02:05:08,282 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: trigger "trigger_update_session_summary" for relation "session_summary" does not exist, skipping
+2026-11-27 02:05:08,288 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "4 - add audit events"
+2026-11-27 02:05:08,296 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "5 - add memory notes"
+2026-11-27 02:05:08,298 [main] WARN  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: extension "vector" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-11-27 02:05:08,304 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: ivfflat index created with little data
+2026-11-27 02:05:08,312 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "6 - add memory search audit"
+2026-11-27 02:05:08,323 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "7 - add screen context observation"
+2026-11-27 02:05:08,327 [main] INFO  [traceId=] [spanId=] o.f.c.i.s.DefaultSqlScriptExecutor - DB: ivfflat index created with little data
+2026-11-27 02:05:08,332 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "8 - add chunk privacy"
+2026-11-27 02:05:08,337 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "9 - add memory note scope dedup ttl"
+2026-11-27 02:05:08,345 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "10 - add memory note pinned"
+2026-11-27 02:05:08,351 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Migrating schema "public" to version "11 - add hcr retrieval"
+2026-11-27 02:05:08,359 [main] INFO  [traceId=] [spanId=] o.f.core.internal.command.DbMigrate - Successfully applied 11 migrations to schema "public", now at version v11 (execution time 00:00.053s)
+2026-11-27 02:05:08,412 [main] INFO  [traceId=] [spanId=] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-27 02:05:08,448 [main] INFO  [traceId=] [spanId=] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-11-27 02:05:08,470 [main] INFO  [traceId=] [spanId=] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-11-27 02:05:08,743 [main] INFO  [traceId=] [spanId=] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-27 02:05:09,467 [main] INFO  [traceId=] [spanId=] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-27 02:05:09,498 [main] INFO  [traceId=] [spanId=] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-27 02:05:09,677 [main] INFO  [traceId=] [spanId=] o.s.d.j.r.query.QueryEnhancerFactory - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-27 02:05:10,225 [main] INFO  [traceId=] [spanId=] o.j.memory.service.EmbeddingClient - EmbeddingClient initialized: url=http://127.0.0.1:34707, timeout=30000ms
+2026-11-27 02:05:10,328 [main] INFO  [traceId=] [spanId=] o.j.memory.service.ChunkingService - ChunkingService: size=500, overlap=50, minSize=100
+2026-11-27 02:05:10,453 [main] INFO  [traceId=] [spanId=] o.j.m.obsidian.MemoryEmbeddingClient - MemoryEmbeddingClient init: url=http://embedding-service:5001/embed enabled=true timeout=5000ms
+2026-11-27 02:05:10,551 [main] WARN  [traceId=] [spanId=] o.s.b.a.s.s.UserDetailsServiceAutoConfiguration - 
+
+Using generated security password: [REDACTED ephemeral test password]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-11-27 02:05:10,560 [main] INFO  [traceId=] [spanId=] o.s.s.c.a.a.c.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer - Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-11-27 02:05:10,738 [main] INFO  [traceId=] [spanId=] o.s.b.a.e.web.EndpointLinksResolver - Exposing 3 endpoints beneath base path '/actuator'
+2026-11-27 02:05:10,884 [main] INFO  [traceId=] [spanId=] o.j.c.safety.ToolPermissionPolicy - ToolPermissionPolicy granted permissions = [READ_FILES, NETWORK_ACCESS, CALENDAR_ACCESS, NOTIFICATION_ACCESS, SMART_HOME_ACCESS, PC_CONTROL, MEMORY_ACCESS, PLANNER_ACCESS]
+2026-11-27 02:05:11,117 [main] INFO  [traceId=] [spanId=] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-auto-1"]
+2026-11-27 02:05:11,125 [main] INFO  [traceId=] [spanId=] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 38273 (http) with context path '/'
+2026-11-27 02:05:11,135 [main] INFO  [traceId=] [spanId=] o.j.memory.hcr.HcrApiIntegrationTest - Started HcrApiIntegrationTest in 5.03 seconds (process running for 7.535)
+2026-11-27 02:05:11,456 [main] INFO  [traceId=] [spanId=] o.j.m.service.MemoryStartupValidator - memory-service dependencies validated successfully.
+</system-out>
+    <system-err>WARNING: A Java agent has been loaded dynamically (/home/kwaqa/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</system-err>
+  </testcase>
+  <testcase name="validatesRequests(String)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.25">
+    <system-out>2026-11-27 02:05:11,972 [http-nio-auto-1-exec-1] INFO  [traceId=] [spanId=] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-27 02:05:11,972 [http-nio-auto-1-exec-1] INFO  [traceId=] [spanId=] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-11-27 02:05:11,973 [http-nio-auto-1-exec-1] INFO  [traceId=] [spanId=] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
+</system-out>
+  </testcase>
+  <testcase name="validatesRequests(String)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.012" />
+  <testcase name="validatesRequests(String)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.013" />
+  <testcase name="validatesRequests(String)[4]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.017" />
+  <testcase name="validatesRequests(String)[5]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.017" />
+  <testcase name="validatesRequests(String)[6]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.015" />
+  <testcase name="validatesRequests(String)[7]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.012" />
+  <testcase name="validatesRequests(String)[8]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.011" />
+  <testcase name="validatesWriteBodiesAndMissingRecords" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.074" />
+  <testcase name="emptyResultsAndOwnershipIsolation(Mode)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.318" />
+  <testcase name="emptyResultsAndOwnershipIsolation(Mode)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.489" />
+  <testcase name="emptyResultsAndOwnershipIsolation(Mode)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.574" />
+  <testcase name="rollsBackOnDatabaseFailureAndReturnsSafe503" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="1.168" />
+  <testcase name="searchesViaRealHttpAndPgvectorAndPreservesOriginals(Mode)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.339" />
+  <testcase name="searchesViaRealHttpAndPgvectorAndPreservesOriginals(Mode)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.424" />
+  <testcase name="searchesViaRealHttpAndPgvectorAndPreservesOriginals(Mode)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.469" />
+  <testcase name="failedGenerationOrEmbeddingCannotPartiallyUpdateMemory" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="1.268" />
+  <testcase name="updatesReplaceRepresentationsAndRejectStaleWriters" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.655" />
+  <testcase name="rejectsMissingForgedAndExpiredServiceTokens" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.02" />
+  <testcase name="repositoryChecksConcurrentVersionAndMissingRecord" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.099" />
+  <testcase name="apiMatchesAllFrozenPilotRankings(Mode)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.814" />
+  <testcase name="apiMatchesAllFrozenPilotRankings(Mode)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="2.104" />
+  <testcase name="apiMatchesAllFrozenPilotRankings(Mode)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="2.736" />
+</testsuite>

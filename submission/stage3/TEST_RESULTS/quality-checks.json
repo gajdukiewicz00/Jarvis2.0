@@ -1,0 +1,9 @@
+{
+  "markdown_relative_links": "PASS",
+  "secret_scan": "PASS for changed Stage3 files: actual demo signing secret and private-key/GitHub/OpenAI token patterns absent",
+  "scope": "Stage3 tracked additions/edits and generated evidence, not an exhaustive audit of all historical Jarvis secrets",
+  "git_diff_check": "PASS; generated report whitespace preserved via scoped .gitattributes",
+  "local_ci_summary_comparison": "PASS: scoped counts and coverage counters identical",
+  "checked_files": 220,
+  "checked_on": "2026-11-30"
+}

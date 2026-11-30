@@ -1,0 +1,106 @@
+{
+  "java_memory_unit": {
+    "tests": 313,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 313
+  },
+  "java_diploma_unit": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 31
+  },
+  "java_diploma_integration": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 24
+  },
+  "java_memory_integration_all": {
+    "tests": 30,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 30
+  },
+  "python": {
+    "tests": 57,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 57
+  },
+  "java_diploma_coverage": {
+    "instruction": {
+      "covered": 1906,
+      "missed": 32,
+      "percent": 98.34881320949432
+    },
+    "branch": {
+      "covered": 138,
+      "missed": 19,
+      "percent": 87.89808917197452
+    },
+    "line": {
+      "covered": 293,
+      "missed": 4,
+      "percent": 98.65319865319866
+    },
+    "complexity": {
+      "covered": 133,
+      "missed": 20,
+      "percent": 86.9281045751634
+    },
+    "method": {
+      "covered": 73,
+      "missed": 1,
+      "percent": 98.64864864864865
+    },
+    "class": {
+      "covered": 22,
+      "missed": 0,
+      "percent": 100.0
+    }
+  },
+  "java_memory_module_coverage": {
+    "instruction": {
+      "covered": 10332,
+      "missed": 823,
+      "percent": 92.62214253697893
+    },
+    "branch": {
+      "covered": 817,
+      "missed": 215,
+      "percent": 79.16666666666667
+    },
+    "line": {
+      "covered": 2014,
+      "missed": 151,
+      "percent": 93.02540415704388
+    },
+    "complexity": {
+      "covered": 645,
+      "missed": 226,
+      "percent": 74.05281285878301
+    },
+    "method": {
+      "covered": 335,
+      "missed": 19,
+      "percent": 94.63276836158192
+    },
+    "class": {
+      "covered": 86,
+      "missed": 3,
+      "percent": 96.62921348314607
+    }
+  },
+  "python_diploma_coverage": {
+    "covered": 776,
+    "total": 909,
+    "percent": 85.36853685368537
+  }
+}

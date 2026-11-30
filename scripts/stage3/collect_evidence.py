@@ -57,6 +57,7 @@ def main():
                     if problem is not None:
                         failures.append({"class": test.get("classname"), "test": test.get("name"), "kind": kind, "message": problem.get("message")})
         summary = {"scope": "All 23 Maven modules (Java and JVM Kotlin); excludes Python services, Android/Gradle and non-JVM files. Not a whole multilingual repository percentage.",
+            "coverage_note": "Latest module XML after the clean reactor and scoped Stage3 rechecks; JaCoCo counters are summed, not percentages averaged.",
             "command": "mvn -B -ntp -fae clean verify -Pstage3", "unit_tests": test_counts(units), "failures": failures,
             "coverage": {"covered_lines": covered, "missed_lines": missed, "percent": covered / (covered + missed) * 100},
             "per_module": per_module}

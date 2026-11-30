@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.controller.GlobalExceptionHandlerTest" time="0.034" tests="3" errors="0" skipped="0" failures="0">
+  <testcase name="handleExportEncryptionUnavailableBuildsBadRequestBody" classname="org.jarvis.memory.controller.GlobalExceptionHandlerTest" time="0.032">
+    <system-out>02:05:01.270 [main] WARN org.jarvis.memory.controller.GlobalExceptionHandler -- Memory export/import encryption unavailable: encryption key not configured
+</system-out>
+  </testcase>
+  <testcase name="handleDuplicateMemoryBuildsConflictBodyWithExistingMemoryId" classname="org.jarvis.memory.controller.GlobalExceptionHandlerTest" time="0.0">
+    <system-out>02:05:01.271 [main] INFO org.jarvis.memory.controller.GlobalExceptionHandler -- Duplicate memory rejected: a near-identical memory note already exists: mem-existing
+</system-out>
+  </testcase>
+  <testcase name="handleDependencyUnavailableBuildsServiceUnavailableBodyWithPathAndDependency" classname="org.jarvis.memory.controller.GlobalExceptionHandlerTest" time="0.001">
+    <system-out>02:05:01.272 [main] WARN org.jarvis.memory.controller.GlobalExceptionHandler -- Memory dependency unavailable [embedding-service]: embedding-service timed out
+</system-out>
+  </testcase>
+</testsuite>

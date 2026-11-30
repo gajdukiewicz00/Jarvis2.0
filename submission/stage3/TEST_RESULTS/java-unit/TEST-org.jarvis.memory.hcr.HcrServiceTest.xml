@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.hcr.HcrServiceTest" time="0.929" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="semanticDoesNotInvokeClassifierAndReturnsOriginalText" classname="org.jarvis.memory.hcr.HcrServiceTest" time="0.058">
+    <system-out>02:04:57.777 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+    <system-err>WARNING: A Java agent has been loaded dynamically (/home/kwaqa/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+</system-err>
+  </testcase>
+  <testcase name="hybridPropagatesComponentFailureWithoutFallback" classname="org.jarvis.memory.hcr.HcrServiceTest" time="0.008">
+    <system-out>02:04:57.844 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="classificationUsesThreeQueryRepresentationsAndNoOriginalQueryVector" classname="org.jarvis.memory.hcr.HcrServiceTest" time="0.005">
+    <system-out>02:04:57.853 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="createPersistsShortTextFallbackAndThreeClassifications" classname="org.jarvis.memory.hcr.HcrServiceTest" time="0.003">
+    <system-out>02:04:57.860 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+  <testcase name="updateRejectsStaleVersionBeforeModelCalls" classname="org.jarvis.memory.hcr.HcrServiceTest" time="0.003">
+    <system-out>02:04:57.865 [main] INFO org.jarvis.memory.service.ChunkingService -- ChunkingService: size=500, overlap=50, minSize=100
+</system-out>
+  </testcase>
+</testsuite>

@@ -1,0 +1,84 @@
+{
+  "python_test_version": "3.12.3",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+  "database": {
+    "postgres": "16.15 (Debian 16.15-1.pgdg12+2)",
+    "pgvector": "0.8.6"
+  },
+  "ollama_model": {
+    "name": "qwen3-coder:30b-16k",
+    "digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e"
+  },
+  "embedding": {
+    "model_name": "intfloat/multilingual-e5-small",
+    "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "max_text_length": 512,
+    "max_batch_size": 32,
+    "cpu_threads": 4,
+    "normalization": "l2",
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: "
+  },
+  "live_smoke_owner": "stage3-demo-e5bada4391a346c6917cf981c7d08905",
+  "persisted_representations_after_update": [
+    {
+      "memory_id": "tutorial-choir",
+      "kind": "classification",
+      "ordinal": 0,
+      "description": "школьный хор",
+      "dimensions": 384
+    },
+    {
+      "memory_id": "tutorial-choir",
+      "kind": "classification",
+      "ordinal": 1,
+      "description": "репетиция",
+      "dimensions": 384
+    },
+    {
+      "memory_id": "tutorial-choir",
+      "kind": "classification",
+      "ordinal": 2,
+      "description": "большой зал",
+      "dimensions": 384
+    },
+    {
+      "memory_id": "tutorial-choir",
+      "kind": "original",
+      "ordinal": 0,
+      "description": "user: Репетиция школьного хора состоится в четверг вечером в большом зале.",
+      "dimensions": 384
+    },
+    {
+      "memory_id": "tutorial-key",
+      "kind": "classification",
+      "ordinal": 0,
+      "description": "хранилище запасного ключа",
+      "dimensions": 384
+    },
+    {
+      "memory_id": "tutorial-key",
+      "kind": "classification",
+      "ordinal": 1,
+      "description": "местоположение инструмента",
+      "dimensions": 384
+    },
+    {
+      "memory_id": "tutorial-key",
+      "kind": "classification",
+      "ordinal": 2,
+      "description": "организация доступа",
+      "dimensions": 384
+    },
+    {
+      "memory_id": "tutorial-key",
+      "kind": "original",
+      "ordinal": 0,
+      "description": "user: Запасной ключ от мастерской теперь хранится в синей коробке.",
+      "dimensions": 384
+    }
+  ],
+  "protocol_sha256": "1c14647dba69561cbd29a16a62aebc11d85d53a19e165a8c8fa42b243b6ae94a",
+  "verified_at": "2026-11-27T01:06:09.225241+00:00"
+}

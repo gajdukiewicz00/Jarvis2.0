@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.service.MemoryServiceTest" time="0.03" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="searchFallsBackToLexicalRankingWhenSemanticQueryReturnsNoMatches" classname="org.jarvis.memory.service.MemoryServiceTest" time="0.019">
+    <system-out>02:04:59.528 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Searching memory for user=user-123, query='lights timer'
+02:04:59.528 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Search complete: 0 results in 0ms (total chunks: 0, privacyExcluded=0)
+02:04:59.528 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Semantic search returned no results, falling back to lexical ranking
+02:04:59.529 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Lexical search complete: 3 results in 1ms (candidates: 3)
+</system-out>
+  </testcase>
+  <testcase name="summarizeSessionBuildsDeterministicTopicAwareSummaryForScopedMessages" classname="org.jarvis.memory.service.MemoryServiceTest" time="0.004">
+    <system-out>02:04:59.534 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-summary] Summarizing session=session-9 for user=user-123
+02:04:59.536 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-summary] Session summary saved: 3 messages, 5 topics
+</system-out>
+  </testcase>
+  <testcase name="searchFailsFastWhenEmbeddingLookupFails" classname="org.jarvis.memory.service.MemoryServiceTest" time="0.002">
+    <system-out>02:04:59.538 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-search] Searching memory for user=user-123, query='lights timer'
+</system-out>
+  </testcase>
+  <testcase name="searchUsesSemanticResultsWhenPgvectorQuerySucceeds" classname="org.jarvis.memory.service.MemoryServiceTest" time="0.002">
+    <system-out>02:04:59.541 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-semantic] Searching memory for user=user-123, query='who is denis'
+02:04:59.541 [main] INFO org.jarvis.memory.service.MemoryService -- [corr-semantic] Search complete: 1 results in 0ms (total chunks: 1, privacyExcluded=0)
+</system-out>
+  </testcase>
+</testsuite>

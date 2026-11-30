@@ -1,0 +1,1 @@
+PASS: OpenAPI 3.0.3; 4 operations; 26 validated examples; controller routes match

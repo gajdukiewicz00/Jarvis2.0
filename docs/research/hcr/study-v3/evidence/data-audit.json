@@ -1,0 +1,28 @@
+{
+  "main": {
+    "memories": 300,
+    "queries": 100,
+    "scenarios": 50,
+    "domains": {
+      "project_decisions": 60,
+      "meetings": 60,
+      "preferences": 60,
+      "tasks": 60,
+      "technical_constraints": 60
+    },
+    "categories": {
+      "paraphrase": 20,
+      "distractors": 15,
+      "direct": 20,
+      "changed_decisions": 15,
+      "identifiers": 15,
+      "multi_memory": 15
+    },
+    "multi_source_sizes": {
+      "2": 7,
+      "3": 8
+    }
+  },
+  "human_review": "pending",
+  "automatic_checks": "unique IDs, quotas, nonoverlapping scenario/name identifiers, gold source resolution, exact rationale quotes; no human annotation claim"
+}

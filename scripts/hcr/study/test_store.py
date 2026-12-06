@@ -6,7 +6,7 @@ import uuid
 
 import pytest
 
-from .core import Forbidden, IncompleteIndex, InvalidData, PROTOCOL_PATH, Representations, digest, read_json
+from .core import DeadlineExceeded, Forbidden, IncompleteIndex, InvalidData, PROTOCOL_PATH, Representations, digest, read_json
 from .engine import SearchEngine
 from .local_setup import RUNTIME
 from .store import StudyStore
@@ -206,3 +206,12 @@ def test_missing_index_and_database_failure_are_not_empty_success(stores):
     assert engine.search('question','semantic')['error_type']=='incomplete_index'
     a.connection.execute('ALTER TABLE memory_chunk RENAME TO temporarily_missing')
     assert engine.search('question','semantic')['status']=='error'
+
+
+def test_query_timeout_receipt_preserves_requested_mode(stores):
+    a,_=stores;insert(a)
+    provider=Representations(a.config,ProviderDouble([DeadlineExceeded('injected provider timeout')]))
+    result=SearchEngine(a,provider).search('question','hybrid',fresh=True)
+    assert result['status']=='error' and result['mode']=='hybrid'
+    assert result['error_type']=='timeout' and result['elapsed_ms']>0 and result['hits']==[]
+    assert len(provider.adapter.prompts)==1

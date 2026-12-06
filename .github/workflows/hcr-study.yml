@@ -13,14 +13,14 @@ jobs:
     timeout-minutes: 20
     services:
       postgres:
-        image: pgvector/pgvector:pg16
+        image: pgvector/pgvector@sha256:ccc6e83d6e35e931dc7c5def2022729d5a6c370318d099181995567ff1fb4d6b
         env:
           POSTGRES_DB: hcr_ci
           POSTGRES_USER: hcr
           POSTGRES_HOST_AUTH_METHOD: trust
         ports: ['5432:5432']
         options: >-
-          --health-cmd 'pg_isready -U hcr -d hcr_ci'
+          --health-cmd "pg_isready -U hcr -d hcr_ci"
           --health-interval 5s --health-timeout 5s --health-retries 20
     env:
       # Disposable CI service only; production/demo setup uses generated secrets.

@@ -55,10 +55,10 @@ The recorded live experiment followed this order. The checked-in `runs/*/frozen-
 .venv-hcr/bin/python -m scripts.hcr.study.cli freeze --namespace main
 .venv-hcr/bin/python -m scripts.hcr.study.cli evaluate --namespace main
 .venv-hcr/bin/python -m scripts.hcr.study.cli rerun --namespace main
-.venv-hcr/bin/python -m scripts.hcr.study.cli latency --namespace main
+.venv-hcr/bin/python -m scripts.hcr.study.fresh_latency
 ```
 
-Import validates complete IDs and namespace and rejects changed duplicates. Re-importing identical rows is safe. Index failures remain visible and block freezing. Query-provider failures are retained and score zero for the affected requested modes; Semantic is never passed off as a successful Classification/Hybrid result. `latency` performs **100 questions × three repeats × three modes**, bypassing query/result caches and measuring generation, embeddings, SQL and source resolution. Model weights stay loaded, concurrency is one. Timeout is 30 seconds; p95 target is 15 seconds, evaluated rather than assumed.
+Import validates complete IDs and namespace and rejects changed duplicates. Re-importing identical rows is safe. Index failures remain visible and block freezing. Query-provider failures are retained and score zero for the affected requested modes; Semantic is never passed off as a successful Classification/Hybrid result. `fresh_latency` performs **100 questions × three repeats × three modes**, bypassing query/result caches **and clearing the production embedder's text LRU before every embedding batch**. It measures generation, actual encoding, SQL and source resolution. Model weights stay loaded, concurrency is one. Timeout is 30 seconds; p95 target is 15 seconds, evaluated rather than assumed. The original CLI `latency` diagnostic alone retains the embedder LRU and is not the NFR01 command.
 
 ## Search, inspect, export
 

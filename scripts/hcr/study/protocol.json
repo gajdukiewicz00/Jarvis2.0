@@ -1,0 +1,121 @@
+{
+  "protocol_version": 3,
+  "embedding": {
+    "model_name": "intfloat/multilingual-e5-small",
+    "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "dimension": 384,
+    "max_text_length": 512,
+    "max_batch_size": 32,
+    "cpu_threads": 4,
+    "normalization": "l2",
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: "
+  },
+  "generation": {
+    "base_url": "http://127.0.0.1:11434",
+    "model": "qwen3-coder:30b-16k",
+    "model_digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e",
+    "temperature": 0.0,
+    "max_tokens": 256,
+    "timeout_seconds": 25,
+    "seed": null,
+    "client": "org.jarvis.llm.client.LlmClient",
+    "client_appends_no_think": true,
+    "inherited_server_parameters": {
+      "top_p": 0.8,
+      "top_k": 20,
+      "repeat_penalty": 1.05,
+      "num_ctx": 16384
+    },
+    "parameter_note": "Existing LlmClient sends temperature and max_tokens, appends /no_think; no explicit seed. Remaining decoding settings come from pinned Ollama model definition captured in runtime.json. Version2: experimental transport supplies explicit JSON schema response_format around the same existing LlmClient.",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "hcr_classifications",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "classifications": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^\\S+(?:\\s+\\S+){0,7}$"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "required": [
+            "classifications"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "max_attempts": 3
+  },
+  "chunking": {
+    "size": 500,
+    "overlap": 50,
+    "min_size": 100,
+    "implementation": "org.jarvis.memory.service.ChunkingService",
+    "role_prefix": "user: ",
+    "short_text_fallback": true,
+    "role_prefix_applied_by": "existing JarvisBridge, exactly once"
+  },
+  "search": {
+    "similarity": "cosine",
+    "min_similarity": 0.5,
+    "candidate_limit": 20,
+    "rrf_k": 60,
+    "rrf_weights": [
+      1,
+      1
+    ],
+    "result_limit": 5,
+    "aggregation": "max before unique memory_id limit",
+    "tie_break": "memory_id ascending, C collation",
+    "ann": false
+  },
+  "database": {
+    "dsn_environment": "HCR_STUDY_DSN",
+    "schema_prefix": "hcr_study_",
+    "mode": "isolated namespace schemas; exact vector scans",
+    "image": "pgvector/pgvector:pg16"
+  },
+  "metrics": {
+    "ks": [
+      5
+    ],
+    "denominator": "all 100 main queries per mode; errors score zero"
+  },
+  "baseline": "Controlled existing semantic core; exact pgvector cosine, existing Java chunker and Python Embedder; one synthetic message per memory; no lexical fallback, notes fusion, recency, pinned, or context token-budget filtering.",
+  "evaluation": {
+    "main_memories": 300,
+    "main_queries": 100,
+    "main_scenarios": 50,
+    "pilot_memories": 30,
+    "pilot_queries": 20,
+    "pilot_scenarios": 5,
+    "human_review": "pending",
+    "primary": "Hybrid minus Semantic Recall@5",
+    "randomization_samples": 100000,
+    "bootstrap_samples": 10000,
+    "randomization_seed": 613021,
+    "bootstrap_seed": 613022,
+    "alpha": 0.05,
+    "fresh_query_timeout_seconds": 30,
+    "latency_repetitions": 3,
+    "concurrency": 1
+  },
+  "classifications": {
+    "count": 3,
+    "max_words": 8,
+    "word_rule": "Unicode non-whitespace tokens (str.split); punctuation attached to a token does not add a word; distinct after whitespace normalization and casefold",
+    "prompt_version": "hcr-study-v3.3",
+    "memory_prompt": "Return three different short semantic labels for this memory. Each label must have THREE TO FIVE words. Absolute maximum: eight words. Labels describe different aspects, not full sentences. A label need not repeat every detail. Include at most one useful name or identifier per label. Use only facts stated in the input; never invent facts. Output only a JSON object with classifications: an array of exactly three distinct nonempty strings.",
+    "query_prompt": "Return three different short semantic labels for the information sought by this question. Each label must have THREE TO FIVE words. Absolute maximum: eight words. Labels describe different aspects, not full sentences. A label need not repeat every detail. Include at most one useful name or identifier per label. Do not answer the question or invent facts. Output only a JSON object with classifications: an array of exactly three distinct nonempty strings.",
+    "retry_instruction": "The previous output failed validation. Make the labels much shorter: TWO TO FOUR WORDS PER LABEL. Return three different brief noun phrases, not sentences. Count words. Only use information from the input."
+  }
+}

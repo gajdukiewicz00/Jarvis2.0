@@ -1,0 +1,638 @@
+{
+  "version": "hcr-synthetic-v3.1",
+  "namespace": "pilot",
+  "origin": "Invented by an AI coding assistant from domain templates; no real messages or personal data used.",
+  "human_review": "pending",
+  "memories": [
+    {
+      "memory_id": "pilot-s01-m1",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "domain": "project_decisions",
+      "text": "Velatrix project decision PX001-D: the original plan on April 2 selected the amber release channel for the public launch."
+    },
+    {
+      "memory_id": "pilot-s01-m2",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "domain": "project_decisions",
+      "text": "Velatrix project readiness PX001-R: Researcher Velatrix must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "pilot-s01-m3",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "domain": "project_decisions",
+      "text": "Velatrix sandbox decision: the internal training demo uses the amber channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "pilot-s01-m4",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "domain": "project_decisions",
+      "text": "Velatrix project amendment PX001-A: on April 3, the public launch channel changed from amber to copper; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "pilot-s01-m5",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "domain": "project_decisions",
+      "text": "Velatrix project archive PX001-K: the signed launch checklist is kept in the north studio 100 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "pilot-s01-m6",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "domain": "project_decisions",
+      "text": "Velatrix project constraint PX001-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "pilot-s02-m1",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "domain": "meetings",
+      "text": "Nemoris review booking PX002-D: the original invitation places the design review in the violet room at 09:00 on April 3."
+    },
+    {
+      "memory_id": "pilot-s02-m2",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "domain": "meetings",
+      "text": "Nemoris review responsibility PX002-R: Researcher Nemoris records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "pilot-s02-m3",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "domain": "meetings",
+      "text": "Nemoris rehearsal booking: a separate practice session remains in the violet room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "pilot-s02-m4",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "domain": "meetings",
+      "text": "Nemoris review revision PX002-A: the design review moved from the violet room to the white room at 11:00 on April 4, replacing the original invitation."
+    },
+    {
+      "memory_id": "pilot-s02-m5",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "domain": "meetings",
+      "text": "Nemoris review materials PX002-K: printed design diagrams are stored in the north studio 101 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "pilot-s02-m6",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "domain": "meetings",
+      "text": "Nemoris review access PX002-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "pilot-s03-m1",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "domain": "preferences",
+      "text": "Caldrin reading preference PX003-D: the initial choice was the silver theme for the long-form reading workspace on April 4."
+    },
+    {
+      "memory_id": "pilot-s03-m2",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "domain": "preferences",
+      "text": "Caldrin workspace responsibility PX003-R: Researcher Caldrin maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "pilot-s03-m3",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "domain": "preferences",
+      "text": "Caldrin presentation preference: short live presentations use the silver theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "pilot-s03-m4",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "domain": "preferences",
+      "text": "Caldrin preference update PX003-A: on April 5, the long-form reading theme changed from silver to orange, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "pilot-s03-m5",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "domain": "preferences",
+      "text": "Caldrin workspace archive PX003-K: the approved reading configuration is saved on the offline drive in the north studio 102 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "pilot-s03-m6",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "domain": "preferences",
+      "text": "Caldrin reading requirements PX003-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "pilot-s04-m1",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "domain": "tasks",
+      "text": "Ostrel packing task PX004-D: the initial dispatch plan assigned the green crate to the field kit on April 5."
+    },
+    {
+      "memory_id": "pilot-s04-m2",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "domain": "tasks",
+      "text": "Ostrel dispatch responsibility PX004-R: Researcher Ostrel signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "pilot-s04-m3",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "domain": "tasks",
+      "text": "Ostrel practice task: the classroom demonstration kit uses the green crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "pilot-s04-m4",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "domain": "tasks",
+      "text": "Ostrel dispatch amendment PX004-A: on April 6, the field kit was reassigned from the green crate to the black crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "pilot-s04-m5",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "domain": "tasks",
+      "text": "Ostrel inventory location PX004-K: the field-kit inventory sheet is in the north studio 103 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "pilot-s04-m6",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "domain": "tasks",
+      "text": "Ostrel dispatch prerequisites PX004-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "pilot-s05-m1",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "domain": "technical_constraints",
+      "text": "Phaedra gateway configuration PX005-D: the initial design on April 6 uses the blue protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "pilot-s05-m2",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "domain": "technical_constraints",
+      "text": "Phaedra gateway responsibility PX005-R: Researcher Phaedra approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "pilot-s05-m3",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "domain": "technical_constraints",
+      "text": "Phaedra simulator configuration: the isolated laboratory simulator retains the blue profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "pilot-s05-m4",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "domain": "technical_constraints",
+      "text": "Phaedra gateway revision PX005-A: on April 7, the external telemetry link switched from the blue profile to the red profile, superseding the initial design."
+    },
+    {
+      "memory_id": "pilot-s05-m5",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "domain": "technical_constraints",
+      "text": "Phaedra configuration archive PX005-K: the approved compatibility checklist is kept on the offline drive in the north studio 104 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "pilot-s05-m6",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "domain": "technical_constraints",
+      "text": "Phaedra gateway constraints PX005-C: external telemetry must work without Internet access and must keep payloads below 124 kilobytes."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "pilot-s01-q1",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "category": "direct",
+      "query": "Where is the signed launch checklist kept for the Velatrix project?",
+      "gold_ids": [
+        "pilot-s01-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s01-m5",
+          "source_quote": "Velatrix project archive PX001-K: the signed launch checklist is kept in the north studio 100 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s01-q2",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "category": "paraphrase",
+      "query": "What preparatory safeguards must the Velatrix public rollout satisfy?",
+      "gold_ids": [
+        "pilot-s01-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s01-m6",
+          "source_quote": "Velatrix project constraint PX001-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s01-q3",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "category": "multi_memory",
+      "query": "For Velatrix, find the required launch safeguards, who signs the checklist, and where that signed checklist is stored.",
+      "gold_ids": [
+        "pilot-s01-m2",
+        "pilot-s01-m5",
+        "pilot-s01-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s01-m2",
+          "source_quote": "Velatrix project readiness PX001-R: Researcher Velatrix must sign the export checklist before the public launch can proceed.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s01-m5",
+          "source_quote": "Velatrix project archive PX001-K: the signed launch checklist is kept in the north studio 100 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s01-m6",
+          "source_quote": "Velatrix project constraint PX001-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s01-q4",
+      "scenario_id": "pilot-s01",
+      "namespace": "pilot",
+      "category": "changed_decisions",
+      "query": "Which two notes document the original and revised public launch channel for Velatrix?",
+      "gold_ids": [
+        "pilot-s01-m1",
+        "pilot-s01-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s01-m1",
+          "source_quote": "Velatrix project decision PX001-D: the original plan on April 2 selected the amber release channel for the public launch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s01-m4",
+          "source_quote": "Velatrix project amendment PX001-A: on April 3, the public launch channel changed from amber to copper; the original launch-channel decision is superseded.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s02-q1",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "category": "direct",
+      "query": "Where are the printed design diagrams for the Nemoris review?",
+      "gold_ids": [
+        "pilot-s02-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s02-m5",
+          "source_quote": "Nemoris review materials PX002-K: printed design diagrams are stored in the north studio 101 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s02-q2",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "category": "paraphrase",
+      "query": "How should participants prepare to enter and work in the Nemoris review room without connectivity?",
+      "gold_ids": [
+        "pilot-s02-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s02-m6",
+          "source_quote": "Nemoris review access PX002-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s02-q3",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "category": "multi_memory",
+      "query": "For Nemoris, provide the note defining Researcher Nemoris’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "pilot-s02-m2",
+        "pilot-s02-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s02-m2",
+          "source_quote": "Nemoris review responsibility PX002-R: Researcher Nemoris records the design-review decisions and sends the minutes to the review group.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s02-m6",
+          "source_quote": "Nemoris review access PX002-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s02-q4",
+      "scenario_id": "pilot-s02",
+      "namespace": "pilot",
+      "category": "changed_decisions",
+      "query": "Find the original invitation and replacement room-and-time notice for the Nemoris design review.",
+      "gold_ids": [
+        "pilot-s02-m1",
+        "pilot-s02-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s02-m1",
+          "source_quote": "Nemoris review booking PX002-D: the original invitation places the design review in the violet room at 09:00 on April 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s02-m4",
+          "source_quote": "Nemoris review revision PX002-A: the design review moved from the violet room to the white room at 11:00 on April 4, replacing the original invitation.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s03-q1",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "category": "direct",
+      "query": "Where is the approved reading configuration for Caldrin saved?",
+      "gold_ids": [
+        "pilot-s03-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s03-m5",
+          "source_quote": "Caldrin workspace archive PX003-K: the approved reading configuration is saved on the offline drive in the north studio 102 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s03-q2",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "category": "paraphrase",
+      "query": "Which accessibility-related settings must survive a redesign of the Caldrin reading workspace?",
+      "gold_ids": [
+        "pilot-s03-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s03-m6",
+          "source_quote": "Caldrin reading requirements PX003-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s03-q3",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "category": "multi_memory",
+      "query": "For the Caldrin reading workspace, locate the required settings, the person approving defaults, and the saved configuration.",
+      "gold_ids": [
+        "pilot-s03-m2",
+        "pilot-s03-m5",
+        "pilot-s03-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s03-m2",
+          "source_quote": "Caldrin workspace responsibility PX003-R: Researcher Caldrin maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s03-m5",
+          "source_quote": "Caldrin workspace archive PX003-K: the approved reading configuration is saved on the offline drive in the north studio 102 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s03-m6",
+          "source_quote": "Caldrin reading requirements PX003-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s03-q4",
+      "scenario_id": "pilot-s03",
+      "namespace": "pilot",
+      "category": "changed_decisions",
+      "query": "Find the evidence for the initial and replacement long-form reading theme in Caldrin.",
+      "gold_ids": [
+        "pilot-s03-m1",
+        "pilot-s03-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s03-m1",
+          "source_quote": "Caldrin reading preference PX003-D: the initial choice was the silver theme for the long-form reading workspace on April 4.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s03-m4",
+          "source_quote": "Caldrin preference update PX003-A: on April 5, the long-form reading theme changed from silver to orange, replacing the initial reading choice.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s04-q1",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "category": "direct",
+      "query": "Where is the field-kit inventory sheet for Ostrel?",
+      "gold_ids": [
+        "pilot-s04-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s04-m5",
+          "source_quote": "Ostrel inventory location PX004-K: the field-kit inventory sheet is in the north studio 103 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s04-q2",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "category": "paraphrase",
+      "query": "What must be completed before the courier is allowed to take the Ostrel field kit?",
+      "gold_ids": [
+        "pilot-s04-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s04-m6",
+          "source_quote": "Ostrel dispatch prerequisites PX004-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s04-q3",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "category": "multi_memory",
+      "query": "For Ostrel, provide the note defining Researcher Ostrel’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "pilot-s04-m2",
+        "pilot-s04-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s04-m2",
+          "source_quote": "Ostrel dispatch responsibility PX004-R: Researcher Ostrel signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s04-m6",
+          "source_quote": "Ostrel dispatch prerequisites PX004-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s04-q4",
+      "scenario_id": "pilot-s04",
+      "namespace": "pilot",
+      "category": "changed_decisions",
+      "query": "Which notes establish the old and new crate assignment for the Ostrel field kit?",
+      "gold_ids": [
+        "pilot-s04-m1",
+        "pilot-s04-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s04-m1",
+          "source_quote": "Ostrel packing task PX004-D: the initial dispatch plan assigned the green crate to the field kit on April 5.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s04-m4",
+          "source_quote": "Ostrel dispatch amendment PX004-A: on April 6, the field kit was reassigned from the green crate to the black crate, replacing its initial dispatch plan.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s05-q1",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "category": "direct",
+      "query": "Where is the approved compatibility checklist for the Phaedra gateway?",
+      "gold_ids": [
+        "pilot-s05-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s05-m5",
+          "source_quote": "Phaedra configuration archive PX005-K: the approved compatibility checklist is kept on the offline drive in the north studio 104 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s05-q2",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "category": "paraphrase",
+      "query": "What connectivity and message-size limits constrain the Phaedra external telemetry gateway?",
+      "gold_ids": [
+        "pilot-s05-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s05-m6",
+          "source_quote": "Phaedra gateway constraints PX005-C: external telemetry must work without Internet access and must keep payloads below 124 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s05-q3",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "category": "multi_memory",
+      "query": "For the Phaedra gateway, locate the external-link constraints, the checklist approver, and the checklist storage location.",
+      "gold_ids": [
+        "pilot-s05-m2",
+        "pilot-s05-m5",
+        "pilot-s05-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s05-m2",
+          "source_quote": "Phaedra gateway responsibility PX005-R: Researcher Phaedra approves the external-link compatibility checklist before deployment.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s05-m5",
+          "source_quote": "Phaedra configuration archive PX005-K: the approved compatibility checklist is kept on the offline drive in the north studio 104 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s05-m6",
+          "source_quote": "Phaedra gateway constraints PX005-C: external telemetry must work without Internet access and must keep payloads below 124 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "pilot-s05-q4",
+      "scenario_id": "pilot-s05",
+      "namespace": "pilot",
+      "category": "changed_decisions",
+      "query": "Which records show the original and revised external telemetry profile for the Phaedra gateway?",
+      "gold_ids": [
+        "pilot-s05-m1",
+        "pilot-s05-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "pilot-s05-m1",
+          "source_quote": "Phaedra gateway configuration PX005-D: the initial design on April 6 uses the blue protocol profile for the external telemetry link.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "pilot-s05-m4",
+          "source_quote": "Phaedra gateway revision PX005-A: on April 7, the external telemetry link switched from the blue profile to the red profile, superseding the initial design.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    }
+  ]
+}

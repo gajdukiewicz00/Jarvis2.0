@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "memories": 300,
+  "queries": 100,
+  "scenarios": 50,
+  "categories": {
+    "paraphrase": 20,
+    "distractors": 15,
+    "direct": 20,
+    "changed_decisions": 15,
+    "identifiers": 15,
+    "multi_memory": 15
+  },
+  "automated_checks": "quotas, uniqueness, namespace/scenario links, complete rationales with verbatim source quotes",
+  "human_review": "pending; semantic completeness and description faithfulness require review",
+  "dataset_hash": "e9cea7efa5c474df260a91b15ba7710e3a734316488f522ae2a26861446063c8"
+}

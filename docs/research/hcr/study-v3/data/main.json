@@ -1,0 +1,4038 @@
+{
+  "version": "hcr-synthetic-v3.1",
+  "namespace": "main",
+  "origin": "Invented by an AI coding assistant from domain templates; no real messages or personal data used.",
+  "human_review": "pending",
+  "memories": [
+    {
+      "memory_id": "main-s01-m1",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Aster project decision MX001-D: the original plan on October 2 selected the amber release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s01-m2",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Aster project readiness MX001-R: Coordinator Aster must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s01-m3",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Aster sandbox decision: the internal training demo uses the amber channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s01-m4",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Aster project amendment MX001-A: on October 3, the public launch channel changed from amber to copper; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s01-m5",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Aster project archive MX001-K: the signed launch checklist is kept in the south room 100 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s01-m6",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Aster project constraint MX001-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s02-m1",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Beryl project decision MX002-D: the original plan on October 3 selected the violet release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s02-m2",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Beryl project readiness MX002-R: Coordinator Beryl must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s02-m3",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Beryl sandbox decision: the internal training demo uses the violet channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s02-m4",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Beryl project amendment MX002-A: on October 4, the public launch channel changed from violet to white; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s02-m5",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Beryl project archive MX002-K: the signed launch checklist is kept in the south room 101 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s02-m6",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Beryl project constraint MX002-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s03-m1",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Cobalt project decision MX003-D: the original plan on October 4 selected the silver release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s03-m2",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Cobalt project readiness MX003-R: Coordinator Cobalt must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s03-m3",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Cobalt sandbox decision: the internal training demo uses the silver channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s03-m4",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Cobalt project amendment MX003-A: on October 5, the public launch channel changed from silver to orange; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s03-m5",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Cobalt project archive MX003-K: the signed launch checklist is kept in the south room 102 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s03-m6",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Cobalt project constraint MX003-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s04-m1",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Dahlia project decision MX004-D: the original plan on October 5 selected the green release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s04-m2",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Dahlia project readiness MX004-R: Coordinator Dahlia must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s04-m3",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Dahlia sandbox decision: the internal training demo uses the green channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s04-m4",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Dahlia project amendment MX004-A: on October 6, the public launch channel changed from green to black; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s04-m5",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Dahlia project archive MX004-K: the signed launch checklist is kept in the south room 103 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s04-m6",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Dahlia project constraint MX004-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s05-m1",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Ember project decision MX005-D: the original plan on October 6 selected the blue release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s05-m2",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Ember project readiness MX005-R: Coordinator Ember must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s05-m3",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Ember sandbox decision: the internal training demo uses the blue channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s05-m4",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Ember project amendment MX005-A: on October 7, the public launch channel changed from blue to red; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s05-m5",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Ember project archive MX005-K: the signed launch checklist is kept in the south room 104 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s05-m6",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Ember project constraint MX005-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s06-m1",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Fennel project decision MX006-D: the original plan on October 7 selected the amber release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s06-m2",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Fennel project readiness MX006-R: Coordinator Fennel must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s06-m3",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Fennel sandbox decision: the internal training demo uses the amber channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s06-m4",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Fennel project amendment MX006-A: on October 8, the public launch channel changed from amber to copper; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s06-m5",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Fennel project archive MX006-K: the signed launch checklist is kept in the south room 105 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s06-m6",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Fennel project constraint MX006-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s07-m1",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Garnet project decision MX007-D: the original plan on October 8 selected the violet release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s07-m2",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Garnet project readiness MX007-R: Coordinator Garnet must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s07-m3",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Garnet sandbox decision: the internal training demo uses the violet channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s07-m4",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Garnet project amendment MX007-A: on October 9, the public launch channel changed from violet to white; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s07-m5",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Garnet project archive MX007-K: the signed launch checklist is kept in the south room 106 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s07-m6",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Garnet project constraint MX007-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s08-m1",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Hazel project decision MX008-D: the original plan on October 9 selected the silver release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s08-m2",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Hazel project readiness MX008-R: Coordinator Hazel must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s08-m3",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Hazel sandbox decision: the internal training demo uses the silver channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s08-m4",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Hazel project amendment MX008-A: on October 10, the public launch channel changed from silver to orange; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s08-m5",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Hazel project archive MX008-K: the signed launch checklist is kept in the south room 107 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s08-m6",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Hazel project constraint MX008-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s09-m1",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Indigo project decision MX009-D: the original plan on October 10 selected the green release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s09-m2",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Indigo project readiness MX009-R: Coordinator Indigo must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s09-m3",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Indigo sandbox decision: the internal training demo uses the green channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s09-m4",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Indigo project amendment MX009-A: on October 11, the public launch channel changed from green to black; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s09-m5",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Indigo project archive MX009-K: the signed launch checklist is kept in the south room 108 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s09-m6",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Indigo project constraint MX009-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s10-m1",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Juniper project decision MX010-D: the original plan on October 11 selected the blue release channel for the public launch."
+    },
+    {
+      "memory_id": "main-s10-m2",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Juniper project readiness MX010-R: Coordinator Juniper must sign the export checklist before the public launch can proceed."
+    },
+    {
+      "memory_id": "main-s10-m3",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Juniper sandbox decision: the internal training demo uses the blue channel. This note does not govern the public launch."
+    },
+    {
+      "memory_id": "main-s10-m4",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Juniper project amendment MX010-A: on October 12, the public launch channel changed from blue to red; the original launch-channel decision is superseded."
+    },
+    {
+      "memory_id": "main-s10-m5",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Juniper project archive MX010-K: the signed launch checklist is kept in the south room 109 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s10-m6",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "domain": "project_decisions",
+      "text": "Juniper project constraint MX010-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal."
+    },
+    {
+      "memory_id": "main-s11-m1",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Kestrel review booking MX011-D: the original invitation places the design review in the amber room at 09:00 on October 12."
+    },
+    {
+      "memory_id": "main-s11-m2",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Kestrel review responsibility MX011-R: Coordinator Kestrel records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s11-m3",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Kestrel rehearsal booking: a separate practice session remains in the amber room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s11-m4",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Kestrel review revision MX011-A: the design review moved from the amber room to the copper room at 11:00 on October 13, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s11-m5",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Kestrel review materials MX011-K: printed design diagrams are stored in the south room 110 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s11-m6",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Kestrel review access MX011-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s12-m1",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Linden review booking MX012-D: the original invitation places the design review in the violet room at 09:00 on October 13."
+    },
+    {
+      "memory_id": "main-s12-m2",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Linden review responsibility MX012-R: Coordinator Linden records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s12-m3",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Linden rehearsal booking: a separate practice session remains in the violet room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s12-m4",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Linden review revision MX012-A: the design review moved from the violet room to the white room at 11:00 on October 14, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s12-m5",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Linden review materials MX012-K: printed design diagrams are stored in the south room 111 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s12-m6",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Linden review access MX012-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s13-m1",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Mallow review booking MX013-D: the original invitation places the design review in the silver room at 09:00 on October 14."
+    },
+    {
+      "memory_id": "main-s13-m2",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Mallow review responsibility MX013-R: Coordinator Mallow records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s13-m3",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Mallow rehearsal booking: a separate practice session remains in the silver room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s13-m4",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Mallow review revision MX013-A: the design review moved from the silver room to the orange room at 11:00 on October 15, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s13-m5",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Mallow review materials MX013-K: printed design diagrams are stored in the south room 112 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s13-m6",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Mallow review access MX013-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s14-m1",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Nimbus review booking MX014-D: the original invitation places the design review in the green room at 09:00 on October 15."
+    },
+    {
+      "memory_id": "main-s14-m2",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Nimbus review responsibility MX014-R: Coordinator Nimbus records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s14-m3",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Nimbus rehearsal booking: a separate practice session remains in the green room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s14-m4",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Nimbus review revision MX014-A: the design review moved from the green room to the black room at 11:00 on October 16, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s14-m5",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Nimbus review materials MX014-K: printed design diagrams are stored in the south room 113 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s14-m6",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Nimbus review access MX014-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s15-m1",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Orchid review booking MX015-D: the original invitation places the design review in the blue room at 09:00 on October 16."
+    },
+    {
+      "memory_id": "main-s15-m2",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Orchid review responsibility MX015-R: Coordinator Orchid records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s15-m3",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Orchid rehearsal booking: a separate practice session remains in the blue room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s15-m4",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Orchid review revision MX015-A: the design review moved from the blue room to the red room at 11:00 on October 17, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s15-m5",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Orchid review materials MX015-K: printed design diagrams are stored in the south room 114 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s15-m6",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Orchid review access MX015-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s16-m1",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Pebble review booking MX016-D: the original invitation places the design review in the amber room at 09:00 on October 17."
+    },
+    {
+      "memory_id": "main-s16-m2",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Pebble review responsibility MX016-R: Coordinator Pebble records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s16-m3",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Pebble rehearsal booking: a separate practice session remains in the amber room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s16-m4",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Pebble review revision MX016-A: the design review moved from the amber room to the copper room at 11:00 on October 18, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s16-m5",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Pebble review materials MX016-K: printed design diagrams are stored in the south room 115 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s16-m6",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Pebble review access MX016-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s17-m1",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Quartz review booking MX017-D: the original invitation places the design review in the violet room at 09:00 on October 18."
+    },
+    {
+      "memory_id": "main-s17-m2",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Quartz review responsibility MX017-R: Coordinator Quartz records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s17-m3",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Quartz rehearsal booking: a separate practice session remains in the violet room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s17-m4",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Quartz review revision MX017-A: the design review moved from the violet room to the white room at 11:00 on October 19, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s17-m5",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Quartz review materials MX017-K: printed design diagrams are stored in the south room 116 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s17-m6",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Quartz review access MX017-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s18-m1",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Rowan review booking MX018-D: the original invitation places the design review in the silver room at 09:00 on October 19."
+    },
+    {
+      "memory_id": "main-s18-m2",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Rowan review responsibility MX018-R: Coordinator Rowan records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s18-m3",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Rowan rehearsal booking: a separate practice session remains in the silver room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s18-m4",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Rowan review revision MX018-A: the design review moved from the silver room to the orange room at 11:00 on October 20, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s18-m5",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Rowan review materials MX018-K: printed design diagrams are stored in the south room 117 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s18-m6",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Rowan review access MX018-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s19-m1",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Saffron review booking MX019-D: the original invitation places the design review in the green room at 09:00 on October 20."
+    },
+    {
+      "memory_id": "main-s19-m2",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Saffron review responsibility MX019-R: Coordinator Saffron records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s19-m3",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Saffron rehearsal booking: a separate practice session remains in the green room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s19-m4",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Saffron review revision MX019-A: the design review moved from the green room to the black room at 11:00 on October 21, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s19-m5",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Saffron review materials MX019-K: printed design diagrams are stored in the south room 118 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s19-m6",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Saffron review access MX019-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s20-m1",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Tundra review booking MX020-D: the original invitation places the design review in the blue room at 09:00 on October 21."
+    },
+    {
+      "memory_id": "main-s20-m2",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Tundra review responsibility MX020-R: Coordinator Tundra records the design-review decisions and sends the minutes to the review group."
+    },
+    {
+      "memory_id": "main-s20-m3",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Tundra rehearsal booking: a separate practice session remains in the blue room at 09:00. It is not the design review."
+    },
+    {
+      "memory_id": "main-s20-m4",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Tundra review revision MX020-A: the design review moved from the blue room to the red room at 11:00 on October 22, replacing the original invitation."
+    },
+    {
+      "memory_id": "main-s20-m5",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Tundra review materials MX020-K: printed design diagrams are stored in the south room 119 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s20-m6",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "domain": "meetings",
+      "text": "Tundra review access MX020-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room."
+    },
+    {
+      "memory_id": "main-s21-m1",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Umber reading preference MX021-D: the initial choice was the amber theme for the long-form reading workspace on October 2."
+    },
+    {
+      "memory_id": "main-s21-m2",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Umber workspace responsibility MX021-R: Coordinator Umber maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s21-m3",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Umber presentation preference: short live presentations use the amber theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s21-m4",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Umber preference update MX021-A: on October 3, the long-form reading theme changed from amber to copper, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s21-m5",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Umber workspace archive MX021-K: the approved reading configuration is saved on the offline drive in the south room 120 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s21-m6",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Umber reading requirements MX021-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s22-m1",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Vesper reading preference MX022-D: the initial choice was the violet theme for the long-form reading workspace on October 3."
+    },
+    {
+      "memory_id": "main-s22-m2",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Vesper workspace responsibility MX022-R: Coordinator Vesper maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s22-m3",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Vesper presentation preference: short live presentations use the violet theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s22-m4",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Vesper preference update MX022-A: on October 4, the long-form reading theme changed from violet to white, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s22-m5",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Vesper workspace archive MX022-K: the approved reading configuration is saved on the offline drive in the south room 121 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s22-m6",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Vesper reading requirements MX022-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s23-m1",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Willow reading preference MX023-D: the initial choice was the silver theme for the long-form reading workspace on October 4."
+    },
+    {
+      "memory_id": "main-s23-m2",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Willow workspace responsibility MX023-R: Coordinator Willow maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s23-m3",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Willow presentation preference: short live presentations use the silver theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s23-m4",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Willow preference update MX023-A: on October 5, the long-form reading theme changed from silver to orange, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s23-m5",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Willow workspace archive MX023-K: the approved reading configuration is saved on the offline drive in the south room 122 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s23-m6",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Willow reading requirements MX023-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s24-m1",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Xenia reading preference MX024-D: the initial choice was the green theme for the long-form reading workspace on October 5."
+    },
+    {
+      "memory_id": "main-s24-m2",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Xenia workspace responsibility MX024-R: Coordinator Xenia maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s24-m3",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Xenia presentation preference: short live presentations use the green theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s24-m4",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Xenia preference update MX024-A: on October 6, the long-form reading theme changed from green to black, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s24-m5",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Xenia workspace archive MX024-K: the approved reading configuration is saved on the offline drive in the south room 123 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s24-m6",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Xenia reading requirements MX024-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s25-m1",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Yarrow reading preference MX025-D: the initial choice was the blue theme for the long-form reading workspace on October 6."
+    },
+    {
+      "memory_id": "main-s25-m2",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Yarrow workspace responsibility MX025-R: Coordinator Yarrow maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s25-m3",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Yarrow presentation preference: short live presentations use the blue theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s25-m4",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Yarrow preference update MX025-A: on October 7, the long-form reading theme changed from blue to red, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s25-m5",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Yarrow workspace archive MX025-K: the approved reading configuration is saved on the offline drive in the south room 124 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s25-m6",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Yarrow reading requirements MX025-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s26-m1",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Zephyr reading preference MX026-D: the initial choice was the amber theme for the long-form reading workspace on October 7."
+    },
+    {
+      "memory_id": "main-s26-m2",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Zephyr workspace responsibility MX026-R: Coordinator Zephyr maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s26-m3",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Zephyr presentation preference: short live presentations use the amber theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s26-m4",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Zephyr preference update MX026-A: on October 8, the long-form reading theme changed from amber to copper, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s26-m5",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Zephyr workspace archive MX026-K: the approved reading configuration is saved on the offline drive in the south room 125 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s26-m6",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Zephyr reading requirements MX026-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s27-m1",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Alder reading preference MX027-D: the initial choice was the violet theme for the long-form reading workspace on October 8."
+    },
+    {
+      "memory_id": "main-s27-m2",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Alder workspace responsibility MX027-R: Coordinator Alder maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s27-m3",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Alder presentation preference: short live presentations use the violet theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s27-m4",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Alder preference update MX027-A: on October 9, the long-form reading theme changed from violet to white, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s27-m5",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Alder workspace archive MX027-K: the approved reading configuration is saved on the offline drive in the south room 126 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s27-m6",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Alder reading requirements MX027-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s28-m1",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Bracken reading preference MX028-D: the initial choice was the silver theme for the long-form reading workspace on October 9."
+    },
+    {
+      "memory_id": "main-s28-m2",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Bracken workspace responsibility MX028-R: Coordinator Bracken maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s28-m3",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Bracken presentation preference: short live presentations use the silver theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s28-m4",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Bracken preference update MX028-A: on October 10, the long-form reading theme changed from silver to orange, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s28-m5",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Bracken workspace archive MX028-K: the approved reading configuration is saved on the offline drive in the south room 127 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s28-m6",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Bracken reading requirements MX028-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s29-m1",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Cinder reading preference MX029-D: the initial choice was the green theme for the long-form reading workspace on October 10."
+    },
+    {
+      "memory_id": "main-s29-m2",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Cinder workspace responsibility MX029-R: Coordinator Cinder maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s29-m3",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Cinder presentation preference: short live presentations use the green theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s29-m4",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Cinder preference update MX029-A: on October 11, the long-form reading theme changed from green to black, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s29-m5",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Cinder workspace archive MX029-K: the approved reading configuration is saved on the offline drive in the south room 128 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s29-m6",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Cinder reading requirements MX029-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s30-m1",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Dune reading preference MX030-D: the initial choice was the blue theme for the long-form reading workspace on October 11."
+    },
+    {
+      "memory_id": "main-s30-m2",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Dune workspace responsibility MX030-R: Coordinator Dune maintains the shared reading configuration and approves changes to its defaults."
+    },
+    {
+      "memory_id": "main-s30-m3",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Dune presentation preference: short live presentations use the blue theme. This preference is separate from long-form reading."
+    },
+    {
+      "memory_id": "main-s30-m4",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Dune preference update MX030-A: on October 12, the long-form reading theme changed from blue to red, replacing the initial reading choice."
+    },
+    {
+      "memory_id": "main-s30-m5",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Dune workspace archive MX030-K: the approved reading configuration is saved on the offline drive in the south room 129 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s30-m6",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "domain": "preferences",
+      "text": "Dune reading requirements MX030-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting."
+    },
+    {
+      "memory_id": "main-s31-m1",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Elm packing task MX031-D: the initial dispatch plan assigned the amber crate to the field kit on October 12."
+    },
+    {
+      "memory_id": "main-s31-m2",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Elm dispatch responsibility MX031-R: Coordinator Elm signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s31-m3",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Elm practice task: the classroom demonstration kit uses the amber crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s31-m4",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Elm dispatch amendment MX031-A: on October 13, the field kit was reassigned from the amber crate to the copper crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s31-m5",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Elm inventory location MX031-K: the field-kit inventory sheet is in the south room 130 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s31-m6",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Elm dispatch prerequisites MX031-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s32-m1",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Flint packing task MX032-D: the initial dispatch plan assigned the violet crate to the field kit on October 13."
+    },
+    {
+      "memory_id": "main-s32-m2",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Flint dispatch responsibility MX032-R: Coordinator Flint signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s32-m3",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Flint practice task: the classroom demonstration kit uses the violet crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s32-m4",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Flint dispatch amendment MX032-A: on October 14, the field kit was reassigned from the violet crate to the white crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s32-m5",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Flint inventory location MX032-K: the field-kit inventory sheet is in the south room 131 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s32-m6",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Flint dispatch prerequisites MX032-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s33-m1",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Grove packing task MX033-D: the initial dispatch plan assigned the silver crate to the field kit on October 14."
+    },
+    {
+      "memory_id": "main-s33-m2",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Grove dispatch responsibility MX033-R: Coordinator Grove signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s33-m3",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Grove practice task: the classroom demonstration kit uses the silver crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s33-m4",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Grove dispatch amendment MX033-A: on October 15, the field kit was reassigned from the silver crate to the orange crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s33-m5",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Grove inventory location MX033-K: the field-kit inventory sheet is in the south room 132 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s33-m6",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Grove dispatch prerequisites MX033-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s34-m1",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Heather packing task MX034-D: the initial dispatch plan assigned the green crate to the field kit on October 15."
+    },
+    {
+      "memory_id": "main-s34-m2",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Heather dispatch responsibility MX034-R: Coordinator Heather signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s34-m3",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Heather practice task: the classroom demonstration kit uses the green crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s34-m4",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Heather dispatch amendment MX034-A: on October 16, the field kit was reassigned from the green crate to the black crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s34-m5",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Heather inventory location MX034-K: the field-kit inventory sheet is in the south room 133 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s34-m6",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Heather dispatch prerequisites MX034-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s35-m1",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Iris packing task MX035-D: the initial dispatch plan assigned the blue crate to the field kit on October 16."
+    },
+    {
+      "memory_id": "main-s35-m2",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Iris dispatch responsibility MX035-R: Coordinator Iris signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s35-m3",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Iris practice task: the classroom demonstration kit uses the blue crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s35-m4",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Iris dispatch amendment MX035-A: on October 17, the field kit was reassigned from the blue crate to the red crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s35-m5",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Iris inventory location MX035-K: the field-kit inventory sheet is in the south room 134 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s35-m6",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Iris dispatch prerequisites MX035-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s36-m1",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Jasper packing task MX036-D: the initial dispatch plan assigned the amber crate to the field kit on October 17."
+    },
+    {
+      "memory_id": "main-s36-m2",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Jasper dispatch responsibility MX036-R: Coordinator Jasper signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s36-m3",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Jasper practice task: the classroom demonstration kit uses the amber crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s36-m4",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Jasper dispatch amendment MX036-A: on October 18, the field kit was reassigned from the amber crate to the copper crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s36-m5",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Jasper inventory location MX036-K: the field-kit inventory sheet is in the south room 135 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s36-m6",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Jasper dispatch prerequisites MX036-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s37-m1",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Kelpie packing task MX037-D: the initial dispatch plan assigned the violet crate to the field kit on October 18."
+    },
+    {
+      "memory_id": "main-s37-m2",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Kelpie dispatch responsibility MX037-R: Coordinator Kelpie signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s37-m3",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Kelpie practice task: the classroom demonstration kit uses the violet crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s37-m4",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Kelpie dispatch amendment MX037-A: on October 19, the field kit was reassigned from the violet crate to the white crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s37-m5",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Kelpie inventory location MX037-K: the field-kit inventory sheet is in the south room 136 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s37-m6",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Kelpie dispatch prerequisites MX037-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s38-m1",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Laurel packing task MX038-D: the initial dispatch plan assigned the silver crate to the field kit on October 19."
+    },
+    {
+      "memory_id": "main-s38-m2",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Laurel dispatch responsibility MX038-R: Coordinator Laurel signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s38-m3",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Laurel practice task: the classroom demonstration kit uses the silver crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s38-m4",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Laurel dispatch amendment MX038-A: on October 20, the field kit was reassigned from the silver crate to the orange crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s38-m5",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Laurel inventory location MX038-K: the field-kit inventory sheet is in the south room 137 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s38-m6",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Laurel dispatch prerequisites MX038-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s39-m1",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Mica packing task MX039-D: the initial dispatch plan assigned the green crate to the field kit on October 20."
+    },
+    {
+      "memory_id": "main-s39-m2",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Mica dispatch responsibility MX039-R: Coordinator Mica signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s39-m3",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Mica practice task: the classroom demonstration kit uses the green crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s39-m4",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Mica dispatch amendment MX039-A: on October 21, the field kit was reassigned from the green crate to the black crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s39-m5",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Mica inventory location MX039-K: the field-kit inventory sheet is in the south room 138 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s39-m6",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Mica dispatch prerequisites MX039-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s40-m1",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Nettle packing task MX040-D: the initial dispatch plan assigned the blue crate to the field kit on October 21."
+    },
+    {
+      "memory_id": "main-s40-m2",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Nettle dispatch responsibility MX040-R: Coordinator Nettle signs the field-kit inventory before the courier may collect it."
+    },
+    {
+      "memory_id": "main-s40-m3",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Nettle practice task: the classroom demonstration kit uses the blue crate and is not part of the courier dispatch."
+    },
+    {
+      "memory_id": "main-s40-m4",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Nettle dispatch amendment MX040-A: on October 22, the field kit was reassigned from the blue crate to the red crate, replacing its initial dispatch plan."
+    },
+    {
+      "memory_id": "main-s40-m5",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Nettle inventory location MX040-K: the field-kit inventory sheet is in the south room 139 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s40-m6",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "domain": "tasks",
+      "text": "Nettle dispatch prerequisites MX040-C: courier collection requires a signed inventory and a completed battery check for the field kit."
+    },
+    {
+      "memory_id": "main-s41-m1",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Opal gateway configuration MX041-D: the initial design on October 2 uses the amber protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s41-m2",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Opal gateway responsibility MX041-R: Coordinator Opal approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s41-m3",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Opal simulator configuration: the isolated laboratory simulator retains the amber profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s41-m4",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Opal gateway revision MX041-A: on October 3, the external telemetry link switched from the amber profile to the copper profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s41-m5",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Opal configuration archive MX041-K: the approved compatibility checklist is kept on the offline drive in the south room 140 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s41-m6",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Opal gateway constraints MX041-C: external telemetry must work without Internet access and must keep payloads below 160 kilobytes."
+    },
+    {
+      "memory_id": "main-s42-m1",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Plover gateway configuration MX042-D: the initial design on October 3 uses the violet protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s42-m2",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Plover gateway responsibility MX042-R: Coordinator Plover approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s42-m3",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Plover simulator configuration: the isolated laboratory simulator retains the violet profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s42-m4",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Plover gateway revision MX042-A: on October 4, the external telemetry link switched from the violet profile to the white profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s42-m5",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Plover configuration archive MX042-K: the approved compatibility checklist is kept on the offline drive in the south room 141 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s42-m6",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Plover gateway constraints MX042-C: external telemetry must work without Internet access and must keep payloads below 161 kilobytes."
+    },
+    {
+      "memory_id": "main-s43-m1",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Quince gateway configuration MX043-D: the initial design on October 4 uses the silver protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s43-m2",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Quince gateway responsibility MX043-R: Coordinator Quince approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s43-m3",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Quince simulator configuration: the isolated laboratory simulator retains the silver profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s43-m4",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Quince gateway revision MX043-A: on October 5, the external telemetry link switched from the silver profile to the orange profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s43-m5",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Quince configuration archive MX043-K: the approved compatibility checklist is kept on the offline drive in the south room 142 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s43-m6",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Quince gateway constraints MX043-C: external telemetry must work without Internet access and must keep payloads below 162 kilobytes."
+    },
+    {
+      "memory_id": "main-s44-m1",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Reed gateway configuration MX044-D: the initial design on October 5 uses the green protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s44-m2",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Reed gateway responsibility MX044-R: Coordinator Reed approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s44-m3",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Reed simulator configuration: the isolated laboratory simulator retains the green profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s44-m4",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Reed gateway revision MX044-A: on October 6, the external telemetry link switched from the green profile to the black profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s44-m5",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Reed configuration archive MX044-K: the approved compatibility checklist is kept on the offline drive in the south room 143 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s44-m6",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Reed gateway constraints MX044-C: external telemetry must work without Internet access and must keep payloads below 163 kilobytes."
+    },
+    {
+      "memory_id": "main-s45-m1",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Sorrel gateway configuration MX045-D: the initial design on October 6 uses the blue protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s45-m2",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Sorrel gateway responsibility MX045-R: Coordinator Sorrel approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s45-m3",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Sorrel simulator configuration: the isolated laboratory simulator retains the blue profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s45-m4",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Sorrel gateway revision MX045-A: on October 7, the external telemetry link switched from the blue profile to the red profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s45-m5",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Sorrel configuration archive MX045-K: the approved compatibility checklist is kept on the offline drive in the south room 144 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s45-m6",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Sorrel gateway constraints MX045-C: external telemetry must work without Internet access and must keep payloads below 164 kilobytes."
+    },
+    {
+      "memory_id": "main-s46-m1",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Thistle gateway configuration MX046-D: the initial design on October 7 uses the amber protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s46-m2",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Thistle gateway responsibility MX046-R: Coordinator Thistle approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s46-m3",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Thistle simulator configuration: the isolated laboratory simulator retains the amber profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s46-m4",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Thistle gateway revision MX046-A: on October 8, the external telemetry link switched from the amber profile to the copper profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s46-m5",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Thistle configuration archive MX046-K: the approved compatibility checklist is kept on the offline drive in the south room 145 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s46-m6",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Thistle gateway constraints MX046-C: external telemetry must work without Internet access and must keep payloads below 165 kilobytes."
+    },
+    {
+      "memory_id": "main-s47-m1",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Urchin gateway configuration MX047-D: the initial design on October 8 uses the violet protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s47-m2",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Urchin gateway responsibility MX047-R: Coordinator Urchin approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s47-m3",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Urchin simulator configuration: the isolated laboratory simulator retains the violet profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s47-m4",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Urchin gateway revision MX047-A: on October 9, the external telemetry link switched from the violet profile to the white profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s47-m5",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Urchin configuration archive MX047-K: the approved compatibility checklist is kept on the offline drive in the south room 146 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s47-m6",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Urchin gateway constraints MX047-C: external telemetry must work without Internet access and must keep payloads below 166 kilobytes."
+    },
+    {
+      "memory_id": "main-s48-m1",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Vale gateway configuration MX048-D: the initial design on October 9 uses the silver protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s48-m2",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Vale gateway responsibility MX048-R: Coordinator Vale approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s48-m3",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Vale simulator configuration: the isolated laboratory simulator retains the silver profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s48-m4",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Vale gateway revision MX048-A: on October 10, the external telemetry link switched from the silver profile to the orange profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s48-m5",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Vale configuration archive MX048-K: the approved compatibility checklist is kept on the offline drive in the south room 147 cabinet, drawer 3."
+    },
+    {
+      "memory_id": "main-s48-m6",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Vale gateway constraints MX048-C: external telemetry must work without Internet access and must keep payloads below 167 kilobytes."
+    },
+    {
+      "memory_id": "main-s49-m1",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Wren gateway configuration MX049-D: the initial design on October 10 uses the green protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s49-m2",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Wren gateway responsibility MX049-R: Coordinator Wren approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s49-m3",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Wren simulator configuration: the isolated laboratory simulator retains the green profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s49-m4",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Wren gateway revision MX049-A: on October 11, the external telemetry link switched from the green profile to the black profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s49-m5",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Wren configuration archive MX049-K: the approved compatibility checklist is kept on the offline drive in the south room 148 cabinet, drawer 1."
+    },
+    {
+      "memory_id": "main-s49-m6",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Wren gateway constraints MX049-C: external telemetry must work without Internet access and must keep payloads below 168 kilobytes."
+    },
+    {
+      "memory_id": "main-s50-m1",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Zinnia gateway configuration MX050-D: the initial design on October 11 uses the blue protocol profile for the external telemetry link."
+    },
+    {
+      "memory_id": "main-s50-m2",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Zinnia gateway responsibility MX050-R: Coordinator Zinnia approves the external-link compatibility checklist before deployment."
+    },
+    {
+      "memory_id": "main-s50-m3",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Zinnia simulator configuration: the isolated laboratory simulator retains the blue profile; it does not connect to external telemetry."
+    },
+    {
+      "memory_id": "main-s50-m4",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Zinnia gateway revision MX050-A: on October 12, the external telemetry link switched from the blue profile to the red profile, superseding the initial design."
+    },
+    {
+      "memory_id": "main-s50-m5",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Zinnia configuration archive MX050-K: the approved compatibility checklist is kept on the offline drive in the south room 149 cabinet, drawer 2."
+    },
+    {
+      "memory_id": "main-s50-m6",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "domain": "technical_constraints",
+      "text": "Zinnia gateway constraints MX050-C: external telemetry must work without Internet access and must keep payloads below 169 kilobytes."
+    }
+  ],
+  "queries": [
+    {
+      "query_id": "main-s01-q1",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What preparatory safeguards must the Aster public rollout satisfy?",
+      "gold_ids": [
+        "main-s01-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s01-m6",
+          "source_quote": "Aster project constraint MX001-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s01-q2",
+      "scenario_id": "main-s01",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Which Aster note specifies the channel for the internal training demo rather than the public launch?",
+      "gold_ids": [
+        "main-s01-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s01-m3",
+          "source_quote": "Aster sandbox decision: the internal training demo uses the amber channel. This note does not govern the public launch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s02-q1",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the signed launch checklist kept for the Beryl project?",
+      "gold_ids": [
+        "main-s02-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s02-m5",
+          "source_quote": "Beryl project archive MX002-K: the signed launch checklist is kept in the south room 101 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s02-q2",
+      "scenario_id": "main-s02",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which two notes document the original and revised public launch channel for Beryl?",
+      "gold_ids": [
+        "main-s02-m1",
+        "main-s02-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s02-m1",
+          "source_quote": "Beryl project decision MX002-D: the original plan on October 3 selected the violet release channel for the public launch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s02-m4",
+          "source_quote": "Beryl project amendment MX002-A: on October 4, the public launch channel changed from violet to white; the original launch-channel decision is superseded.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s03-q1",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What preparatory safeguards must the Cobalt public rollout satisfy?",
+      "gold_ids": [
+        "main-s03-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s03-m6",
+          "source_quote": "Cobalt project constraint MX003-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s03-q2",
+      "scenario_id": "main-s03",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Which Cobalt note specifies the channel for the internal training demo rather than the public launch?",
+      "gold_ids": [
+        "main-s03-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s03-m3",
+          "source_quote": "Cobalt sandbox decision: the internal training demo uses the silver channel. This note does not govern the public launch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s04-q1",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX004-R?",
+      "gold_ids": [
+        "main-s04-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s04-m2",
+          "source_quote": "Dahlia project readiness MX004-R: Coordinator Dahlia must sign the export checklist before the public launch can proceed.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s04-q2",
+      "scenario_id": "main-s04",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Which Dahlia note specifies the channel for the internal training demo rather than the public launch?",
+      "gold_ids": [
+        "main-s04-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s04-m3",
+          "source_quote": "Dahlia sandbox decision: the internal training demo uses the green channel. This note does not govern the public launch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s05-q1",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX005-R?",
+      "gold_ids": [
+        "main-s05-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s05-m2",
+          "source_quote": "Ember project readiness MX005-R: Coordinator Ember must sign the export checklist before the public launch can proceed.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s05-q2",
+      "scenario_id": "main-s05",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What preparatory safeguards must the Ember public rollout satisfy?",
+      "gold_ids": [
+        "main-s05-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s05-m6",
+          "source_quote": "Ember project constraint MX005-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s06-q1",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Which Fennel note specifies the channel for the internal training demo rather than the public launch?",
+      "gold_ids": [
+        "main-s06-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s06-m3",
+          "source_quote": "Fennel sandbox decision: the internal training demo uses the amber channel. This note does not govern the public launch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s06-q2",
+      "scenario_id": "main-s06",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the signed launch checklist kept for the Fennel project?",
+      "gold_ids": [
+        "main-s06-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s06-m5",
+          "source_quote": "Fennel project archive MX006-K: the signed launch checklist is kept in the south room 105 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s07-q1",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What preparatory safeguards must the Garnet public rollout satisfy?",
+      "gold_ids": [
+        "main-s07-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s07-m6",
+          "source_quote": "Garnet project constraint MX007-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s07-q2",
+      "scenario_id": "main-s07",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX007-R?",
+      "gold_ids": [
+        "main-s07-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s07-m2",
+          "source_quote": "Garnet project readiness MX007-R: Coordinator Garnet must sign the export checklist before the public launch can proceed.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s08-q1",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX008-R?",
+      "gold_ids": [
+        "main-s08-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s08-m2",
+          "source_quote": "Hazel project readiness MX008-R: Coordinator Hazel must sign the export checklist before the public launch can proceed.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s08-q2",
+      "scenario_id": "main-s08",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Hazel, provide the note defining Coordinator Hazel’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "main-s08-m2",
+        "main-s08-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s08-m2",
+          "source_quote": "Hazel project readiness MX008-R: Coordinator Hazel must sign the export checklist before the public launch can proceed.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s08-m6",
+          "source_quote": "Hazel project constraint MX008-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s09-q1",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the signed launch checklist kept for the Indigo project?",
+      "gold_ids": [
+        "main-s09-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s09-m5",
+          "source_quote": "Indigo project archive MX009-K: the signed launch checklist is kept in the south room 108 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s09-q2",
+      "scenario_id": "main-s09",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which two notes document the original and revised public launch channel for Indigo?",
+      "gold_ids": [
+        "main-s09-m1",
+        "main-s09-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s09-m1",
+          "source_quote": "Indigo project decision MX009-D: the original plan on October 10 selected the green release channel for the public launch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s09-m4",
+          "source_quote": "Indigo project amendment MX009-A: on October 11, the public launch channel changed from green to black; the original launch-channel decision is superseded.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s10-q1",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the signed launch checklist kept for the Juniper project?",
+      "gold_ids": [
+        "main-s10-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s10-m5",
+          "source_quote": "Juniper project archive MX010-K: the signed launch checklist is kept in the south room 109 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s10-q2",
+      "scenario_id": "main-s10",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX010-R?",
+      "gold_ids": [
+        "main-s10-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s10-m2",
+          "source_quote": "Juniper project readiness MX010-R: Coordinator Juniper must sign the export checklist before the public launch can proceed.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s11-q1",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "How should participants prepare to enter and work in the Kestrel review room without connectivity?",
+      "gold_ids": [
+        "main-s11-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s11-m6",
+          "source_quote": "Kestrel review access MX011-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s11-q2",
+      "scenario_id": "main-s11",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where are the printed design diagrams for the Kestrel review?",
+      "gold_ids": [
+        "main-s11-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s11-m5",
+          "source_quote": "Kestrel review materials MX011-K: printed design diagrams are stored in the south room 110 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s12-q1",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the Linden practice-session booking that was not moved with the design review.",
+      "gold_ids": [
+        "main-s12-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s12-m3",
+          "source_quote": "Linden rehearsal booking: a separate practice session remains in the violet room at 09:00. It is not the design review.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s12-q2",
+      "scenario_id": "main-s12",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Find the original invitation and replacement room-and-time notice for the Linden design review.",
+      "gold_ids": [
+        "main-s12-m1",
+        "main-s12-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s12-m1",
+          "source_quote": "Linden review booking MX012-D: the original invitation places the design review in the violet room at 09:00 on October 13.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s12-m4",
+          "source_quote": "Linden review revision MX012-A: the design review moved from the violet room to the white room at 11:00 on October 14, replacing the original invitation.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s13-q1",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where are the printed design diagrams for the Mallow review?",
+      "gold_ids": [
+        "main-s13-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s13-m5",
+          "source_quote": "Mallow review materials MX013-K: printed design diagrams are stored in the south room 112 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s13-q2",
+      "scenario_id": "main-s13",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the Mallow practice-session booking that was not moved with the design review.",
+      "gold_ids": [
+        "main-s13-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s13-m3",
+          "source_quote": "Mallow rehearsal booking: a separate practice session remains in the silver room at 09:00. It is not the design review.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s14-q1",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX014-R?",
+      "gold_ids": [
+        "main-s14-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s14-m2",
+          "source_quote": "Nimbus review responsibility MX014-R: Coordinator Nimbus records the design-review decisions and sends the minutes to the review group.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s14-q2",
+      "scenario_id": "main-s14",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Find the original invitation and replacement room-and-time notice for the Nimbus design review.",
+      "gold_ids": [
+        "main-s14-m1",
+        "main-s14-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s14-m1",
+          "source_quote": "Nimbus review booking MX014-D: the original invitation places the design review in the green room at 09:00 on October 15.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s14-m4",
+          "source_quote": "Nimbus review revision MX014-A: the design review moved from the green room to the black room at 11:00 on October 16, replacing the original invitation.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s15-q1",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where are the printed design diagrams for the Orchid review?",
+      "gold_ids": [
+        "main-s15-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s15-m5",
+          "source_quote": "Orchid review materials MX015-K: printed design diagrams are stored in the south room 114 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s15-q2",
+      "scenario_id": "main-s15",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "How should participants prepare to enter and work in the Orchid review room without connectivity?",
+      "gold_ids": [
+        "main-s15-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s15-m6",
+          "source_quote": "Orchid review access MX015-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s16-q1",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Pebble, provide the note defining Coordinator Pebble’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "main-s16-m2",
+        "main-s16-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s16-m2",
+          "source_quote": "Pebble review responsibility MX016-R: Coordinator Pebble records the design-review decisions and sends the minutes to the review group.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s16-m6",
+          "source_quote": "Pebble review access MX016-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s16-q2",
+      "scenario_id": "main-s16",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Find the original invitation and replacement room-and-time notice for the Pebble design review.",
+      "gold_ids": [
+        "main-s16-m1",
+        "main-s16-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s16-m1",
+          "source_quote": "Pebble review booking MX016-D: the original invitation places the design review in the amber room at 09:00 on October 17.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s16-m4",
+          "source_quote": "Pebble review revision MX016-A: the design review moved from the amber room to the copper room at 11:00 on October 18, replacing the original invitation.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s17-q1",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For the Quartz design review, who writes the minutes, what must attendees bring or collect, and where are the diagrams?",
+      "gold_ids": [
+        "main-s17-m2",
+        "main-s17-m5",
+        "main-s17-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s17-m2",
+          "source_quote": "Quartz review responsibility MX017-R: Coordinator Quartz records the design-review decisions and sends the minutes to the review group.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s17-m5",
+          "source_quote": "Quartz review materials MX017-K: printed design diagrams are stored in the south room 116 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s17-m6",
+          "source_quote": "Quartz review access MX017-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s17-q2",
+      "scenario_id": "main-s17",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where are the printed design diagrams for the Quartz review?",
+      "gold_ids": [
+        "main-s17-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s17-m5",
+          "source_quote": "Quartz review materials MX017-K: printed design diagrams are stored in the south room 116 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s18-q1",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "How should participants prepare to enter and work in the Rowan review room without connectivity?",
+      "gold_ids": [
+        "main-s18-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s18-m6",
+          "source_quote": "Rowan review access MX018-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s18-q2",
+      "scenario_id": "main-s18",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Rowan, provide the note defining Coordinator Rowan’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "main-s18-m2",
+        "main-s18-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s18-m2",
+          "source_quote": "Rowan review responsibility MX018-R: Coordinator Rowan records the design-review decisions and sends the minutes to the review group.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s18-m6",
+          "source_quote": "Rowan review access MX018-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s19-q1",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For the Saffron design review, who writes the minutes, what must attendees bring or collect, and where are the diagrams?",
+      "gold_ids": [
+        "main-s19-m2",
+        "main-s19-m5",
+        "main-s19-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s19-m2",
+          "source_quote": "Saffron review responsibility MX019-R: Coordinator Saffron records the design-review decisions and sends the minutes to the review group.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s19-m5",
+          "source_quote": "Saffron review materials MX019-K: printed design diagrams are stored in the south room 118 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s19-m6",
+          "source_quote": "Saffron review access MX019-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s19-q2",
+      "scenario_id": "main-s19",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where are the printed design diagrams for the Saffron review?",
+      "gold_ids": [
+        "main-s19-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s19-m5",
+          "source_quote": "Saffron review materials MX019-K: printed design diagrams are stored in the south room 118 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s20-q1",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Tundra, provide the note defining Coordinator Tundra’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "main-s20-m2",
+        "main-s20-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s20-m2",
+          "source_quote": "Tundra review responsibility MX020-R: Coordinator Tundra records the design-review decisions and sends the minutes to the review group.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s20-m6",
+          "source_quote": "Tundra review access MX020-C: attendees must collect a visitor badge and bring a printed design diagram; network access is unavailable in the review room.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s20-q2",
+      "scenario_id": "main-s20",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where are the printed design diagrams for the Tundra review?",
+      "gold_ids": [
+        "main-s20-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s20-m5",
+          "source_quote": "Tundra review materials MX020-K: printed design diagrams are stored in the south room 119 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s21-q1",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Find the evidence for the initial and replacement long-form reading theme in Umber.",
+      "gold_ids": [
+        "main-s21-m1",
+        "main-s21-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s21-m1",
+          "source_quote": "Umber reading preference MX021-D: the initial choice was the amber theme for the long-form reading workspace on October 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s21-m4",
+          "source_quote": "Umber preference update MX021-A: on October 3, the long-form reading theme changed from amber to copper, replacing the initial reading choice.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s21-q2",
+      "scenario_id": "main-s21",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the approved reading configuration for Umber saved?",
+      "gold_ids": [
+        "main-s21-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s21-m5",
+          "source_quote": "Umber workspace archive MX021-K: the approved reading configuration is saved on the offline drive in the south room 120 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s22-q1",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the theme preference for Vesper short live presentations, excluding long-form reading.",
+      "gold_ids": [
+        "main-s22-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s22-m3",
+          "source_quote": "Vesper presentation preference: short live presentations use the violet theme. This preference is separate from long-form reading.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s22-q2",
+      "scenario_id": "main-s22",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Find the evidence for the initial and replacement long-form reading theme in Vesper.",
+      "gold_ids": [
+        "main-s22-m1",
+        "main-s22-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s22-m1",
+          "source_quote": "Vesper reading preference MX022-D: the initial choice was the violet theme for the long-form reading workspace on October 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s22-m4",
+          "source_quote": "Vesper preference update MX022-A: on October 4, the long-form reading theme changed from violet to white, replacing the initial reading choice.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s23-q1",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For the Willow reading workspace, locate the required settings, the person approving defaults, and the saved configuration.",
+      "gold_ids": [
+        "main-s23-m2",
+        "main-s23-m5",
+        "main-s23-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s23-m2",
+          "source_quote": "Willow workspace responsibility MX023-R: Coordinator Willow maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s23-m5",
+          "source_quote": "Willow workspace archive MX023-K: the approved reading configuration is saved on the offline drive in the south room 122 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s23-m6",
+          "source_quote": "Willow reading requirements MX023-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s23-q2",
+      "scenario_id": "main-s23",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the theme preference for Willow short live presentations, excluding long-form reading.",
+      "gold_ids": [
+        "main-s23-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s23-m3",
+          "source_quote": "Willow presentation preference: short live presentations use the silver theme. This preference is separate from long-form reading.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s24-q1",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the theme preference for Xenia short live presentations, excluding long-form reading.",
+      "gold_ids": [
+        "main-s24-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s24-m3",
+          "source_quote": "Xenia presentation preference: short live presentations use the green theme. This preference is separate from long-form reading.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s24-q2",
+      "scenario_id": "main-s24",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX024-R?",
+      "gold_ids": [
+        "main-s24-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s24-m2",
+          "source_quote": "Xenia workspace responsibility MX024-R: Coordinator Xenia maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s25-q1",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX025-R?",
+      "gold_ids": [
+        "main-s25-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s25-m2",
+          "source_quote": "Yarrow workspace responsibility MX025-R: Coordinator Yarrow maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s25-q2",
+      "scenario_id": "main-s25",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For the Yarrow reading workspace, locate the required settings, the person approving defaults, and the saved configuration.",
+      "gold_ids": [
+        "main-s25-m2",
+        "main-s25-m5",
+        "main-s25-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s25-m2",
+          "source_quote": "Yarrow workspace responsibility MX025-R: Coordinator Yarrow maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s25-m5",
+          "source_quote": "Yarrow workspace archive MX025-K: the approved reading configuration is saved on the offline drive in the south room 124 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s25-m6",
+          "source_quote": "Yarrow reading requirements MX025-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s26-q1",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the theme preference for Zephyr short live presentations, excluding long-form reading.",
+      "gold_ids": [
+        "main-s26-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s26-m3",
+          "source_quote": "Zephyr presentation preference: short live presentations use the amber theme. This preference is separate from long-form reading.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s26-q2",
+      "scenario_id": "main-s26",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Zephyr, provide the note defining Coordinator Zephyr’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "main-s26-m2",
+        "main-s26-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s26-m2",
+          "source_quote": "Zephyr workspace responsibility MX026-R: Coordinator Zephyr maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s26-m6",
+          "source_quote": "Zephyr reading requirements MX026-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s27-q1",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX027-R?",
+      "gold_ids": [
+        "main-s27-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s27-m2",
+          "source_quote": "Alder workspace responsibility MX027-R: Coordinator Alder maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s27-q2",
+      "scenario_id": "main-s27",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "Which accessibility-related settings must survive a redesign of the Alder reading workspace?",
+      "gold_ids": [
+        "main-s27-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s27-m6",
+          "source_quote": "Alder reading requirements MX027-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s28-q1",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "Which accessibility-related settings must survive a redesign of the Bracken reading workspace?",
+      "gold_ids": [
+        "main-s28-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s28-m6",
+          "source_quote": "Bracken reading requirements MX028-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s28-q2",
+      "scenario_id": "main-s28",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the approved reading configuration for Bracken saved?",
+      "gold_ids": [
+        "main-s28-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s28-m5",
+          "source_quote": "Bracken workspace archive MX028-K: the approved reading configuration is saved on the offline drive in the south room 127 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s29-q1",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX029-R?",
+      "gold_ids": [
+        "main-s29-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s29-m2",
+          "source_quote": "Cinder workspace responsibility MX029-R: Coordinator Cinder maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s29-q2",
+      "scenario_id": "main-s29",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For the Cinder reading workspace, locate the required settings, the person approving defaults, and the saved configuration.",
+      "gold_ids": [
+        "main-s29-m2",
+        "main-s29-m5",
+        "main-s29-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s29-m2",
+          "source_quote": "Cinder workspace responsibility MX029-R: Coordinator Cinder maintains the shared reading configuration and approves changes to its defaults.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s29-m5",
+          "source_quote": "Cinder workspace archive MX029-K: the approved reading configuration is saved on the offline drive in the south room 128 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s29-m6",
+          "source_quote": "Cinder reading requirements MX029-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s30-q1",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "Which accessibility-related settings must survive a redesign of the Dune reading workspace?",
+      "gold_ids": [
+        "main-s30-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s30-m6",
+          "source_quote": "Dune reading requirements MX030-C: the reading workspace must disable motion effects and retain adjustable font size. Theme changes cannot remove either setting.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s30-q2",
+      "scenario_id": "main-s30",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Find the evidence for the initial and replacement long-form reading theme in Dune.",
+      "gold_ids": [
+        "main-s30-m1",
+        "main-s30-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s30-m1",
+          "source_quote": "Dune reading preference MX030-D: the initial choice was the blue theme for the long-form reading workspace on October 11.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s30-m4",
+          "source_quote": "Dune preference update MX030-A: on October 12, the long-form reading theme changed from blue to red, replacing the initial reading choice.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s31-q1",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What must be completed before the courier is allowed to take the Elm field kit?",
+      "gold_ids": [
+        "main-s31-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s31-m6",
+          "source_quote": "Elm dispatch prerequisites MX031-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s31-q2",
+      "scenario_id": "main-s31",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX031-R?",
+      "gold_ids": [
+        "main-s31-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s31-m2",
+          "source_quote": "Elm dispatch responsibility MX031-R: Coordinator Elm signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s32-q1",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Flint, provide the note defining Coordinator Flint’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "main-s32-m2",
+        "main-s32-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s32-m2",
+          "source_quote": "Flint dispatch responsibility MX032-R: Coordinator Flint signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s32-m6",
+          "source_quote": "Flint dispatch prerequisites MX032-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s32-q2",
+      "scenario_id": "main-s32",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX032-R?",
+      "gold_ids": [
+        "main-s32-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s32-m2",
+          "source_quote": "Flint dispatch responsibility MX032-R: Coordinator Flint signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s33-q1",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What must be completed before the courier is allowed to take the Grove field kit?",
+      "gold_ids": [
+        "main-s33-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s33-m6",
+          "source_quote": "Grove dispatch prerequisites MX033-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s33-q2",
+      "scenario_id": "main-s33",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the field-kit inventory sheet for Grove?",
+      "gold_ids": [
+        "main-s33-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s33-m5",
+          "source_quote": "Grove inventory location MX033-K: the field-kit inventory sheet is in the south room 132 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s34-q1",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the field-kit inventory sheet for Heather?",
+      "gold_ids": [
+        "main-s34-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s34-m5",
+          "source_quote": "Heather inventory location MX034-K: the field-kit inventory sheet is in the south room 133 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s34-q2",
+      "scenario_id": "main-s34",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What must be completed before the courier is allowed to take the Heather field kit?",
+      "gold_ids": [
+        "main-s34-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s34-m6",
+          "source_quote": "Heather dispatch prerequisites MX034-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s35-q1",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the field-kit inventory sheet for Iris?",
+      "gold_ids": [
+        "main-s35-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s35-m5",
+          "source_quote": "Iris inventory location MX035-K: the field-kit inventory sheet is in the south room 134 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s35-q2",
+      "scenario_id": "main-s35",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What must be completed before the courier is allowed to take the Iris field kit?",
+      "gold_ids": [
+        "main-s35-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s35-m6",
+          "source_quote": "Iris dispatch prerequisites MX035-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s36-q1",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the Jasper classroom demonstration crate assignment, not the field-kit dispatch plan.",
+      "gold_ids": [
+        "main-s36-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s36-m3",
+          "source_quote": "Jasper practice task: the classroom demonstration kit uses the amber crate and is not part of the courier dispatch.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s36-q2",
+      "scenario_id": "main-s36",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What must be completed before the courier is allowed to take the Jasper field kit?",
+      "gold_ids": [
+        "main-s36-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s36-m6",
+          "source_quote": "Jasper dispatch prerequisites MX036-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s37-q1",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Kelpie dispatch, find who signs the inventory, where the sheet is kept, and which checks authorize courier collection.",
+      "gold_ids": [
+        "main-s37-m2",
+        "main-s37-m5",
+        "main-s37-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s37-m2",
+          "source_quote": "Kelpie dispatch responsibility MX037-R: Coordinator Kelpie signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s37-m5",
+          "source_quote": "Kelpie inventory location MX037-K: the field-kit inventory sheet is in the south room 136 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s37-m6",
+          "source_quote": "Kelpie dispatch prerequisites MX037-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s37-q2",
+      "scenario_id": "main-s37",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What must be completed before the courier is allowed to take the Kelpie field kit?",
+      "gold_ids": [
+        "main-s37-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s37-m6",
+          "source_quote": "Kelpie dispatch prerequisites MX037-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s38-q1",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX038-R?",
+      "gold_ids": [
+        "main-s38-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s38-m2",
+          "source_quote": "Laurel dispatch responsibility MX038-R: Coordinator Laurel signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s38-q2",
+      "scenario_id": "main-s38",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which notes establish the old and new crate assignment for the Laurel field kit?",
+      "gold_ids": [
+        "main-s38-m1",
+        "main-s38-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s38-m1",
+          "source_quote": "Laurel packing task MX038-D: the initial dispatch plan assigned the silver crate to the field kit on October 19.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s38-m4",
+          "source_quote": "Laurel dispatch amendment MX038-A: on October 20, the field kit was reassigned from the silver crate to the orange crate, replacing its initial dispatch plan.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s39-q1",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which notes establish the old and new crate assignment for the Mica field kit?",
+      "gold_ids": [
+        "main-s39-m1",
+        "main-s39-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s39-m1",
+          "source_quote": "Mica packing task MX039-D: the initial dispatch plan assigned the green crate to the field kit on October 20.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s39-m4",
+          "source_quote": "Mica dispatch amendment MX039-A: on October 21, the field kit was reassigned from the green crate to the black crate, replacing its initial dispatch plan.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s39-q2",
+      "scenario_id": "main-s39",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Mica dispatch, find who signs the inventory, where the sheet is kept, and which checks authorize courier collection.",
+      "gold_ids": [
+        "main-s39-m2",
+        "main-s39-m5",
+        "main-s39-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s39-m2",
+          "source_quote": "Mica dispatch responsibility MX039-R: Coordinator Mica signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s39-m5",
+          "source_quote": "Mica inventory location MX039-K: the field-kit inventory sheet is in the south room 138 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s39-m6",
+          "source_quote": "Mica dispatch prerequisites MX039-C: courier collection requires a signed inventory and a completed battery check for the field kit.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s40-q1",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the field-kit inventory sheet for Nettle?",
+      "gold_ids": [
+        "main-s40-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s40-m5",
+          "source_quote": "Nettle inventory location MX040-K: the field-kit inventory sheet is in the south room 139 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s40-q2",
+      "scenario_id": "main-s40",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX040-R?",
+      "gold_ids": [
+        "main-s40-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s40-m2",
+          "source_quote": "Nettle dispatch responsibility MX040-R: Coordinator Nettle signs the field-kit inventory before the courier may collect it.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s41-q1",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the approved compatibility checklist for the Opal gateway?",
+      "gold_ids": [
+        "main-s41-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s41-m5",
+          "source_quote": "Opal configuration archive MX041-K: the approved compatibility checklist is kept on the offline drive in the south room 140 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s41-q2",
+      "scenario_id": "main-s41",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which records show the original and revised external telemetry profile for the Opal gateway?",
+      "gold_ids": [
+        "main-s41-m1",
+        "main-s41-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s41-m1",
+          "source_quote": "Opal gateway configuration MX041-D: the initial design on October 2 uses the amber protocol profile for the external telemetry link.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s41-m4",
+          "source_quote": "Opal gateway revision MX041-A: on October 3, the external telemetry link switched from the amber profile to the copper profile, superseding the initial design.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s42-q1",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What connectivity and message-size limits constrain the Plover external telemetry gateway?",
+      "gold_ids": [
+        "main-s42-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s42-m6",
+          "source_quote": "Plover gateway constraints MX042-C: external telemetry must work without Internet access and must keep payloads below 161 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s42-q2",
+      "scenario_id": "main-s42",
+      "namespace": "main",
+      "category": "identifiers",
+      "query": "What responsibility is recorded under MX042-R?",
+      "gold_ids": [
+        "main-s42-m2"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s42-m2",
+          "source_quote": "Plover gateway responsibility MX042-R: Coordinator Plover approves the external-link compatibility checklist before deployment.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s43-q1",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What connectivity and message-size limits constrain the Quince external telemetry gateway?",
+      "gold_ids": [
+        "main-s43-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s43-m6",
+          "source_quote": "Quince gateway constraints MX043-C: external telemetry must work without Internet access and must keep payloads below 162 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s43-q2",
+      "scenario_id": "main-s43",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which records show the original and revised external telemetry profile for the Quince gateway?",
+      "gold_ids": [
+        "main-s43-m1",
+        "main-s43-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s43-m1",
+          "source_quote": "Quince gateway configuration MX043-D: the initial design on October 4 uses the silver protocol profile for the external telemetry link.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s43-m4",
+          "source_quote": "Quince gateway revision MX043-A: on October 5, the external telemetry link switched from the silver profile to the orange profile, superseding the initial design.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s44-q1",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the profile for the Reed isolated laboratory simulator, excluding the external telemetry link.",
+      "gold_ids": [
+        "main-s44-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s44-m3",
+          "source_quote": "Reed simulator configuration: the isolated laboratory simulator retains the green profile; it does not connect to external telemetry.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s44-q2",
+      "scenario_id": "main-s44",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which records show the original and revised external telemetry profile for the Reed gateway?",
+      "gold_ids": [
+        "main-s44-m1",
+        "main-s44-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s44-m1",
+          "source_quote": "Reed gateway configuration MX044-D: the initial design on October 5 uses the green protocol profile for the external telemetry link.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s44-m4",
+          "source_quote": "Reed gateway revision MX044-A: on October 6, the external telemetry link switched from the green profile to the black profile, superseding the initial design.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s45-q1",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What connectivity and message-size limits constrain the Sorrel external telemetry gateway?",
+      "gold_ids": [
+        "main-s45-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s45-m6",
+          "source_quote": "Sorrel gateway constraints MX045-C: external telemetry must work without Internet access and must keep payloads below 164 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s45-q2",
+      "scenario_id": "main-s45",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the approved compatibility checklist for the Sorrel gateway?",
+      "gold_ids": [
+        "main-s45-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s45-m5",
+          "source_quote": "Sorrel configuration archive MX045-K: the approved compatibility checklist is kept on the offline drive in the south room 144 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s46-q1",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which records show the original and revised external telemetry profile for the Thistle gateway?",
+      "gold_ids": [
+        "main-s46-m1",
+        "main-s46-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s46-m1",
+          "source_quote": "Thistle gateway configuration MX046-D: the initial design on October 7 uses the amber protocol profile for the external telemetry link.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s46-m4",
+          "source_quote": "Thistle gateway revision MX046-A: on October 8, the external telemetry link switched from the amber profile to the copper profile, superseding the initial design.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s46-q2",
+      "scenario_id": "main-s46",
+      "namespace": "main",
+      "category": "paraphrase",
+      "query": "What connectivity and message-size limits constrain the Thistle external telemetry gateway?",
+      "gold_ids": [
+        "main-s46-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s46-m6",
+          "source_quote": "Thistle gateway constraints MX046-C: external telemetry must work without Internet access and must keep payloads below 165 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s47-q1",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the approved compatibility checklist for the Urchin gateway?",
+      "gold_ids": [
+        "main-s47-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s47-m5",
+          "source_quote": "Urchin configuration archive MX047-K: the approved compatibility checklist is kept on the offline drive in the south room 146 cabinet, drawer 2.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s47-q2",
+      "scenario_id": "main-s47",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the profile for the Urchin isolated laboratory simulator, excluding the external telemetry link.",
+      "gold_ids": [
+        "main-s47-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s47-m3",
+          "source_quote": "Urchin simulator configuration: the isolated laboratory simulator retains the violet profile; it does not connect to external telemetry.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s48-q1",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "category": "direct",
+      "query": "Where is the approved compatibility checklist for the Vale gateway?",
+      "gold_ids": [
+        "main-s48-m5"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s48-m5",
+          "source_quote": "Vale configuration archive MX048-K: the approved compatibility checklist is kept on the offline drive in the south room 147 cabinet, drawer 3.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s48-q2",
+      "scenario_id": "main-s48",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For Vale, provide the note defining Coordinator Vale’s responsibility and the note describing the required operational conditions.",
+      "gold_ids": [
+        "main-s48-m2",
+        "main-s48-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s48-m2",
+          "source_quote": "Vale gateway responsibility MX048-R: Coordinator Vale approves the external-link compatibility checklist before deployment.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s48-m6",
+          "source_quote": "Vale gateway constraints MX048-C: external telemetry must work without Internet access and must keep payloads below 167 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s49-q1",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the profile for the Wren isolated laboratory simulator, excluding the external telemetry link.",
+      "gold_ids": [
+        "main-s49-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s49-m3",
+          "source_quote": "Wren simulator configuration: the isolated laboratory simulator retains the green profile; it does not connect to external telemetry.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s49-q2",
+      "scenario_id": "main-s49",
+      "namespace": "main",
+      "category": "multi_memory",
+      "query": "For the Wren gateway, locate the external-link constraints, the checklist approver, and the checklist storage location.",
+      "gold_ids": [
+        "main-s49-m2",
+        "main-s49-m5",
+        "main-s49-m6"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s49-m2",
+          "source_quote": "Wren gateway responsibility MX049-R: Coordinator Wren approves the external-link compatibility checklist before deployment.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s49-m5",
+          "source_quote": "Wren configuration archive MX049-K: the approved compatibility checklist is kept on the offline drive in the south room 148 cabinet, drawer 1.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s49-m6",
+          "source_quote": "Wren gateway constraints MX049-C: external telemetry must work without Internet access and must keep payloads below 168 kilobytes.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s50-q1",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "category": "changed_decisions",
+      "query": "Which records show the original and revised external telemetry profile for the Zinnia gateway?",
+      "gold_ids": [
+        "main-s50-m1",
+        "main-s50-m4"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s50-m1",
+          "source_quote": "Zinnia gateway configuration MX050-D: the initial design on October 11 uses the blue protocol profile for the external telemetry link.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        },
+        {
+          "memory_id": "main-s50-m4",
+          "source_quote": "Zinnia gateway revision MX050-A: on October 12, the external telemetry link switched from the blue profile to the red profile, superseding the initial design.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    },
+    {
+      "query_id": "main-s50-q2",
+      "scenario_id": "main-s50",
+      "namespace": "main",
+      "category": "distractors",
+      "query": "Find the profile for the Zinnia isolated laboratory simulator, excluding the external telemetry link.",
+      "gold_ids": [
+        "main-s50-m3"
+      ],
+      "relevance": [
+        {
+          "memory_id": "main-s50-m3",
+          "source_quote": "Zinnia simulator configuration: the isolated laboratory simulator retains the blue profile; it does not connect to external telemetry.",
+          "reason": "This source explicitly supplies one of the facts requested by the question."
+        }
+      ]
+    }
+  ]
+}

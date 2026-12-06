@@ -171,3 +171,6 @@ apps/media-service/docker/real-media-binaries/voices/*
 # python coverage db
 .coverage
 **/.coverage
+
+# Private credentials for the synthetic HCR study, outside Maven clean outputs
+/.hcr-study-private/

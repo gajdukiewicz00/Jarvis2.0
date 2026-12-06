@@ -1,4 +1,4 @@
-"""Create only an isolated local synthetic database; keep credentials in ignored target/."""
+"""Create an isolated synthetic database; keep credentials outside Maven clean outputs."""
 import json
 import os
 from pathlib import Path
@@ -7,12 +7,12 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
-RUNTIME = ROOT / 'target/hcr-study/runtime.json'
+RUNTIME = ROOT / '.hcr-study-private/runtime.json'
 NAME = 'jarvis-hcr-study-v3'
 
 
 def main():
-    RUNTIME.parent.mkdir(parents=True, exist_ok=True)
+    RUNTIME.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     if RUNTIME.exists():
         subprocess.run(['docker', 'start', NAME], check=True, stdout=subprocess.DEVNULL)
     else:
@@ -32,7 +32,7 @@ def main():
         result = subprocess.run(['docker', 'exec', NAME, 'pg_isready', '-U', 'hcr',
                                  '-d', 'hcr_study_v3'], capture_output=True)
         if result.returncode == 0:
-            print('Local isolated PostgreSQL ready; credentials in ignored target/hcr-study/runtime.json (0600).')
+            print('Local isolated PostgreSQL ready; credentials in ignored .hcr-study-private/runtime.json (0600).')
             return
         time.sleep(1)
     raise SystemExit('PostgreSQL readiness timeout')

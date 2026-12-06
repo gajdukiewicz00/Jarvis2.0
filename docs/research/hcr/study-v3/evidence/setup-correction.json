@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-06T21:58:18.755248+00:00",
+  "reason": "Move private runtime credentials outside Maven clean outputs; retrieval, data, models and prompts unchanged",
+  "source_hashes": {
+    "apps/embedding-service-py/app/embedder.py": "675cb56c1bd235a29b198fdb3cc3b55e223f0f34f0b3ca8c5040c867f0c543a0",
+    "apps/llm-service/src/main/java/org/jarvis/llm/client/LlmClient.java": "5d82f561e5d9b97af67e5eea0756e45ef2143273f3525db3c4134b0e2af05e28",
+    "apps/memory-service/src/main/java/org/jarvis/memory/service/ChunkingService.java": "b832c38b9170934a0d176761aec90aefef54d92bb4f9c7b22dbb27040af00903",
+    "scripts/hcr/JarvisBridge.java": "5e56fb22af861e7214d5db84c7c11b6b6879b48b45515a72c71ea67aede5cbe0",
+    "scripts/hcr/adapter.py": "a10dd2ec8ef099a49fe301f91106590f070cd8a10477278291b531e9b0bfa70a",
+    "scripts/hcr/classification.py": "437368584b3b57c577380cf05c85583c27b8046c3461aabea9dee3b17f672ef9",
+    "scripts/hcr/ranking.py": "8e083fad68b22b9c7eee94a4aa34b33a094b590f24f665e7b458fda719a7a32c",
+    "scripts/hcr/schema.sql": "8beb3456bd78f7a0918e77580047c34ebb35a7323f4ccc28e36e56bdfa0f710f",
+    "scripts/hcr/study/__init__.py": "0456ed25d986d14e705f679c26a8f3d6f81fe603f5fdfa19b0902bb9933424a1",
+    "scripts/hcr/study/cli.py": "502e8fd320aea60bebe2e8f62154fe46bb00b009e97d69d6e77a6fe1921ac3a0",
+    "scripts/hcr/study/core.py": "1b76982c259d139faadfe60cb61bf4a86dfbb22f522b4833b81b12a7cf12387c",
+    "scripts/hcr/study/dataset.py": "a304b8f41d955595558dce776748ee74362948836a9b1fb5beb69f9529535aa5",
+    "scripts/hcr/study/engine.py": "fb8338fd5e2cf65b576e8425ebcf38f52e059465d129fefe4d3fb4f2331f6131",
+    "scripts/hcr/study/local_setup.py": "56281f166030a6ce31543200c37476084677eabe865e77e45a7c1e19f6ff636b",
+    "scripts/hcr/study/protocol.json": "5b6dbb90f77ea4fe4f5dbed24b309f532f802611554d044f2e38df0dbe808619",
+    "scripts/hcr/study/schema.sql": "4a3d9ceedac6356f9d2ef139973d4a2257cfc3c61b34ca2b07388bb9d4fb3a24",
+    "scripts/hcr/study/statistics.py": "58a678fe3d092ccb09ed00747305cf68abe9fd32e7c115254d7a0776585886ce",
+    "scripts/hcr/study/store.py": "f471f0a067ada6738e75701c1b7a3fbe4065a3e885e3b4409b47ce0a5a1dac32"
+  },
+  "main_quality_computed": false,
+  "previous_pilot": "runs/pilot-before-setup-fix"
+}

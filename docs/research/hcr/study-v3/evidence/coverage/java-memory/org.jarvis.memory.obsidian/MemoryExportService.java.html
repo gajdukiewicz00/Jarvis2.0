@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryExportService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryExportService.java</span></div><h1>MemoryExportService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.memory.exception.MemoryExportEncryptionUnavailableException;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.Cipher;
+import javax.crypto.spec.GCMParameterSpec;
+import javax.crypto.spec.SecretKeySpec;
+import java.security.GeneralSecurityException;
+import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.List;
+
+/**
+ * Roadmap P1 #9 — bulk export/import of memory notes as JSON, with an
+ * optional (flagged) AES-256/GCM encryption layer for the takeout payload.
+ *
+ * &lt;p&gt;Plain export/import already existed as {@code GET /notes/export} +
+ * {@link MemoryNoteService#write}; this adds an encrypted variant and a
+ * bulk-import path that reuses the same ingest pipeline (dedup, scope, TTL,
+ * &quot;why remembered&quot; all apply identically to imported notes).&lt;/p&gt;
+ */
+<span class="fc" id="L30">@Slf4j</span>
+@Service
+public class MemoryExportService {
+
+    private static final String AES_ALGORITHM = &quot;AES/GCM/NoPadding&quot;;
+    private static final int GCM_TAG_BITS = 128;
+    private static final int GCM_IV_BYTES = 12;
+
+    private final MemoryNoteRepository repository;
+    private final MemoryNoteService noteService;
+    private final MemoryExportProperties properties;
+    private final ObjectMapper objectMapper;
+
+    public MemoryExportService(MemoryNoteRepository repository,
+                               MemoryNoteService noteService,
+                               MemoryExportProperties properties,
+<span class="fc" id="L46">                               ObjectMapper objectMapper) {</span>
+<span class="fc" id="L47">        this.repository = repository;</span>
+<span class="fc" id="L48">        this.noteService = noteService;</span>
+<span class="fc" id="L49">        this.properties = properties;</span>
+<span class="fc" id="L50">        this.objectMapper = objectMapper;</span>
+<span class="fc" id="L51">    }</span>
+
+    /** AES-256/GCM encrypted takeout payload. Self-contained: carries its own IV. */
+<span class="fc" id="L54">    public record ExportEnvelope(String algorithm, String ivBase64, String ciphertextBase64) {}</span>
+
+    /** Outcome of a bulk import: how many notes were created vs. merged (dedup) vs. failed. */
+<span class="fc" id="L57">    public record ImportSummary(int received, int created, int merged, int failed, List&lt;String&gt; errors) {}</span>
+
+    /**
+     * Roadmap P1 #9 — result of {@link #exportPreferEncrypted}: {@code encrypted}
+     * is the explicit flag callers should branch on (never guess from which of
+     * {@code envelope}/{@code notes} is null).
+     */
+<span class="fc" id="L64">    public record ExportPayload(boolean encrypted, ExportEnvelope envelope, List&lt;MemoryNoteEntity&gt; notes) {}</span>
+
+    /** Outcome of a conflict-aware bulk import (see {@link ImportConflictMode}). */
+<span class="fc" id="L67">    public record ConflictImportSummary(int received, int created, int overwritten, int skipped, int failed,</span>
+                                        List&lt;String&gt; errors) {}
+
+    /** All ACTIVE notes, optionally filtered by scope — the plaintext takeout payload. */
+    public List&lt;MemoryNoteEntity&gt; exportNotes(MemoryScope scope) {
+<span class="fc bfc" id="L72" title="All 2 branches covered.">        String scopeStr = scope == null ? null : scope.name();</span>
+<span class="fc" id="L73">        return repository.searchByCategoryAndScope(null, scopeStr, &quot;ACTIVE&quot;, PageRequest.of(0, 500));</span>
+    }
+
+    /**
+     * Same as {@link #exportNotes} but AES-256/GCM-encrypted. Requires
+     * {@code jarvis.memory.export.encryption-key-base64} to be configured.
+     */
+    public ExportEnvelope exportEncrypted(MemoryScope scope) {
+<span class="fc" id="L81">        requireEncryptionConfigured();</span>
+<span class="fc" id="L82">        String json = writeJson(exportNotes(scope));</span>
+<span class="fc" id="L83">        return encrypt(json);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — {@link #exportEncrypted} when a key is configured;
+     * otherwise falls back to the existing plaintext takeout
+     * ({@link #exportNotes}) rather than failing the request outright. The
+     * caller always gets an explicit {@code encrypted} flag on the returned
+     * {@link ExportPayload} instead of having to infer the mode from which
+     * field is null.
+     */
+    public ExportPayload exportPreferEncrypted(MemoryScope scope) {
+<span class="fc bfc" id="L95" title="All 2 branches covered.">        if (properties.isEncryptionConfigured()) {</span>
+<span class="fc" id="L96">            return new ExportPayload(true, exportEncrypted(scope), null);</span>
+        }
+<span class="fc" id="L98">        return new ExportPayload(false, null, exportNotes(scope));</span>
+    }
+
+    /**
+     * Bulk-imports notes, one {@link MemoryNoteService#writeWithOutcome} call
+     * per entry so dedup/scope/TTL apply exactly as they would to a single
+     * {@code POST /notes}. A failure on one entry does not abort the batch.
+     */
+    public ImportSummary importNotes(List&lt;MemoryNoteRequest&gt; requests) {
+<span class="fc bfc" id="L107" title="All 4 branches covered.">        if (requests == null || requests.isEmpty()) {</span>
+<span class="fc" id="L108">            return new ImportSummary(0, 0, 0, 0, List.of());</span>
+        }
+<span class="fc" id="L110">        int created = 0;</span>
+<span class="fc" id="L111">        int merged = 0;</span>
+<span class="fc" id="L112">        List&lt;String&gt; errors = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L113" title="All 2 branches covered.">        for (MemoryNoteRequest request : requests) {</span>
+            try {
+<span class="fc" id="L115">                MemoryNoteService.WriteOutcome outcome = noteService.writeWithOutcome(request);</span>
+<span class="fc bfc" id="L116" title="All 2 branches covered.">                if (outcome.merged()) {</span>
+<span class="fc" id="L117">                    merged++;</span>
+                } else {
+<span class="fc" id="L119">                    created++;</span>
+                }
+<span class="fc" id="L121">            } catch (RuntimeException e) {</span>
+<span class="pc bpc" id="L122" title="1 of 2 branches missed.">                String title = request == null ? &quot;&lt;null&gt;&quot; : String.valueOf(request.getTitle());</span>
+<span class="fc" id="L123">                errors.add(&quot;\&quot;&quot; + title + &quot;\&quot;: &quot; + e.getMessage());</span>
+<span class="fc" id="L124">                log.warn(&quot;bulk import: failed to write note '{}': {}&quot;, title, e.getMessage());</span>
+<span class="fc" id="L125">            }</span>
+<span class="fc" id="L126">        }</span>
+<span class="fc" id="L127">        return new ImportSummary(requests.size(), created, merged, errors.size(), List.copyOf(errors));</span>
+    }
+
+    /** Decrypts an {@link ExportEnvelope} and imports the notes it carries. */
+    public ImportSummary importEncrypted(ExportEnvelope envelope) {
+<span class="fc" id="L132">        requireEncryptionConfigured();</span>
+<span class="fc" id="L133">        String json = decrypt(envelope);</span>
+<span class="fc" id="L134">        List&lt;MemoryNoteRequest&gt; requests = readJson(json);</span>
+<span class="fc" id="L135">        return importNotes(requests);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — bulk import with explicit conflict resolution. A
+     * &quot;conflict&quot; is an existing ACTIVE note matched either by {@code memoryId}
+     * (exact match, checked first) or, failing that, by content-hash (same
+     * normalized title+body — the same signal {@link MemoryNoteService}'s
+     * ingest-time dedup uses). Unlike {@link #importNotes} (which always
+     * defers to the ambient {@link MemoryDedupProperties} merge-by-default
+     * behaviour), the caller's {@code mode} is authoritative here: SKIP drops
+     * the incoming entry, OVERWRITE replaces the conflicting note in place,
+     * and KEEP_BOTH creates a genuinely new note (bypassing dedup) alongside
+     * the existing one.
+     */
+    public ConflictImportSummary importNotesWithConflictResolution(List&lt;MemoryNoteRequest&gt; requests,
+                                                                    ImportConflictMode mode) {
+<span class="fc bfc" id="L152" title="All 4 branches covered.">        if (requests == null || requests.isEmpty()) {</span>
+<span class="fc" id="L153">            return new ConflictImportSummary(0, 0, 0, 0, 0, List.of());</span>
+        }
+<span class="fc bfc" id="L155" title="All 2 branches covered.">        ImportConflictMode effectiveMode = mode == null ? ImportConflictMode.SKIP : mode;</span>
+<span class="fc" id="L156">        int created = 0;</span>
+<span class="fc" id="L157">        int overwritten = 0;</span>
+<span class="fc" id="L158">        int skipped = 0;</span>
+<span class="fc" id="L159">        List&lt;String&gt; errors = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L160" title="All 2 branches covered.">        for (MemoryNoteRequest request : requests) {</span>
+            try {
+<span class="fc" id="L162">                MemoryNoteEntity conflict = findConflict(request);</span>
+<span class="fc bfc" id="L163" title="All 2 branches covered.">                if (conflict == null) {</span>
+<span class="fc" id="L164">                    noteService.writeWithOutcome(request);</span>
+<span class="fc" id="L165">                    created++;</span>
+<span class="fc" id="L166">                    continue;</span>
+                }
+<span class="fc bfc" id="L168" title="All 3 branches covered.">                switch (effectiveMode) {</span>
+                    case OVERWRITE -&gt; {
+<span class="fc" id="L170">                        noteService.update(conflict.getMemoryId(), request);</span>
+<span class="fc" id="L171">                        overwritten++;</span>
+<span class="fc" id="L172">                    }</span>
+                    case KEEP_BOTH -&gt; {
+<span class="fc" id="L174">                        noteService.writeWithOutcome(stripMemoryId(request), true);</span>
+<span class="fc" id="L175">                        created++;</span>
+<span class="fc" id="L176">                    }</span>
+<span class="fc" id="L177">                    default -&gt; skipped++;</span>
+                }
+<span class="fc" id="L179">            } catch (RuntimeException e) {</span>
+<span class="pc bpc" id="L180" title="1 of 2 branches missed.">                String title = request == null ? &quot;&lt;null&gt;&quot; : String.valueOf(request.getTitle());</span>
+<span class="fc" id="L181">                errors.add(&quot;\&quot;&quot; + title + &quot;\&quot;: &quot; + e.getMessage());</span>
+<span class="fc" id="L182">                log.warn(&quot;bulk import (conflict resolution): failed to write note '{}': {}&quot;, title, e.getMessage());</span>
+<span class="fc" id="L183">            }</span>
+<span class="fc" id="L184">        }</span>
+<span class="fc" id="L185">        return new ConflictImportSummary(requests.size(), created, overwritten, skipped, errors.size(),</span>
+<span class="fc" id="L186">                List.copyOf(errors));</span>
+    }
+
+    /**
+     * Decrypts an {@link ExportEnvelope} and applies
+     * {@link #importNotesWithConflictResolution} to the notes it carries.
+     */
+    public ConflictImportSummary importEncryptedWithConflictResolution(ExportEnvelope envelope,
+                                                                        ImportConflictMode mode) {
+<span class="fc" id="L195">        requireEncryptionConfigured();</span>
+<span class="fc" id="L196">        String json = decrypt(envelope);</span>
+<span class="fc" id="L197">        List&lt;MemoryNoteRequest&gt; requests = readJson(json);</span>
+<span class="fc" id="L198">        return importNotesWithConflictResolution(requests, mode);</span>
+    }
+
+    /** Existing note conflicting with {@code request}: same memoryId first, else same content-hash. */
+    private MemoryNoteEntity findConflict(MemoryNoteRequest request) {
+<span class="pc bpc" id="L203" title="1 of 2 branches missed.">        if (request == null) {</span>
+<span class="nc" id="L204">            return null;</span>
+        }
+<span class="pc bpc" id="L206" title="1 of 4 branches missed.">        if (request.getMemoryId() != null &amp;&amp; !request.getMemoryId().isBlank()) {</span>
+<span class="fc" id="L207">            MemoryNoteEntity byId = noteService.get(request.getMemoryId());</span>
+<span class="pc bpc" id="L208" title="1 of 2 branches missed.">            if (byId != null) {</span>
+<span class="fc" id="L209">                return byId;</span>
+            }
+        }
+<span class="fc" id="L212">        String hash = MemoryNoteService.computeContentHash(request.getTitle(), request.getBody());</span>
+<span class="fc" id="L213">        return repository.findFirstByContentHashAndStatusOrderByCreatedAtDesc(hash, &quot;ACTIVE&quot;).orElse(null);</span>
+    }
+
+    /** Forces a fresh memoryId so &quot;keep both&quot; cannot collide with the conflicting note. */
+    private static MemoryNoteRequest stripMemoryId(MemoryNoteRequest request) {
+<span class="fc" id="L218">        return request.toBuilder().memoryId(null).build();</span>
+    }
+
+    private void requireEncryptionConfigured() {
+<span class="fc bfc" id="L222" title="All 2 branches covered.">        if (!properties.isEncryptionConfigured()) {</span>
+<span class="fc" id="L223">            throw new MemoryExportEncryptionUnavailableException(</span>
+                    &quot;jarvis.memory.export.encryption-key-base64 is not configured; &quot;
+                            + &quot;encrypted export/import is disabled&quot;);
+        }
+<span class="fc" id="L227">    }</span>
+
+    private ExportEnvelope encrypt(String plaintext) {
+        try {
+<span class="fc" id="L231">            byte[] key = Base64.getDecoder().decode(properties.getEncryptionKeyBase64());</span>
+<span class="fc" id="L232">            byte[] iv = new byte[GCM_IV_BYTES];</span>
+<span class="fc" id="L233">            new SecureRandom().nextBytes(iv);</span>
+<span class="fc" id="L234">            Cipher cipher = Cipher.getInstance(AES_ALGORITHM);</span>
+<span class="fc" id="L235">            cipher.init(Cipher.ENCRYPT_MODE, new SecretKeySpec(key, &quot;AES&quot;), new GCMParameterSpec(GCM_TAG_BITS, iv));</span>
+<span class="fc" id="L236">            byte[] ciphertext = cipher.doFinal(plaintext.getBytes(java.nio.charset.StandardCharsets.UTF_8));</span>
+<span class="fc" id="L237">            return new ExportEnvelope(&quot;AES/GCM/NoPadding&quot;,</span>
+<span class="fc" id="L238">                    Base64.getEncoder().encodeToString(iv),</span>
+<span class="fc" id="L239">                    Base64.getEncoder().encodeToString(ciphertext));</span>
+<span class="nc" id="L240">        } catch (GeneralSecurityException | IllegalArgumentException e) {</span>
+<span class="nc" id="L241">            throw new MemoryExportEncryptionUnavailableException(&quot;failed to encrypt export payload&quot;, e);</span>
+        }
+    }
+
+    private String decrypt(ExportEnvelope envelope) {
+<span class="pc bpc" id="L246" title="3 of 6 branches missed.">        if (envelope == null || envelope.ivBase64() == null || envelope.ciphertextBase64() == null) {</span>
+<span class="nc" id="L247">            throw new MemoryExportEncryptionUnavailableException(&quot;encrypted import payload is incomplete&quot;);</span>
+        }
+        try {
+<span class="fc" id="L250">            byte[] key = Base64.getDecoder().decode(properties.getEncryptionKeyBase64());</span>
+<span class="fc" id="L251">            byte[] iv = Base64.getDecoder().decode(envelope.ivBase64());</span>
+<span class="fc" id="L252">            byte[] ciphertext = Base64.getDecoder().decode(envelope.ciphertextBase64());</span>
+<span class="fc" id="L253">            Cipher cipher = Cipher.getInstance(AES_ALGORITHM);</span>
+<span class="fc" id="L254">            cipher.init(Cipher.DECRYPT_MODE, new SecretKeySpec(key, &quot;AES&quot;), new GCMParameterSpec(GCM_TAG_BITS, iv));</span>
+<span class="fc" id="L255">            byte[] plaintext = cipher.doFinal(ciphertext);</span>
+<span class="fc" id="L256">            return new String(plaintext, java.nio.charset.StandardCharsets.UTF_8);</span>
+<span class="fc" id="L257">        } catch (GeneralSecurityException | IllegalArgumentException e) {</span>
+<span class="fc" id="L258">            throw new MemoryExportEncryptionUnavailableException(</span>
+                    &quot;failed to decrypt import payload (wrong key or corrupted data)&quot;, e);
+        }
+    }
+
+    private String writeJson(List&lt;MemoryNoteEntity&gt; notes) {
+        try {
+<span class="fc" id="L265">            return objectMapper.writeValueAsString(notes);</span>
+<span class="nc" id="L266">        } catch (JsonProcessingException e) {</span>
+<span class="nc" id="L267">            throw new IllegalStateException(&quot;failed to serialize export payload&quot;, e);</span>
+        }
+    }
+
+    /**
+     * Parses the decrypted payload as note-requests. Ignores unknown JSON
+     * properties: {@code /export/encrypted} serializes full
+     * {@link MemoryNoteEntity} objects (read-model, includes computed/DB-only
+     * fields like {@code status}/{@code contentHash}/{@code whyRemembered}),
+     * while import only cares about the write-model {@link MemoryNoteRequest}
+     * fields — so a straight export-then-import round trip must not choke on
+     * the extra fields.
+     */
+    private List&lt;MemoryNoteRequest&gt; readJson(String json) {
+        try {
+<span class="fc" id="L282">            ObjectMapper lenient = objectMapper.copy()</span>
+<span class="fc" id="L283">                    .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);</span>
+<span class="fc" id="L284">            return lenient.readValue(json, new TypeReference&lt;List&lt;MemoryNoteRequest&gt;&gt;() {});</span>
+<span class="nc" id="L285">        } catch (JsonProcessingException e) {</span>
+<span class="nc" id="L286">            throw new MemoryExportEncryptionUnavailableException(</span>
+                    &quot;decrypted payload was not a valid note-request array&quot;, e);
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

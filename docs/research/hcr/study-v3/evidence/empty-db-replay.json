@@ -1,0 +1,8 @@
+{
+  "database": "hcr_replay_v3_20261206230600",
+  "mode": "restore into a new empty isolated PostgreSQL database",
+  "exit_code": 0,
+  "stdout": "PASS: frozen source/representation/DB hashes verified; model-free restoration is a replay only\n",
+  "stderr": "",
+  "at": "2026-12-06T22:06:03.504971+00:00"
+}

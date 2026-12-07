@@ -1,0 +1,232 @@
+{
+  "version": 3,
+  "frozen_at": "2026-12-06T17:03:06.617679+00:00",
+  "snapshot_id": "freeze-2490e90c98f64c3d896330931a1025d2",
+  "namespace": "pilot",
+  "dataset_hash": "b3b82ef3ee59538a3937cfab7d762a70d5a9170fe3e73b4a8c21bdb495b09fd9",
+  "config": {
+    "protocol_version": 3,
+    "embedding": {
+      "model_name": "intfloat/multilingual-e5-small",
+      "model_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      "dimension": 384,
+      "max_text_length": 512,
+      "max_batch_size": 32,
+      "cpu_threads": 4,
+      "normalization": "l2",
+      "query_prefix": "query: ",
+      "passage_prefix": "passage: "
+    },
+    "generation": {
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen3-coder:30b-16k",
+      "model_digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e",
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "timeout_seconds": 25,
+      "seed": null,
+      "client": "org.jarvis.llm.client.LlmClient",
+      "client_appends_no_think": true,
+      "inherited_server_parameters": {
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 16384
+      },
+      "parameter_note": "Existing LlmClient sends temperature and max_tokens, appends /no_think; no explicit seed. Remaining decoding settings come from pinned Ollama model definition captured in runtime.json. Version2: experimental transport supplies explicit JSON schema response_format around the same existing LlmClient.",
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "hcr_classifications",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "classifications": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S+(?:\\s+\\S+){0,7}$"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "classifications"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "max_attempts": 3
+    },
+    "chunking": {
+      "size": 500,
+      "overlap": 50,
+      "min_size": 100,
+      "implementation": "org.jarvis.memory.service.ChunkingService",
+      "role_prefix": "user: ",
+      "short_text_fallback": true,
+      "role_prefix_applied_by": "existing JarvisBridge, exactly once"
+    },
+    "search": {
+      "similarity": "cosine",
+      "min_similarity": 0.5,
+      "candidate_limit": 20,
+      "rrf_k": 60,
+      "rrf_weights": [
+        1,
+        1
+      ],
+      "result_limit": 5,
+      "aggregation": "max before unique memory_id limit",
+      "tie_break": "memory_id ascending, C collation",
+      "ann": false
+    },
+    "database": {
+      "dsn_environment": "HCR_STUDY_DSN",
+      "schema_prefix": "hcr_study_",
+      "mode": "isolated namespace schemas; exact vector scans",
+      "image": "pgvector/pgvector:pg16"
+    },
+    "metrics": {
+      "ks": [
+        5
+      ],
+      "denominator": "all 100 main queries per mode; errors score zero"
+    },
+    "baseline": "Controlled existing semantic core; exact pgvector cosine, existing Java chunker and Python Embedder; one synthetic message per memory; no lexical fallback, notes fusion, recency, pinned, or context token-budget filtering.",
+    "evaluation": {
+      "main_memories": 300,
+      "main_queries": 100,
+      "main_scenarios": 50,
+      "pilot_memories": 30,
+      "pilot_queries": 20,
+      "pilot_scenarios": 5,
+      "human_review": "pending",
+      "primary": "Hybrid minus Semantic Recall@5",
+      "randomization_samples": 100000,
+      "bootstrap_samples": 10000,
+      "randomization_seed": 613021,
+      "bootstrap_seed": 613022,
+      "alpha": 0.05,
+      "fresh_query_timeout_seconds": 30,
+      "latency_repetitions": 3,
+      "concurrency": 1
+    },
+    "classifications": {
+      "count": 3,
+      "max_words": 8,
+      "word_rule": "Unicode non-whitespace tokens (str.split); punctuation attached to a token does not add a word; distinct after whitespace normalization and casefold",
+      "prompt_version": "hcr-study-v3.3",
+      "memory_prompt": "Return three different short semantic labels for this memory. Each label must have THREE TO FIVE words. Absolute maximum: eight words. Labels describe different aspects, not full sentences. A label need not repeat every detail. Include at most one useful name or identifier per label. Use only facts stated in the input; never invent facts. Output only a JSON object with classifications: an array of exactly three distinct nonempty strings.",
+      "query_prompt": "Return three different short semantic labels for the information sought by this question. Each label must have THREE TO FIVE words. Absolute maximum: eight words. Labels describe different aspects, not full sentences. A label need not repeat every detail. Include at most one useful name or identifier per label. Do not answer the question or invent facts. Output only a JSON object with classifications: an array of exactly three distinct nonempty strings.",
+      "retry_instruction": "The previous output failed validation. Make the labels much shorter: TWO TO FOUR WORDS PER LABEL. Return three different brief noun phrases, not sentences. Count words. Only use information from the input."
+    }
+  },
+  "config_hash": "e7e734f812a0ee7693de2b5273271092c0b428efb031aa0dbeda17d43a3b2b5a",
+  "artifact_sha256": {
+    "memories/pilot-s01-m1.json": "c78a43f3834ad57c0ac50d6216d2a6767a7c2bece52073ecde8ce3d88833b4b9",
+    "memories/pilot-s01-m2.json": "3b7c940af877a90055d10e33a142382ef7f9021d33d1f6ef75ffd85947fcbd86",
+    "memories/pilot-s01-m3.json": "b472194169fe679bb02f4e2bef2a9e9e89a8efe1ecb83f0eec0b4b678a1f3c66",
+    "memories/pilot-s01-m4.json": "141c2575536ba5fc1b0bee373ff7282a94f9ddae5ed306a8a7cd5eb0fc56b039",
+    "memories/pilot-s01-m5.json": "ded6977cc8ab2cb871ab62880e224c98bb94ca0d99a6bec94f51c8ab9d3ee266",
+    "memories/pilot-s01-m6.json": "e6a0ae37f14a6358bb4dbd3b57a2fd6c11f1cc314a215da2234791b379c369bd",
+    "memories/pilot-s02-m1.json": "24e27a8970d92b3c5f11c1e820f7958f6c622ea1531f647f2c7f889f8ede3488",
+    "memories/pilot-s02-m2.json": "21c1831202f76f87b5d5b2c2f066e377b82d2d8fece3b6dcef8a0367e3363707",
+    "memories/pilot-s02-m3.json": "8173cdd59a67ada2c876bef219788e8c5e2ce99e685323f874ff6d9f6d895b12",
+    "memories/pilot-s02-m4.json": "ca579b58abad8e3f1040a4753e8a9c6f4069c896876b9c302a7550f9e7841f63",
+    "memories/pilot-s02-m5.json": "f8e4b6ac0ce0c7bddc2d49dc8f1b959a1b98c24ad03d58420db776f6d40e0aaa",
+    "memories/pilot-s02-m6.json": "25ca552ea5dc3c1da1e6100c08fa717e5f6445c1e2469bdfdcc2db3daa4fdf7e",
+    "memories/pilot-s03-m1.json": "511216e35798812f420f424e4acabffd4222d5120e0bb2e44347de5dc150fedd",
+    "memories/pilot-s03-m2.json": "08542ed7c1af4e2d889c255b7ebe29614a9268cf20e5409dedd9fc5bb5d44e1f",
+    "memories/pilot-s03-m3.json": "e92d7f53af5afe631925bf3de467291b82ce194022df69a5db95dc36d4b3618f",
+    "memories/pilot-s03-m4.json": "6f2c968c90dd2f67eb46fee8655c5b411e1d981eaf719d9abe1abdd7a1468f17",
+    "memories/pilot-s03-m5.json": "28b51aeeb6bf6fe7047bcf879088443a6cfb92f2db1cfdf138118d1cdfe602d6",
+    "memories/pilot-s03-m6.json": "52fcbbbf82526bcc5756054c7fa884e250f4bc4e99febd2e45218a1adcd398ec",
+    "memories/pilot-s04-m1.json": "6c0901825219c0e54e79842e1626f005bbb2a12d48a23cacb754b7e7fd9789f8",
+    "memories/pilot-s04-m2.json": "cfbdd33f7badb28ea427a7ccd4873103ef120019f57522b147ad96ab84f48bd8",
+    "memories/pilot-s04-m3.json": "f1a716ca135bd2b1ca67050b5a4236b62134293cc5b5b476ae2629c864788571",
+    "memories/pilot-s04-m4.json": "95a4829ec7c953ebc79c7e6c14f992be04f2816741b53870827908eb74b05513",
+    "memories/pilot-s04-m5.json": "615e6d11eb823c06210cd51cb6e8722efe8c17138db3d71ae8013cbffc276507",
+    "memories/pilot-s04-m6.json": "5ff2d42978ff7cd20d0a3578600684a453e4c73d33a278839cc8b60fbb2371dc",
+    "memories/pilot-s05-m1.json": "9f826af274d068c79c3e8551ac08e1dc8dbc5f8c49ff3bd885e120814ddc1a4b",
+    "memories/pilot-s05-m2.json": "326177425171616a76b09d054e6e04fd5cea0c0d5ef9059c50e7de11f98ce651",
+    "memories/pilot-s05-m3.json": "95ee4471f9d60537b4ce3efe4e23db4e481bd9969d63fda8b425897e11e9a5a7",
+    "memories/pilot-s05-m4.json": "43bc70c34e1d788b5327b6d6bc224eeceebd7b5587f1007907bd9b6d53ee41c8",
+    "memories/pilot-s05-m5.json": "1942f23be42436005758e7c50091ceb3b5109b0406163796dce64f6d33824fc1",
+    "memories/pilot-s05-m6.json": "8d9889f097c14815a0d71680112f22d3fdee3849e6408d77853d0bf96764938d",
+    "queries/pilot-s01-q1.json": "c131fb9fa73e28913a386b3707ec0726abaa3391944a016005fe3b6a6c39677a",
+    "queries/pilot-s01-q2.json": "184a33f0183e877668de1b986538492cf55fbab6c6ce3dbf0fde5c3f175ca814",
+    "queries/pilot-s01-q3.json": "b684ede081b49b3c291ccaac5df5f4e2144793284162dff72a2220efafec3b3a",
+    "queries/pilot-s01-q4.json": "8250dc8ae0915a50c5812e9d2cb987362b008014e9c20e83214351c515245131",
+    "queries/pilot-s02-q1.json": "02bc20afefebf2acc7dde806114411ed7c4d15cdc05378abb38aaa5ed1aabc1e",
+    "queries/pilot-s02-q2.json": "32e878f7707c5ebc40d708e02fe3484974887d60c17a92e732a532cc937ce3cc",
+    "queries/pilot-s02-q3.json": "dbb055efbb866b3219f42a1040968aaf3de5a97ee5616e3ff6585b30999e2557",
+    "queries/pilot-s02-q4.json": "f1c40c508c45d9f33ff24c7dbfe374ff48c7511689af0dbb74ddcf03f42b43b1",
+    "queries/pilot-s03-q1.json": "f510d47dccc157417362ff3608370a29a077d59c089fa2a1d23ee5b22863ef3e",
+    "queries/pilot-s03-q2.json": "2e7f8f4e264e3257f20b124f3062229626f9c02203a100db90d813be2a2757f9",
+    "queries/pilot-s03-q3.json": "ba8d66139b614001e57c591bae65c729092751c10f3b7da5a540c00cb8809e09",
+    "queries/pilot-s03-q4.json": "157cd8ff84eb7b9cd6a2737c550e417daeb2606e48d5aa4d47ba36e5333b8b8a",
+    "queries/pilot-s04-q1.json": "cc359bffaa740fbdf58ecc500e992bf95243e5d3c6865784446ec030df56506f",
+    "queries/pilot-s04-q2.json": "5a997c83d91710401780f6d64ec40dedc15b87f2afad4beb8373c463628688df",
+    "queries/pilot-s04-q3.json": "87412055d1d0c1ebeb2caa4be01ba9ee2d6c0c850e8feda5eba5e05c3ef36468",
+    "queries/pilot-s04-q4.json": "1175c2b67f3a3cb3342bc87c36d7f45ed51f4277f9c33e51bbcb7e14dbd01c03",
+    "queries/pilot-s05-q1.json": "5d5de0e438fe3710cbeaa2cd446376ebae7c77352e6ff8ed4b5d26c2593d7d8c",
+    "queries/pilot-s05-q2.json": "f43b6fe9129eabb33d3063acd86f073007bcd787d963e3443a4bd3ccd53ae2ad",
+    "queries/pilot-s05-q3.json": "cae5fec210ee1a069a39c8bf871de341e9132aa3b2a05be17f91be1c1c0c63b6",
+    "queries/pilot-s05-q4.json": "666a4260cfa935efad88d4658ff4e588f7e0026c3d2f58f5bc142ffe5a6e073f"
+  },
+  "source_sha256": {
+    "apps/embedding-service-py/app/embedder.py": "675cb56c1bd235a29b198fdb3cc3b55e223f0f34f0b3ca8c5040c867f0c543a0",
+    "apps/llm-service/src/main/java/org/jarvis/llm/client/LlmClient.java": "5d82f561e5d9b97af67e5eea0756e45ef2143273f3525db3c4134b0e2af05e28",
+    "apps/memory-service/src/main/java/org/jarvis/memory/service/ChunkingService.java": "b832c38b9170934a0d176761aec90aefef54d92bb4f9c7b22dbb27040af00903",
+    "scripts/hcr/JarvisBridge.java": "5e56fb22af861e7214d5db84c7c11b6b6879b48b45515a72c71ea67aede5cbe0",
+    "scripts/hcr/adapter.py": "a10dd2ec8ef099a49fe301f91106590f070cd8a10477278291b531e9b0bfa70a",
+    "scripts/hcr/classification.py": "437368584b3b57c577380cf05c85583c27b8046c3461aabea9dee3b17f672ef9",
+    "scripts/hcr/ranking.py": "8e083fad68b22b9c7eee94a4aa34b33a094b590f24f665e7b458fda719a7a32c",
+    "scripts/hcr/schema.sql": "8beb3456bd78f7a0918e77580047c34ebb35a7323f4ccc28e36e56bdfa0f710f",
+    "scripts/hcr/study/__init__.py": "0456ed25d986d14e705f679c26a8f3d6f81fe603f5fdfa19b0902bb9933424a1",
+    "scripts/hcr/study/cli.py": "502e8fd320aea60bebe2e8f62154fe46bb00b009e97d69d6e77a6fe1921ac3a0",
+    "scripts/hcr/study/core.py": "1b76982c259d139faadfe60cb61bf4a86dfbb22f522b4833b81b12a7cf12387c",
+    "scripts/hcr/study/dataset.py": "a304b8f41d955595558dce776748ee74362948836a9b1fb5beb69f9529535aa5",
+    "scripts/hcr/study/engine.py": "fb8338fd5e2cf65b576e8425ebcf38f52e059465d129fefe4d3fb4f2331f6131",
+    "scripts/hcr/study/local_setup.py": "04097e50db551f28c513601e7e341f6eb803e475a48aa48588a2f76a67f02f08",
+    "scripts/hcr/study/protocol.json": "5b6dbb90f77ea4fe4f5dbed24b309f532f802611554d044f2e38df0dbe808619",
+    "scripts/hcr/study/schema.sql": "4a3d9ceedac6356f9d2ef139973d4a2257cfc3c61b34ca2b07388bb9d4fb3a24",
+    "scripts/hcr/study/statistics.py": "58a678fe3d092ccb09ed00747305cf68abe9fd32e7c115254d7a0776585886ce",
+    "scripts/hcr/study/store.py": "f471f0a067ada6738e75701c1b7a3fbe4065a3e885e3b4409b47ce0a5a1dac32"
+  },
+  "db_fingerprint": "a238e666e7282e0517872a43fd6fed647a6682e09287a1ffa1ed3967077d956f",
+  "environment": {
+    "at": "2026-12-06T17:03:06.657445+00:00",
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "python": "3.10.20",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  20\nOn-line CPU(s) list:                     0-19\nVendor ID:                               GenuineIntel\nModel name:                              12th Gen Intel(R) Core(TM) i7-12700KF\nCPU family:                              6\nModel:                                   151\nThread(s) per core:                      2\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      60%\nCPU max MHz:                             5000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                7219.20\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               512 KiB (12 instances)\nL1i cache:                               512 KiB (12 instances)\nL2 cache:                                12 MiB (9 instances)\nL3 cache:                                25 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-19\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+    "gpu": "NVIDIA GeForce RTX 5070, 12227 MiB, 595.84",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "packages": {
+      "torch": "2.6.0+cpu",
+      "transformers": "4.57.6",
+      "sentence-transformers": "2.3.1",
+      "numpy": "1.26.4",
+      "psycopg": "3.2.12",
+      "pytest": "8.3.5",
+      "huggingface-hub": "0.36.2"
+    },
+    "postgresql": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector": "0.8.6",
+    "network": "all generation and DB connections use loopback; embedding weights cached locally",
+    "concurrency": 1,
+    "provider_billing": "local unpaid inference; electricity cost not measured",
+    "commit": "80198d2e1071fafe503bde633e6ca91112c6d455",
+    "branch": "diploma/hcr-main-study-v3"
+  },
+  "human_review": "pending",
+  "evaluation_status": "frozen before first quality calculation",
+  "primary_targets": {
+    "absolute_recall_gain": 0.1,
+    "multi_memory_complete": "at least 10 of 15"
+  }
+}

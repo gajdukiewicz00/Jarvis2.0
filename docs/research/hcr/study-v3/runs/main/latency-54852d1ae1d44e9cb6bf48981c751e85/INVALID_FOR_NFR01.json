@@ -1,0 +1,6 @@
+{
+  "at": "2026-12-06T22:08:57.108168+00:00",
+  "status": "excluded",
+  "recorded_requests": 389,
+  "reason": "E5 internal text LRU was not cleared. Partial run deliberately stopped; not used for fresh p95 or quality inference."
+}

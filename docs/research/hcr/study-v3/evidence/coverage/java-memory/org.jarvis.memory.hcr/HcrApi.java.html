@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HcrApi.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.hcr</a> &gt; <span class="el_source">HcrApi.java</span></div><h1>HcrApi.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.hcr;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonToken;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import jakarta.validation.constraints.*;
+import java.io.IOException;
+import java.util.List;
+
+/** HTTP contracts for the controlled three-mode experiment. */
+public final class HcrApi {
+    private HcrApi() { }
+<span class="fc" id="L17">    public enum Mode { semantic, classification, hybrid }</span>
+<span class="fc" id="L18">    public record WriteRequest(@JsonProperty(&quot;memory_id&quot;) @NotBlank @Pattern(regexp = &quot;[A-Za-z0-9_-]{1,64}&quot;) String memoryId,</span>
+                               @NotBlank @Size(max = 4000) String text) { }
+<span class="fc" id="L20">    public record UpdateRequest(@NotBlank @Size(max = 4000) String text,</span>
+                                @NotNull @Min(1) @JsonDeserialize(using = StrictLong.class) Long version) { }
+<span class="fc" id="L22">    public record SearchRequest(@NotBlank @Size(max = 4000) String query, @NotNull Mode mode,</span>
+                                @JsonProperty(&quot;top_k&quot;) @Min(1) @Max(5) @JsonDeserialize(using = StrictInteger.class) Integer topK) {
+<span class="fc bfc" id="L24" title="All 2 branches covered.">        public int limit() { return topK == null ? 5 : topK; }</span>
+    }
+<span class="fc" id="L26">    public record Memory(@JsonProperty(&quot;memory_id&quot;) String memoryId, String text, long version) { }</span>
+<span class="fc" id="L27">    public record Candidate(String memoryId, double score) { }</span>
+<span class="fc" id="L28">    public record Hit(@JsonProperty(&quot;memory_id&quot;) String memoryId, String text, int rank, double score) { }</span>
+<span class="fc" id="L29">    public record SearchResponse(Mode mode, @JsonProperty(&quot;top_k&quot;) int topK, List&lt;Hit&gt; results) { }</span>
+<span class="fc" id="L30">    public record Error(String code, String message) { }</span>
+    /** Reject coercion of fractional numbers or strings, keeping the OpenAPI integer contract. */
+<span class="fc" id="L32">    public static class StrictInteger extends JsonDeserializer&lt;Integer&gt; {</span>
+        @Override public Integer deserialize(JsonParser parser, DeserializationContext context) throws IOException {
+<span class="fc bfc" id="L34" title="All 2 branches covered.">            if (!parser.hasToken(JsonToken.VALUE_NUMBER_INT)) { throw JsonMappingException.from(parser, &quot;Integer required&quot;); }</span>
+<span class="fc" id="L35">            return parser.getIntValue();</span>
+        }
+    }
+<span class="fc" id="L38">    public static class StrictLong extends JsonDeserializer&lt;Long&gt; {</span>
+        @Override public Long deserialize(JsonParser parser, DeserializationContext context) throws IOException {
+<span class="fc bfc" id="L40" title="All 2 branches covered.">            if (!parser.hasToken(JsonToken.VALUE_NUMBER_INT)) { throw JsonMappingException.from(parser, &quot;Integer required&quot;); }</span>
+<span class="fc" id="L41">            return parser.getLongValue();</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

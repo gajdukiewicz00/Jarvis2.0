@@ -1,0 +1,23 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrService,1,237,1,12,0,33,1,12,0,6
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.StrictInteger,0,15,0,2,0,3,0,3,0,2
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrRanking,0,103,0,12,0,13,0,8,0,2
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.Hit,0,15,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.SearchRequest,0,21,0,2,0,2,0,3,0,2
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.WriteRequest,0,9,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.hcr,ClassificationClient,4,236,3,23,0,36,3,12,0,2
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrController,7,50,3,3,1,7,3,6,0,6
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.Error,0,9,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.Memory,0,12,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrRepository,2,288,4,14,1,28,4,15,0,10
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrEmbeddings,0,97,0,16,0,16,0,12,0,4
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrExceptionHandler,8,29,0,0,1,4,1,4,1,4
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.StrictLong,0,15,0,2,0,3,0,3,0,2
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.UpdateRequest,0,9,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrException,0,45,0,0,0,8,0,7,0,7
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.Mode,0,21,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.Candidate,0,9,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.hcr,HcrApi.SearchResponse,0,12,0,0,0,1,0,1,0,1
+Jarvis Memory Service,org.jarvis.memory.service,ChunkingService,1,322,5,45,0,65,5,28,0,8
+Jarvis Memory Service,org.jarvis.memory.service,EmbeddingClient,9,334,3,7,1,66,3,11,0,9
+Jarvis Memory Service,org.jarvis.memory.service,EmbeddingClient.EmbeddingServiceHealth,0,18,0,0,0,1,0,1,0,1

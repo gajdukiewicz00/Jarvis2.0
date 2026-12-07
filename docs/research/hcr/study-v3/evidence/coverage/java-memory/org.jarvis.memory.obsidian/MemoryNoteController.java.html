@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryNoteController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryNoteController.java</span></div><h1>MemoryNoteController.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * Phase 9 — REST surface for the Obsidian memory layer.
+ *
+ * &lt;ul&gt;
+ *   &lt;li&gt;{@code POST   /api/v1/memory/notes}                       — write a new note&lt;/li&gt;
+ *   &lt;li&gt;{@code GET    /api/v1/memory/notes?category=&amp;scope=&amp;limit=} — list, optionally by category/scope&lt;/li&gt;
+ *   &lt;li&gt;{@code GET    /api/v1/memory/notes/{memoryId}}            — fetch one&lt;/li&gt;
+ *   &lt;li&gt;{@code GET    /api/v1/memory/notes/pending?scope=&amp;limit=} — review/pending queue (low/no confidence)&lt;/li&gt;
+ *   &lt;li&gt;{@code GET    /api/v1/memory/notes/export?scope=}         — bulk export (plaintext)&lt;/li&gt;
+ *   &lt;li&gt;{@code GET    /api/v1/memory/notes/export/encrypted?scope=} — bulk export (AES-256/GCM, flagged)&lt;/li&gt;
+ *   &lt;li&gt;{@code GET    /api/v1/memory/notes/export/encrypted-or-plain?scope=} — encrypted when a key is
+ *       configured, else the plaintext takeout with an explicit {@code encrypted:false} flag&lt;/li&gt;
+ *   &lt;li&gt;{@code POST   /api/v1/memory/notes/import}                — bulk import (plaintext)&lt;/li&gt;
+ *   &lt;li&gt;{@code POST   /api/v1/memory/notes/import/encrypted}      — bulk import (AES-256/GCM, flagged)&lt;/li&gt;
+ *   &lt;li&gt;{@code POST   /api/v1/memory/notes/import/resolve?mode=}  — bulk import (plaintext) with
+ *       explicit skip/overwrite/keep-both conflict resolution&lt;/li&gt;
+ *   &lt;li&gt;{@code POST   /api/v1/memory/notes/import/encrypted/resolve?mode=} — encrypted variant of the above&lt;/li&gt;
+ *   &lt;li&gt;{@code GET    /api/v1/memory/notes/{memoryId}/why}        — &quot;why does Jarvis remember this?&quot;&lt;/li&gt;
+ *   &lt;li&gt;{@code DELETE /api/v1/memory/notes/{memoryId}?actor=&amp;reason=} — forget one note&lt;/li&gt;
+ *   &lt;li&gt;{@code DELETE /api/v1/memory/notes/by-query?query=&amp;scope=&amp;actor=&amp;reason=} — Roadmap #11:
+ *       forget every ACTIVE note matching a text query and/or scope filter, returns the count removed&lt;/li&gt;
+ *   &lt;li&gt;{@code PUT    /api/v1/memory/notes/{memoryId}/pin}        — Roadmap #11: mark pinned
+ *       (excluded from TTL cleanup, ranked higher in search)&lt;/li&gt;
+ *   &lt;li&gt;{@code DELETE /api/v1/memory/notes/{memoryId}/pin}        — Roadmap #11: unmark pinned&lt;/li&gt;
+ *   &lt;li&gt;{@code PUT    /api/v1/memory/notes/{memoryId}/scope?scope=} — Roadmap #11: change scope,
+ *       re-applying the finance/health local-only privacy guard&lt;/li&gt;
+ * &lt;/ul&gt;
+ *
+ * &lt;p&gt;The DELETE path matches the SPEC's &quot;Jarvis, forget this&quot; command;
+ * the orchestrator (Phase 5 confirmation) gates it as
+ * {@code memory.delete-entry} (HIGH risk). {@code /by-query} backs the
+ * voice &quot;забудь это&quot; variant of the same command.&lt;/p&gt;
+ */
+@RestController
+@RequestMapping(&quot;/api/v1/memory/notes&quot;)
+@RequiredArgsConstructor
+public class MemoryNoteController {
+
+    private final MemoryNoteService noteService;
+    private final MemoryForgetService forgetService;
+    private final MemoryExportService exportService;
+
+    @PostMapping
+    public ResponseEntity&lt;MemoryNoteEntity&gt; write(@Valid @RequestBody MemoryNoteRequest body) {
+<span class="fc" id="L54">        return ResponseEntity.ok(noteService.write(body));</span>
+    }
+
+    @GetMapping(&quot;/{memoryId}&quot;)
+    public ResponseEntity&lt;MemoryNoteEntity&gt; get(@PathVariable String memoryId) {
+<span class="fc" id="L59">        MemoryNoteEntity note = noteService.get(memoryId);</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        return note == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(note);</span>
+    }
+
+    @GetMapping
+    public List&lt;MemoryNoteEntity&gt; list(@RequestParam(required = false) MemoryCategory category,
+                                       @RequestParam(required = false) MemoryScope scope,
+                                       @RequestParam(defaultValue = &quot;50&quot;) int limit) {
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        return scope == null ? noteService.list(category, limit) : noteService.list(category, scope, limit);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — &quot;memory review / pending&quot; queue: ACTIVE notes Jarvis
+     * wrote down with missing or low confidence, awaiting owner review.
+     */
+    @GetMapping(&quot;/pending&quot;)
+    public List&lt;MemoryNoteEntity&gt; pending(@RequestParam(required = false) MemoryScope scope,
+                                          @RequestParam(defaultValue = &quot;50&quot;) int limit) {
+<span class="fc" id="L77">        return noteService.pendingReview(scope, limit);</span>
+    }
+
+    /** Edit an existing note (only provided fields change). */
+    @PutMapping(&quot;/{memoryId}&quot;)
+    public ResponseEntity&lt;MemoryNoteEntity&gt; update(@PathVariable String memoryId,
+                                                   @RequestBody MemoryNoteRequest body) {
+<span class="fc" id="L84">        MemoryNoteEntity updated = noteService.update(memoryId, body);</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);</span>
+    }
+
+    /** Export all active notes, optionally scoped (data ownership / takeout). */
+    @GetMapping(&quot;/export&quot;)
+    public List&lt;MemoryNoteEntity&gt; export(@RequestParam(required = false) MemoryScope scope) {
+<span class="fc" id="L91">        return noteService.exportAll(scope);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — AES-256/GCM encrypted export. Flagged: 400s unless
+     * {@code jarvis.memory.export.encryption-key-base64} is configured.
+     */
+    @GetMapping(&quot;/export/encrypted&quot;)
+    public MemoryExportService.ExportEnvelope exportEncrypted(@RequestParam(required = false) MemoryScope scope) {
+<span class="fc" id="L100">        return exportService.exportEncrypted(scope);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — like {@link #exportEncrypted}, but falls back to the
+     * plaintext takeout (flagged via {@code encrypted:false}) instead of a
+     * 400 when no encryption key is configured.
+     */
+    @GetMapping(&quot;/export/encrypted-or-plain&quot;)
+    public MemoryExportService.ExportPayload exportEncryptedOrPlain(
+            @RequestParam(required = false) MemoryScope scope) {
+<span class="fc" id="L111">        return exportService.exportPreferEncrypted(scope);</span>
+    }
+
+    /** Roadmap P1 #9 — bulk import (plaintext); reuses the single-note write pipeline per entry. */
+    @PostMapping(&quot;/import&quot;)
+    public MemoryExportService.ImportSummary importNotes(@RequestBody List&lt;MemoryNoteRequest&gt; notes) {
+<span class="fc" id="L117">        return exportService.importNotes(notes);</span>
+    }
+
+    /** Roadmap P1 #9 — bulk import of an AES-256/GCM encrypted payload from {@code /export/encrypted}. */
+    @PostMapping(&quot;/import/encrypted&quot;)
+    public MemoryExportService.ImportSummary importEncrypted(
+            @RequestBody MemoryExportService.ExportEnvelope envelope) {
+<span class="fc" id="L124">        return exportService.importEncrypted(envelope);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — bulk import (plaintext) with explicit conflict
+     * resolution ({@link ImportConflictMode}: skip / overwrite / keep-both),
+     * matched by {@code memoryId} first and then by content-hash.
+     */
+    @PostMapping(&quot;/import/resolve&quot;)
+    public MemoryExportService.ConflictImportSummary importWithConflictResolution(
+            @RequestBody List&lt;MemoryNoteRequest&gt; notes,
+            @RequestParam(defaultValue = &quot;skip&quot;) String mode) {
+<span class="fc" id="L136">        return exportService.importNotesWithConflictResolution(notes, ImportConflictMode.fromString(mode));</span>
+    }
+
+    /** Encrypted-payload variant of {@link #importWithConflictResolution}. */
+    @PostMapping(&quot;/import/encrypted/resolve&quot;)
+    public MemoryExportService.ConflictImportSummary importEncryptedWithConflictResolution(
+            @RequestBody MemoryExportService.ExportEnvelope envelope,
+            @RequestParam(defaultValue = &quot;skip&quot;) String mode) {
+<span class="fc" id="L144">        return exportService.importEncryptedWithConflictResolution(envelope, ImportConflictMode.fromString(mode));</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — &quot;why does Jarvis remember this?&quot;: source, confidence,
+     * scope, createdAt and a human-readable explanation for one note.
+     */
+    @GetMapping(&quot;/{memoryId}/why&quot;)
+    public ResponseEntity&lt;WhyRememberedResponse&gt; why(@PathVariable String memoryId) {
+<span class="fc" id="L153">        MemoryNoteEntity note = noteService.get(memoryId);</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">        return note == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(WhyRememberedResponse.from(note));</span>
+    }
+
+    @DeleteMapping(&quot;/{memoryId}&quot;)
+    public ResponseEntity&lt;MemoryForgetService.ForgetResult&gt; forget(
+            @PathVariable String memoryId,
+            @RequestParam(required = false) String actor,
+            @RequestParam(required = false) String reason) {
+<span class="fc" id="L162">        MemoryForgetService.ForgetResult result = forgetService.forget(memoryId, actor, reason);</span>
+<span class="fc bfc" id="L163" title="All 2 branches covered.">        if (!result.removed()) {</span>
+<span class="fc" id="L164">            return ResponseEntity.notFound().build();</span>
+        }
+<span class="fc" id="L166">        return ResponseEntity.ok(result);</span>
+    }
+
+    /**
+     * Roadmap #11 — &quot;forget by query&quot;: deletes every ACTIVE note matching a
+     * text query and/or scope filter and returns the count removed. Backs a
+     * voice &quot;забудь это&quot; (&quot;forget this&quot;) command; the caller (orchestrator /
+     * intent resolver) resolves the utterance to {@code query}/{@code scope}
+     * before calling this endpoint. A static {@code /by-query} segment, so it
+     * does not collide with {@code DELETE /{memoryId}} above.
+     */
+    @DeleteMapping(&quot;/by-query&quot;)
+    public MemoryForgetService.ForgetByQueryResult forgetByQuery(
+            @RequestParam(required = false) String query,
+            @RequestParam(required = false) MemoryScope scope,
+            @RequestParam(required = false) String actor,
+            @RequestParam(required = false) String reason) {
+<span class="fc" id="L183">        return forgetService.forgetByQuery(query, scope, actor, reason);</span>
+    }
+
+    /**
+     * Roadmap #11 — mark a note pinned: excluded from the TTL cleanup sweep,
+     * ranked ahead of non-pinned notes in list/keyword/semantic search.
+     */
+    @PutMapping(&quot;/{memoryId}/pin&quot;)
+    public ResponseEntity&lt;MemoryNoteEntity&gt; pin(@PathVariable String memoryId) {
+<span class="fc" id="L192">        MemoryNoteEntity updated = noteService.setPinned(memoryId, true);</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);</span>
+    }
+
+    /** Roadmap #11 — unmark a note pinned. */
+    @DeleteMapping(&quot;/{memoryId}/pin&quot;)
+    public ResponseEntity&lt;MemoryNoteEntity&gt; unpin(@PathVariable String memoryId) {
+<span class="fc" id="L199">        MemoryNoteEntity updated = noteService.setPinned(memoryId, false);</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);</span>
+    }
+
+    /**
+     * Roadmap #11 — dedicated &quot;change scope&quot; op (voice: &quot;move this to &amp;lt;scope&amp;gt;&quot;),
+     * re-applying the finance/health local-only privacy guard from wave 4.
+     */
+    @PutMapping(&quot;/{memoryId}/scope&quot;)
+    public ResponseEntity&lt;MemoryNoteEntity&gt; changeScope(@PathVariable String memoryId,
+                                                        @RequestParam MemoryScope scope) {
+<span class="fc" id="L210">        MemoryNoteEntity updated = noteService.changeScope(memoryId, scope);</span>
+<span class="fc bfc" id="L211" title="All 2 branches covered.">        return updated == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(updated);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

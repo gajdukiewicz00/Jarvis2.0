@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryNoteEntity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryNoteEntity.java</span></div><h1>MemoryNoteEntity.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.hibernate.annotations.Array;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Phase 9 — Postgres source-of-truth row for one memory entry.
+ *
+ * &lt;p&gt;Mirrored to Obsidian Markdown at {@link #vaultRelativePath} and
+ * indexed in pgvector via the {@link #embedding} column.&lt;/p&gt;
+ */
+@Entity
+@Table(name = &quot;memory_notes&quot;)
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder(toBuilder = true)
+public class MemoryNoteEntity {
+
+    @Id
+    @Column(name = &quot;memory_id&quot;, nullable = false, length = 64)
+    private String memoryId;
+
+    @Column(name = &quot;category&quot;, nullable = false)
+    private String category;
+
+    @Column(name = &quot;title&quot;, nullable = false)
+    private String title;
+
+    @Column(name = &quot;summary&quot;)
+    private String summary;
+
+    @Column(name = &quot;body&quot;, columnDefinition = &quot;text&quot;)
+    private String body;
+
+    @Column(name = &quot;vault_relative_path&quot;)
+    private String vaultRelativePath;
+
+    @Column(name = &quot;frontmatter&quot;, columnDefinition = &quot;jsonb&quot;, nullable = false)
+    @JdbcTypeCode(SqlTypes.JSON)
+    private Map&lt;String, Object&gt; frontmatter;
+
+    /**
+     * pgvector column (384 dims). Hibernate-vector handles the type.
+     * May be {@code null} when embedding-service was unavailable at write
+     * time; a re-index job (Phase 12 follow-up) can backfill.
+     */
+    @Array(length = 384)
+    @JdbcTypeCode(SqlTypes.VECTOR)
+    @Column(name = &quot;embedding&quot;, columnDefinition = &quot;vector(384)&quot;)
+    private float[] embedding;
+
+    @Column(name = &quot;privacy&quot;, nullable = false)
+    private String privacy;
+
+    @Column(name = &quot;status&quot;, nullable = false)
+    private String status;
+
+    @Column(name = &quot;confidence&quot;)
+    private BigDecimal confidence;
+
+    @Column(name = &quot;tags&quot;, columnDefinition = &quot;jsonb&quot;, nullable = false)
+    @JdbcTypeCode(SqlTypes.JSON)
+    private List&lt;String&gt; tags;
+
+    @Column(name = &quot;linked_entities&quot;, columnDefinition = &quot;jsonb&quot;, nullable = false)
+    @JdbcTypeCode(SqlTypes.JSON)
+    private List&lt;String&gt; linkedEntities;
+
+    @Column(name = &quot;source&quot;, nullable = false)
+    private String source;
+
+    @Column(name = &quot;created_at&quot;, nullable = false)
+    private Instant createdAt;
+
+    @Column(name = &quot;updated_at&quot;, nullable = false)
+    private Instant updatedAt;
+
+    @Column(name = &quot;deleted_at&quot;)
+    private Instant deletedAt;
+
+    /**
+     * Roadmap P1 #9 — typed scope ({@link MemoryScope}), orthogonal to
+     * {@link #category}. Defaults to {@code USER_PROFILE} at the DB layer.
+     */
+    @Column(name = &quot;scope&quot;, nullable = false)
+    private String scope;
+
+    /**
+     * Roadmap P1 #9 — SHA-256 of normalized title+body, used by
+     * {@link MemoryNoteService}'s ingest-time dedup check. {@code null}
+     * for rows written before this column existed.
+     */
+    @Column(name = &quot;content_hash&quot;)
+    private String contentHash;
+
+    /**
+     * Roadmap P1 #9 — optional TTL. {@link MemoryExpiryCleanupService}
+     * soft-deletes ACTIVE notes once this instant has passed.
+     */
+    @Column(name = &quot;expires_at&quot;)
+    private Instant expiresAt;
+
+    /**
+     * Roadmap #11 — owner/voice (&quot;pin this&quot;) flag. Pinned notes are excluded
+     * from {@link MemoryExpiryCleanupService}'s TTL sweep regardless of
+     * {@link #expiresAt}, and ranked ahead of non-pinned notes in
+     * list/keyword/semantic search. Defaults to {@code false} — both the
+     * DB column and an unset builder/no-args field naturally land there.
+     */
+    @Column(name = &quot;pinned&quot;, nullable = false)
+    private boolean pinned;
+
+    public static String newMemoryId() {
+<span class="fc" id="L132">        return &quot;mem-&quot; + java.util.UUID.randomUUID();</span>
+    }
+
+    public List&lt;String&gt; tagList() {
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">        return tags == null ? List.of() : List.copyOf(tags);</span>
+    }
+
+    public List&lt;String&gt; linkedEntityList() {
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">        return linkedEntities == null ? List.of() : List.copyOf(linkedEntities);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — human-readable provenance surfaced in API responses:
+     * &quot;why does Jarvis remember this?&quot; Derived from {@link #source} and
+     * {@link #confidence}; not persisted.
+     */
+    public String getWhyRemembered() {
+<span class="pc bpc" id="L149" title="2 of 4 branches missed.">        String origin = (source == null || source.isBlank()) ? &quot;unknown source&quot; : source;</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">        if (confidence == null) {</span>
+<span class="nc" id="L151">            return origin;</span>
+        }
+<span class="fc" id="L153">        return origin + &quot; (confidence &quot; + confidence.toPlainString() + &quot;)&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

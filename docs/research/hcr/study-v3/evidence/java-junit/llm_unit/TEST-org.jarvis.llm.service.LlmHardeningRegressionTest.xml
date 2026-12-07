@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.2" tests="11" errors="0" skipped="0" failures="0">
+  <testcase name="chatEndpointRejectsWhenLlmDisabledViaGuard" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.084">
+    </testcase>
+  <testcase name="admissionMetricsAccumulateCorrectly" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.002">
+    </testcase>
+  <testcase name="lifecycleDegradedWhenMemoryUnavailable" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.001">
+    </testcase>
+  <testcase name="desktopProfileResolvesToDesktopGeneral" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.001">
+    </testcase>
+  <testcase name="lifecycleErrorWhenLlmBackendDown" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.001">
+    </testcase>
+  <testcase name="voiceProfileResolvesToVoiceFast" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.0">
+    </testcase>
+  <testcase name="backgroundRejectedWhileVoiceHoldsPermit" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.001">
+    </testcase>
+  <testcase name="orchestrationProfileUsedByDefault" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.001">
+    </testcase>
+  <testcase name="voicePreemptsDesktopUnderContention" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.102">
+    </testcase>
+  <testcase name="missingProfileFallsBackToDesktopGeneral" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.001">
+    </testcase>
+  <testcase name="backgroundProfileResolvesToBackgroundSummary" classname="org.jarvis.llm.service.LlmHardeningRegressionTest" time="0.001">
+    </testcase>
+</testsuite>

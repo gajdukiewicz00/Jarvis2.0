@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.05" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="recordIsResilientToNullChunksList" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.039" />
+  <testcase name="recordIsNoOpWhenRequestIsNullSafe" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.002">
+    </testcase>
+  <testcase name="hashIsStableAcrossCalls" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.001" />
+  <testcase name="noRepositoryInteractionWhenSnippetMaxIsZero" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.001" />
+  <testcase name="recordWritesExcerptOnlyWhenPiiAllowed" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.0" />
+  <testcase name="recordSwallowsRepositoryFailureSoSearchPathStaysHealthy" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.002">
+    </testcase>
+  <testcase name="recordPersistsHashAndChunkIdsAndOmitsExcerptByDefault" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.002" />
+  <testcase name="recordWithNullRequestQueryStillHashesEmptyString" classname="org.jarvis.memory.audit.MemorySearchAuditServiceTest" time="0.001" />
+</testsuite>

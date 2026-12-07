@@ -1,0 +1,1 @@
+PASS: frozen source/representation/DB hashes verified; model-free restoration is a replay only

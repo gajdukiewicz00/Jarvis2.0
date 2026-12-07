@@ -1,0 +1,661 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.service</a> &gt; <span class="el_source">MemoryService.java</span></div><h1>MemoryService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.service;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.memory.audit.MemorySearchAuditService;
+import org.jarvis.memory.dto.*;
+import org.jarvis.memory.entity.ConversationMessage;
+import org.jarvis.memory.entity.MemoryChunk;
+import org.jarvis.memory.entity.SessionSummary;
+import org.jarvis.memory.exception.MemoryDependencyUnavailableException;
+import org.jarvis.memory.obsidian.MemoryNoteEntity;
+import org.jarvis.memory.obsidian.MemoryNoteService;
+import org.jarvis.memory.repository.ConversationMessageRepository;
+import org.jarvis.memory.repository.MemoryChunkRepository;
+import org.jarvis.memory.repository.SessionSummaryRepository;
+import org.jarvis.memory.retrieval.ReciprocalRankFusion;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Clock;
+import java.time.Duration;
+import java.time.OffsetDateTime;
+import java.util.*;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
+/**
+ * Main memory service orchestrating storage and retrieval.
+ */
+<span class="fc" id="L34">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class MemoryService {
+
+    private final ConversationMessageRepository messageRepository;
+    private final MemoryChunkRepository chunkRepository;
+    private final SessionSummaryRepository summaryRepository;
+    private final EmbeddingClient embeddingClient;
+    private final ChunkingService chunkingService;
+    private final MemoryIngestService memoryIngestService;
+    private final Clock clock;
+
+    /**
+     * Optional. When present, every successful search appends a row to
+     * {@code memory_search_audit}. Failures inside the audit path are
+     * intentionally swallowed by {@link MemorySearchAuditService} so the
+     * search response is never degraded.
+     */
+    @Autowired(required = false)
+    private MemorySearchAuditService memorySearchAuditService;
+
+    /**
+     * Gate 8 — optional so the existing 7-arg constructor (and every unit test
+     * that builds this service directly) is unaffected. When wired by Spring,
+     * {@code POST /memory/search} additionally returns saved memory notes fused
+     * with the conversation chunk-store; when {@code null} (pure unit tests) the
+     * chunk-only behaviour is byte-for-byte unchanged. This is the actual Gate 8
+     * fix: before it, {@code /search} only ever queried {@code memory_chunk} and
+     * notes written via {@code /notes} (table {@code memory_notes}) were never
+     * returned — they were reachable only through the separate
+     * {@code /search/unified} endpoint.
+     */
+    @Autowired(required = false)
+    private MemoryNoteService noteService;
+
+    @Value(&quot;${memory.search.top-k:5}&quot;)
+    private int defaultTopK;
+
+    @Value(&quot;${memory.search.max-tokens:600}&quot;)
+    private int defaultMaxTokens;
+
+    @Value(&quot;${memory.search.min-similarity:0.5}&quot;)
+    private double defaultMinSimilarity;
+
+<span class="fc" id="L79">    private static final Map&lt;String, List&lt;String&gt;&gt; TOPIC_ALIASES = Map.ofEntries(</span>
+<span class="fc" id="L80">            Map.entry(&quot;timer&quot;, List.of(&quot;timer&quot;, &quot;timers&quot;, &quot;таймер&quot;, &quot;таймеры&quot;, &quot;alarm&quot;, &quot;будильник&quot;)),</span>
+<span class="fc" id="L81">            Map.entry(&quot;reminders&quot;, List.of(&quot;remind&quot;, &quot;reminder&quot;, &quot;напомни&quot;, &quot;напомин&quot;, &quot;remember this&quot;)),</span>
+<span class="fc" id="L82">            Map.entry(&quot;music&quot;, List.of(&quot;music&quot;, &quot;song&quot;, &quot;spotify&quot;, &quot;playlist&quot;, &quot;музык&quot;, &quot;песн&quot;, &quot;играй&quot;)),</span>
+<span class="fc" id="L83">            Map.entry(&quot;smart-home&quot;, List.of(&quot;light&quot;, &quot;lights&quot;, &quot;lamp&quot;, &quot;switch&quot;, &quot;home&quot;, &quot;ламп&quot;, &quot;свет&quot;, &quot;умный дом&quot;)),</span>
+<span class="fc" id="L84">            Map.entry(&quot;weather&quot;, List.of(&quot;weather&quot;, &quot;forecast&quot;, &quot;погод&quot;, &quot;дожд&quot;, &quot;солнц&quot;)),</span>
+<span class="fc" id="L85">            Map.entry(&quot;calendar&quot;, List.of(&quot;calendar&quot;, &quot;meeting&quot;, &quot;event&quot;, &quot;schedule&quot;, &quot;календар&quot;, &quot;встреч&quot;, &quot;событ&quot;)),</span>
+<span class="fc" id="L86">            Map.entry(&quot;finance&quot;, List.of(&quot;budget&quot;, &quot;expense&quot;, &quot;finance&quot;, &quot;money&quot;, &quot;бюджет&quot;, &quot;расход&quot;, &quot;деньг&quot;)),</span>
+<span class="fc" id="L87">            Map.entry(&quot;tasks&quot;, List.of(&quot;todo&quot;, &quot;task&quot;, &quot;tasks&quot;, &quot;задач&quot;, &quot;дела&quot;, &quot;checklist&quot;)),</span>
+<span class="fc" id="L88">            Map.entry(&quot;sleep&quot;, List.of(&quot;sleep&quot;, &quot;slept&quot;, &quot;nap&quot;, &quot;сон&quot;, &quot;спал&quot;, &quot;дрем&quot;)),</span>
+<span class="fc" id="L89">            Map.entry(&quot;work&quot;, List.of(&quot;work&quot;, &quot;coding&quot;, &quot;project&quot;, &quot;job&quot;, &quot;работ&quot;, &quot;код&quot;, &quot;проект&quot;))</span>
+    );
+<span class="fc" id="L91">    private static final Set&lt;String&gt; STOP_WORDS = Set.of(</span>
+            &quot;the&quot;, &quot;and&quot;, &quot;for&quot;, &quot;with&quot;, &quot;this&quot;, &quot;that&quot;, &quot;have&quot;, &quot;from&quot;, &quot;later&quot;, &quot;also&quot;,
+            &quot;как&quot;, &quot;это&quot;, &quot;для&quot;, &quot;что&quot;, &quot;тебя&quot;, &quot;если&quot;, &quot;потом&quot;, &quot;можно&quot;, &quot;please&quot;);
+<span class="fc" id="L94">    private static final Pattern TOKEN_SPLIT_PATTERN = Pattern.compile(&quot;[^\\p{L}\\p{Nd}]+&quot;);</span>
+
+    /**
+     * Ingest messages into memory
+     */
+    public void ingest(IngestRequest request, String correlationId) {
+<span class="fc" id="L100">        memoryIngestService.ingest(request, correlationId);</span>
+<span class="fc" id="L101">    }</span>
+
+    /**
+     * Search memory for relevant context
+     */
+    public SearchResponse search(SearchRequest request, String correlationId) {
+<span class="fc" id="L107">        log.info(&quot;[{}] Searching memory for user={}, query='{}'&quot;,</span>
+<span class="fc" id="L108">                correlationId, request.getUserId(), </span>
+<span class="fc" id="L109">                request.getQuery().substring(0, Math.min(50, request.getQuery().length())));</span>
+
+<span class="fc" id="L111">        long startTime = System.currentTimeMillis();</span>
+
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">        int topK = request.getTopK() &gt; 0 ? request.getTopK() : defaultTopK;</span>
+<span class="pc bpc" id="L114" title="1 of 2 branches missed.">        double minSimilarity = request.getMinSimilarity() &gt; 0 ? request.getMinSimilarity() : defaultMinSimilarity;</span>
+<span class="fc" id="L115">        minSimilarity = Math.max(0.0d, Math.min(1.0d, minSimilarity));</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">        int maxTokens = request.getMaxTokens() &gt; 0 ? request.getMaxTokens() : defaultMaxTokens;</span>
+
+        try {
+            List&lt;Float&gt; queryEmbedding;
+            try {
+<span class="fc" id="L121">                queryEmbedding = embeddingClient.embed(request.getQuery(), correlationId);</span>
+<span class="fc" id="L122">            } catch (RuntimeException ex) {</span>
+<span class="fc" id="L123">                throw new MemoryDependencyUnavailableException(</span>
+                        &quot;embedding-service&quot;,
+                        &quot;Semantic memory search is unavailable because embedding-service is down&quot;,
+                        ex);
+<span class="fc" id="L127">            }</span>
+
+<span class="fc" id="L129">            float[] queryVector = MemoryChunk.toPrimitiveArray(queryEmbedding);</span>
+<span class="fc" id="L130">            double maxDistance = 1.0d - minSimilarity;</span>
+<span class="fc" id="L131">            List&lt;Object[]&gt; rawResults = chunkRepository.findSimilarWithDistance(</span>
+<span class="fc" id="L132">                    request.getUserId(), queryVector, maxDistance, PageRequest.of(0, topK));</span>
+
+<span class="fc" id="L134">            SearchResponse chunkResponse = buildSemanticResponse(</span>
+<span class="fc" id="L135">                    request.getUserId(), rawResults, maxTokens, startTime, correlationId,</span>
+<span class="fc" id="L136">                    request.isIncludeLocalOnly(), request.isIncludeSensitive());</span>
+<span class="fc bfc" id="L137" title="All 2 branches covered.">            if (chunkResponse.getChunks().isEmpty()) {</span>
+<span class="fc" id="L138">                log.info(&quot;[{}] Semantic search returned no results, falling back to lexical ranking&quot;, correlationId);</span>
+<span class="fc" id="L139">                chunkResponse = buildLexicalFallbackResponse(</span>
+                        request,
+                        topK,
+                        maxTokens,
+                        startTime,
+                        correlationId,
+                        &quot;Semantic search returned no matching chunks&quot;);
+            }
+
+            // Gate 8 — fold saved memory notes (hybrid vector + keyword over the
+            // note-store) into the same response via reciprocal-rank fusion. No-op
+            // when the note service is not wired or nothing matches, so chunk-only
+            // behaviour is preserved exactly.
+<span class="fc" id="L152">            SearchResponse finalResponse = includeNotes(</span>
+                    request, chunkResponse, topK, maxTokens, startTime, correlationId);
+<span class="fc" id="L154">            recordSearchAudit(request, finalResponse, correlationId);</span>
+<span class="fc" id="L155">            return finalResponse;</span>
+<span class="fc" id="L156">        } catch (MemoryDependencyUnavailableException ex) {</span>
+<span class="fc" id="L157">            throw ex;</span>
+<span class="nc" id="L158">        } catch (RuntimeException ex) {</span>
+<span class="nc" id="L159">            throw new MemoryDependencyUnavailableException(</span>
+                    &quot;semantic-search&quot;,
+<span class="nc" id="L161">                    &quot;Semantic memory search failed: &quot; + ex.getMessage(),</span>
+                    ex);
+        }
+    }
+
+    /**
+     * B2 — whether a chunk of the given privacy level may be returned for the
+     * active provider. {@code local_only} requires includeLocalOnly;
+     * {@code sensitive} requires includeSensitive; public/private always pass.
+     *
+     * &lt;p&gt;Public (not package-private) so {@link org.jarvis.memory.obsidian.MemoryNoteService}
+     * can reuse the exact same B2 semantics for the note-store instead of
+     * duplicating the privacy-string parsing rules.&lt;/p&gt;
+     */
+    public static boolean privacyAllowed(String privacy, boolean includeLocalOnly, boolean includeSensitive) {
+<span class="fc bfc" id="L176" title="All 4 branches covered.">        if (privacy == null || privacy.isBlank()) {</span>
+<span class="fc" id="L177">            return true;</span>
+        }
+<span class="fc" id="L179">        String p = privacy.trim().toLowerCase(java.util.Locale.ROOT).replace('-', '_');</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">        if (p.equals(&quot;local_only&quot;)) {</span>
+<span class="fc" id="L181">            return includeLocalOnly;</span>
+        }
+<span class="fc bfc" id="L183" title="All 2 branches covered.">        if (p.equals(&quot;sensitive&quot;)) {</span>
+<span class="fc" id="L184">            return includeSensitive;</span>
+        }
+<span class="fc" id="L186">        return true; // public / private</span>
+    }
+
+    private SearchResponse buildSemanticResponse(
+            String userId,
+            List&lt;Object[]&gt; rawResults,
+            int maxTokens,
+            long startTime,
+            String correlationId,
+            boolean includeLocalOnly,
+            boolean includeSensitive) {
+<span class="fc" id="L197">        List&lt;SearchResponse.ChunkResult&gt; chunks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L198">        StringBuilder contextBuilder = new StringBuilder();</span>
+<span class="fc" id="L199">        int tokenCount = 0;</span>
+<span class="fc" id="L200">        int privacyExcluded = 0;</span>
+
+<span class="fc bfc" id="L202" title="All 2 branches covered.">        for (Object[] row : rawResults) {</span>
+<span class="fc" id="L203">            MemoryChunk chunk = (MemoryChunk) row[0];</span>
+            // B2 — drop chunks the active provider may not receive (no content logged).
+<span class="pc bpc" id="L205" title="1 of 2 branches missed.">            if (!privacyAllowed(chunk.getPrivacy(), includeLocalOnly, includeSensitive)) {</span>
+<span class="nc" id="L206">                privacyExcluded++;</span>
+<span class="nc" id="L207">                continue;</span>
+            }
+<span class="fc" id="L209">            double distance = ((Number) row[1]).doubleValue();</span>
+<span class="fc" id="L210">            double similarity = roundSimilarity(Math.max(0.0d, Math.min(1.0d, 1.0d - distance)));</span>
+<span class="fc" id="L211">            int chunkTokens = chunkingService.estimateTokens(chunk.getChunkText());</span>
+<span class="pc bpc" id="L212" title="1 of 2 branches missed.">            if (tokenCount + chunkTokens &gt; maxTokens) {</span>
+<span class="nc" id="L213">                break;</span>
+            }
+<span class="fc" id="L215">            chunks.add(SearchResponse.ChunkResult.builder()</span>
+<span class="fc" id="L216">                    .id(chunk.getId())</span>
+<span class="fc" id="L217">                    .text(chunk.getChunkText())</span>
+<span class="fc" id="L218">                    .similarity(similarity)</span>
+<span class="fc" id="L219">                    .createdAt(chunk.getCreatedAt())</span>
+<span class="fc" id="L220">                    .build());</span>
+<span class="pc bpc" id="L221" title="1 of 2 branches missed.">            if (contextBuilder.length() &gt; 0) {</span>
+<span class="nc" id="L222">                contextBuilder.append(&quot;\n---\n&quot;);</span>
+            }
+<span class="fc" id="L224">            contextBuilder.append(chunk.getChunkText());</span>
+<span class="fc" id="L225">            tokenCount += chunkTokens;</span>
+<span class="fc" id="L226">        }</span>
+
+<span class="fc" id="L228">        long elapsed = System.currentTimeMillis() - startTime;</span>
+<span class="fc" id="L229">        long totalChunks = chunkRepository.countByUserId(userId);</span>
+<span class="fc" id="L230">        log.info(&quot;[{}] Search complete: {} results in {}ms (total chunks: {}, privacyExcluded={})&quot;,</span>
+<span class="fc" id="L231">                correlationId, chunks.size(), elapsed, totalChunks, privacyExcluded);</span>
+
+<span class="fc" id="L233">        return SearchResponse.builder()</span>
+<span class="fc" id="L234">                .chunks(chunks)</span>
+<span class="fc" id="L235">                .contextText(contextBuilder.toString())</span>
+<span class="fc" id="L236">                .estimatedTokens(tokenCount)</span>
+<span class="fc" id="L237">                .retrievalMode(&quot;semantic&quot;)</span>
+<span class="fc" id="L238">                .degradedReason(&quot;&quot;)</span>
+<span class="fc" id="L239">                .totalChunksSearched((int) totalChunks)</span>
+<span class="fc" id="L240">                .processingTimeMs(elapsed)</span>
+<span class="fc" id="L241">                .build();</span>
+    }
+
+    private SearchResponse buildLexicalFallbackResponse(
+            SearchRequest request,
+            int topK,
+            int maxTokens,
+            long startTime,
+            String correlationId,
+            String degradedReason) {
+<span class="fc" id="L251">        Set&lt;String&gt; queryTerms = expandQueryTerms(request.getQuery());</span>
+<span class="fc" id="L252">        String normalizedQuery = normalizeText(request.getQuery());</span>
+
+<span class="fc" id="L254">        List&lt;MemoryChunk&gt; userChunks = chunkRepository.findByUserIdOrderByCreatedAtDesc(request.getUserId());</span>
+<span class="fc" id="L255">        List&lt;SessionSummary&gt; summaries = summaryRepository.findByUserIdOrderByUpdatedAtDesc(request.getUserId());</span>
+
+<span class="fc" id="L257">        List&lt;RankedMemoryItem&gt; rankedItems = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">        for (MemoryChunk chunk : userChunks) {</span>
+<span class="fc" id="L259">            double score = lexicalScore(chunk.getChunkText(), queryTerms, normalizedQuery) + recencyBoost(chunk.getCreatedAt());</span>
+<span class="pc bpc" id="L260" title="1 of 2 branches missed.">            if (score &gt; 0) {</span>
+<span class="fc" id="L261">                rankedItems.add(new RankedMemoryItem(chunk.getId(), chunk.getChunkText(), score, chunk.getCreatedAt()));</span>
+            }
+<span class="fc" id="L263">        }</span>
+<span class="fc bfc" id="L264" title="All 2 branches covered.">        for (SessionSummary summary : summaries) {</span>
+<span class="fc" id="L265">            String text = &quot;Session summary: &quot; + summary.getSummaryText();</span>
+<span class="fc" id="L266">            double score = lexicalScore(summary.getSummaryText(), queryTerms, normalizedQuery)</span>
+<span class="fc" id="L267">                    + topicBoost(summary.getKeyTopics(), queryTerms)</span>
+<span class="fc" id="L268">                    + recencyBoost(summary.getUpdatedAt());</span>
+<span class="pc bpc" id="L269" title="1 of 2 branches missed.">            if (score &gt; 0) {</span>
+<span class="fc" id="L270">                rankedItems.add(new RankedMemoryItem(summary.getId(), text, score, summary.getUpdatedAt()));</span>
+            }
+<span class="fc" id="L272">        }</span>
+
+<span class="fc" id="L274">        rankedItems.sort(Comparator.comparingDouble(RankedMemoryItem::score).reversed()</span>
+<span class="fc" id="L275">                .thenComparing(RankedMemoryItem::createdAt, Comparator.nullsLast(Comparator.reverseOrder())));</span>
+<span class="pc bpc" id="L276" title="1 of 2 branches missed.">        if (rankedItems.size() &gt; topK) {</span>
+<span class="nc" id="L277">            rankedItems = new ArrayList&lt;&gt;(rankedItems.subList(0, topK));</span>
+        }
+
+<span class="fc" id="L280">        List&lt;SearchResponse.ChunkResult&gt; chunks = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L281">        StringBuilder contextBuilder = new StringBuilder();</span>
+<span class="fc" id="L282">        int tokenCount = 0;</span>
+<span class="fc bfc" id="L283" title="All 2 branches covered.">        for (RankedMemoryItem item : rankedItems) {</span>
+<span class="fc" id="L284">            int candidateTokens = chunkingService.estimateTokens(item.text());</span>
+<span class="pc bpc" id="L285" title="1 of 2 branches missed.">            if (tokenCount + candidateTokens &gt; maxTokens) {</span>
+<span class="nc" id="L286">                break;</span>
+            }
+<span class="fc" id="L288">            chunks.add(SearchResponse.ChunkResult.builder()</span>
+<span class="fc" id="L289">                    .id(item.id())</span>
+<span class="fc" id="L290">                    .text(item.text())</span>
+<span class="fc" id="L291">                    .similarity(roundSimilarity(item.score()))</span>
+<span class="fc" id="L292">                    .createdAt(item.createdAt())</span>
+<span class="fc" id="L293">                    .build());</span>
+<span class="fc bfc" id="L294" title="All 2 branches covered.">            if (contextBuilder.length() &gt; 0) {</span>
+<span class="fc" id="L295">                contextBuilder.append(&quot;\n---\n&quot;);</span>
+            }
+<span class="fc" id="L297">            contextBuilder.append(item.text());</span>
+<span class="fc" id="L298">            tokenCount += candidateTokens;</span>
+<span class="fc" id="L299">        }</span>
+
+<span class="fc" id="L301">        long elapsed = System.currentTimeMillis() - startTime;</span>
+<span class="fc" id="L302">        int totalCandidates = userChunks.size() + summaries.size();</span>
+<span class="fc" id="L303">        log.info(&quot;[{}] Lexical search complete: {} results in {}ms (candidates: {})&quot;,</span>
+<span class="fc" id="L304">                correlationId, chunks.size(), elapsed, totalCandidates);</span>
+
+<span class="fc" id="L306">        return SearchResponse.builder()</span>
+<span class="fc" id="L307">                .chunks(chunks)</span>
+<span class="fc" id="L308">                .contextText(contextBuilder.toString())</span>
+<span class="fc" id="L309">                .estimatedTokens(tokenCount)</span>
+<span class="fc" id="L310">                .retrievalMode(&quot;lexical-fallback&quot;)</span>
+<span class="fc" id="L311">                .degradedReason(degradedReason)</span>
+<span class="fc" id="L312">                .totalChunksSearched(totalCandidates)</span>
+<span class="fc" id="L313">                .processingTimeMs(elapsed)</span>
+<span class="fc" id="L314">                .build();</span>
+    }
+
+    /**
+     * Gate 8 — merge saved memory notes into the chunk-based response. Notes are
+     * retrieved by the note-store's hybrid (vector + keyword, RRF-fused) search and
+     * then cross-fused with the chunk results by reciprocal-rank fusion. Privacy
+     * flags are threaded straight through so {@code local-only} / {@code sensitive}
+     * notes are excluded exactly as they are for chunks. Fails soft: a note-store
+     * error never degrades the chunk results.
+     */
+    private SearchResponse includeNotes(
+            SearchRequest request,
+            SearchResponse chunkResponse,
+            int topK,
+            int maxTokens,
+            long startTime,
+            String correlationId) {
+<span class="fc bfc" id="L332" title="All 2 branches covered.">        if (noteService == null) {</span>
+<span class="fc" id="L333">            return chunkResponse;</span>
+        }
+        MemoryNoteService.NoteSearchResult notes;
+        try {
+<span class="fc" id="L337">            notes = noteService.searchHybrid(</span>
+<span class="fc" id="L338">                    request.getQuery(), topK, request.isIncludeLocalOnly(), request.isIncludeSensitive());</span>
+<span class="fc" id="L339">        } catch (RuntimeException ex) {</span>
+<span class="fc" id="L340">            log.warn(&quot;[{}] note-store hybrid search failed, returning chunk-only results: {}&quot;,</span>
+<span class="fc" id="L341">                    correlationId, ex.getMessage());</span>
+<span class="fc" id="L342">            return chunkResponse;</span>
+<span class="fc" id="L343">        }</span>
+<span class="pc bpc" id="L344" title="1 of 4 branches missed.">        if (notes == null || notes.notes().isEmpty()) {</span>
+<span class="fc" id="L345">            return chunkResponse;</span>
+        }
+<span class="fc" id="L347">        return mergeWithNotes(chunkResponse, notes.notes(), topK, maxTokens, startTime, correlationId, notes.mode());</span>
+    }
+
+    private SearchResponse mergeWithNotes(
+            SearchResponse chunkResponse,
+            List&lt;MemoryNoteEntity&gt; notes,
+            int topK,
+            int maxTokens,
+            long startTime,
+            String correlationId,
+            String noteMode) {
+        List&lt;SearchResponse.ChunkResult&gt; chunkResults =
+<span class="pc bpc" id="L359" title="1 of 2 branches missed.">                chunkResponse.getChunks() == null ? List.of() : chunkResponse.getChunks();</span>
+
+<span class="fc" id="L361">        List&lt;SearchResponse.ChunkResult&gt; noteResults = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L362" title="All 2 branches covered.">        for (MemoryNoteEntity note : notes) {</span>
+<span class="fc" id="L363">            noteResults.add(SearchResponse.ChunkResult.builder()</span>
+<span class="fc" id="L364">                    .id(noteUuid(note.getMemoryId()))</span>
+<span class="fc" id="L365">                    .text(noteText(note))</span>
+<span class="fc" id="L366">                    .similarity(0.0d) // fused by rank; note cosine is not comparable to chunk cosine</span>
+<span class="pc bpc" id="L367" title="1 of 2 branches missed.">                    .createdAt(note.getCreatedAt() == null</span>
+<span class="pc" id="L368">                            ? null : note.getCreatedAt().atOffset(java.time.ZoneOffset.UTC))</span>
+<span class="fc" id="L369">                    .source(&quot;note&quot;)</span>
+<span class="fc" id="L370">                    .sourceId(note.getMemoryId())</span>
+<span class="fc" id="L371">                    .build());</span>
+<span class="fc" id="L372">        }</span>
+
+        // RRF over two ranked lists (chunk hits, note hits) keyed by a synthetic id.
+<span class="fc" id="L375">        Map&lt;String, SearchResponse.ChunkResult&gt; byKey = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L376">        List&lt;String&gt; chunkKeys = new ArrayList&lt;&gt;();</span>
+<span class="pc bpc" id="L377" title="1 of 2 branches missed.">        for (SearchResponse.ChunkResult chunk : chunkResults) {</span>
+<span class="nc" id="L378">            String key = &quot;chunk:&quot; + chunk.getId();</span>
+<span class="nc" id="L379">            byKey.putIfAbsent(key, chunk);</span>
+<span class="nc" id="L380">            chunkKeys.add(key);</span>
+<span class="nc" id="L381">        }</span>
+<span class="fc" id="L382">        List&lt;String&gt; noteKeys = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L383" title="All 2 branches covered.">        for (SearchResponse.ChunkResult note : noteResults) {</span>
+<span class="fc" id="L384">            String key = &quot;note:&quot; + note.getSourceId();</span>
+<span class="fc" id="L385">            byKey.putIfAbsent(key, note);</span>
+<span class="fc" id="L386">            noteKeys.add(key);</span>
+<span class="fc" id="L387">        }</span>
+<span class="fc" id="L388">        List&lt;String&gt; fused = ReciprocalRankFusion.fuse(</span>
+<span class="fc" id="L389">                ReciprocalRankFusion.DEFAULT_K, List.of(chunkKeys, noteKeys));</span>
+
+<span class="fc" id="L391">        List&lt;SearchResponse.ChunkResult&gt; merged = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L392">        StringBuilder contextBuilder = new StringBuilder();</span>
+<span class="fc" id="L393">        int tokenCount = 0;</span>
+<span class="fc bfc" id="L394" title="All 2 branches covered.">        for (String key : fused) {</span>
+<span class="pc bpc" id="L395" title="1 of 2 branches missed.">            if (merged.size() &gt;= topK) {</span>
+<span class="nc" id="L396">                break;</span>
+            }
+<span class="fc" id="L398">            SearchResponse.ChunkResult item = byKey.get(key);</span>
+<span class="pc bpc" id="L399" title="2 of 4 branches missed.">            if (item == null || item.getText() == null) {</span>
+<span class="nc" id="L400">                continue;</span>
+            }
+<span class="fc" id="L402">            int itemTokens = chunkingService.estimateTokens(item.getText());</span>
+<span class="pc bpc" id="L403" title="1 of 2 branches missed.">            if (tokenCount + itemTokens &gt; maxTokens) {</span>
+<span class="nc" id="L404">                break;</span>
+            }
+<span class="fc" id="L406">            merged.add(item);</span>
+<span class="pc bpc" id="L407" title="1 of 2 branches missed.">            if (contextBuilder.length() &gt; 0) {</span>
+<span class="nc" id="L408">                contextBuilder.append(&quot;\n---\n&quot;);</span>
+            }
+<span class="fc" id="L410">            contextBuilder.append(item.getText());</span>
+<span class="fc" id="L411">            tokenCount += itemTokens;</span>
+<span class="fc" id="L412">        }</span>
+
+<span class="fc" id="L414">        long elapsed = System.currentTimeMillis() - startTime;</span>
+<span class="fc" id="L415">        log.info(&quot;[{}] Hybrid search complete: {} results ({} chunk, {} note) in {}ms (noteMode={})&quot;,</span>
+<span class="fc" id="L416">                correlationId, merged.size(), chunkResults.size(), noteResults.size(), elapsed, noteMode);</span>
+
+<span class="fc" id="L418">        return SearchResponse.builder()</span>
+<span class="fc" id="L419">                .chunks(merged)</span>
+<span class="fc" id="L420">                .contextText(contextBuilder.toString())</span>
+<span class="fc" id="L421">                .estimatedTokens(tokenCount)</span>
+<span class="fc" id="L422">                .retrievalMode(&quot;hybrid&quot;)</span>
+<span class="pc bpc" id="L423" title="1 of 2 branches missed.">                .degradedReason(chunkResponse.getDegradedReason() == null ? &quot;&quot; : chunkResponse.getDegradedReason())</span>
+<span class="fc" id="L424">                .totalChunksSearched(chunkResponse.getTotalChunksSearched() + noteResults.size())</span>
+<span class="fc" id="L425">                .processingTimeMs(elapsed)</span>
+<span class="fc" id="L426">                .build();</span>
+    }
+
+    /** Renders a note into a single retrievable text block (title first, then body). */
+    private static String noteText(MemoryNoteEntity note) {
+<span class="fc" id="L431">        StringBuilder sb = new StringBuilder();</span>
+<span class="pc bpc" id="L432" title="2 of 4 branches missed.">        if (note.getTitle() != null &amp;&amp; !note.getTitle().isBlank()) {</span>
+<span class="fc" id="L433">            sb.append(note.getTitle());</span>
+        }
+<span class="pc bpc" id="L435" title="2 of 4 branches missed.">        if (note.getBody() != null &amp;&amp; !note.getBody().isBlank()) {</span>
+<span class="pc bpc" id="L436" title="1 of 2 branches missed.">            if (sb.length() &gt; 0) {</span>
+<span class="fc" id="L437">                sb.append('\n');</span>
+            }
+<span class="fc" id="L439">            sb.append(note.getBody());</span>
+        }
+<span class="fc" id="L441">        return sb.toString();</span>
+    }
+
+    /**
+     * Notes are keyed by a String {@code memoryId}; {@link SearchResponse.ChunkResult#getId()}
+     * is a UUID. Derive a stable, collision-resistant surrogate so the response
+     * shape is uniform; the real addressable id travels in {@code sourceId}.
+     */
+    private static UUID noteUuid(String memoryId) {
+<span class="pc bpc" id="L450" title="1 of 2 branches missed.">        String seed = &quot;note:&quot; + (memoryId == null ? &quot;&quot; : memoryId);</span>
+<span class="fc" id="L451">        return UUID.nameUUIDFromBytes(seed.getBytes(java.nio.charset.StandardCharsets.UTF_8));</span>
+    }
+
+    /**
+     * Create or update session summary using deterministic local enrichment.
+     */
+    @Transactional
+    public void summarizeSession(SummarizeRequest request, String correlationId) {
+<span class="fc" id="L459">        log.info(&quot;[{}] Summarizing session={} for user={}&quot;,</span>
+<span class="fc" id="L460">                correlationId, request.getSessionId(), request.getUserId());</span>
+
+        // Get messages for session
+<span class="fc" id="L463">        List&lt;ConversationMessage&gt; messages = messageRepository</span>
+<span class="fc" id="L464">                .findByUserIdAndSessionIdOrderByCreatedAtAsc(request.getUserId(), request.getSessionId());</span>
+
+<span class="pc bpc" id="L466" title="1 of 2 branches missed.">        if (messages.isEmpty()) {</span>
+<span class="nc" id="L467">            log.warn(&quot;[{}] No messages found for session&quot;, correlationId);</span>
+<span class="nc" id="L468">            return;</span>
+        }
+
+<span class="fc" id="L471">        String[] topics = extractTopics(messages);</span>
+<span class="fc" id="L472">        String summaryText = createDeterministicSummary(messages, topics);</span>
+
+<span class="fc" id="L474">        SessionSummary summary = summaryRepository.findBySessionIdAndUserId(request.getSessionId(), request.getUserId())</span>
+<span class="fc" id="L475">                .orElse(SessionSummary.builder()</span>
+<span class="fc" id="L476">                        .sessionId(request.getSessionId())</span>
+<span class="fc" id="L477">                        .userId(request.getUserId())</span>
+<span class="fc" id="L478">                        .build());</span>
+
+<span class="fc" id="L480">        summary.setSummaryText(summaryText);</span>
+<span class="fc" id="L481">        summary.setMessageCount(messages.size());</span>
+<span class="fc" id="L482">        summary.setKeyTopics(topics);</span>
+
+<span class="fc" id="L484">        summaryRepository.save(summary);</span>
+
+<span class="fc" id="L486">        log.info(&quot;[{}] Session summary saved: {} messages, {} topics&quot;,</span>
+<span class="fc" id="L487">                correlationId, messages.size(), topics.length);</span>
+<span class="fc" id="L488">    }</span>
+
+    /**
+     * Async version of ingest for fire-and-forget use
+     */
+    @Async
+    public void ingestAsync(IngestRequest request, String correlationId) {
+        try {
+<span class="nc" id="L496">            memoryIngestService.ingest(request, correlationId);</span>
+<span class="nc" id="L497">        } catch (RuntimeException e) {</span>
+<span class="nc" id="L498">            log.error(&quot;[{}] Async ingest failed: {}&quot;, correlationId, e.getMessage(), e);</span>
+<span class="nc" id="L499">        }</span>
+<span class="nc" id="L500">    }</span>
+
+    // Helper methods
+
+    private String createDeterministicSummary(List&lt;ConversationMessage&gt; messages, String[] topics) {
+<span class="fc bfc" id="L505" title="All 2 branches covered.">        long userMessages = messages.stream().filter(m -&gt; m.getRole() == ConversationMessage.MessageRole.user).count();</span>
+<span class="fc bfc" id="L506" title="All 2 branches covered.">        long assistantMessages = messages.stream().filter(m -&gt; m.getRole() == ConversationMessage.MessageRole.assistant).count();</span>
+<span class="fc" id="L507">        String firstUserMessage = messages.stream()</span>
+<span class="pc bpc" id="L508" title="1 of 2 branches missed.">                .filter(m -&gt; m.getRole() == ConversationMessage.MessageRole.user)</span>
+<span class="fc" id="L509">                .map(ConversationMessage::getContent)</span>
+<span class="fc" id="L510">                .findFirst()</span>
+<span class="fc" id="L511">                .map(content -&gt; truncate(content, 96))</span>
+<span class="fc" id="L512">                .orElse(&quot;&quot;);</span>
+<span class="fc" id="L513">        String lastAssistantMessage = messages.stream()</span>
+<span class="fc bfc" id="L514" title="All 2 branches covered.">                .filter(m -&gt; m.getRole() == ConversationMessage.MessageRole.assistant)</span>
+<span class="pc" id="L515">                .reduce((first, second) -&gt; second)</span>
+<span class="fc" id="L516">                .map(ConversationMessage::getContent)</span>
+<span class="fc" id="L517">                .map(content -&gt; truncate(content, 96))</span>
+<span class="fc" id="L518">                .orElse(&quot;&quot;);</span>
+
+<span class="fc" id="L520">        StringBuilder summary = new StringBuilder();</span>
+<span class="fc" id="L521">        summary.append(&quot;Session with &quot;).append(messages.size()).append(&quot; messages&quot;);</span>
+<span class="fc" id="L522">        summary.append(&quot; (user: &quot;).append(userMessages).append(&quot;, assistant: &quot;).append(assistantMessages).append(&quot;).&quot;);</span>
+<span class="pc bpc" id="L523" title="1 of 2 branches missed.">        if (topics.length &gt; 0) {</span>
+<span class="fc" id="L524">            summary.append(&quot; Topics: &quot;).append(String.join(&quot;, &quot;, topics)).append(&quot;.&quot;);</span>
+        }
+<span class="pc bpc" id="L526" title="1 of 2 branches missed.">        if (!firstUserMessage.isBlank()) {</span>
+<span class="fc" id="L527">            summary.append(&quot; User asked: \&quot;&quot;).append(firstUserMessage).append(&quot;\&quot;.&quot;);</span>
+        }
+<span class="pc bpc" id="L529" title="1 of 2 branches missed.">        if (!lastAssistantMessage.isBlank()) {</span>
+<span class="fc" id="L530">            summary.append(&quot; Assistant replied: \&quot;&quot;).append(lastAssistantMessage).append(&quot;\&quot;.&quot;);</span>
+        }
+<span class="fc" id="L532">        return summary.toString();</span>
+    }
+
+    private String[] extractTopics(List&lt;ConversationMessage&gt; messages) {
+<span class="fc" id="L536">        LinkedHashSet&lt;String&gt; topics = new LinkedHashSet&lt;&gt;();</span>
+<span class="fc" id="L537">        Map&lt;String, Long&gt; keywordFrequency = new HashMap&lt;&gt;();</span>
+
+<span class="fc bfc" id="L539" title="All 2 branches covered.">        for (ConversationMessage message : messages) {</span>
+<span class="fc" id="L540">            String normalized = normalizeText(message.getContent());</span>
+<span class="fc bfc" id="L541" title="All 2 branches covered.">            for (Map.Entry&lt;String, List&lt;String&gt;&gt; entry : TOPIC_ALIASES.entrySet()) {</span>
+<span class="fc" id="L542">                boolean matches = entry.getValue().stream().anyMatch(normalized::contains);</span>
+<span class="fc bfc" id="L543" title="All 2 branches covered.">                if (matches) {</span>
+<span class="fc" id="L544">                    topics.add(entry.getKey());</span>
+                }
+<span class="fc" id="L546">            }</span>
+<span class="fc bfc" id="L547" title="All 2 branches covered.">            for (String token : tokenize(message.getContent())) {</span>
+<span class="fc" id="L548">                keywordFrequency.merge(token, 1L, Long::sum);</span>
+<span class="fc" id="L549">            }</span>
+<span class="fc" id="L550">        }</span>
+
+<span class="fc" id="L552">        keywordFrequency.entrySet().stream()</span>
+<span class="fc" id="L553">                .sorted(Map.Entry.&lt;String, Long&gt;comparingByValue().reversed()</span>
+<span class="fc" id="L554">                        .thenComparing(Map.Entry::getKey))</span>
+<span class="fc" id="L555">                .map(Map.Entry::getKey)</span>
+<span class="fc" id="L556">                .filter(token -&gt; topics.stream().noneMatch(token::equals))</span>
+<span class="fc" id="L557">                .limit(Math.max(0, 5 - topics.size()))</span>
+<span class="fc" id="L558">                .forEach(topics::add);</span>
+
+<span class="fc" id="L560">        return topics.stream().limit(5).toArray(String[]::new);</span>
+    }
+
+    private Set&lt;String&gt; expandQueryTerms(String query) {
+<span class="fc" id="L564">        LinkedHashSet&lt;String&gt; terms = new LinkedHashSet&lt;&gt;(tokenize(query));</span>
+<span class="fc" id="L565">        String normalizedQuery = normalizeText(query);</span>
+<span class="fc bfc" id="L566" title="All 2 branches covered.">        for (Map.Entry&lt;String, List&lt;String&gt;&gt; entry : TOPIC_ALIASES.entrySet()) {</span>
+<span class="fc" id="L567">            boolean matches = entry.getValue().stream().anyMatch(normalizedQuery::contains);</span>
+<span class="fc bfc" id="L568" title="All 2 branches covered.">            if (matches) {</span>
+<span class="fc" id="L569">                terms.add(entry.getKey());</span>
+            }
+<span class="fc" id="L571">        }</span>
+<span class="pc bpc" id="L572" title="1 of 2 branches missed.">        if (terms.isEmpty()) {</span>
+<span class="nc" id="L573">            terms.add(normalizedQuery);</span>
+        }
+<span class="fc" id="L575">        return terms;</span>
+    }
+
+    private List&lt;String&gt; tokenize(String text) {
+<span class="pc bpc" id="L579" title="2 of 4 branches missed.">        if (text == null || text.isBlank()) {</span>
+<span class="nc" id="L580">            return List.of();</span>
+        }
+<span class="fc" id="L582">        return TOKEN_SPLIT_PATTERN.splitAsStream(normalizeText(text))</span>
+<span class="fc" id="L583">                .map(String::trim)</span>
+<span class="fc bfc" id="L584" title="All 2 branches covered.">                .filter(token -&gt; token.length() &gt;= 3)</span>
+<span class="fc bfc" id="L585" title="All 2 branches covered.">                .filter(token -&gt; !STOP_WORDS.contains(token))</span>
+<span class="fc" id="L586">                .toList();</span>
+    }
+
+    private String normalizeText(String text) {
+<span class="pc bpc" id="L590" title="1 of 2 branches missed.">        if (text == null) {</span>
+<span class="nc" id="L591">            return &quot;&quot;;</span>
+        }
+<span class="fc" id="L593">        return text.toLowerCase(Locale.ROOT);</span>
+    }
+
+    private double lexicalScore(String text, Set&lt;String&gt; queryTerms, String normalizedQuery) {
+<span class="pc bpc" id="L597" title="2 of 4 branches missed.">        if (text == null || text.isBlank()) {</span>
+<span class="nc" id="L598">            return 0.0;</span>
+        }
+<span class="fc" id="L600">        String normalizedText = normalizeText(text);</span>
+<span class="fc" id="L601">        Set&lt;String&gt; textTerms = new HashSet&lt;&gt;(tokenize(text));</span>
+<span class="fc" id="L602">        long matches = queryTerms.stream()</span>
+<span class="fc bfc" id="L603" title="All 4 branches covered.">                .filter(term -&gt; textTerms.contains(term) || normalizedText.contains(term))</span>
+<span class="fc" id="L604">                .count();</span>
+<span class="fc bfc" id="L605" title="All 2 branches covered.">        if (matches == 0) {</span>
+<span class="fc" id="L606">            return 0.0;</span>
+        }
+<span class="fc" id="L608">        double score = (double) matches / queryTerms.size();</span>
+<span class="pc bpc" id="L609" title="2 of 4 branches missed.">        if (!normalizedQuery.isBlank() &amp;&amp; normalizedText.contains(normalizedQuery)) {</span>
+<span class="nc" id="L610">            score += 0.2;</span>
+        }
+<span class="fc" id="L612">        return Math.min(1.0, score);</span>
+    }
+
+    private double topicBoost(String[] keyTopics, Set&lt;String&gt; queryTerms) {
+<span class="pc bpc" id="L616" title="2 of 4 branches missed.">        if (keyTopics == null || keyTopics.length == 0) {</span>
+<span class="nc" id="L617">            return 0.0;</span>
+        }
+<span class="fc" id="L619">        Set&lt;String&gt; summaryTopics = Arrays.stream(keyTopics)</span>
+<span class="fc" id="L620">                .filter(Objects::nonNull)</span>
+<span class="fc" id="L621">                .map(topic -&gt; topic.toLowerCase(Locale.ROOT))</span>
+<span class="fc" id="L622">                .collect(Collectors.toSet());</span>
+<span class="fc" id="L623">        long matches = queryTerms.stream().filter(summaryTopics::contains).count();</span>
+<span class="pc bpc" id="L624" title="1 of 2 branches missed.">        if (matches == 0) {</span>
+<span class="nc" id="L625">            return 0.0;</span>
+        }
+<span class="fc" id="L627">        return Math.min(0.35, (double) matches / queryTerms.size());</span>
+    }
+
+    private double recencyBoost(OffsetDateTime createdAt) {
+<span class="pc bpc" id="L631" title="1 of 2 branches missed.">        if (createdAt == null) {</span>
+<span class="nc" id="L632">            return 0.0;</span>
+        }
+<span class="fc" id="L634">        long days = Math.max(0, Duration.between(createdAt, OffsetDateTime.now(clock)).toDays());</span>
+<span class="fc" id="L635">        return 0.1 / (1 + days);</span>
+    }
+
+    private double roundSimilarity(double value) {
+<span class="fc" id="L639">        return Math.round(value * 1000.0) / 1000.0;</span>
+    }
+
+    private String truncate(String s, int maxLen) {
+<span class="pc bpc" id="L643" title="1 of 2 branches missed.">        if (s == null) return &quot;&quot;;</span>
+<span class="pc bpc" id="L644" title="1 of 2 branches missed.">        return s.length() &lt;= maxLen ? s : s.substring(0, maxLen) + &quot;...&quot;;</span>
+    }
+
+    private void recordSearchAudit(SearchRequest request, SearchResponse response, String correlationId) {
+<span class="pc bpc" id="L648" title="1 of 4 branches missed.">        if (memorySearchAuditService == null || response == null) {</span>
+<span class="fc" id="L649">            return;</span>
+        }
+        try {
+<span class="fc" id="L652">            memorySearchAuditService.record(request, response, null, false, correlationId);</span>
+<span class="nc" id="L653">        } catch (RuntimeException ex) {</span>
+<span class="nc" id="L654">            log.warn(&quot;[{}] memory search audit failed: {}&quot;, correlationId, ex.getMessage());</span>
+<span class="fc" id="L655">        }</span>
+<span class="fc" id="L656">    }</span>
+
+<span class="fc" id="L658">    private record RankedMemoryItem(UUID id, String text, double score, OffsetDateTime createdAt) {</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

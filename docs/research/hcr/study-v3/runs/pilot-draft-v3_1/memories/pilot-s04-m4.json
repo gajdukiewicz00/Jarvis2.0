@@ -1,0 +1,21 @@
+{
+  "status": "error",
+  "memory_id": "pilot-s04-m4",
+  "config_hash": "244c8e36cc910a53919e00db75876554411f2b6dfd2ff6a568ed862e09f31ec2",
+  "error_type": "provider_failure",
+  "at": "2026-12-06T16:56:06.358401+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 1255.2787819877267
+    },
+    {
+      "attempt": 2,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 955.8928282931447
+    }
+  ]
+}

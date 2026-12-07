@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-06T22:15:24.945668+00:00",
+  "datasets": {
+    "pilot": {
+      "memories": 30,
+      "queries": 20,
+      "quality_records": 60,
+      "embedding_dimensions": [
+        384
+      ],
+      "minimum_norm": 0.9999999354777366,
+      "maximum_norm": 1.0000001093561737,
+      "final_representation_generation_calls_including_retries": 50,
+      "reported_tokens_including_available_failed_attempts": 8021,
+      "all_descriptions_valid": true,
+      "real_model_id_verified": true,
+      "gold_metrics_recomputed": true,
+      "unique_resolvable_original_sources": true,
+      "candidate_limits_verified": true,
+      "five_results": 60
+    },
+    "main": {
+      "memories": 300,
+      "queries": 100,
+      "quality_records": 300,
+      "embedding_dimensions": [
+        384
+      ],
+      "minimum_norm": 0.999999904647752,
+      "maximum_norm": 1.0000001204683835,
+      "final_representation_generation_calls_including_retries": 401,
+      "reported_tokens_including_available_failed_attempts": 64889,
+      "all_descriptions_valid": true,
+      "real_model_id_verified": true,
+      "gold_metrics_recomputed": true,
+      "unique_resolvable_original_sources": true,
+      "candidate_limits_verified": true,
+      "five_results": 300
+    }
+  },
+  "cost": "Local inference; monetary/electricity cost not measured. Counters exclude superseded pilot drafts and separate fresh latency requests."
+}

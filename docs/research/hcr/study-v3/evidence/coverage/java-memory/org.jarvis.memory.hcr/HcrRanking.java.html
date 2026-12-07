@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HcrRanking.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.hcr</a> &gt; <span class="el_source">HcrRanking.java</span></div><h1>HcrRanking.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.hcr;
+
+import java.util.*;
+
+/** Equal-weight RRF, identical to scripts/hcr/ranking.py; scores are not normalized. */
+public final class HcrRanking {
+    public static final int CANDIDATES = 10;
+    public static final int RRF_K = 60;
+    private HcrRanking() { }
+    public static List&lt;HcrApi.Candidate&gt; fuse(List&lt;HcrApi.Candidate&gt; semantic, List&lt;HcrApi.Candidate&gt; classification, int limit) {
+<span class="fc bfc" id="L11" title="All 4 branches covered.">        if (limit &lt; 1 || limit &gt; 5) { throw new IllegalArgumentException(&quot;top_k must be between 1 and 5&quot;); }</span>
+<span class="fc" id="L12">        Map&lt;String, Double&gt; scores = new HashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L13" title="All 2 branches covered.">        for (var branch : List.of(semantic, classification)) {</span>
+<span class="fc" id="L14">            Set&lt;String&gt; seen = new HashSet&lt;&gt;();</span>
+<span class="fc bfc" id="L15" title="All 2 branches covered.">            for (int i = 0; i &lt; Math.min(CANDIDATES, branch.size()); i++) {</span>
+<span class="fc" id="L16">                var hit = branch.get(i);</span>
+<span class="fc bfc" id="L17" title="All 4 branches covered.">                if (!seen.add(hit.memoryId()) || !Double.isFinite(hit.score())) {</span>
+<span class="fc" id="L18">                    throw new IllegalArgumentException(&quot;Unique IDs and finite scores required&quot;);</span>
+                }
+<span class="fc" id="L20">                scores.merge(hit.memoryId(), 1.0 / (RRF_K + i + 1), Double::sum);</span>
+            }
+<span class="fc" id="L22">        }</span>
+<span class="fc" id="L23">        return scores.entrySet().stream().map(e -&gt; new HcrApi.Candidate(e.getKey(), e.getValue()))</span>
+<span class="fc" id="L24">                .sorted(Comparator.comparingDouble(HcrApi.Candidate::score).reversed().thenComparing(HcrApi.Candidate::memoryId))</span>
+<span class="fc" id="L25">                .limit(limit).toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

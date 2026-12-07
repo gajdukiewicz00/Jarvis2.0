@@ -2,6 +2,8 @@
 
 Diploma Stage 3 (Semantic, Classification, Hybrid only): [submission and reproducible API/test guide](submission/stage3/README.md). Jarvis remains the supporting experimental platform; the diploma does not cover the whole assistant.
 
+The subsequent BA study (300 memories, 100 questions, RRF depth 20) is documented in [HCR study v3](docs/research/hcr/study-v3/README.md), with real-model results, fresh latency, namespace/deletion checks and explicit human-review limits. Earlier Stage 3 evidence remains historical.
+
 [![Reactor Test Suite](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/reactor-tests.yml/badge.svg?branch=main)](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/reactor-tests.yml)
 [![Quality Gate](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/gajdukiewicz00/Jarvis2.0/actions/workflows/quality.yml)
 

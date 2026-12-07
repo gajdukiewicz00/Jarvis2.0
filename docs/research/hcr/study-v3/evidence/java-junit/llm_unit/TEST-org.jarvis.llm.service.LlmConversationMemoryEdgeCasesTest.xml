@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.003" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="clearSessionRemovesHistoryAndIgnoresBlankIds" classname="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.001">
+    </testcase>
+  <testcase name="activeSessionCountTracksDistinctSessions" classname="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.001" />
+  <testcase name="addMessageIgnoresNullOrBlankSessionOrNullMessage" classname="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.0" />
+  <testcase name="getHistoryReturnsEmptyForNullOrBlankOrUnknownSession" classname="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.0" />
+  <testcase name="lazilyBuildsCacheWhenNotConfiguredForTests" classname="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.001" />
+  <testcase name="fallsBackToDefaultTtlForNegativeDuration" classname="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.0" />
+  <testcase name="fallsBackToDefaultsForNonPositiveOrZeroConfiguration" classname="org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest" time="0.0" />
+</testsuite>

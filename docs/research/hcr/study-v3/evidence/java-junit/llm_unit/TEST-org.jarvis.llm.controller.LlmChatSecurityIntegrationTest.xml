@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.controller.LlmChatSecurityIntegrationTest" time="1.511" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="chatRequiresInternalAuthentication" classname="org.jarvis.llm.controller.LlmChatSecurityIntegrationTest" time="0.024">
+    </testcase>
+  <testcase name="actuatorPrometheusIsPermittedWithoutAuthenticationWhileChatStillRequiresIt" classname="org.jarvis.llm.controller.LlmChatSecurityIntegrationTest" time="0.009">
+    </testcase>
+  <testcase name="chatWithDelegatedUserUsesResolvedUserContext" classname="org.jarvis.llm.controller.LlmChatSecurityIntegrationTest" time="0.063">
+    </testcase>
+  <testcase name="chatWithServiceJwtButNoDelegatedUserFallsBackToSessionDerivedIdentity" classname="org.jarvis.llm.controller.LlmChatSecurityIntegrationTest" time="0.007">
+    </testcase>
+</testsuite>

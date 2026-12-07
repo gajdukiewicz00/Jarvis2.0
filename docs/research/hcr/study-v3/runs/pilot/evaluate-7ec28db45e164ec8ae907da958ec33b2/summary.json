@@ -1,0 +1,128 @@
+{
+  "semantic": {
+    "all": {
+      "queries": 20,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.975,
+      "all_sources_count": 20
+    },
+    "direct": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.9,
+      "all_sources_count": 5
+    },
+    "paraphrase": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "all_sources_count": 5
+    },
+    "multi_memory": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "all_sources_count": 5
+    },
+    "changed_decisions": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 1.0,
+      "all_sources_count": 5
+    }
+  },
+  "classification": {
+    "all": {
+      "queries": 20,
+      "failures": 0,
+      "hit_at_5": 0.9,
+      "recall_at_5": 0.7583333333333333,
+      "mrr_at_5": 0.6591666666666667,
+      "all_sources_count": 12
+    },
+    "direct": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 0.8,
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.5066666666666667,
+      "all_sources_count": 4
+    },
+    "paraphrase": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 0.8,
+      "recall_at_5": 0.8,
+      "mrr_at_5": 0.64,
+      "all_sources_count": 4
+    },
+    "multi_memory": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.5333333333333333,
+      "mrr_at_5": 1.0,
+      "all_sources_count": 0
+    },
+    "changed_decisions": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9,
+      "mrr_at_5": 0.49000000000000005,
+      "all_sources_count": 4
+    }
+  },
+  "hybrid": {
+    "all": {
+      "queries": 20,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9583333333333333,
+      "mrr_at_5": 0.8625,
+      "all_sources_count": 18
+    },
+    "direct": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.65,
+      "all_sources_count": 5
+    },
+    "paraphrase": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 1.0,
+      "mrr_at_5": 0.8,
+      "all_sources_count": 5
+    },
+    "multi_memory": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9333333333333332,
+      "mrr_at_5": 1.0,
+      "all_sources_count": 4
+    },
+    "changed_decisions": {
+      "queries": 5,
+      "failures": 0,
+      "hit_at_5": 1.0,
+      "recall_at_5": 0.9,
+      "mrr_at_5": 1.0,
+      "all_sources_count": 4
+    }
+  }
+}

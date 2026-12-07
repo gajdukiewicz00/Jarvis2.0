@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryChunk.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.entity</a> &gt; <span class="el_source">MemoryChunk.java</span></div><h1>MemoryChunk.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.entity;
+
+import jakarta.persistence.*;
+import org.hibernate.annotations.Array;
+import lombok.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+import java.time.OffsetDateTime;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Entity representing a vectorized chunk of conversation.
+ * Used for semantic search in long-term memory.
+ */
+@Entity
+@Table(name = &quot;memory_chunk&quot;, indexes = {
+    @Index(name = &quot;idx_chunk_user&quot;, columnList = &quot;userId&quot;),
+    @Index(name = &quot;idx_chunk_created&quot;, columnList = &quot;createdAt&quot;)
+})
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class MemoryChunk {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column(nullable = false)
+    private String userId;
+
+    @Column(nullable = false, columnDefinition = &quot;uuid[]&quot;)
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    private UUID[] sourceMessageIds;
+
+    @Column(nullable = false, columnDefinition = &quot;TEXT&quot;)
+    private String chunkText;
+
+    @Array(length = 384)
+    @JdbcTypeCode(SqlTypes.VECTOR)
+    @Column(columnDefinition = &quot;vector(384)&quot;)
+    private float[] embedding;
+
+    @Column(nullable = false)
+    @Builder.Default
+    private OffsetDateTime createdAt = OffsetDateTime.now();
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(columnDefinition = &quot;jsonb&quot;)
+    @Builder.Default
+    private Map&lt;String, Object&gt; metadata = Map.of();
+
+    /** B2 — privacy level: public | private | sensitive | local_only. */
+    @Column(nullable = false)
+    @Builder.Default
+    private String privacy = &quot;private&quot;;
+
+    public static float[] toPrimitiveArray(java.util.List&lt;Float&gt; vector) {
+<span class="pc bpc" id="L63" title="2 of 4 branches missed.">        if (vector == null || vector.isEmpty()) {</span>
+<span class="nc" id="L64">            return null;</span>
+        }
+<span class="fc" id="L66">        float[] values = new float[vector.size()];</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        for (int i = 0; i &lt; vector.size(); i++) {</span>
+<span class="fc" id="L68">            Float value = vector.get(i);</span>
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">            values[i] = value == null ? 0.0f : value;</span>
+        }
+<span class="fc" id="L71">        return values;</span>
+    }
+}
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

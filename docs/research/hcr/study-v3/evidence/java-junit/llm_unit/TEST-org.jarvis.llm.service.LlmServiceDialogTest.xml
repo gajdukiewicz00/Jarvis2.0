@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.service.LlmServiceDialogTest" time="0.044" tests="12" errors="0" skipped="0" failures="0">
+  <testcase name="successfulDialogReturnsLlmReplyAndEmotion" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.005">
+    </testcase>
+  <testcase name="isAvailableTrueWhenLlmAndMemoryHealthy" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.002">
+    </testcase>
+  <testcase name="dialogFallsBackToExtractedUserIdWhenUserIdMissing" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.003">
+    </testcase>
+  <testcase name="exitPhraseInEnglishReturnsEnglishReply" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.002">
+    </testcase>
+  <testcase name="longInputIsTruncatedBeforeProcessing" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.003">
+    </testcase>
+  <testcase name="isAvailableFalseWhenLlmUnhealthy" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.002">
+    </testcase>
+  <testcase name="exceptionDuringDialogReturnsFallbackReply" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.006">
+    </testcase>
+  <testcase name="isAvailableTrueWhenLlmHealthyAndMemoryDisabled" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.002">
+    </testcase>
+  <testcase name="isAvailableFalseWhenMemoryEnabledButUnhealthy" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.002">
+    </testcase>
+  <testcase name="rateLimitExceededReturnsThrottledReplyWithoutCallingLlm" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.004">
+    </testcase>
+  <testcase name="exitPhraseInRussianEndsDialogWithoutCallingLlm" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.003">
+    </testcase>
+  <testcase name="clearSessionDelegatesToConversationMemory" classname="org.jarvis.llm.service.LlmServiceDialogTest" time="0.003">
+    </testcase>
+</testsuite>

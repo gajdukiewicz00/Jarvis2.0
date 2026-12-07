@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryEmbeddingClient.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryEmbeddingClient.java</span></div><h1>MemoryEmbeddingClient.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.ResourceAccessException;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
+
+import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Phase 9 — calls the Python embedding-service to compute a 384-dim
+ * sentence vector for a memory note.
+ *
+ * &lt;p&gt;Resilient: any failure (timeout, 5xx, malformed payload) returns
+ * {@code null}. The note still gets persisted + mirrored to Obsidian;
+ * a Phase 12 re-index job can backfill missing embeddings.&lt;/p&gt;
+ */
+<span class="fc" id="L29">@Slf4j</span>
+@Component
+public class MemoryEmbeddingClient {
+
+    private final RestTemplate restTemplate;
+    private final ObjectMapper mapper;
+    private final String embedUrl;
+    private final boolean enabled;
+
+    public MemoryEmbeddingClient(
+            ObjectMapper mapper,
+            @Value(&quot;${jarvis.memory.embedding.url:http://embedding-service:5001/embed}&quot;) String embedUrl,
+            @Value(&quot;${jarvis.memory.embedding.enabled:true}&quot;) boolean enabled,
+<span class="fc" id="L42">            @Value(&quot;${jarvis.memory.embedding.timeout-ms:5000}&quot;) long timeoutMs) {</span>
+<span class="fc" id="L43">        this.mapper = mapper;</span>
+<span class="fc" id="L44">        this.embedUrl = embedUrl;</span>
+<span class="fc" id="L45">        this.enabled = enabled;</span>
+<span class="fc" id="L46">        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();</span>
+<span class="fc" id="L47">        factory.setConnectTimeout(Duration.ofMillis(Math.min(timeoutMs, 2_000)));</span>
+<span class="fc" id="L48">        factory.setReadTimeout(Duration.ofMillis(timeoutMs));</span>
+<span class="fc" id="L49">        this.restTemplate = new RestTemplate(factory);</span>
+<span class="fc" id="L50">        log.info(&quot;MemoryEmbeddingClient init: url={} enabled={} timeout={}ms&quot;,</span>
+<span class="fc" id="L51">                embedUrl, enabled, timeoutMs);</span>
+<span class="fc" id="L52">    }</span>
+
+    public float[] embed(String text) {
+<span class="fc bfc" id="L55" title="All 6 branches covered.">        if (!enabled || text == null || text.isBlank()) {</span>
+<span class="fc" id="L56">            return null;</span>
+        }
+<span class="fc" id="L58">        Map&lt;String, Object&gt; body = new HashMap&lt;&gt;();</span>
+        // embedding-service /embed expects a batch shape: {&quot;texts&quot;: [...]} (sending the
+        // singular &quot;text&quot; returns 422 and silently skips the embedding).
+<span class="fc" id="L61">        body.put(&quot;texts&quot;, java.util.List.of(text));</span>
+<span class="fc" id="L62">        body.put(&quot;input_type&quot;, &quot;passage&quot;);</span>
+<span class="fc" id="L63">        HttpHeaders headers = new HttpHeaders();</span>
+<span class="fc" id="L64">        headers.setContentType(MediaType.APPLICATION_JSON);</span>
+
+        try {
+<span class="fc" id="L67">            ResponseEntity&lt;Map&gt; response = restTemplate.postForEntity(</span>
+                    embedUrl, new HttpEntity&lt;&gt;(body, headers), Map.class);
+<span class="fc" id="L69">            return parseEmbedding(response.getBody());</span>
+<span class="fc" id="L70">        } catch (ResourceAccessException ex) {</span>
+<span class="fc" id="L71">            log.warn(&quot;embedding-service unreachable, embedding skipped: {}&quot;, ex.getMessage());</span>
+<span class="fc" id="L72">            return null;</span>
+<span class="fc" id="L73">        } catch (RestClientException ex) {</span>
+<span class="fc" id="L74">            log.warn(&quot;embedding-service error, embedding skipped: {}&quot;, ex.getMessage());</span>
+<span class="fc" id="L75">            return null;</span>
+        }
+    }
+
+    @SuppressWarnings(&quot;unchecked&quot;)
+    private float[] parseEmbedding(Map&lt;String, Object&gt; body) {
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        if (body == null) return null;</span>
+<span class="fc" id="L82">        Object raw = body.get(&quot;embeddings&quot;);           // batch response: [[...]]</span>
+<span class="pc bpc" id="L83" title="1 of 6 branches missed.">        if (raw instanceof List&lt;?&gt; outer &amp;&amp; !outer.isEmpty() &amp;&amp; outer.get(0) instanceof List&lt;?&gt; first) {</span>
+<span class="fc" id="L84">            raw = first;</span>
+        } else {                                        // single-format fallbacks
+<span class="fc" id="L86">            raw = body.get(&quot;embedding&quot;);</span>
+<span class="fc bfc" id="L87" title="All 2 branches covered.">            if (raw == null) raw = body.get(&quot;vector&quot;);</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">            if (raw == null) raw = body.get(&quot;data&quot;);</span>
+        }
+<span class="fc bfc" id="L90" title="All 2 branches covered.">        if (!(raw instanceof List&lt;?&gt; list)) return null;</span>
+<span class="fc" id="L91">        float[] out = new float[list.size()];</span>
+<span class="fc" id="L92">        int i = 0;</span>
+<span class="fc bfc" id="L93" title="All 2 branches covered.">        for (Object element : list) {</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">            if (element instanceof Number n) {</span>
+<span class="fc" id="L95">                out[i++] = n.floatValue();</span>
+            } else {
+<span class="fc" id="L97">                return null;</span>
+            }
+<span class="fc" id="L99">        }</span>
+<span class="fc" id="L100">        return out;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

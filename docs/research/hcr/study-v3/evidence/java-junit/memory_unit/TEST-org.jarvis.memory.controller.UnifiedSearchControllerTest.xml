@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.007" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="unifiedIgnoresBlankUserIdHeader" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.001" />
+  <testcase name="unifiedClampsTopKToAtLeastOne" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.0" />
+  <testcase name="unifiedMergesChunkAndNoteResultsAndReportsModes" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.001" />
+  <testcase name="unifiedDegradesGracefullyWhenNoteStoreThrows" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.001">
+    </testcase>
+  <testcase name="unifiedTruncatesLongNoteBodyToSnippet" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.001" />
+  <testcase name="unifiedHandlesNullNoteBodyAsEmptySnippet" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.0" />
+  <testcase name="unifiedUsesXUserIdHeaderWhenPresent" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.0" />
+  <testcase name="unifiedDegradesGracefullyWhenChunkStoreThrows" classname="org.jarvis.memory.controller.UnifiedSearchControllerTest" time="0.001">
+    </testcase>
+</testsuite>

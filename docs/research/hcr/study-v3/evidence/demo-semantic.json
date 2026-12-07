@@ -1,0 +1,199 @@
+{
+  "mode": "semantic",
+  "namespace": "main",
+  "status": "success",
+  "hits": [
+    {
+      "memory_id": "main-s01-m5",
+      "rank": 1,
+      "score": 0.9085136381234671,
+      "text": "Aster project archive MX001-K: the signed launch checklist is kept in the south room 100 cabinet, drawer 1.",
+      "scenario_id": "main-s01",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s01-m5",
+          "rank": 1,
+          "score": 0.9085136381234671
+        },
+        "classification": null
+      },
+      "matched_descriptions": null
+    },
+    {
+      "memory_id": "main-s01-m6",
+      "rank": 2,
+      "score": 0.8819474648268557,
+      "text": "Aster project constraint MX001-C: the public launch requires both a signed export checklist and a successful offline recovery rehearsal.",
+      "scenario_id": "main-s01",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s01-m6",
+          "rank": 2,
+          "score": 0.8819474648268557
+        },
+        "classification": null
+      },
+      "matched_descriptions": null
+    },
+    {
+      "memory_id": "main-s01-m2",
+      "rank": 3,
+      "score": 0.8813555382066324,
+      "text": "Aster project readiness MX001-R: Coordinator Aster must sign the export checklist before the public launch can proceed.",
+      "scenario_id": "main-s01",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s01-m2",
+          "rank": 3,
+          "score": 0.8813555382066324
+        },
+        "classification": null
+      },
+      "matched_descriptions": null
+    },
+    {
+      "memory_id": "main-s10-m5",
+      "rank": 4,
+      "score": 0.8711128311686036,
+      "text": "Juniper project archive MX010-K: the signed launch checklist is kept in the south room 109 cabinet, drawer 1.",
+      "scenario_id": "main-s10",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s10-m5",
+          "rank": 4,
+          "score": 0.8711128311686036
+        },
+        "classification": null
+      },
+      "matched_descriptions": null
+    },
+    {
+      "memory_id": "main-s02-m5",
+      "rank": 5,
+      "score": 0.8691158450703805,
+      "text": "Beryl project archive MX002-K: the signed launch checklist is kept in the south room 101 cabinet, drawer 2.",
+      "scenario_id": "main-s02",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s02-m5",
+          "rank": 5,
+          "score": 0.8691158450703805
+        },
+        "classification": null
+      },
+      "matched_descriptions": null
+    }
+  ],
+  "branch_candidates": {
+    "semantic": [
+      {
+        "memory_id": "main-s01-m5",
+        "rank": 1,
+        "score": 0.9085136381234671
+      },
+      {
+        "memory_id": "main-s01-m6",
+        "rank": 2,
+        "score": 0.8819474648268557
+      },
+      {
+        "memory_id": "main-s01-m2",
+        "rank": 3,
+        "score": 0.8813555382066324
+      },
+      {
+        "memory_id": "main-s10-m5",
+        "rank": 4,
+        "score": 0.8711128311686036
+      },
+      {
+        "memory_id": "main-s02-m5",
+        "rank": 5,
+        "score": 0.8691158450703805
+      },
+      {
+        "memory_id": "main-s08-m5",
+        "rank": 6,
+        "score": 0.8688290793401567
+      },
+      {
+        "memory_id": "main-s05-m5",
+        "rank": 7,
+        "score": 0.8669816930901011
+      },
+      {
+        "memory_id": "main-s06-m5",
+        "rank": 8,
+        "score": 0.8642218789922086
+      },
+      {
+        "memory_id": "main-s09-m5",
+        "rank": 9,
+        "score": 0.863904390814773
+      },
+      {
+        "memory_id": "main-s04-m5",
+        "rank": 10,
+        "score": 0.8622055896153007
+      },
+      {
+        "memory_id": "main-s03-m5",
+        "rank": 11,
+        "score": 0.8588903630441226
+      },
+      {
+        "memory_id": "main-s07-m5",
+        "rank": 12,
+        "score": 0.8585768426312913
+      },
+      {
+        "memory_id": "main-s10-m6",
+        "rank": 13,
+        "score": 0.8323274554620778
+      },
+      {
+        "memory_id": "main-s02-m2",
+        "rank": 14,
+        "score": 0.831169734527486
+      },
+      {
+        "memory_id": "main-s08-m2",
+        "rank": 15,
+        "score": 0.8311134081415306
+      },
+      {
+        "memory_id": "main-s02-m6",
+        "rank": 16,
+        "score": 0.8307146035773034
+      },
+      {
+        "memory_id": "main-s08-m6",
+        "rank": 17,
+        "score": 0.8303225737617881
+      },
+      {
+        "memory_id": "main-s10-m2",
+        "rank": 18,
+        "score": 0.8296985727728279
+      },
+      {
+        "memory_id": "main-s01-m1",
+        "rank": 19,
+        "score": 0.828788374996535
+      },
+      {
+        "memory_id": "main-s06-m6",
+        "rank": 20,
+        "score": 0.8274725984085936
+      }
+    ],
+    "classification": []
+  },
+  "cache_status": "miss",
+  "config_hash": "e7e734f812a0ee7693de2b5273271092c0b428efb031aa0dbeda17d43a3b2b5a",
+  "error_type": null,
+  "query_descriptions": null,
+  "query_provenance": null,
+  "representation_elapsed_ms": 2737.6231402158737,
+  "elapsed_ms": 2752.559750340879
+}

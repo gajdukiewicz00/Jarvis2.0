@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.controller.LlmRestControllerTest" time="0.015" tests="20" errors="0" skipped="0" failures="0">
+  <testcase name="chatMapsTimeoutCauseToGatewayTimeout" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="dialogMapsMemoryClientExceptionToServiceUnavailable" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="clearSessionDelegatesToServiceAndReturnsOk" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="chatMapsUnknownClientExceptionCauseToServiceUnavailable" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="chatMapsGenericRuntimeExceptionToInternalServerError" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="dialogMapsGenericRuntimeExceptionToInternalServerError" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="healthReturnsServiceUnavailableWhenNotUsable" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="chatUsesNullUserIdForInternalServiceRequest" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="chatMapsServerErrorCauseToServiceUnavailable" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="dialogFillsUserIdFromAuthenticationWhenBlank" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="chatMapsClientErrorCauseToBadRequest" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="chatReturnsOkOnSuccess" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="chatGeneratesCorrelationIdWhenMissing" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="chatUsesDelegatedUserIdFromAuthenticationDetails" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="chatMapsMemoryClientExceptionToServiceUnavailable" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="healthReturnsOkButDegradedWhenUsableNotReady" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="healthReturnsOkWhenReady" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.0">
+    </testcase>
+  <testcase name="dialogMapsTimeoutCauseToGatewayTimeout" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="dialogReturnsOkOnSuccess" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+  <testcase name="dialogMapsOtherLlmClientExceptionToServiceUnavailable" classname="org.jarvis.llm.controller.LlmRestControllerTest" time="0.001">
+    </testcase>
+</testsuite>

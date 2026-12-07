@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ScreenContextPersistenceService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.cv</a> &gt; <span class="el_source">ScreenContextPersistenceService.java</span></div><h1>ScreenContextPersistenceService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.cv;
+
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Tags;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.memory.service.EmbeddingClient;
+import org.springframework.stereotype.Service;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.time.Instant;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Persists {@link ScreenContextEvent}s into {@code screen_context_observation}.
+ *
+ * &lt;ul&gt;
+ *   &lt;li&gt;Idempotent on a derived key (userId + capturedAt + screenshotPath), so
+ *       a redelivered Kafka record never double-persists.&lt;/li&gt;
+ *   &lt;li&gt;Raw screenshot bytes are stored only when enabled AND the file is
+ *       readable by this process AND within the size cap — otherwise just the
+ *       path reference is kept (honest, no silent data loss).&lt;/li&gt;
+ *   &lt;li&gt;Embedding is best-effort: a missing/failing embedding-service leaves a
+ *       null embedding and still persists the row.&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+<span class="fc" id="L32">@Slf4j</span>
+@Service
+public class ScreenContextPersistenceService {
+
+    static final String EMBEDDING_MODEL = &quot;multilingual-e5-small&quot;;
+
+    private final ScreenContextObservationRepository repository;
+    private final ScreenContextProperties properties;
+    private final EmbeddingClient embeddingClient;
+    private final MeterRegistry meterRegistry;
+
+    public ScreenContextPersistenceService(ScreenContextObservationRepository repository,
+                                           ScreenContextProperties properties,
+                                           EmbeddingClient embeddingClient,
+<span class="fc" id="L46">                                           MeterRegistry meterRegistry) {</span>
+<span class="fc" id="L47">        this.repository = repository;</span>
+<span class="fc" id="L48">        this.properties = properties;</span>
+<span class="fc" id="L49">        this.embeddingClient = embeddingClient;</span>
+<span class="fc" id="L50">        this.meterRegistry = meterRegistry;</span>
+<span class="fc" id="L51">    }</span>
+
+<span class="fc" id="L53">    public enum Outcome { PERSISTED, DUPLICATE, FAILED }</span>
+
+    public Outcome persist(ScreenContextEvent event) {
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">        if (event == null) {</span>
+<span class="nc" id="L57">            count(&quot;failure&quot;, &quot;null_event&quot;);</span>
+<span class="nc" id="L58">            return Outcome.FAILED;</span>
+        }
+<span class="fc" id="L60">        String idempotencyKey = idempotencyKey(event);</span>
+        try {
+<span class="fc bfc" id="L62" title="All 2 branches covered.">            if (repository.existsByIdempotencyKey(idempotencyKey)) {</span>
+<span class="fc" id="L63">                log.debug(&quot;screen-context duplicate ignored key={}&quot;, idempotencyKey);</span>
+<span class="fc" id="L64">                count(&quot;duplicate&quot;, null);</span>
+<span class="fc" id="L65">                return Outcome.DUPLICATE;</span>
+            }
+
+<span class="fc" id="L68">            ScreenContextObservationEntity entity = toEntity(event, idempotencyKey);</span>
+<span class="fc" id="L69">            attachScreenshot(entity, event);</span>
+<span class="fc" id="L70">            attachEmbedding(entity, event);</span>
+
+<span class="fc" id="L72">            repository.save(entity);</span>
+<span class="fc" id="L73">            log.info(&quot;screen-context persisted id={} user={} chars={} tags={} ui={} obj={} hasImage={} embedded={}&quot;,</span>
+<span class="fc" id="L74">                    entity.getId(), entity.getUserId(),</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">                    entity.getOcrText() == null ? 0 : entity.getOcrText().length(),</span>
+<span class="fc" id="L76">                    entity.getSemanticTags().size(),</span>
+<span class="fc" id="L77">                    entity.getUiElements().size(), entity.getObjects().size(),</span>
+<span class="fc bfc" id="L78" title="All 4 branches covered.">                    entity.getScreenshotBytes() != null, entity.getEmbedding() != null);</span>
+<span class="fc" id="L79">            count(&quot;persisted&quot;, null);</span>
+<span class="fc" id="L80">            return Outcome.PERSISTED;</span>
+<span class="nc" id="L81">        } catch (RuntimeException ex) {</span>
+<span class="nc" id="L82">            log.error(&quot;screen-context persist failed key={}: {}&quot;, idempotencyKey, ex.getMessage(), ex);</span>
+<span class="nc" id="L83">            count(&quot;failure&quot;, &quot;persist_error&quot;);</span>
+<span class="nc" id="L84">            return Outcome.FAILED;</span>
+        }
+    }
+
+    ScreenContextObservationEntity toEntity(ScreenContextEvent event, String idempotencyKey) {
+<span class="fc" id="L89">        return ScreenContextObservationEntity.builder()</span>
+<span class="fc" id="L90">                .id(UUID.randomUUID())</span>
+<span class="fc" id="L91">                .idempotencyKey(idempotencyKey)</span>
+<span class="fc" id="L92">                .userId(event.userId())</span>
+<span class="fc" id="L93">                .capturedAt(event.capturedAt())</span>
+<span class="fc" id="L94">                .receivedAt(Instant.now())</span>
+<span class="fc" id="L95">                .durationMs(event.durationMs())</span>
+<span class="fc" id="L96">                .displayServer(event.displayServer())</span>
+<span class="fc" id="L97">                .activeWindowTitle(event.activeWindowTitle())</span>
+<span class="fc" id="L98">                .activeProcessName(event.activeProcessName())</span>
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">                .semanticTags(event.semanticTags() == null ? List.of() : event.semanticTags())</span>
+<span class="fc" id="L100">                .ocrText(event.ocrText())</span>
+<span class="pc bpc" id="L101" title="2 of 4 branches missed.">                .ocrBlocks(event.analysis() == null || event.analysis().blocks() == null</span>
+<span class="pc" id="L102">                        ? List.of() : event.analysis().blocks())</span>
+<span class="pc bpc" id="L103" title="1 of 2 branches missed.">                .uiElements(event.uiElements() == null ? List.of() : event.uiElements())</span>
+<span class="pc bpc" id="L104" title="1 of 2 branches missed.">                .objects(event.objects() == null ? List.of() : event.objects())</span>
+<span class="fc" id="L105">                .screenshotPath(event.screenshotPath())</span>
+<span class="pc bpc" id="L106" title="1 of 2 branches missed.">                .engine(event.analysis() == null ? null : event.analysis().engine())</span>
+<span class="pc bpc" id="L107" title="1 of 2 branches missed.">                .ocrLanguage(event.analysis() == null ? null : event.analysis().language())</span>
+<span class="fc" id="L108">                .success(event.success())</span>
+<span class="fc" id="L109">                .error(event.error())</span>
+<span class="fc" id="L110">                .build();</span>
+    }
+
+    private void attachScreenshot(ScreenContextObservationEntity entity, ScreenContextEvent event) {
+<span class="fc bfc" id="L114" title="All 2 branches covered.">        if (!properties.isStoreRawScreenshot()) {</span>
+<span class="fc" id="L115">            return;</span>
+        }
+<span class="fc" id="L117">        String pathStr = event.screenshotPath();</span>
+<span class="pc bpc" id="L118" title="2 of 4 branches missed.">        if (pathStr == null || pathStr.isBlank()) {</span>
+<span class="nc" id="L119">            return;</span>
+        }
+        try {
+<span class="fc" id="L122">            Path path = Path.of(pathStr);</span>
+<span class="pc bpc" id="L123" title="1 of 2 branches missed.">            if (!Files.isReadable(path)) {</span>
+<span class="nc" id="L124">                log.debug(&quot;screenshot not readable here (path-only kept): {}&quot;, pathStr);</span>
+<span class="nc" id="L125">                return;</span>
+            }
+<span class="fc" id="L127">            long size = Files.size(path);</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">            if (size &gt; properties.getMaxScreenshotBytes()) {</span>
+<span class="fc" id="L129">                log.info(&quot;screenshot {} exceeds cap ({} &gt; {}); storing path only&quot;,</span>
+<span class="fc" id="L130">                        pathStr, size, properties.getMaxScreenshotBytes());</span>
+<span class="fc" id="L131">                return;</span>
+            }
+<span class="fc" id="L133">            entity.setScreenshotBytes(Files.readAllBytes(path));</span>
+<span class="nc" id="L134">        } catch (Exception ex) {</span>
+<span class="nc" id="L135">            log.warn(&quot;failed reading screenshot {} (path-only kept): {}&quot;, pathStr, ex.getMessage());</span>
+<span class="fc" id="L136">        }</span>
+<span class="fc" id="L137">    }</span>
+
+    private void attachEmbedding(ScreenContextObservationEntity entity, ScreenContextEvent event) {
+<span class="fc bfc" id="L140" title="All 2 branches covered.">        if (!properties.isEmbed()) {</span>
+<span class="fc" id="L141">            return;</span>
+        }
+<span class="fc" id="L143">        String text = event.ocrText();</span>
+<span class="pc bpc" id="L144" title="2 of 4 branches missed.">        if (text == null || text.isBlank()) {</span>
+<span class="nc" id="L145">            return;</span>
+        }
+        try {
+<span class="fc" id="L148">            List&lt;Float&gt; vector = embeddingClient.embed(text, &quot;screen-ctx-&quot; + entity.getId());</span>
+<span class="fc" id="L149">            float[] primitive = toPrimitiveArray(vector);</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">            if (primitive != null) {</span>
+<span class="fc" id="L151">                entity.setEmbedding(primitive);</span>
+<span class="fc" id="L152">                entity.setEmbeddingModel(EMBEDDING_MODEL);</span>
+            }
+<span class="fc" id="L154">        } catch (RuntimeException ex) {</span>
+            // Embedding-service down / unreachable — degrade gracefully.
+<span class="fc" id="L156">            log.warn(&quot;embedding skipped for screen-context {} (row still persisted): {}&quot;,</span>
+<span class="fc" id="L157">                    entity.getId(), ex.getMessage());</span>
+<span class="fc" id="L158">            count(&quot;embed_skip&quot;, &quot;embedding_unavailable&quot;);</span>
+<span class="fc" id="L159">        }</span>
+<span class="fc" id="L160">    }</span>
+
+    static float[] toPrimitiveArray(List&lt;Float&gt; vector) {
+<span class="pc bpc" id="L163" title="2 of 4 branches missed.">        if (vector == null || vector.isEmpty()) {</span>
+<span class="nc" id="L164">            return null;</span>
+        }
+<span class="fc" id="L166">        float[] values = new float[vector.size()];</span>
+<span class="fc bfc" id="L167" title="All 2 branches covered.">        for (int i = 0; i &lt; vector.size(); i++) {</span>
+<span class="fc" id="L168">            Float v = vector.get(i);</span>
+<span class="pc bpc" id="L169" title="1 of 2 branches missed.">            values[i] = v == null ? 0.0f : v;</span>
+        }
+<span class="fc" id="L171">        return values;</span>
+    }
+
+    static String idempotencyKey(ScreenContextEvent event) {
+<span class="pc bpc" id="L175" title="1 of 2 branches missed.">        String raw = (event.userId() == null ? &quot;&quot; : event.userId())</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">                + &quot;|&quot; + (event.capturedAt() == null ? &quot;&quot; : event.capturedAt())</span>
+<span class="pc bpc" id="L177" title="1 of 2 branches missed.">                + &quot;|&quot; + (event.screenshotPath() == null ? &quot;&quot; : event.screenshotPath());</span>
+        try {
+<span class="fc" id="L179">            MessageDigest md = MessageDigest.getInstance(&quot;SHA-256&quot;);</span>
+<span class="fc" id="L180">            byte[] hash = md.digest(raw.getBytes(StandardCharsets.UTF_8));</span>
+<span class="fc" id="L181">            return HexFormat.of().formatHex(hash);</span>
+<span class="nc" id="L182">        } catch (Exception ex) {</span>
+            // SHA-256 is always available; fall back defensively.
+<span class="nc" id="L184">            return Integer.toHexString(raw.hashCode());</span>
+        }
+    }
+
+    private void count(String outcome, String reason) {
+<span class="fc" id="L189">        Counter.builder(&quot;jarvis_memory_cv_persist_total&quot;)</span>
+<span class="fc" id="L190">                .tags(Tags.of(&quot;outcome&quot;, outcome))</span>
+<span class="fc" id="L191">                .register(meterRegistry)</span>
+<span class="fc" id="L192">                .increment();</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">        if (reason != null) {</span>
+<span class="fc" id="L194">            Counter.builder(&quot;jarvis_memory_cv_persist_failures_total&quot;)</span>
+<span class="fc" id="L195">                    .tags(Tags.of(&quot;reason&quot;, reason))</span>
+<span class="fc" id="L196">                    .register(meterRegistry)</span>
+<span class="fc" id="L197">                    .increment();</span>
+        }
+<span class="fc" id="L199">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

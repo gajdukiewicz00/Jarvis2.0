@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.24" tests="18" errors="0" skipped="0" failures="0">
+  <testcase name="aboveMaximumRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.181" />
+  <testcase name="unknownFieldRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="invalidEnumValueRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="typeMismatchRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.002" />
+  <testcase name="booleanTypeMismatchRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="missingNameRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="loadsSchemasFromClasspathRegistry" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.039">
+    </testcase>
+  <testcase name="missingRequiredFieldRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.002" />
+  <testcase name="multipleViolationsReportedTogether" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="belowMinimumRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="unknownToolRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="arrayTypeMismatchRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="emptyStringTitleRejected" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.002" />
+  <testcase name="nullArgumentsMapRejectedGracefully" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="arrayTypeAccepted" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.0" />
+  <testcase name="booleanTypeAccepted" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.0" />
+  <testcase name="knownToolsMatchesRegistry" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+  <testcase name="validToolCallPasses" classname="org.jarvis.llm.orchestrator.ToolCallValidatorTest" time="0.001" />
+</testsuite>

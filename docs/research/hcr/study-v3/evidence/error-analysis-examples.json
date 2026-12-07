@@ -1,0 +1,1877 @@
+[
+  {
+    "query_id": "main-s01-q2",
+    "query": "Which Aster note specifies the channel for the internal training demo rather than the public launch?",
+    "category": "distractors",
+    "gold_ids": [
+      "main-s01-m3"
+    ],
+    "semantic_ids": [
+      "main-s01-m3",
+      "main-s02-m3",
+      "main-s05-m3",
+      "main-s08-m3",
+      "main-s06-m3"
+    ],
+    "hybrid_ids": [
+      "main-s08-m3",
+      "main-s03-m3",
+      "main-s07-m3",
+      "main-s09-m3",
+      "main-s04-m3"
+    ],
+    "classification_ids": [
+      "main-s08-m3",
+      "main-s03-m3",
+      "main-s07-m3",
+      "main-s09-m3",
+      "main-s04-m3"
+    ],
+    "query_descriptions": [
+      "Internal training demo channel",
+      "Public launch specification",
+      "Aster note designation"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "internal training demo",
+        "query_description": "Internal training demo channel",
+        "score": 0.9296006602286916
+      },
+      {
+        "memory_description": "Internal training demo",
+        "query_description": "Internal training demo channel",
+        "score": 0.9282850708621656
+      },
+      {
+        "memory_description": "Internal training demo",
+        "query_description": "Internal training demo channel",
+        "score": 0.9282850708621656
+      },
+      {
+        "memory_description": "Internal training demo",
+        "query_description": "Internal training demo channel",
+        "score": 0.9282850708621656
+      },
+      {
+        "memory_description": "Internal training demo note",
+        "query_description": "Internal training demo channel",
+        "score": 0.9137845193532985
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s02-q1",
+    "query": "Where is the signed launch checklist kept for the Beryl project?",
+    "category": "direct",
+    "gold_ids": [
+      "main-s02-m5"
+    ],
+    "semantic_ids": [
+      "main-s02-m5",
+      "main-s02-m6",
+      "main-s02-m2",
+      "main-s08-m5",
+      "main-s05-m5"
+    ],
+    "hybrid_ids": [
+      "main-s01-m5",
+      "main-s08-m5",
+      "main-s03-m5",
+      "main-s09-m5",
+      "main-s06-m5"
+    ],
+    "classification_ids": [
+      "main-s01-m5",
+      "main-s03-m5",
+      "main-s06-m5",
+      "main-s08-m5",
+      "main-s09-m5"
+    ],
+    "query_descriptions": [
+      "Beryl project documentation",
+      "Launch checklist storage",
+      "Signed paperwork location"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s02-q2",
+    "query": "Which two notes document the original and revised public launch channel for Beryl?",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s02-m1",
+      "main-s02-m4"
+    ],
+    "semantic_ids": [
+      "main-s02-m4",
+      "main-s02-m6",
+      "main-s02-m1",
+      "main-s02-m3",
+      "main-s02-m2"
+    ],
+    "hybrid_ids": [
+      "main-s01-m1",
+      "main-s02-m4",
+      "main-s03-m1",
+      "main-s05-m4",
+      "main-s10-m1"
+    ],
+    "classification_ids": [
+      "main-s01-m1",
+      "main-s03-m1",
+      "main-s10-m1",
+      "main-s12-m4",
+      "main-s44-m4"
+    ],
+    "query_descriptions": [
+      "Beryl public launch channel",
+      "Original revision notes",
+      "Channel launch documentation"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Public launch amber channel",
+        "query_description": "Beryl public launch channel",
+        "score": 0.8870987296104431
+      },
+      {
+        "memory_description": "Project MX002-A launch channel change",
+        "query_description": "Channel launch documentation",
+        "score": 0.854228871556661
+      },
+      {
+        "memory_description": "Public launch channel choice",
+        "query_description": "Beryl public launch channel",
+        "score": 0.8767288400692455
+      },
+      {
+        "memory_description": "Blue to red launch channel transition",
+        "query_description": "Channel launch documentation",
+        "score": 0.8605816786961342
+      },
+      {
+        "memory_description": "Public launch blue channel choice",
+        "query_description": "Beryl public launch channel",
+        "score": 0.8710525112716863
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s04-q2",
+    "query": "Which Dahlia note specifies the channel for the internal training demo rather than the public launch?",
+    "category": "distractors",
+    "gold_ids": [
+      "main-s04-m3"
+    ],
+    "semantic_ids": [
+      "main-s04-m3",
+      "main-s02-m3",
+      "main-s08-m3",
+      "main-s05-m3",
+      "main-s01-m3"
+    ],
+    "hybrid_ids": [
+      "main-s04-m6",
+      "main-s07-m3",
+      "main-s03-m3",
+      "main-s09-m6",
+      "main-s06-m1"
+    ],
+    "classification_ids": [
+      "main-s01-m6",
+      "main-s02-m6",
+      "main-s03-m6",
+      "main-s05-m6",
+      "main-s06-m6"
+    ],
+    "query_descriptions": [
+      "Dahlia internal training channel",
+      "Public launch specification",
+      "Internal vs public demo"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Public launch requirement",
+        "query_description": "Public launch specification",
+        "score": 0.909394648951133
+      },
+      {
+        "memory_description": "Internal training demo",
+        "query_description": "Internal vs public demo",
+        "score": 0.8856417673061171
+      },
+      {
+        "memory_description": "Internal training demo",
+        "query_description": "Internal vs public demo",
+        "score": 0.8856417673061171
+      },
+      {
+        "memory_description": "Public launch requirements",
+        "query_description": "Public launch specification",
+        "score": 0.9126920700073242
+      },
+      {
+        "memory_description": "Public launch release strategy",
+        "query_description": "Public launch specification",
+        "score": 0.9007880150802142
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s06-q1",
+    "query": "Which Fennel note specifies the channel for the internal training demo rather than the public launch?",
+    "category": "distractors",
+    "gold_ids": [
+      "main-s06-m3"
+    ],
+    "semantic_ids": [
+      "main-s06-m3",
+      "main-s02-m3",
+      "main-s08-m3",
+      "main-s05-m3",
+      "main-s03-m3"
+    ],
+    "hybrid_ids": [
+      "main-s08-m3",
+      "main-s03-m3",
+      "main-s05-m3",
+      "main-s07-m3",
+      "main-s09-m3"
+    ],
+    "classification_ids": [
+      "main-s08-m3",
+      "main-s03-m3",
+      "main-s05-m3",
+      "main-s07-m3",
+      "main-s09-m3"
+    ],
+    "query_descriptions": [
+      "Fennel internal channel note",
+      "Training demo specification",
+      "Public launch exclusion"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "public launch exemption",
+        "query_description": "Public launch exclusion",
+        "score": 0.9239194529200595
+      },
+      {
+        "memory_description": "Public launch exemption",
+        "query_description": "Public launch exclusion",
+        "score": 0.9181315996490067
+      },
+      {
+        "memory_description": "Public launch exemption",
+        "query_description": "Public launch exclusion",
+        "score": 0.9181315996490067
+      },
+      {
+        "memory_description": "Public launch exemption",
+        "query_description": "Public launch exclusion",
+        "score": 0.9181315996490067
+      },
+      {
+        "memory_description": "Public launch exemption",
+        "query_description": "Public launch exclusion",
+        "score": 0.9181315996490067
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s09-q2",
+    "query": "Which two notes document the original and revised public launch channel for Indigo?",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s09-m1",
+      "main-s09-m4"
+    ],
+    "semantic_ids": [
+      "main-s09-m4",
+      "main-s09-m1",
+      "main-s09-m6",
+      "main-s09-m3",
+      "main-s05-m1"
+    ],
+    "hybrid_ids": [
+      "main-s09-m4",
+      "main-s09-m3",
+      "main-s10-m1",
+      "main-s01-m1",
+      "main-s10-m4"
+    ],
+    "classification_ids": [
+      "main-s03-m1",
+      "main-s01-m1",
+      "main-s09-m4",
+      "main-s09-m3",
+      "main-s10-m1"
+    ],
+    "query_descriptions": [
+      "Indigo public launch channel",
+      "original revision notes",
+      "documented launch dates"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Indigo project channel change",
+        "query_description": "Indigo public launch channel",
+        "score": 0.8800756406738988
+      },
+      {
+        "memory_description": "Indigo sandbox green channel",
+        "query_description": "Indigo public launch channel",
+        "score": 0.8708692269999265
+      },
+      {
+        "memory_description": "Public launch blue channel choice",
+        "query_description": "Indigo public launch channel",
+        "score": 0.8693414486239613
+      },
+      {
+        "memory_description": "Public launch amber channel",
+        "query_description": "Indigo public launch channel",
+        "score": 0.8840199778068094
+      },
+      {
+        "memory_description": "MX010-A public launch channel change",
+        "query_description": "Indigo public launch channel",
+        "score": 0.8586638822560536
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s10-q1",
+    "query": "Where is the signed launch checklist kept for the Juniper project?",
+    "category": "direct",
+    "gold_ids": [
+      "main-s10-m5"
+    ],
+    "semantic_ids": [
+      "main-s10-m5",
+      "main-s01-m5",
+      "main-s10-m6",
+      "main-s02-m5",
+      "main-s09-m5"
+    ],
+    "hybrid_ids": [
+      "main-s01-m5",
+      "main-s09-m5",
+      "main-s08-m5",
+      "main-s03-m5",
+      "main-s06-m5"
+    ],
+    "classification_ids": [
+      "main-s01-m5",
+      "main-s03-m5",
+      "main-s06-m5",
+      "main-s08-m5",
+      "main-s09-m5"
+    ],
+    "query_descriptions": [
+      "Juniper project documentation",
+      "Launch checklist storage",
+      "Signed paperwork location"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      },
+      {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032319659192
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s15-q2",
+    "query": "How should participants prepare to enter and work in the Orchid review room without connectivity?",
+    "category": "paraphrase",
+    "gold_ids": [
+      "main-s15-m6"
+    ],
+    "semantic_ids": [
+      "main-s15-m6",
+      "main-s15-m3",
+      "main-s15-m1",
+      "main-s18-m6",
+      "main-s17-m6"
+    ],
+    "hybrid_ids": [
+      "main-s15-m3",
+      "main-s15-m1",
+      "main-s15-m2",
+      "main-s15-m4",
+      "main-s15-m5"
+    ],
+    "classification_ids": [
+      "main-s02-m6",
+      "main-s04-m6",
+      "main-s05-m6",
+      "main-s06-m6",
+      "main-s48-m6"
+    ],
+    "query_descriptions": [
+      "Orchid room protocol",
+      "Offline preparation",
+      "Connectivity guidelines"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Orchid rehearsal blue room",
+        "query_description": "Orchid room protocol",
+        "score": 0.8752726986841755
+      },
+      {
+        "memory_description": "Orchid review booking",
+        "query_description": "Orchid room protocol",
+        "score": 0.8677739579812329
+      },
+      {
+        "memory_description": "Orchid review coordinator",
+        "query_description": "Orchid room protocol",
+        "score": 0.8657824477087008
+      },
+      {
+        "memory_description": "Orchid review revision MX015-A",
+        "query_description": "Orchid room protocol",
+        "score": 0.8489341229835691
+      },
+      {
+        "memory_description": "Orchid review materials",
+        "query_description": "Orchid room protocol",
+        "score": 0.8652066233384702
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s17-q1",
+    "query": "For the Quartz design review, who writes the minutes, what must attendees bring or collect, and where are the diagrams?",
+    "category": "multi_memory",
+    "gold_ids": [
+      "main-s17-m2",
+      "main-s17-m5",
+      "main-s17-m6"
+    ],
+    "semantic_ids": [
+      "main-s17-m6",
+      "main-s17-m5",
+      "main-s12-m6",
+      "main-s17-m2",
+      "main-s11-m6"
+    ],
+    "hybrid_ids": [
+      "main-s17-m6",
+      "main-s14-m6",
+      "main-s11-m6",
+      "main-s17-m5",
+      "main-s15-m6"
+    ],
+    "classification_ids": [
+      "main-s33-m6",
+      "main-s34-m6",
+      "main-s35-m6",
+      "main-s36-m6",
+      "main-s38-m6"
+    ],
+    "query_descriptions": [
+      "Minutes author designation",
+      "Attendee required materials",
+      "Diagram location details"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "visitor badge required",
+        "query_description": "Attendee required materials",
+        "score": 0.8513259887695312
+      },
+      {
+        "memory_description": "visitor badge collection needed",
+        "query_description": "Attendee required materials",
+        "score": 0.8542186704743716
+      },
+      {
+        "memory_description": "visitor badge required",
+        "query_description": "Attendee required materials",
+        "score": 0.8513259887695312
+      },
+      {
+        "memory_description": "printed design diagrams",
+        "query_description": "Diagram location details",
+        "score": 0.8479193630314693
+      },
+      {
+        "memory_description": "visitor badge collection needed",
+        "query_description": "Attendee required materials",
+        "score": 0.8542186704743716
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s21-q1",
+    "query": "Find the evidence for the initial and replacement long-form reading theme in Umber.",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s21-m1",
+      "main-s21-m4"
+    ],
+    "semantic_ids": [
+      "main-s21-m1",
+      "main-s21-m4",
+      "main-s26-m1",
+      "main-s21-m3",
+      "main-s26-m4"
+    ],
+    "hybrid_ids": [
+      "main-s26-m1",
+      "main-s22-m4",
+      "main-s27-m4",
+      "main-s22-m1",
+      "main-s24-m4"
+    ],
+    "classification_ids": [
+      "main-s24-m4",
+      "main-s22-m4",
+      "main-s27-m4",
+      "main-s28-m4",
+      "main-s22-m1"
+    ],
+    "query_descriptions": [
+      "Umber initial reading theme",
+      "Replacement long-form evidence",
+      "Reading theme transitions"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Zephyr MX026-D reading theme",
+        "query_description": "Reading theme transitions",
+        "score": 0.855151602318789
+      },
+      {
+        "memory_description": "MX022-A reading theme change",
+        "query_description": "Reading theme transitions",
+        "score": 0.872687645394348
+      },
+      {
+        "memory_description": "MX027-A reading theme change",
+        "query_description": "Reading theme transitions",
+        "score": 0.8706376552581787
+      },
+      {
+        "memory_description": "Long-form workspace initial choice",
+        "query_description": "Replacement long-form evidence",
+        "score": 0.8586368729308995
+      },
+      {
+        "memory_description": "Reading theme change",
+        "query_description": "Reading theme transitions",
+        "score": 0.9002099692696367
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s21-q2",
+    "query": "Where is the approved reading configuration for Umber saved?",
+    "category": "direct",
+    "gold_ids": [
+      "main-s21-m5"
+    ],
+    "semantic_ids": [
+      "main-s21-m5",
+      "main-s21-m2",
+      "main-s21-m4",
+      "main-s21-m1",
+      "main-s21-m6"
+    ],
+    "hybrid_ids": [
+      "main-s22-m5",
+      "main-s25-m5",
+      "main-s21-m1",
+      "main-s21-m2",
+      "main-s21-m6"
+    ],
+    "classification_ids": [
+      "main-s22-m5",
+      "main-s25-m5",
+      "main-s24-m2",
+      "main-s22-m2",
+      "main-s26-m2"
+    ],
+    "query_descriptions": [
+      "Umber reading settings",
+      "approved configuration location",
+      "reading setup storage"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "approved configuration archive",
+        "query_description": "approved configuration location",
+        "score": 0.89723593609119
+      },
+      {
+        "memory_description": "approved reading configuration",
+        "query_description": "approved configuration location",
+        "score": 0.8821646115583707
+      },
+      {
+        "memory_description": "MX021-D reading setup",
+        "query_description": "reading setup storage",
+        "score": 0.8599569880988024
+      },
+      {
+        "memory_description": "Reading configuration manager",
+        "query_description": "reading setup storage",
+        "score": 0.8557673354564916
+      },
+      {
+        "memory_description": "MX021-C reading settings",
+        "query_description": "Umber reading settings",
+        "score": 0.8492727279663086
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s24-q2",
+    "query": "What responsibility is recorded under MX024-R?",
+    "category": "identifiers",
+    "gold_ids": [
+      "main-s24-m2"
+    ],
+    "semantic_ids": [
+      "main-s20-m2",
+      "main-s44-m2",
+      "main-s24-m2",
+      "main-s14-m2",
+      "main-s12-m2"
+    ],
+    "hybrid_ids": [
+      "main-s20-m2",
+      "main-s14-m2",
+      "main-s25-m2",
+      "main-s12-m2",
+      "main-s22-m2"
+    ],
+    "classification_ids": [
+      "main-s25-m2",
+      "main-s22-m2",
+      "main-s27-m2",
+      "main-s21-m2",
+      "main-s23-m2"
+    ],
+    "query_descriptions": [
+      "MX024-R responsibility",
+      "MX024-R duty",
+      "MX024-R accountability"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "MX020-R responsibility documentation",
+        "query_description": "MX024-R responsibility",
+        "score": 0.9176800896120034
+      },
+      {
+        "memory_description": "MX014-R responsibility tracking",
+        "query_description": "MX024-R responsibility",
+        "score": 0.9269483176531413
+      },
+      {
+        "memory_description": "MX025-R responsibility",
+        "query_description": "MX024-R responsibility",
+        "score": 0.9398854410716645
+      },
+      {
+        "memory_description": "MX012-R responsibility documentation",
+        "query_description": "MX024-R responsibility",
+        "score": 0.9227612110661016
+      },
+      {
+        "memory_description": "MX022-R responsibility",
+        "query_description": "MX024-R responsibility",
+        "score": 0.9384111239420028
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s27-q2",
+    "query": "Which accessibility-related settings must survive a redesign of the Alder reading workspace?",
+    "category": "paraphrase",
+    "gold_ids": [
+      "main-s27-m6"
+    ],
+    "semantic_ids": [
+      "main-s27-m6",
+      "main-s27-m2",
+      "main-s25-m6",
+      "main-s27-m5",
+      "main-s22-m6"
+    ],
+    "hybrid_ids": [
+      "main-s27-m2",
+      "main-s27-m5",
+      "main-s29-m6",
+      "main-s25-m5",
+      "main-s27-m4"
+    ],
+    "classification_ids": [
+      "main-s27-m5",
+      "main-s27-m2",
+      "main-s25-m5",
+      "main-s24-m2",
+      "main-s30-m2"
+    ],
+    "query_descriptions": [
+      "Alder workspace settings",
+      "Reading environment accessibility",
+      "Redesign persistence requirements"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Alder workspace coordinator",
+        "query_description": "Alder workspace settings",
+        "score": 0.8905193936205633
+      },
+      {
+        "memory_description": "Alder workspace archive",
+        "query_description": "Alder workspace settings",
+        "score": 0.9031155763199598
+      },
+      {
+        "memory_description": "Reading Workspace Settings",
+        "query_description": "Reading environment accessibility",
+        "score": 0.8610384464263916
+      },
+      {
+        "memory_description": "approved reading configuration",
+        "query_description": "Reading environment accessibility",
+        "score": 0.8764679579177015
+      },
+      {
+        "memory_description": "Alder preference update",
+        "query_description": "Alder workspace settings",
+        "score": 0.8530650314015112
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s28-q1",
+    "query": "Which accessibility-related settings must survive a redesign of the Bracken reading workspace?",
+    "category": "paraphrase",
+    "gold_ids": [
+      "main-s28-m6"
+    ],
+    "semantic_ids": [
+      "main-s28-m6",
+      "main-s28-m2",
+      "main-s28-m5",
+      "main-s28-m1",
+      "main-s22-m6"
+    ],
+    "hybrid_ids": [
+      "main-s28-m5",
+      "main-s28-m2",
+      "main-s29-m6",
+      "main-s22-m6",
+      "main-s28-m4"
+    ],
+    "classification_ids": [
+      "main-s28-m5",
+      "main-s28-m2",
+      "main-s29-m2",
+      "main-s22-m2",
+      "main-s26-m2"
+    ],
+    "query_descriptions": [
+      "Bracken workspace settings",
+      "accessibility configuration",
+      "reading support features"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Bracken workspace archive",
+        "query_description": "Bracken workspace settings",
+        "score": 0.901882475502345
+      },
+      {
+        "memory_description": "Bracken workspace coordinator",
+        "query_description": "Bracken workspace settings",
+        "score": 0.8856753775074869
+      },
+      {
+        "memory_description": "Reading Workspace Settings",
+        "query_description": "Bracken workspace settings",
+        "score": 0.8601124966077524
+      },
+      {
+        "memory_description": "MX022-C reading workspace settings",
+        "query_description": "Bracken workspace settings",
+        "score": 0.8486209782443697
+      },
+      {
+        "memory_description": "Bracken preference update",
+        "query_description": "Bracken workspace settings",
+        "score": 0.8632464057362561
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s29-q1",
+    "query": "What responsibility is recorded under MX029-R?",
+    "category": "identifiers",
+    "gold_ids": [
+      "main-s29-m2"
+    ],
+    "semantic_ids": [
+      "main-s20-m2",
+      "main-s19-m2",
+      "main-s29-m2",
+      "main-s26-m2",
+      "main-s12-m2"
+    ],
+    "hybrid_ids": [
+      "main-s26-m2",
+      "main-s20-m2",
+      "main-s12-m2",
+      "main-s22-m2",
+      "main-s11-m2"
+    ],
+    "classification_ids": [
+      "main-s26-m2",
+      "main-s39-m2",
+      "main-s22-m2",
+      "main-s21-m2",
+      "main-s27-m2"
+    ],
+    "query_descriptions": [
+      "MX029-R responsibility",
+      "recorded duty",
+      "MX029-R obligation"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "MX026-R responsibility",
+        "query_description": "MX029-R responsibility",
+        "score": 0.9484023482559729
+      },
+      {
+        "memory_description": "MX020-R responsibility documentation",
+        "query_description": "MX029-R responsibility",
+        "score": 0.9265613003634647
+      },
+      {
+        "memory_description": "MX012-R responsibility documentation",
+        "query_description": "MX029-R responsibility",
+        "score": 0.9269184557296687
+      },
+      {
+        "memory_description": "MX022-R responsibility",
+        "query_description": "MX029-R responsibility",
+        "score": 0.9453839128751859
+      },
+      {
+        "memory_description": "MX011-R responsibility documentation",
+        "query_description": "MX029-R responsibility",
+        "score": 0.9181630064151896
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s30-q1",
+    "query": "Which accessibility-related settings must survive a redesign of the Dune reading workspace?",
+    "category": "paraphrase",
+    "gold_ids": [
+      "main-s30-m6"
+    ],
+    "semantic_ids": [
+      "main-s30-m6",
+      "main-s22-m6",
+      "main-s29-m6",
+      "main-s26-m6",
+      "main-s21-m6"
+    ],
+    "hybrid_ids": [
+      "main-s30-m1",
+      "main-s30-m3",
+      "main-s30-m2",
+      "main-s29-m1",
+      "main-s24-m1"
+    ],
+    "classification_ids": [
+      "main-s41-m5",
+      "main-s44-m5",
+      "main-s45-m5",
+      "main-s48-m5",
+      "main-s50-m5"
+    ],
+    "query_descriptions": [
+      "Screen reader compatibility",
+      "Keyboard navigation support",
+      "Color contrast preferences"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Blue theme preference",
+        "query_description": "Color contrast preferences",
+        "score": 0.8707549571990967
+      },
+      {
+        "memory_description": "Live presentation preference",
+        "query_description": "Color contrast preferences",
+        "score": 0.8714552078896575
+      },
+      {
+        "memory_description": "Reading configuration management",
+        "query_description": "Screen reader compatibility",
+        "score": 0.86559792776145
+      },
+      {
+        "memory_description": "Green theme preference",
+        "query_description": "Color contrast preferences",
+        "score": 0.8658598145330079
+      },
+      {
+        "memory_description": "Green theme preference",
+        "query_description": "Color contrast preferences",
+        "score": 0.8658598145330079
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s30-q2",
+    "query": "Find the evidence for the initial and replacement long-form reading theme in Dune.",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s30-m1",
+      "main-s30-m4"
+    ],
+    "semantic_ids": [
+      "main-s30-m4",
+      "main-s30-m1",
+      "main-s29-m1",
+      "main-s24-m1",
+      "main-s28-m1"
+    ],
+    "hybrid_ids": [
+      "main-s30-m4",
+      "main-s27-m4",
+      "main-s30-m6",
+      "main-s24-m4",
+      "main-s26-m1"
+    ],
+    "classification_ids": [
+      "main-s30-m6",
+      "main-s24-m4",
+      "main-s27-m4",
+      "main-s30-m4",
+      "main-s28-m4"
+    ],
+    "query_descriptions": [
+      "Dune initial reading theme",
+      "Dune replacement reading theme",
+      "Dune long-form evidence"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Dune preference update",
+        "query_description": "Dune replacement reading theme",
+        "score": 0.851428237302024
+      },
+      {
+        "memory_description": "MX027-A reading theme change",
+        "query_description": "Dune replacement reading theme",
+        "score": 0.852083343019093
+      },
+      {
+        "memory_description": "Dune reading requirements",
+        "query_description": "Dune initial reading theme",
+        "score": 0.8799946379664771
+      },
+      {
+        "memory_description": "Reading theme change",
+        "query_description": "Dune replacement reading theme",
+        "score": 0.8687115546384669
+      },
+      {
+        "memory_description": "Zephyr MX026-D reading theme",
+        "query_description": "Dune replacement reading theme",
+        "score": 0.8437292259223668
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s34-q1",
+    "query": "Where is the field-kit inventory sheet for Heather?",
+    "category": "direct",
+    "gold_ids": [
+      "main-s34-m5"
+    ],
+    "semantic_ids": [
+      "main-s34-m5",
+      "main-s34-m2",
+      "main-s34-m6",
+      "main-s35-m5",
+      "main-s38-m5"
+    ],
+    "hybrid_ids": [
+      "main-s34-m2",
+      "main-s33-m5",
+      "main-s40-m5",
+      "main-s37-m2",
+      "main-s35-m2"
+    ],
+    "classification_ids": [
+      "main-s33-m5",
+      "main-s33-m2",
+      "main-s39-m2",
+      "main-s37-m2",
+      "main-s32-m1"
+    ],
+    "query_descriptions": [
+      "Heather's field kit inventory",
+      "Field equipment documentation",
+      "Mobile laboratory supplies"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Field-kit inventory approval",
+        "query_description": "Heather's field kit inventory",
+        "score": 0.8670904119556913
+      },
+      {
+        "memory_description": "Field-kit inventory location",
+        "query_description": "Heather's field kit inventory",
+        "score": 0.889942063100092
+      },
+      {
+        "memory_description": "MX040-K field-kit inventory",
+        "query_description": "Heather's field kit inventory",
+        "score": 0.8617981158615297
+      },
+      {
+        "memory_description": "Field-kit inventory signing",
+        "query_description": "Heather's field kit inventory",
+        "score": 0.8736322076759091
+      },
+      {
+        "memory_description": "Field-kit inventory coordination",
+        "query_description": "Heather's field kit inventory",
+        "score": 0.8703947999955808
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s35-q2",
+    "query": "What must be completed before the courier is allowed to take the Iris field kit?",
+    "category": "paraphrase",
+    "gold_ids": [
+      "main-s35-m6"
+    ],
+    "semantic_ids": [
+      "main-s35-m6",
+      "main-s35-m2",
+      "main-s35-m1",
+      "main-s34-m6",
+      "main-s37-m6"
+    ],
+    "hybrid_ids": [
+      "main-s37-m6",
+      "main-s31-m6",
+      "main-s35-m2",
+      "main-s35-m4",
+      "main-s34-m6"
+    ],
+    "classification_ids": [
+      "main-s37-m6",
+      "main-s31-m6",
+      "main-s32-m1",
+      "main-s37-m1",
+      "main-s32-m4"
+    ],
+    "query_descriptions": [
+      "Iris field kit authorization",
+      "Courier clearance requirements",
+      "Field kit release protocol"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "courier collection requirements",
+        "query_description": "Courier clearance requirements",
+        "score": 0.8912325631102844
+      },
+      {
+        "memory_description": "field kit battery check protocol",
+        "query_description": "Field kit release protocol",
+        "score": 0.8839206695556641
+      },
+      {
+        "memory_description": "Field-kit inventory coordination",
+        "query_description": "Field kit release protocol",
+        "score": 0.8693635722805138
+      },
+      {
+        "memory_description": "Field kit reassignment",
+        "query_description": "Field kit release protocol",
+        "score": 0.8699909448623657
+      },
+      {
+        "memory_description": "battery check field kit",
+        "query_description": "Field kit release protocol",
+        "score": 0.8548117876052856
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s36-q2",
+    "query": "What must be completed before the courier is allowed to take the Jasper field kit?",
+    "category": "paraphrase",
+    "gold_ids": [
+      "main-s36-m6"
+    ],
+    "semantic_ids": [
+      "main-s36-m6",
+      "main-s36-m2",
+      "main-s36-m4",
+      "main-s36-m1",
+      "main-s34-m6"
+    ],
+    "hybrid_ids": [
+      "main-s37-m6",
+      "main-s31-m6",
+      "main-s36-m4",
+      "main-s36-m2",
+      "main-s32-m6"
+    ],
+    "classification_ids": [
+      "main-s37-m6",
+      "main-s31-m6",
+      "main-s32-m1",
+      "main-s37-m1",
+      "main-s35-m2"
+    ],
+    "query_descriptions": [
+      "Jasper field kit authorization",
+      "Courier clearance requirements",
+      "Field kit transfer protocol"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "courier collection requirements",
+        "query_description": "Courier clearance requirements",
+        "score": 0.8912325631102844
+      },
+      {
+        "memory_description": "field kit battery check protocol",
+        "query_description": "Field kit transfer protocol",
+        "score": 0.8810432624195077
+      },
+      {
+        "memory_description": "Field kit reassignment",
+        "query_description": "Field kit transfer protocol",
+        "score": 0.8661579569484037
+      },
+      {
+        "memory_description": "Field-kit collection approval",
+        "query_description": "Field kit transfer protocol",
+        "score": 0.8575974191667203
+      },
+      {
+        "memory_description": "field kit battery verification",
+        "query_description": "Field kit transfer protocol",
+        "score": 0.8627623997472301
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s38-q2",
+    "query": "Which notes establish the old and new crate assignment for the Laurel field kit?",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s38-m1",
+      "main-s38-m4"
+    ],
+    "semantic_ids": [
+      "main-s38-m4",
+      "main-s38-m1",
+      "main-s40-m1",
+      "main-s40-m4",
+      "main-s38-m5"
+    ],
+    "hybrid_ids": [
+      "main-s40-m1",
+      "main-s37-m1",
+      "main-s32-m1",
+      "main-s38-m2",
+      "main-s38-m1"
+    ],
+    "classification_ids": [
+      "main-s38-m2",
+      "main-s32-m1",
+      "main-s37-m1",
+      "main-s35-m1",
+      "main-s40-m1"
+    ],
+    "query_descriptions": [
+      "Laurel field kit notes",
+      "old crate assignment",
+      "new crate assignment"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Blue crate field kit assignment",
+        "query_description": "new crate assignment",
+        "score": 0.8784462954466054
+      },
+      {
+        "memory_description": "Violet crate assignment",
+        "query_description": "new crate assignment",
+        "score": 0.8793618083000183
+      },
+      {
+        "memory_description": "Violet crate assignment",
+        "query_description": "new crate assignment",
+        "score": 0.8793618083000183
+      },
+      {
+        "memory_description": "Coordinator Laurel signs field-kit inventory",
+        "query_description": "Laurel field kit notes",
+        "score": 0.8880382246948363
+      },
+      {
+        "memory_description": "MX038-D silver crate assignment",
+        "query_description": "new crate assignment",
+        "score": 0.8517158208232201
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s39-q1",
+    "query": "Which notes establish the old and new crate assignment for the Mica field kit?",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s39-m1",
+      "main-s39-m4"
+    ],
+    "semantic_ids": [
+      "main-s39-m4",
+      "main-s39-m1",
+      "main-s40-m4",
+      "main-s40-m1",
+      "main-s32-m1"
+    ],
+    "hybrid_ids": [
+      "main-s39-m1",
+      "main-s40-m1",
+      "main-s35-m1",
+      "main-s32-m1",
+      "main-s34-m1"
+    ],
+    "classification_ids": [
+      "main-s39-m2",
+      "main-s35-m1",
+      "main-s40-m1",
+      "main-s34-m1",
+      "main-s39-m1"
+    ],
+    "query_descriptions": [
+      "Mica field kit crate notes",
+      "old new crate assignment",
+      "field kit note references"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Green crate field kit assignment",
+        "query_description": "Mica field kit crate notes",
+        "score": 0.8680163025856018
+      },
+      {
+        "memory_description": "Blue crate field kit assignment",
+        "query_description": "Mica field kit crate notes",
+        "score": 0.8693359053926643
+      },
+      {
+        "memory_description": "Blue crate field kit assignment",
+        "query_description": "Mica field kit crate notes",
+        "score": 0.8693359053926643
+      },
+      {
+        "memory_description": "Violet crate assignment",
+        "query_description": "old new crate assignment",
+        "score": 0.8672728021578326
+      },
+      {
+        "memory_description": "Green crate field kit assignment",
+        "query_description": "Mica field kit crate notes",
+        "score": 0.8680163025856018
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s39-q2",
+    "query": "For Mica dispatch, find who signs the inventory, where the sheet is kept, and which checks authorize courier collection.",
+    "category": "multi_memory",
+    "gold_ids": [
+      "main-s39-m2",
+      "main-s39-m5",
+      "main-s39-m6"
+    ],
+    "semantic_ids": [
+      "main-s39-m2",
+      "main-s39-m6",
+      "main-s34-m6",
+      "main-s38-m6",
+      "main-s36-m6"
+    ],
+    "hybrid_ids": [
+      "main-s38-m2",
+      "main-s39-m2",
+      "main-s35-m2",
+      "main-s32-m6",
+      "main-s34-m6"
+    ],
+    "classification_ids": [
+      "main-s35-m2",
+      "main-s38-m2",
+      "main-s37-m2",
+      "main-s37-m6",
+      "main-s39-m5"
+    ],
+    "query_descriptions": [
+      "Mica inventory signature",
+      "Courier collection authorization",
+      "Dispatch documentation storage"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Courier collection authorization",
+        "query_description": "Courier collection authorization",
+        "score": 0.9310749769210815
+      },
+      {
+        "memory_description": "Courier collection protocol",
+        "query_description": "Courier collection authorization",
+        "score": 0.8819400072097778
+      },
+      {
+        "memory_description": "Courier collection authorization",
+        "query_description": "Courier collection authorization",
+        "score": 0.9310749769210815
+      },
+      {
+        "memory_description": "courier collection protocol",
+        "query_description": "Courier collection authorization",
+        "score": 0.8836584687232971
+      },
+      {
+        "memory_description": "signed inventory required",
+        "query_description": "Mica inventory signature",
+        "score": 0.8650970458984375
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s41-q1",
+    "query": "Where is the approved compatibility checklist for the Opal gateway?",
+    "category": "direct",
+    "gold_ids": [
+      "main-s41-m5"
+    ],
+    "semantic_ids": [
+      "main-s41-m2",
+      "main-s41-m5",
+      "main-s50-m2",
+      "main-s41-m1",
+      "main-s46-m2"
+    ],
+    "hybrid_ids": [
+      "main-s41-m1",
+      "main-s41-m2",
+      "main-s50-m2",
+      "main-s46-m5",
+      "main-s42-m5"
+    ],
+    "classification_ids": [
+      "main-s41-m1",
+      "main-s41-m6",
+      "main-s46-m5",
+      "main-s41-m2",
+      "main-s41-m4"
+    ],
+    "query_descriptions": [
+      "Opal gateway compatibility",
+      "approved checklist location",
+      "gateway approval documentation"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Opal gateway MX041-D configuration",
+        "query_description": "Opal gateway compatibility",
+        "score": 0.8811498880386353
+      },
+      {
+        "memory_description": "Opal gateway MX041-R coordination",
+        "query_description": "Opal gateway compatibility",
+        "score": 0.878598690032959
+      },
+      {
+        "memory_description": "External link compatibility approval",
+        "query_description": "Opal gateway compatibility",
+        "score": 0.8588582957471448
+      },
+      {
+        "memory_description": "approved compatibility checklist",
+        "query_description": "approved checklist location",
+        "score": 0.8789666511476083
+      },
+      {
+        "memory_description": "compatibility checklist location",
+        "query_description": "approved checklist location",
+        "score": 0.8685908474217897
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s41-q2",
+    "query": "Which records show the original and revised external telemetry profile for the Opal gateway?",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s41-m1",
+      "main-s41-m4"
+    ],
+    "semantic_ids": [
+      "main-s41-m4",
+      "main-s41-m6",
+      "main-s41-m1",
+      "main-s43-m4",
+      "main-s48-m4"
+    ],
+    "hybrid_ids": [
+      "main-s45-m4",
+      "main-s41-m1",
+      "main-s42-m4",
+      "main-s49-m4",
+      "main-s47-m4"
+    ],
+    "classification_ids": [
+      "main-s42-m4",
+      "main-s45-m4",
+      "main-s47-m4",
+      "main-s49-m4",
+      "main-s42-m3"
+    ],
+    "query_descriptions": [
+      "Opal gateway telemetry",
+      "external profile records",
+      "original revised telemetry"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Opal gateway telemetry",
+        "score": 0.8773601055145264
+      },
+      {
+        "memory_description": "External telemetry link setup",
+        "query_description": "Opal gateway telemetry",
+        "score": 0.8720170412043345
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Opal gateway telemetry",
+        "score": 0.8773601055145264
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Opal gateway telemetry",
+        "score": 0.8773601055145264
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Opal gateway telemetry",
+        "score": 0.8773601055145264
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s42-q2",
+    "query": "What responsibility is recorded under MX042-R?",
+    "category": "identifiers",
+    "gold_ids": [
+      "main-s42-m2"
+    ],
+    "semantic_ids": [
+      "main-s14-m2",
+      "main-s24-m2",
+      "main-s42-m2",
+      "main-s20-m2",
+      "main-s12-m2"
+    ],
+    "hybrid_ids": [
+      "main-s14-m2",
+      "main-s12-m2",
+      "main-s20-m2",
+      "main-s22-m2",
+      "main-s18-m2"
+    ],
+    "classification_ids": [
+      "main-s22-m2",
+      "main-s25-m2",
+      "main-s27-m2",
+      "main-s21-m2",
+      "main-s26-m2"
+    ],
+    "query_descriptions": [
+      "MX042-R responsibility",
+      "MX042-R duty",
+      "MX042-R accountability"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "MX014-R responsibility tracking",
+        "query_description": "MX042-R responsibility",
+        "score": 0.9209467815788535
+      },
+      {
+        "memory_description": "MX012-R responsibility documentation",
+        "query_description": "MX042-R responsibility",
+        "score": 0.9231993601799409
+      },
+      {
+        "memory_description": "MX020-R responsibility documentation",
+        "query_description": "MX042-R responsibility",
+        "score": 0.9139434099197388
+      },
+      {
+        "memory_description": "MX022-R responsibility",
+        "query_description": "MX042-R responsibility",
+        "score": 0.9339818397771232
+      },
+      {
+        "memory_description": "MX018-R responsibility",
+        "query_description": "MX042-R responsibility",
+        "score": 0.9110273122787476
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s43-q2",
+    "query": "Which records show the original and revised external telemetry profile for the Quince gateway?",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s43-m1",
+      "main-s43-m4"
+    ],
+    "semantic_ids": [
+      "main-s43-m4",
+      "main-s50-m4",
+      "main-s43-m1",
+      "main-s46-m4",
+      "main-s48-m4"
+    ],
+    "hybrid_ids": [
+      "main-s50-m4",
+      "main-s45-m4",
+      "main-s42-m4",
+      "main-s47-m4",
+      "main-s49-m4"
+    ],
+    "classification_ids": [
+      "main-s50-m4",
+      "main-s42-m4",
+      "main-s45-m4",
+      "main-s47-m4",
+      "main-s49-m4"
+    ],
+    "query_descriptions": [
+      "Quince gateway telemetry",
+      "external profile revisions",
+      "original telemetry records"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Zinnia gateway MX050-A telemetry switch",
+        "query_description": "Quince gateway telemetry",
+        "score": 0.8714930644941826
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Quince gateway telemetry",
+        "score": 0.8698678094227443
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Quince gateway telemetry",
+        "score": 0.8698678094227443
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Quince gateway telemetry",
+        "score": 0.8698678094227443
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Quince gateway telemetry",
+        "score": 0.8698678094227443
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s46-q1",
+    "query": "Which records show the original and revised external telemetry profile for the Thistle gateway?",
+    "category": "changed_decisions",
+    "gold_ids": [
+      "main-s46-m1",
+      "main-s46-m4"
+    ],
+    "semantic_ids": [
+      "main-s46-m4",
+      "main-s46-m1",
+      "main-s48-m4",
+      "main-s43-m4",
+      "main-s44-m4"
+    ],
+    "hybrid_ids": [
+      "main-s46-m4",
+      "main-s45-m4",
+      "main-s42-m4",
+      "main-s48-m4",
+      "main-s49-m4"
+    ],
+    "classification_ids": [
+      "main-s42-m4",
+      "main-s45-m4",
+      "main-s47-m4",
+      "main-s49-m4",
+      "main-s50-m1"
+    ],
+    "query_descriptions": [
+      "Thistle gateway telemetry",
+      "external profile records",
+      "original revised versions"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "telemetry link profile switch",
+        "query_description": "Thistle gateway telemetry",
+        "score": 0.8688275452564591
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Thistle gateway telemetry",
+        "score": 0.8809547566229458
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Thistle gateway telemetry",
+        "score": 0.8809547566229458
+      },
+      {
+        "memory_description": "Telemetry profile switch",
+        "query_description": "Thistle gateway telemetry",
+        "score": 0.8659045856112797
+      },
+      {
+        "memory_description": "telemetry link switch",
+        "query_description": "Thistle gateway telemetry",
+        "score": 0.8809547566229458
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s48-q1",
+    "query": "Where is the approved compatibility checklist for the Vale gateway?",
+    "category": "direct",
+    "gold_ids": [
+      "main-s48-m5"
+    ],
+    "semantic_ids": [
+      "main-s48-m2",
+      "main-s48-m5",
+      "main-s48-m1",
+      "main-s47-m2",
+      "main-s43-m2"
+    ],
+    "hybrid_ids": [
+      "main-s48-m2",
+      "main-s46-m5",
+      "main-s47-m2",
+      "main-s46-m2",
+      "main-s48-m4"
+    ],
+    "classification_ids": [
+      "main-s46-m5",
+      "main-s42-m5",
+      "main-s43-m5",
+      "main-s47-m5",
+      "main-s49-m5"
+    ],
+    "query_descriptions": [
+      "Vale gateway compatibility",
+      "approved checklist location",
+      "gateway verification standards"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "Vale Gateway MX048-R Coordination",
+        "query_description": "Vale gateway compatibility",
+        "score": 0.8588017905472657
+      },
+      {
+        "memory_description": "approved compatibility checklist",
+        "query_description": "approved checklist location",
+        "score": 0.8789666511476083
+      },
+      {
+        "memory_description": "External Link Compatibility",
+        "query_description": "Vale gateway compatibility",
+        "score": 0.8494539946643133
+      },
+      {
+        "memory_description": "External Link Compatibility",
+        "query_description": "Vale gateway compatibility",
+        "score": 0.8494539946643133
+      },
+      {
+        "memory_description": "Vale gateway MX048-A",
+        "query_description": "Vale gateway compatibility",
+        "score": 0.8605272173881531
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  },
+  {
+    "query_id": "main-s49-q2",
+    "query": "For the Wren gateway, locate the external-link constraints, the checklist approver, and the checklist storage location.",
+    "category": "multi_memory",
+    "gold_ids": [
+      "main-s49-m2",
+      "main-s49-m5",
+      "main-s49-m6"
+    ],
+    "semantic_ids": [
+      "main-s49-m2",
+      "main-s49-m5",
+      "main-s45-m2",
+      "main-s48-m2",
+      "main-s46-m2"
+    ],
+    "hybrid_ids": [
+      "main-s45-m2",
+      "main-s49-m1",
+      "main-s49-m2",
+      "main-s46-m2",
+      "main-s48-m2"
+    ],
+    "classification_ids": [
+      "main-s49-m1",
+      "main-s49-m4",
+      "main-s41-m5",
+      "main-s44-m5",
+      "main-s45-m5"
+    ],
+    "query_descriptions": [
+      "Wren gateway external links",
+      "checklist approver authority",
+      "checklist storage repository"
+    ],
+    "hybrid_matched_descriptions": [
+      {
+        "memory_description": "External Link Compatibility",
+        "query_description": "Wren gateway external links",
+        "score": 0.8707261758609921
+      },
+      {
+        "memory_description": "Wren gateway MX049-D configuration",
+        "query_description": "Wren gateway external links",
+        "score": 0.8793888950165781
+      },
+      {
+        "memory_description": "External Link Compatibility Approval",
+        "query_description": "Wren gateway external links",
+        "score": 0.8666113098495434
+      },
+      {
+        "memory_description": "External Link Compatibility",
+        "query_description": "Wren gateway external links",
+        "score": 0.8707261758609921
+      },
+      {
+        "memory_description": "External Link Compatibility Approval",
+        "query_description": "Wren gateway external links",
+        "score": 0.8666113098495434
+      }
+    ],
+    "observation": "Hybrid loses relevant source(s) relative to Semantic; description collisions/omitted specifics require source-level review, not assumed causation."
+  }
+]

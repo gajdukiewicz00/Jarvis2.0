@@ -1,0 +1,17 @@
+{
+  "scope": "three SQL/RRF/source-resolution reruns over frozen query representations; no generation/encoding",
+  "modes": {
+    "semantic": {
+      "attempts": 300,
+      "p95_seconds": 0.007413135655224324
+    },
+    "classification": {
+      "attempts": 300,
+      "p95_seconds": 0.014041974069550633
+    },
+    "hybrid": {
+      "attempts": 300,
+      "p95_seconds": 0.01550686564296484
+    }
+  }
+}

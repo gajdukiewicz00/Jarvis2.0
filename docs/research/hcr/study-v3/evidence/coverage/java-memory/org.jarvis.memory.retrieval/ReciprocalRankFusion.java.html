@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReciprocalRankFusion.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.retrieval</a> &gt; <span class="el_source">ReciprocalRankFusion.java</span></div><h1>ReciprocalRankFusion.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.retrieval;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Gate 8 — Reciprocal Rank Fusion (RRF), after Cormack, Clarke &amp;amp; Buettcher
+ * (SIGIR 2009, &quot;Reciprocal Rank Fusion outperforms Condorcet and individual
+ * Rank Learning Methods&quot;).
+ *
+ * &lt;p&gt;Merges several independently-ranked candidate lists into a single ranking
+ * &lt;em&gt;without&lt;/em&gt; requiring the per-list scores to be comparable. This is
+ * exactly the property hybrid retrieval needs: a vector cosine similarity and a
+ * keyword/full-text match count live on different scales and cannot be added
+ * directly, but their &lt;em&gt;ranks&lt;/em&gt; can. Each list contributes
+ * {@code 1 / (k + rank)} to every key it contains (rank is 1-based), and a key's
+ * fused score is the sum of those contributions across all lists. A key that
+ * ranks well in more than one list therefore floats to the top — which is what
+ * lifts cross-lingual / paraphrase hits (found by the vector pass) and exact-token
+ * hits (found by the keyword pass) above single-signal noise.&lt;/p&gt;
+ *
+ * &lt;p&gt;{@code k} damps the influence of very high ranks; the canonical default is
+ * {@code 60}. The utility is pure and deterministic (stable tie-break by
+ * first-seen order), so it is fully unit-testable without a database, embeddings
+ * or Docker.&lt;/p&gt;
+ */
+public final class ReciprocalRankFusion {
+
+    /** Canonical RRF damping constant from the original paper. */
+    public static final int DEFAULT_K = 60;
+
+    private ReciprocalRankFusion() {
+    }
+
+    /**
+     * Fuse the given ranked lists and return the keys ordered by descending RRF
+     * score (best first). Convenience wrapper over {@link #fuseWithScores}.
+     */
+    public static &lt;K&gt; List&lt;K&gt; fuse(int k, List&lt;? extends List&lt;K&gt;&gt; rankedLists) {
+<span class="fc" id="L44">        return new ArrayList&lt;&gt;(fuseWithScores(k, rankedLists).keySet());</span>
+    }
+
+    /**
+     * Fuse the given ranked lists and return an ordered {@code key -&gt; fused score}
+     * map (iteration order = descending score, stable tie-break by the order a
+     * key was first encountered).
+     *
+     * &lt;p&gt;Nulls are ignored (null lists, null keys). A key repeated within a single
+     * list is scored only at its first (best) position, so a duplicate cannot
+     * inflate a key's fused score.&lt;/p&gt;
+     *
+     * @param k           damping constant, must be &amp;gt; 0 (see {@link #DEFAULT_K})
+     * @param rankedLists the per-signal ranked candidate lists, best-first
+     */
+    public static &lt;K&gt; LinkedHashMap&lt;K, Double&gt; fuseWithScores(int k, List&lt;? extends List&lt;K&gt;&gt; rankedLists) {
+<span class="fc bfc" id="L60" title="All 2 branches covered.">        if (k &lt;= 0) {</span>
+<span class="fc" id="L61">            throw new IllegalArgumentException(&quot;RRF k must be &gt; 0, was &quot; + k);</span>
+        }
+<span class="fc" id="L63">        Map&lt;K, Double&gt; scores = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L64">        Map&lt;K, Integer&gt; firstSeen = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L65">        int order = 0;</span>
+
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (rankedLists != null) {</span>
+<span class="fc bfc" id="L68" title="All 2 branches covered.">            for (List&lt;K&gt; list : rankedLists) {</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">                if (list == null) {</span>
+<span class="fc" id="L70">                    continue;</span>
+                }
+<span class="fc" id="L72">                Set&lt;K&gt; seenInThisList = new HashSet&lt;&gt;();</span>
+<span class="fc" id="L73">                int rank = 0;</span>
+<span class="fc bfc" id="L74" title="All 2 branches covered.">                for (K key : list) {</span>
+<span class="fc bfc" id="L75" title="All 4 branches covered.">                    if (key == null || !seenInThisList.add(key)) {</span>
+<span class="fc" id="L76">                        continue; // ignore nulls and within-list duplicates</span>
+                    }
+<span class="fc" id="L78">                    rank++;</span>
+<span class="fc" id="L79">                    scores.merge(key, 1.0d / (k + rank), Double::sum);</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">                    if (!firstSeen.containsKey(key)) {</span>
+<span class="fc" id="L81">                        firstSeen.put(key, order++);</span>
+                    }
+<span class="fc" id="L83">                }</span>
+<span class="fc" id="L84">            }</span>
+        }
+
+<span class="fc" id="L87">        List&lt;Map.Entry&lt;K, Double&gt;&gt; entries = new ArrayList&lt;&gt;(scores.entrySet());</span>
+<span class="fc" id="L88">        entries.sort((a, b) -&gt; {</span>
+<span class="fc" id="L89">            int byScore = Double.compare(b.getValue(), a.getValue());</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">            if (byScore != 0) {</span>
+<span class="fc" id="L91">                return byScore;</span>
+            }
+<span class="fc" id="L93">            return Integer.compare(firstSeen.get(a.getKey()), firstSeen.get(b.getKey()));</span>
+        });
+
+<span class="fc" id="L96">        LinkedHashMap&lt;K, Double&gt; ordered = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L97" title="All 2 branches covered.">        for (Map.Entry&lt;K, Double&gt; entry : entries) {</span>
+<span class="fc" id="L98">            ordered.put(entry.getKey(), entry.getValue());</span>
+<span class="fc" id="L99">        }</span>
+<span class="fc" id="L100">        return ordered;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

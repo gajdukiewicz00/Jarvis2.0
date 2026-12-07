@@ -1,0 +1,11 @@
+{
+  "run_id": "evaluate-7ec28db45e164ec8ae907da958ec33b2",
+  "at": "2026-12-06T21:58:20.165114+00:00",
+  "frozen_manifest_hash": "a2bd587d10959871bbea5b99b82849d3484ce46e43a65e5730ecff9e374aed51",
+  "query_mode_records_per_repeat": 60,
+  "repetitions": 1,
+  "exact_cached_repeatability": true,
+  "elapsed_scope": "frozen query representations + exact SQL + source resolution + cache write",
+  "source_integrity": true,
+  "human_review": "pending; quality conclusions preliminary"
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ImportConflictMode.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">ImportConflictMode.java</span></div><h1>ImportConflictMode.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import java.util.Locale;
+
+/**
+ * Roadmap P1 #9 — how {@link MemoryExportService#importNotesWithConflictResolution}
+ * resolves an incoming import entry that conflicts with an already-existing
+ * ACTIVE note (matched by {@code memoryId} first, then by content-hash).
+ * Mirrors the {@link MemoryScope#fromString} lenient-parsing style so the
+ * REST layer can accept case-insensitive, hyphen-or-underscore query params
+ * (e.g. {@code ?mode=keep-both}).
+ */
+<span class="fc" id="L13">public enum ImportConflictMode {</span>
+    /** Leave the existing note untouched; the incoming entry is dropped. */
+<span class="fc" id="L15">    SKIP,</span>
+    /** Replace the existing note's fields with the incoming entry's. */
+<span class="fc" id="L17">    OVERWRITE,</span>
+    /** Keep the existing note as-is and additionally create a new, separate note. */
+<span class="fc" id="L19">    KEEP_BOTH;</span>
+
+    public static ImportConflictMode fromString(String raw) {
+<span class="fc bfc" id="L22" title="All 4 branches covered.">        if (raw == null || raw.isBlank()) {</span>
+<span class="fc" id="L23">            return SKIP;</span>
+        }
+<span class="fc" id="L25">        String normalized = raw.trim().toUpperCase(Locale.ROOT).replace('-', '_').replace(' ', '_');</span>
+        try {
+<span class="fc" id="L27">            return ImportConflictMode.valueOf(normalized);</span>
+<span class="fc" id="L28">        } catch (IllegalArgumentException ex) {</span>
+<span class="fc" id="L29">            return SKIP;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

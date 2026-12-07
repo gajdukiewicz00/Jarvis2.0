@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.client.UserProfileClientTest" time="0.031" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="getPreferencesOverloadUsesNoCorrelationId" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.002">
+    </testcase>
+  <testcase name="getGoalsReturnsEmptyListOnServerError" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.003">
+    </testcase>
+  <testcase name="getPreferencesReturnsDefaultsWhenDisabled" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.001">
+    </testcase>
+  <testcase name="isEnabledReflectsConstructorFlag" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.001">
+    </testcase>
+  <testcase name="getGoalsReturnsTitlesFromService" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.009">
+    </testcase>
+  <testcase name="getPreferencesReturnsDefaultsOnServerError" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.008">
+    </testcase>
+  <testcase name="getPreferencesFetchesFromServiceWhenEnabled" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.004">
+    </testcase>
+  <testcase name="getGoalsReturnsEmptyListWhenDisabled" classname="org.jarvis.llm.client.UserProfileClientTest" time="0.002">
+    </testcase>
+</testsuite>

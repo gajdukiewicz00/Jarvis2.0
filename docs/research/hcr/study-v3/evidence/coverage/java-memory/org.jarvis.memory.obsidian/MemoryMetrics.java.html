@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryMetrics.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryMetrics.java</span></div><h1>MemoryMetrics.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.Timer;
+import org.springframework.stereotype.Component;
+
+import java.time.Duration;
+
+/**
+ * Micrometer counters/timer for memory TTL cleanup sweeps and ingest-time dedup
+ * rejections (exposed via /actuator/prometheus).
+ */
+@Component
+public class MemoryMetrics {
+
+    private final MeterRegistry registry;
+
+<span class="fc" id="L18">    public MemoryMetrics(MeterRegistry registry) {</span>
+<span class="fc" id="L19">        this.registry = registry;</span>
+<span class="fc" id="L20">    }</span>
+
+    /** One TTL sweep ({@link MemoryExpiryCleanupService}) completed, tagged by outcome. */
+    public void cleanupRun(String status) {
+<span class="fc" id="L24">        registry.counter(&quot;memory.cleanup.runs&quot;, &quot;status&quot;, status).increment();</span>
+<span class="fc" id="L25">    }</span>
+
+    /** Notes actually forgotten by a TTL sweep, added to the running total. */
+    public void cleanupExpired(int count) {
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (count &gt; 0) {</span>
+<span class="fc" id="L30">            registry.counter(&quot;memory.cleanup.expired&quot;).increment(count);</span>
+        }
+<span class="fc" id="L32">    }</span>
+
+    public void recordCleanupDuration(Duration duration) {
+<span class="pc bpc" id="L35" title="2 of 4 branches missed.">        if (duration != null &amp;&amp; !duration.isNegative()) {</span>
+<span class="fc" id="L36">            Timer.builder(&quot;memory.cleanup.duration&quot;)</span>
+<span class="fc" id="L37">                    .description(&quot;Memory TTL cleanup sweep duration&quot;)</span>
+<span class="fc" id="L38">                    .register(registry)</span>
+<span class="fc" id="L39">                    .record(duration);</span>
+        }
+<span class="fc" id="L41">    }</span>
+
+    /**
+     * An ingest-time write ({@link MemoryNoteService}) was rejected outright because a
+     * content-identical ACTIVE note already exists and the dedup strategy is REJECT.
+     */
+    public void dedupRejected() {
+<span class="fc" id="L48">        registry.counter(&quot;memory.dedup.rejected&quot;).increment();</span>
+<span class="fc" id="L49">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ObsidianVaultWriter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">ObsidianVaultWriter.java</span></div><h1>ObsidianVaultWriter.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.text.Normalizer;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
+/**
+ * Phase 9 — writes Markdown into the operator's Obsidian vault.
+ *
+ * &lt;p&gt;Atomic write pattern: render to a temp file in the same directory,
+ * then {@code Files.move} with {@code ATOMIC_MOVE} + {@code REPLACE_EXISTING}.
+ * Directories are created on demand. {@code ~} in the configured vault
+ * path is expanded against {@code $HOME}.&lt;/p&gt;
+ *
+ * &lt;p&gt;When {@link ObsidianVaultProperties#isEnabled()} is false the
+ * writer logs at INFO and returns {@code null} so the service can run
+ * in environments without a vault (CI, demo / non-owner hosts).&lt;/p&gt;
+ */
+<span class="fc" id="L29">@Slf4j</span>
+@Component
+public class ObsidianVaultWriter {
+
+<span class="fc" id="L33">    private static final DateTimeFormatter DATE_FMT =</span>
+<span class="fc" id="L34">            DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;).withZone(ZoneOffset.UTC);</span>
+    private static final int MAX_SLUG_LENGTH = 60;
+
+    private final ObsidianVaultProperties properties;
+    private final ObsidianMarkdownRenderer renderer;
+
+    public ObsidianVaultWriter(ObsidianVaultProperties properties,
+<span class="fc" id="L41">                               ObsidianMarkdownRenderer renderer) {</span>
+<span class="fc" id="L42">        this.properties = properties;</span>
+<span class="fc" id="L43">        this.renderer = renderer;</span>
+<span class="fc" id="L44">    }</span>
+
+    public Path vaultRoot() {
+<span class="fc" id="L47">        return resolveVaultRoot(properties.getVaultPath());</span>
+    }
+
+    /**
+     * Write (or overwrite) the Markdown for a note. Returns the vault-relative
+     * path so the caller can store it in {@code memory_notes.vault_relative_path},
+     * or {@code null} when vault writing is disabled.
+     */
+    public String write(MemoryNoteEntity note) {
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (!properties.isEnabled()) {</span>
+<span class="fc" id="L57">            log.info(&quot;[{}] obsidian writer disabled — skipping vault write&quot;, note.getMemoryId());</span>
+<span class="fc" id="L58">            return null;</span>
+        }
+<span class="fc" id="L60">        MemoryCategory category = MemoryCategory.fromString(note.getCategory());</span>
+<span class="fc" id="L61">        String filename = buildFilename(note.getCreatedAt(), note.getTitle(), note.getMemoryId());</span>
+<span class="fc" id="L62">        Path relativeDir = Paths.get(category.relativeDirectory());</span>
+<span class="fc" id="L63">        Path absoluteDir = vaultRoot().resolve(relativeDir);</span>
+<span class="fc" id="L64">        Path target = absoluteDir.resolve(filename);</span>
+<span class="fc" id="L65">        String content = renderer.render(note);</span>
+        try {
+<span class="fc" id="L67">            atomicWrite(target, content);</span>
+<span class="fc" id="L68">            Path relative = relativeDir.resolve(filename);</span>
+<span class="fc" id="L69">            log.info(&quot;[{}] vault note written: {}&quot;, note.getMemoryId(), relative);</span>
+<span class="fc" id="L70">            return relative.toString();</span>
+<span class="nc" id="L71">        } catch (IOException ex) {</span>
+<span class="nc" id="L72">            log.error(&quot;[{}] vault write failed: {}&quot;, note.getMemoryId(), ex.getMessage(), ex);</span>
+<span class="nc" id="L73">            return null;</span>
+        }
+    }
+
+    /**
+     * Write the deletion tombstone under {@code 06_System/deleted-memory-log/{YYYY-MM-DD}/}
+     * and return its vault-relative path. Caller is responsible for removing the
+     * original active-memory file (see {@link #removeIfPresent(String)}).
+     */
+    public String writeTombstone(MemoryNoteEntity note, String reason, String actor) {
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">        if (!properties.isEnabled()) return null;</span>
+<span class="fc" id="L84">        Instant now = Instant.now();</span>
+<span class="fc" id="L85">        String dayDir = DATE_FMT.format(now);</span>
+<span class="fc" id="L86">        Path relativeDir = Paths.get(properties.getDeletedLogSubdir(), dayDir);</span>
+<span class="fc" id="L87">        Path absoluteDir = vaultRoot().resolve(relativeDir);</span>
+<span class="fc" id="L88">        String filename = note.getMemoryId() + &quot;.md&quot;;</span>
+<span class="fc" id="L89">        Path target = absoluteDir.resolve(filename);</span>
+        try {
+<span class="fc" id="L91">            atomicWrite(target, renderer.renderTombstone(note, reason, actor));</span>
+<span class="fc" id="L92">            Path relative = relativeDir.resolve(filename);</span>
+<span class="fc" id="L93">            log.info(&quot;[{}] tombstone written: {}&quot;, note.getMemoryId(), relative);</span>
+<span class="fc" id="L94">            return relative.toString();</span>
+<span class="nc" id="L95">        } catch (IOException ex) {</span>
+<span class="nc" id="L96">            log.error(&quot;[{}] tombstone write failed: {}&quot;, note.getMemoryId(), ex.getMessage(), ex);</span>
+<span class="nc" id="L97">            return null;</span>
+        }
+    }
+
+    /**
+     * Write arbitrary markdown to a vault-relative path, atomically. Returns the
+     * relative path on success or {@code null} if the writer is disabled or the
+     * write fails. Intended for the Jarvis-loop journal and other audit-driven
+     * Obsidian artefacts.
+     */
+    public String writeMarkdown(Path relativePath, String content) {
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">        if (!properties.isEnabled()) {</span>
+<span class="nc" id="L109">            log.info(&quot;obsidian writer disabled — skipping vault write {}&quot;, relativePath);</span>
+<span class="nc" id="L110">            return null;</span>
+        }
+<span class="fc" id="L112">        Path target = vaultRoot().resolve(relativePath);</span>
+        try {
+<span class="fc" id="L114">            atomicWrite(target, content);</span>
+<span class="fc" id="L115">            return relativePath.toString();</span>
+<span class="nc" id="L116">        } catch (IOException ex) {</span>
+<span class="nc" id="L117">            log.error(&quot;vault write failed for {}: {}&quot;, relativePath, ex.getMessage(), ex);</span>
+<span class="nc" id="L118">            return null;</span>
+        }
+    }
+
+    /** Best-effort removal of a vault file by relative path. */
+    public boolean removeIfPresent(String vaultRelativePath) {
+<span class="pc bpc" id="L124" title="2 of 4 branches missed.">        if (vaultRelativePath == null || vaultRelativePath.isBlank()) return false;</span>
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">        if (!properties.isEnabled()) return false;</span>
+<span class="fc" id="L126">        Path absolute = vaultRoot().resolve(vaultRelativePath);</span>
+        try {
+<span class="fc" id="L128">            return Files.deleteIfExists(absolute);</span>
+<span class="nc" id="L129">        } catch (IOException ex) {</span>
+<span class="nc" id="L130">            log.warn(&quot;vault file remove failed for {}: {}&quot;, vaultRelativePath, ex.getMessage());</span>
+<span class="nc" id="L131">            return false;</span>
+        }
+    }
+
+    private void atomicWrite(Path target, String content) throws IOException {
+<span class="fc" id="L136">        Files.createDirectories(target.getParent());</span>
+<span class="fc" id="L137">        Path tmp = Files.createTempFile(target.getParent(),</span>
+<span class="fc" id="L138">                target.getFileName().toString() + &quot;.&quot;, &quot;.tmp&quot;);</span>
+<span class="fc" id="L139">        Files.writeString(tmp, content);</span>
+        try {
+<span class="fc" id="L141">            Files.move(tmp, target,</span>
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE);
+<span class="nc" id="L144">        } catch (java.nio.file.AtomicMoveNotSupportedException atomicEx) {</span>
+<span class="nc" id="L145">            Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="fc" id="L146">        }</span>
+<span class="fc" id="L147">    }</span>
+
+    private static Path resolveVaultRoot(String configured) {
+<span class="pc bpc" id="L150" title="2 of 4 branches missed.">        if (configured == null || configured.isBlank()) {</span>
+<span class="nc" id="L151">            return Paths.get(System.getProperty(&quot;user.home&quot;), &quot;JarvisVault&quot;);</span>
+        }
+<span class="pc bpc" id="L153" title="1 of 2 branches missed.">        if (configured.startsWith(&quot;~&quot;)) {</span>
+<span class="nc" id="L154">            return Paths.get(System.getProperty(&quot;user.home&quot;), configured.substring(1)</span>
+<span class="nc" id="L155">                    .replaceFirst(&quot;^/&quot;, &quot;&quot;));</span>
+        }
+<span class="fc" id="L157">        return Paths.get(configured);</span>
+    }
+
+    private String buildFilename(Instant createdAt, String title, String memoryId) {
+<span class="pc bpc" id="L161" title="1 of 2 branches missed.">        Instant ts = createdAt == null ? Instant.now() : createdAt;</span>
+<span class="fc" id="L162">        String day = DATE_FMT.format(ts);</span>
+<span class="fc" id="L163">        String slug = slugify(title);</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">        if (slug.isEmpty()) slug = memoryId;</span>
+<span class="fc" id="L165">        return day + &quot;-&quot; + slug + &quot;.md&quot;;</span>
+    }
+
+    static String slugify(String raw) {
+<span class="pc bpc" id="L169" title="1 of 2 branches missed.">        if (raw == null) return &quot;&quot;;</span>
+<span class="fc" id="L170">        String normalized = Normalizer.normalize(raw, Normalizer.Form.NFD)</span>
+<span class="fc" id="L171">                .replaceAll(&quot;\\p{InCombiningDiacriticalMarks}+&quot;, &quot;&quot;)</span>
+<span class="fc" id="L172">                .toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L173">        String slug = normalized</span>
+<span class="fc" id="L174">                .replaceAll(&quot;[^a-z0-9а-яё]+&quot;, &quot;-&quot;)</span>
+<span class="fc" id="L175">                .replaceAll(&quot;^-+|-+$&quot;, &quot;&quot;);</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">        if (slug.length() &gt; MAX_SLUG_LENGTH) {</span>
+<span class="nc" id="L177">            slug = slug.substring(0, MAX_SLUG_LENGTH);</span>
+<span class="nc" id="L178">            slug = slug.replaceAll(&quot;-+$&quot;, &quot;&quot;);</span>
+        }
+<span class="fc" id="L180">        return slug;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

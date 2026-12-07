@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.062" tests="11" errors="0" skipped="0" failures="0">
+  <testcase name="embedReturnsNullForBlankOrNullText" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.006">
+    </testcase>
+  <testcase name="embedReturnsNullOnServerError" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.01">
+    </testcase>
+  <testcase name="embedReturnsNullWhenServiceUnreachable" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    </testcase>
+  <testcase name="embedFallsBackToSingularEmbeddingKey" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.008">
+    </testcase>
+  <testcase name="embedReturnsNullWhenAnElementIsNotANumber" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.004">
+    </testcase>
+  <testcase name="embedParsesBatchEmbeddingsShape" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.004">
+    </testcase>
+  <testcase name="embedReturnsNullWhenEmbeddingsOuterListIsEmpty" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    </testcase>
+  <testcase name="embedReturnsNullWhenResponseBodyIsJsonNull" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.004">
+    </testcase>
+  <testcase name="embedReturnsNullWhenDisabled" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.002">
+    </testcase>
+  <testcase name="embedFallsBackToVectorKey" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.006">
+    </testcase>
+  <testcase name="embedFallsBackToDataKey" classname="org.jarvis.memory.obsidian.MemoryEmbeddingClientTest" time="0.005">
+    </testcase>
+</testsuite>

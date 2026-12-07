@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GlobalExceptionHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.controller</a> &gt; <span class="el_source">GlobalExceptionHandler.java</span></div><h1>GlobalExceptionHandler.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.controller;
+
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.memory.exception.DuplicateMemoryException;
+import org.jarvis.memory.exception.MemoryDependencyUnavailableException;
+import org.jarvis.memory.exception.MemoryExportEncryptionUnavailableException;
+import org.springframework.core.Ordered;
+import org.springframework.core.annotation.Order;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+<span class="fc" id="L19">@Slf4j</span>
+@RestControllerAdvice
+@Order(Ordered.HIGHEST_PRECEDENCE)
+<span class="fc" id="L22">public class GlobalExceptionHandler {</span>
+
+    @ExceptionHandler(MemoryDependencyUnavailableException.class)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; handleDependencyUnavailable(
+            MemoryDependencyUnavailableException ex,
+            WebRequest request) {
+
+<span class="fc" id="L29">        log.warn(&quot;Memory dependency unavailable [{}]: {}&quot;, ex.getDependency(), ex.getMessage());</span>
+<span class="fc" id="L30">        return buildErrorResponse(</span>
+                HttpStatus.SERVICE_UNAVAILABLE,
+                &quot;EMBEDDING_SERVICE_UNAVAILABLE&quot;,
+<span class="fc" id="L33">                ex.getMessage(),</span>
+<span class="fc" id="L34">                ex.getDependency(),</span>
+                request);
+    }
+
+    /** Roadmap P1 #9 — ingest-time dedup rejected a near-identical note. */
+    @ExceptionHandler(DuplicateMemoryException.class)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; handleDuplicateMemory(
+            DuplicateMemoryException ex,
+            WebRequest request) {
+
+<span class="fc" id="L44">        log.info(&quot;Duplicate memory rejected: {}&quot;, ex.getMessage());</span>
+<span class="fc" id="L45">        return buildErrorResponse(</span>
+                HttpStatus.CONFLICT,
+                &quot;DUPLICATE_MEMORY_NOTE&quot;,
+<span class="fc" id="L48">                ex.getMessage(),</span>
+<span class="fc" id="L49">                ex.getExistingMemoryId(),</span>
+                request);
+    }
+
+    /** Roadmap P1 #9 — encrypted export/import requested without a configured key, or bad ciphertext. */
+    @ExceptionHandler(MemoryExportEncryptionUnavailableException.class)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; handleExportEncryptionUnavailable(
+            MemoryExportEncryptionUnavailableException ex,
+            WebRequest request) {
+
+<span class="fc" id="L59">        log.warn(&quot;Memory export/import encryption unavailable: {}&quot;, ex.getMessage());</span>
+<span class="fc" id="L60">        return buildErrorResponse(</span>
+                HttpStatus.BAD_REQUEST,
+                &quot;MEMORY_EXPORT_ENCRYPTION_UNAVAILABLE&quot;,
+<span class="fc" id="L63">                ex.getMessage(),</span>
+                null,
+                request);
+    }
+
+    private ResponseEntity&lt;Map&lt;String, Object&gt;&gt; buildErrorResponse(
+            HttpStatus status,
+            String errorCode,
+            String message,
+            String dependency,
+            WebRequest request) {
+
+<span class="fc" id="L75">        Map&lt;String, Object&gt; body = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L76">        body.put(&quot;timestamp&quot;, LocalDateTime.now().toString());</span>
+<span class="fc" id="L77">        body.put(&quot;status&quot;, status.value());</span>
+<span class="fc" id="L78">        body.put(&quot;error&quot;, errorCode);</span>
+<span class="fc" id="L79">        body.put(&quot;message&quot;, message);</span>
+<span class="fc" id="L80">        body.put(&quot;service&quot;, &quot;memory-service&quot;);</span>
+<span class="fc" id="L81">        body.put(&quot;dependency&quot;, dependency);</span>
+<span class="fc" id="L82">        body.put(&quot;path&quot;, extractPath(request));</span>
+
+<span class="fc" id="L84">        return new ResponseEntity&lt;&gt;(body, status);</span>
+    }
+
+    private String extractPath(WebRequest request) {
+<span class="fc" id="L88">        String description = request.getDescription(false);</span>
+<span class="fc" id="L89">        return description.replace(&quot;uri=&quot;, &quot;&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

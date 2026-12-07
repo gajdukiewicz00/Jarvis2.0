@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>JarvisLoopJournaler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.audit</a> &gt; <span class="el_source">JarvisLoopJournaler.java</span></div><h1>JarvisLoopJournaler.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.audit;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.events.AuditEventType;
+import org.jarvis.events.EventTopics;
+import org.jarvis.events.JarvisEvent;
+import org.jarvis.memory.obsidian.ObsidianVaultProperties;
+import org.jarvis.memory.obsidian.ObsidianVaultWriter;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.kafka.support.KafkaHeaders;
+import org.springframework.messaging.handler.annotation.Header;
+import org.springframework.messaging.handler.annotation.Payload;
+import org.springframework.stereotype.Component;
+
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
+
+/**
+ * P2 — closes the last leg of the Jarvis Loop: every successful command
+ * leaves a markdown footprint in the operator's Obsidian vault under
+ * {@code 01_Daily/}. Kafka group is distinct from {@link AuditEventConsumer}'s
+ * Postgres projector so both see every audit event.
+ *
+ * &lt;p&gt;Only {@link AuditEventType#COMMAND_EXECUTED} produces a journal entry
+ * for now — failure / expired events stay in the Postgres audit table only.
+ * This keeps the daily note clean and matches SPEC-1's &quot;spoken success
+ * leaves a written trail&quot; expectation for the demo loop.&lt;/p&gt;
+ */
+<span class="fc" id="L37">@Slf4j</span>
+@Component
+@ConditionalOnProperty(prefix = &quot;jarvis.memory.loop-journal&quot;, name = &quot;enabled&quot;,
+        havingValue = &quot;true&quot;, matchIfMissing = true)
+@RequiredArgsConstructor
+public class JarvisLoopJournaler {
+
+<span class="fc" id="L44">    private static final DateTimeFormatter DATE_FMT = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;);</span>
+<span class="fc" id="L45">    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern(&quot;HH:mm:ss&quot;);</span>
+
+    private final ObsidianVaultProperties vaultProperties;
+    private final ObsidianVaultWriter vaultWriter;
+    private final ObjectMapper objectMapper;
+
+    @Value(&quot;${jarvis.memory.loop-journal.zone-id:UTC}&quot;)
+    private String zoneIdRaw;
+
+    @KafkaListener(
+            topics = EventTopics.AUDIT,
+            groupId = &quot;${jarvis.memory.loop-journal.consumer-group:obsidian-loop-journal}&quot;)
+    public void onAuditEvent(@Payload String json,
+                             @Header(name = KafkaHeaders.RECEIVED_KEY, required = false) String key) {
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        if (!vaultProperties.isEnabled()) {</span>
+<span class="fc" id="L60">            return;</span>
+        }
+        JarvisEvent event;
+        try {
+<span class="fc" id="L64">            event = objectMapper.readValue(json, JarvisEvent.class);</span>
+<span class="fc" id="L65">        } catch (Exception ex) {</span>
+<span class="fc" id="L66">            log.warn(&quot;loop-journal got malformed event (key={}): {}&quot;, key, ex.getMessage());</span>
+<span class="fc" id="L67">            return;</span>
+<span class="fc" id="L68">        }</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">        if (event.getEventType() != AuditEventType.COMMAND_EXECUTED) {</span>
+<span class="fc" id="L70">            return;</span>
+        }
+<span class="pc bpc" id="L72" title="2 of 4 branches missed.">        if (event.getCommandId() == null || event.getCommandId().isBlank()) {</span>
+<span class="nc" id="L73">            log.debug(&quot;loop-journal skipping COMMAND_EXECUTED without commandId&quot;);</span>
+<span class="nc" id="L74">            return;</span>
+        }
+
+        ZoneId zone;
+        try {
+<span class="fc" id="L79">            zone = ZoneId.of(zoneIdRaw);</span>
+<span class="nc" id="L80">        } catch (RuntimeException ex) {</span>
+<span class="nc" id="L81">            zone = ZoneId.of(&quot;UTC&quot;);</span>
+<span class="fc" id="L82">        }</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">        ZonedDateTime when = (event.getOccurredAt() == null</span>
+<span class="nc" id="L84">                ? java.time.Instant.now()</span>
+<span class="fc" id="L85">                : event.getOccurredAt()).atZone(zone);</span>
+
+<span class="fc" id="L87">        String dailySubdir = vaultProperties.getDailySubdir();</span>
+<span class="pc bpc" id="L88" title="2 of 4 branches missed.">        if (dailySubdir == null || dailySubdir.isBlank()) {</span>
+<span class="nc" id="L89">            dailySubdir = &quot;01_Daily&quot;;</span>
+        }
+<span class="fc" id="L91">        String day = when.toLocalDate().format(DATE_FMT);</span>
+<span class="fc" id="L92">        String slug = sanitize(event.getCommandId());</span>
+<span class="fc" id="L93">        String filename = day + &quot;-jarvis-loop-&quot; + slug + &quot;.md&quot;;</span>
+<span class="fc" id="L94">        Path relative = Paths.get(dailySubdir, filename);</span>
+
+<span class="fc" id="L96">        String body = renderMarkdown(event, when);</span>
+<span class="fc" id="L97">        String written = vaultWriter.writeMarkdown(relative, body);</span>
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">        if (written != null) {</span>
+<span class="fc" id="L99">            log.info(&quot;loop-journal wrote {} for cmd={} intent={}&quot;,</span>
+<span class="fc" id="L100">                    written, event.getCommandId(), intentOf(event));</span>
+        }
+<span class="fc" id="L102">    }</span>
+
+    private String renderMarkdown(JarvisEvent event, ZonedDateTime when) {
+<span class="fc" id="L105">        StringBuilder sb = new StringBuilder();</span>
+<span class="fc" id="L106">        sb.append(&quot;---\n&quot;);</span>
+<span class="fc" id="L107">        sb.append(&quot;type: jarvis-loop\n&quot;);</span>
+<span class="fc" id="L108">        sb.append(&quot;date: &quot;).append(when.toLocalDate().format(DATE_FMT)).append('\n');</span>
+<span class="fc" id="L109">        sb.append(&quot;time: &quot;).append(when.toLocalTime().format(TIME_FMT)).append('\n');</span>
+<span class="fc" id="L110">        sb.append(&quot;event_id: &quot;).append(safe(event.getEventId())).append('\n');</span>
+<span class="fc" id="L111">        sb.append(&quot;command_id: &quot;).append(safe(event.getCommandId())).append('\n');</span>
+<span class="fc" id="L112">        sb.append(&quot;correlation_id: &quot;).append(safe(event.getTraceId())).append('\n');</span>
+<span class="fc" id="L113">        sb.append(&quot;user_id: &quot;).append(safe(event.getUserId())).append('\n');</span>
+<span class="fc" id="L114">        sb.append(&quot;intent: &quot;).append(safe(intentOf(event))).append('\n');</span>
+<span class="fc" id="L115">        sb.append(&quot;source: &quot;).append(safe(event.getSource())).append('\n');</span>
+<span class="fc" id="L116">        sb.append(&quot;status: SUCCESS\n&quot;);</span>
+<span class="fc" id="L117">        sb.append(&quot;---\n\n&quot;);</span>
+<span class="fc" id="L118">        sb.append(&quot;# Jarvis Loop — &quot;).append(safe(intentOf(event))).append(&quot;\n\n&quot;);</span>
+<span class="fc" id="L119">        sb.append(&quot;- Time: `&quot;).append(when.toLocalTime().format(TIME_FMT)).append(&quot;`\n&quot;);</span>
+<span class="fc" id="L120">        sb.append(&quot;- Command: `&quot;).append(safe(event.getCommandId())).append(&quot;`\n&quot;);</span>
+<span class="fc" id="L121">        sb.append(&quot;- User: `&quot;).append(safe(event.getUserId())).append(&quot;`\n&quot;);</span>
+<span class="fc" id="L122">        Object transcript = payloadValue(event, &quot;transcript&quot;);</span>
+<span class="fc bfc" id="L123" title="All 2 branches covered.">        if (transcript != null) {</span>
+<span class="fc" id="L124">            sb.append(&quot;- Transcript: &quot;).append(transcript).append('\n');</span>
+        }
+<span class="fc" id="L126">        Object nlp = payloadValue(event, &quot;nlp_intent&quot;);</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">        if (nlp != null) {</span>
+<span class="fc" id="L128">            sb.append(&quot;- NLP intent: `&quot;).append(nlp).append(&quot;`\n&quot;);</span>
+        }
+<span class="fc" id="L130">        return sb.toString();</span>
+    }
+
+    private static String intentOf(JarvisEvent event) {
+<span class="fc" id="L134">        Object v = payloadValue(event, &quot;intent&quot;);</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">        return v == null ? &quot;unknown&quot; : v.toString();</span>
+    }
+
+    private static Object payloadValue(JarvisEvent event, String key) {
+<span class="fc" id="L139">        Map&lt;String, Object&gt; payload = event.getPayload();</span>
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">        return payload == null ? null : payload.get(key);</span>
+    }
+
+    private static String safe(Object value) {
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">        return value == null ? &quot;&quot; : value.toString();</span>
+    }
+
+    private static String sanitize(String raw) {
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">        if (raw == null) return &quot;unknown&quot;;</span>
+<span class="fc" id="L149">        String cleaned = raw.replaceAll(&quot;[^A-Za-z0-9._-]+&quot;, &quot;-&quot;);</span>
+<span class="pc bpc" id="L150" title="1 of 2 branches missed.">        if (cleaned.length() &gt; 40) cleaned = cleaned.substring(0, 40);</span>
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">        return cleaned.isEmpty() ? &quot;unknown&quot; : cleaned;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

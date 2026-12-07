@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.008" tests="10" errors="0" skipped="0" failures="0">
+  <testcase name="ignoresValueThatIsNotAValidUrl" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.003">
+    </testcase>
+  <testcase name="skipsAllChecksWhenLocalOnlyDisabled" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.0">
+    </testcase>
+  <testcase name="refusesNonLocalHostForUserProfile" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.001" />
+  <testcase name="passesWithDefaultClusterLocalUrls" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.001">
+    </testcase>
+  <testcase name="refusesCloudProviderUrl" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.0" />
+  <testcase name="refusesAnthropicCloudUrlForMemoryService" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.001" />
+  <testcase name="allowsLocalhostAndPrivateIps" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.0">
+    </testcase>
+  <testcase name="allowsBareServiceHostnameWithoutDot" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.001">
+    </testcase>
+  <testcase name="refusesNonLocalHostDaemonHost" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.0" />
+  <testcase name="allowsBlankUrlsToBeIgnored" classname="org.jarvis.llm.config.LocalOnlyEnforcerTest" time="0.0">
+    </testcase>
+</testsuite>

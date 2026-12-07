@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.196" tests="16" errors="0" skipped="0" failures="0">
+  <testcase name="jsonStringLeavesPlainTextIntact" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.096" />
+  <testcase name="forwardLineWrapsSendFailureAsRuntimeException" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.046" />
+  <testcase name="forwardLineSendsNonEmptyToken" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.002" />
+  <testcase name="extractContentReturnsNullForMissingContent" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="streamHandlesNullRequestBody" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.037" />
+  <testcase name="buildDaemonBodyIncludesPersonaAndMessages" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="streamCompletesWithErrorWhenSendFails" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001">
+    </testcase>
+  <testcase name="streamForwardsDeltasAndCompletes" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="extractContentReturnsTokenForValidJson" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.0" />
+  <testcase name="extractContentReturnsNullForNullContent" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.002" />
+  <testcase name="forwardLineIgnoresNullAndNonDataLines" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="buildDaemonBodyHandlesNullMessageList" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="jsonStringEscapesSpecialCharacters" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="extractContentReturnsNullForMalformedJson" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="forwardLineIgnoresEmptyToken" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.001" />
+  <testcase name="forwardLineIgnoresDoneMarker" classname="org.jarvis.llm.controller.LlmStreamControllerTest" time="0.0" />
+</testsuite>

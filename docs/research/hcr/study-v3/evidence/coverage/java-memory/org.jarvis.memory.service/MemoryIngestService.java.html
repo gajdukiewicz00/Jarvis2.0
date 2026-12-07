@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryIngestService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.service</a> &gt; <span class="el_source">MemoryIngestService.java</span></div><h1>MemoryIngestService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.service;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.memory.dto.IngestRequest;
+import org.jarvis.memory.entity.ConversationMessage;
+import org.jarvis.memory.entity.MemoryChunk;
+import org.jarvis.memory.repository.ConversationMessageRepository;
+import org.jarvis.memory.repository.MemoryChunkRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+<span class="fc" id="L20">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class MemoryIngestService {
+
+    private final ConversationMessageRepository messageRepository;
+    private final MemoryChunkRepository chunkRepository;
+    private final EmbeddingClient embeddingClient;
+    private final ChunkingService chunkingService;
+
+    @Transactional
+    public void ingest(IngestRequest request, String correlationId) {
+<span class="fc" id="L32">        log.info(&quot;[{}] Ingesting {} messages for user={}, session={}&quot;,</span>
+<span class="fc" id="L33">                correlationId, request.getMessages().size(), request.getUserId(), request.getSessionId());</span>
+
+<span class="fc" id="L35">        long startTime = System.currentTimeMillis();</span>
+<span class="fc" id="L36">        List&lt;UUID&gt; savedMessageIds = new ArrayList&lt;&gt;();</span>
+
+        // 1. Save raw messages
+<span class="fc bfc" id="L39" title="All 2 branches covered.">        for (IngestRequest.MessageDto msgDto : request.getMessages()) {</span>
+<span class="fc" id="L40">            ConversationMessage msg = ConversationMessage.builder()</span>
+<span class="fc" id="L41">                    .userId(request.getUserId())</span>
+<span class="fc" id="L42">                    .sessionId(request.getSessionId())</span>
+<span class="fc" id="L43">                    .role(ConversationMessage.MessageRole.valueOf(msgDto.getRole()))</span>
+<span class="fc" id="L44">                    .content(msgDto.getContent())</span>
+<span class="fc" id="L45">                    .metadata(mergeMaps(request.getMetadata(), msgDto.getMetadata()))</span>
+<span class="fc" id="L46">                    .build();</span>
+
+<span class="fc" id="L48">            ConversationMessage saved = messageRepository.save(msg);</span>
+<span class="fc" id="L49">            savedMessageIds.add(saved.getId());</span>
+<span class="fc" id="L50">        }</span>
+
+<span class="fc" id="L52">        log.debug(&quot;[{}] Saved {} messages&quot;, correlationId, savedMessageIds.size());</span>
+
+        // 2. Create chunks if requested
+<span class="fc bfc" id="L55" title="All 2 branches covered.">        if (request.isCreateChunks()) {</span>
+<span class="fc" id="L56">            createChunks(request.getUserId(), savedMessageIds, request.getMessages(), correlationId);</span>
+        }
+
+<span class="fc" id="L59">        long elapsed = System.currentTimeMillis() - startTime;</span>
+<span class="fc" id="L60">        log.info(&quot;[{}] Ingest complete in {}ms&quot;, correlationId, elapsed);</span>
+<span class="fc" id="L61">    }</span>
+
+    private void createChunks(String userId, List&lt;UUID&gt; messageIds,
+            List&lt;IngestRequest.MessageDto&gt; messages, String correlationId) {
+<span class="fc" id="L65">        List&lt;String&gt; texts = messages.stream()</span>
+<span class="fc" id="L66">                .map(m -&gt; m.getRole() + &quot;: &quot; + m.getContent())</span>
+<span class="fc" id="L67">                .collect(Collectors.toList());</span>
+
+<span class="fc" id="L69">        List&lt;String&gt; chunks = chunkingService.chunkConversation(texts);</span>
+
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        if (chunks.isEmpty()) {</span>
+            // The chunker drops text below its minimum length. That silently
+            // made short facts (&quot;запомни: код = X&quot;) unrecallable — ingest
+            // returned status:ok yet nothing was embedded. Fall back to storing
+            // the raw joined text as a single chunk so short memories still work.
+<span class="fc" id="L76">            String joined = String.join(&quot;\n&quot;, texts).trim();</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">            if (joined.isBlank()) {</span>
+<span class="fc" id="L78">                log.warn(&quot;[{}] Ingest produced no chunks and no content — nothing stored&quot;, correlationId);</span>
+<span class="fc" id="L79">                return;</span>
+            }
+<span class="fc" id="L81">            log.warn(&quot;[{}] Chunker returned 0 chunks (text below threshold); &quot;</span>
+                    + &quot;storing 1 fallback chunk so the memory stays recallable&quot;, correlationId);
+<span class="fc" id="L83">            chunks = List.of(joined);</span>
+        }
+
+<span class="fc" id="L86">        log.debug(&quot;[{}] Created {} chunks&quot;, correlationId, chunks.size());</span>
+
+<span class="fc" id="L88">        List&lt;List&lt;Float&gt;&gt; embeddings = embeddingClient.embedBatch(chunks, correlationId);</span>
+<span class="fc" id="L89">        UUID[] messageIdArray = messageIds.toArray(new UUID[0]);</span>
+
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        for (int i = 0; i &lt; chunks.size(); i++) {</span>
+<span class="fc" id="L92">            MemoryChunk chunk = MemoryChunk.builder()</span>
+<span class="fc" id="L93">                    .userId(userId)</span>
+<span class="fc" id="L94">                    .sourceMessageIds(messageIdArray)</span>
+<span class="fc" id="L95">                    .chunkText(chunks.get(i))</span>
+<span class="fc" id="L96">                    .embedding(MemoryChunk.toPrimitiveArray(embeddings.get(i)))</span>
+<span class="fc" id="L97">                    .build();</span>
+
+<span class="fc" id="L99">            chunkRepository.save(chunk);</span>
+        }
+
+<span class="fc" id="L102">        log.debug(&quot;[{}] Saved {} chunks with embeddings&quot;, correlationId, chunks.size());</span>
+<span class="fc" id="L103">    }</span>
+
+    private Map&lt;String, Object&gt; mergeMaps(Map&lt;String, Object&gt; a, Map&lt;String, Object&gt; b) {
+<span class="fc" id="L106">        Map&lt;String, Object&gt; result = new HashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        if (a != null) {</span>
+<span class="fc" id="L108">            result.putAll(a);</span>
+        }
+<span class="fc bfc" id="L110" title="All 2 branches covered.">        if (b != null) {</span>
+<span class="fc" id="L111">            result.putAll(b);</span>
+        }
+<span class="fc" id="L113">        return result;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

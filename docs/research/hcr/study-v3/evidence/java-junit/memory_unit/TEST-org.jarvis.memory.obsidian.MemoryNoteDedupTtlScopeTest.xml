@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.027" tests="25" errors="0" skipped="0" failures="0">
+  <testcase name="writeDefaultsScopeToUserProfileWhenAbsent" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="searchUnifiedTwoArgOverloadIsUnaffectedByPrivacyFiltering" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001">
+    </testcase>
+  <testcase name="writeForcesLocalOnlyPrivacyForFinanceScopeEvenWhenRequestSaysOtherwise" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="updateForcesLocalOnlyPrivacyWhenScopeChangedToFinance" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeForcesLocalOnlyPrivacyForHealthScopeEvenWhenRequestSaysOtherwise" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="pendingReviewPassesScopeThrough" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeKeepsHigherExistingConfidenceOnMerge" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeDerivesExpiresAtFromTtlSecondsWhenExplicitAbsent" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="listWithScopeDelegatesToCategoryScopeSearch" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="searchUnifiedWithFlagsExcludesLocalOnlyNotesWhenNotIncluded" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.002">
+    </testcase>
+  <testcase name="writeHonoursExplicitScope" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="pendingReviewDelegatesWithDefaultThreshold" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeCreatesNewNoteWhenNoDuplicateFound" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="exportAllWithNullScopeFallsBackToPlainExportAll" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeWithOutcomeSingleArgOverloadStillAppliesDedup" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeHonoursRequestedPrivacyForNonSensitiveScope" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeWithOutcomeBypassDedupSkipsDuplicateCheckEntirely" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeRejectsDuplicateWhenStrategyIsReject" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="searchUnifiedWithFlagsIncludesLocalOnlyNotesWhenIncluded" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001">
+    </testcase>
+  <testcase name="exportAllWithScopeDelegatesToCategoryScopeSearch" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeMergesIntoExistingNoteOnContentHashMatch" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeHonoursExplicitExpiresAt" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="updateKeepsForcingLocalOnlyWhenExistingScopeAlreadySensitiveAndUnchanged" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.001" />
+  <testcase name="writeLeavesExpiresAtNullWhenNeitherProvided" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.0" />
+  <testcase name="writeSkipsDedupCheckWhenDisabled" classname="org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest" time="0.0" />
+</testsuite>

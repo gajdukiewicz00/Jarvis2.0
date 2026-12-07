@@ -1,0 +1,35 @@
+{
+  "status": "error",
+  "memory_id": "pilot-s01-m5",
+  "config_hash": "79b24a050376479da7a98f8ea66ba593cd51fb386fab1dbf8a439a70911a41c2",
+  "error_type": "provider_failure",
+  "at": "2026-12-06T16:57:41.273086+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 1344.876783899963,
+      "validation_error": "Descriptions must have 1..8 whitespace-separated words",
+      "raw_response": "{\n  \"classifications\": [\n    \"Velatrix project archive PX001-K contains signed launch checklist\",\n    \"North studio 100 cabinet drawer 1 stores launch checklist\",\n    \"PX001-K archive holds launch checklist in specific cabinet drawer\"\n  ]\n}",
+      "usage": {
+        "prompt": 127,
+        "completion": 59,
+        "total": 186
+      }
+    },
+    {
+      "attempt": 2,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 1523.008406162262,
+      "validation_error": "Descriptions must have 1..8 whitespace-separated words",
+      "raw_response": "{\n  \"classifications\": [\n    \"Velatrix project archive PX001-K contains signed launch checklist\",\n    \"North studio 100 cabinet drawer 1 stores the checklist\",\n    \"Launch checklist for project PX001-K is physically located in specific cabinet\"\n  ]\n}",
+      "usage": {
+        "prompt": 157,
+        "completion": 61,
+        "total": 218
+      }
+    }
+  ]
+}

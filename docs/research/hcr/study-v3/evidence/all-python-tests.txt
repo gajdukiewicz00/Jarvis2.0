@@ -1,0 +1,33 @@
+........................................................................ [ 52%]
+................................................................         [100%]
+- generated xml file: /home/kwaqa/Jarvis/Jarvis2.0/target/hcr-study/all-python-tests.xml -
+
+---------- coverage: platform linux, python 3.12.3-final-0 -----------
+Name                                  Stmts   Miss   Cover   Missing
+--------------------------------------------------------------------
+scripts/hcr/adapter.py                  209     34  83.73%   45, 57, 69, 72-73, 75, 93-119, 122, 158-160, 186-187
+scripts/hcr/classification.py            49      0 100.00%
+scripts/hcr/metrics.py                  146     28  80.82%   30, 39, 41, 54, 59, 63, 67, 73, 103, 122, 154, 156, 158, 165, 216-229, 233
+scripts/hcr/present.py                   84      2  97.62%   50, 106
+scripts/hcr/ranking.py                   29      0 100.00%
+scripts/hcr/run.py                      233     61  73.82%   40-49, 53-80, 96-97, 103-136, 149, 162, 177, 193, 215, 247, 310
+scripts/hcr/study/__init__.py             0      0 100.00%
+scripts/hcr/study/cli.py                270     54  80.00%   32, 55-56, 90, 128-129, 143, 147, 155, 159-162, 164, 245-280, 296-298, 307, 310, 312, 314, 316, 318, 320, 336, 343
+scripts/hcr/study/core.py               154     10  93.51%   104, 106, 108, 176, 193-197, 212
+scripts/hcr/study/dataset.py            133      6  95.49%   151, 153, 155, 166, 168, 193
+scripts/hcr/study/engine.py              47      1  97.87%   41
+scripts/hcr/study/fresh_latency.py       27     15  44.44%   22-43, 47
+scripts/hcr/study/health_session.py      42     42   0.00%   2-51
+scripts/hcr/study/local_setup.py         28     17  39.29%   15-38, 42
+scripts/hcr/study/replay.py              35     35   0.00%   6-46
+scripts/hcr/study/statistics.py          49      2  95.92%   35, 76
+scripts/hcr/study/store.py              183     11  93.99%   23, 106, 108, 113, 150, 169, 214, 223, 225, 232-233
+scripts/hcr/study/verify_runtime.py      74     74   0.00%   6-98
+scripts/hcr/verify_saved_results.py     159      2  98.74%   42, 253
+--------------------------------------------------------------------
+TOTAL                                  1951    394  79.81%
+Coverage HTML written to dir target/stage3/python-coverage
+Coverage XML written to file target/stage3/python-coverage.xml
+
+Required test coverage of 70.0% reached. Total coverage: 79.81%
+136 passed in 22.22s

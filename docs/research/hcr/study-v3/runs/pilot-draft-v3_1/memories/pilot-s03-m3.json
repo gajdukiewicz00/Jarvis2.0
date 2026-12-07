@@ -1,0 +1,21 @@
+{
+  "status": "error",
+  "memory_id": "pilot-s03-m3",
+  "config_hash": "244c8e36cc910a53919e00db75876554411f2b6dfd2ff6a568ed862e09f31ec2",
+  "error_type": "provider_failure",
+  "at": "2026-12-06T16:55:53.145233+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 996.3496197015047
+    },
+    {
+      "attempt": 2,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 860.1828180253506
+    }
+  ]
+}

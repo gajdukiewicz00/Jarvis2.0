@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.service.LlmMetricsTest" time="0.035" tests="7" errors="0" skipped="0" failures="0">
+  <testcase name="recordsToolCallOutcomes" classname="org.jarvis.llm.service.LlmMetricsTest" time="0.029">
+    </testcase>
+  <testcase name="recordsOrchestrationRequestsAndFailures" classname="org.jarvis.llm.service.LlmMetricsTest" time="0.001">
+    </testcase>
+  <testcase name="gaugesReflectAdmissionControllerState" classname="org.jarvis.llm.service.LlmMetricsTest" time="0.0">
+    </testcase>
+  <testcase name="recordsAdmissionRejectionsAndTimeouts" classname="org.jarvis.llm.service.LlmMetricsTest" time="0.001">
+    </testcase>
+  <testcase name="recordsTokensInAndOut" classname="org.jarvis.llm.service.LlmMetricsTest" time="0.0">
+    </testcase>
+  <testcase name="recordsChatRequestsFailuresAndTimeouts" classname="org.jarvis.llm.service.LlmMetricsTest" time="0.0">
+    </testcase>
+  <testcase name="recordsFallbackAndStartCounters" classname="org.jarvis.llm.service.LlmMetricsTest" time="0.0">
+    </testcase>
+</testsuite>

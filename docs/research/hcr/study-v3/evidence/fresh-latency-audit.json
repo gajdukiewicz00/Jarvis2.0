@@ -1,0 +1,10 @@
+{
+  "records": 900,
+  "failures": 0,
+  "all_query_result_caches_bypassed": true,
+  "embedding_cache_policy": "cleared before every embedding batch by recorded measurement adapter",
+  "generation_calls": 600,
+  "reported_tokens": 89562,
+  "cash_cost": "not measured; local inference",
+  "source": "runs/main/latency-430c68b274ba44529a4452aeaa1d04e3/summary.json"
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryExpiryCleanupService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryExpiryCleanupService.java</span></div><h1>MemoryExpiryCleanupService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.List;
+
+/**
+ * Roadmap P1 #9 — TTL/expiry cleanup for {@code memory_notes}.
+ *
+ * &lt;p&gt;Notes written with an {@code expiresAt} (explicit or via
+ * {@code ttlSeconds} — see {@link MemoryNoteRequest}) are periodically swept:
+ * once expired, they are forgotten through {@link MemoryForgetService} so the
+ * same tombstone + audit trail applies as an owner-initiated &quot;forget this&quot;.&lt;/p&gt;
+ */
+<span class="fc" id="L20">@Slf4j</span>
+@Service
+public class MemoryExpiryCleanupService {
+
+    private final MemoryNoteRepository repository;
+    private final MemoryForgetService forgetService;
+    private final MemoryExpiryProperties properties;
+    private final Clock clock;
+    private final MemoryMetrics metrics;
+
+    public MemoryExpiryCleanupService(MemoryNoteRepository repository,
+                                      MemoryForgetService forgetService,
+                                      MemoryExpiryProperties properties,
+                                      Clock clock,
+<span class="fc" id="L34">                                      MemoryMetrics metrics) {</span>
+<span class="fc" id="L35">        this.repository = repository;</span>
+<span class="fc" id="L36">        this.forgetService = forgetService;</span>
+<span class="fc" id="L37">        this.properties = properties;</span>
+<span class="fc" id="L38">        this.clock = clock;</span>
+<span class="fc" id="L39">        this.metrics = metrics;</span>
+<span class="fc" id="L40">    }</span>
+
+    /** Scheduled sweep — delay configured via {@code jarvis.memory.expiry.cleanup-interval-ms}. */
+    @Scheduled(fixedDelayString = &quot;${jarvis.memory.expiry.cleanup-interval-ms:3600000}&quot;)
+    public void scheduledCleanup() {
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        if (!properties.isEnabled()) {</span>
+<span class="fc" id="L46">            return;</span>
+        }
+<span class="fc" id="L48">        int removed = cleanupExpiredNotes();</span>
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        if (removed &gt; 0) {</span>
+<span class="fc" id="L50">            log.info(&quot;memory TTL sweep: forgot {} expired note(s)&quot;, removed);</span>
+        }
+<span class="fc" id="L52">    }</span>
+
+    /**
+     * Forgets every ACTIVE, non-pinned note whose {@code expiresAt} is in the
+     * past. Public (not just scheduler-invoked) so it is directly unit-testable
+     * and callable on-demand (e.g. an admin endpoint, a future phase).
+     *
+     * &lt;p&gt;Roadmap #11 — pinned notes are excluded via
+     * {@link MemoryNoteRepository#findByStatusAndExpiresAtBeforeAndPinnedFalse}
+     * so a &quot;pin this&quot; never gets swept away by its own TTL.&lt;/p&gt;
+     *
+     * @return the number of notes forgotten
+     */
+    public int cleanupExpiredNotes() {
+<span class="fc" id="L66">        Instant start = clock.instant();</span>
+        try {
+<span class="fc" id="L68">            List&lt;MemoryNoteEntity&gt; expired =</span>
+<span class="fc" id="L69">                    repository.findByStatusAndExpiresAtBeforeAndPinnedFalse(&quot;ACTIVE&quot;, clock.instant());</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">            for (MemoryNoteEntity note : expired) {</span>
+<span class="fc" id="L71">                forgetService.forget(note.getMemoryId(), &quot;system&quot;, &quot;ttl-expired&quot;);</span>
+<span class="fc" id="L72">            }</span>
+<span class="fc" id="L73">            metrics.cleanupRun(&quot;success&quot;);</span>
+<span class="fc" id="L74">            metrics.cleanupExpired(expired.size());</span>
+<span class="fc" id="L75">            return expired.size();</span>
+<span class="fc" id="L76">        } catch (RuntimeException e) {</span>
+<span class="fc" id="L77">            metrics.cleanupRun(&quot;failure&quot;);</span>
+<span class="fc" id="L78">            throw e;</span>
+        } finally {
+<span class="fc" id="L80">            metrics.recordCleanupDuration(Duration.between(start, clock.instant()));</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

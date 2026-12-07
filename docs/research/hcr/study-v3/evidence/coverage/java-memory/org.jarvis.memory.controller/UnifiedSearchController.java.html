@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UnifiedSearchController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.controller</a> &gt; <span class="el_source">UnifiedSearchController.java</span></div><h1>UnifiedSearchController.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.controller;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.memory.dto.SearchRequest;
+import org.jarvis.memory.dto.SearchResponse;
+import org.jarvis.memory.obsidian.MemoryNoteEntity;
+import org.jarvis.memory.obsidian.MemoryNoteService;
+import org.jarvis.memory.service.MemoryService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Unified memory search across BOTH stores:
+ *   - chunk-store (pgvector semantic) — conversations + screen-context observations;
+ *   - note-store (pgvector semantic-first, keyword fallback) — Obsidian-mirrored
+ *     notes + explicit memory notes. {@code noteSearchMode} reports which ran.
+ *
+ * Each result carries {@code source} (conversation | obsidian | memory), a score
+ * where available, timestamps, and the Obsidian file path for note hits.
+ * Degrades gracefully: if either store fails, the other still returns.
+ */
+<span class="fc" id="L32">@Slf4j</span>
+@RestController
+@RequestMapping({&quot;/memory/search&quot;, &quot;/api/v1/memory/search&quot;})
+@RequiredArgsConstructor
+public class UnifiedSearchController {
+
+    private final MemoryService memoryService;
+    private final MemoryNoteService noteService;
+
+    @PostMapping(&quot;/unified&quot;)
+    public Map&lt;String, Object&gt; unified(
+            @RequestBody SearchRequest request,
+            @RequestHeader(value = &quot;X-User-Id&quot;, required = false) String userId) {
+<span class="fc bfc" id="L45" title="All 4 branches covered.">        if (userId != null &amp;&amp; !userId.isBlank()) {</span>
+<span class="fc" id="L46">            request.setUserId(userId);</span>
+        }
+<span class="fc" id="L48">        String corrId = UUID.randomUUID().toString().substring(0, 8);</span>
+<span class="fc" id="L49">        int topK = Math.max(1, request.getTopK());</span>
+<span class="fc" id="L50">        List&lt;Map&lt;String, Object&gt;&gt; results = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L51">        String retrievalMode = &quot;none&quot;;</span>
+
+        // 1) Semantic chunk-store (conversations + screen-context)
+        try {
+<span class="fc" id="L55">            SearchResponse chunks = memoryService.search(request, corrId);</span>
+<span class="fc" id="L56">            retrievalMode = chunks.getRetrievalMode();</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">            if (chunks.getChunks() != null) {</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">                for (SearchResponse.ChunkResult c : chunks.getChunks()) {</span>
+<span class="fc" id="L59">                    Map&lt;String, Object&gt; m = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L60">                    m.put(&quot;source&quot;, &quot;conversation&quot;);</span>
+<span class="fc" id="L61">                    m.put(&quot;id&quot;, String.valueOf(c.getId()));</span>
+<span class="fc" id="L62">                    m.put(&quot;text&quot;, c.getText());</span>
+<span class="fc" id="L63">                    m.put(&quot;score&quot;, c.getSimilarity());</span>
+<span class="fc" id="L64">                    m.put(&quot;createdAt&quot;, String.valueOf(c.getCreatedAt()));</span>
+<span class="fc" id="L65">                    results.add(m);</span>
+<span class="fc" id="L66">                }</span>
+            }
+<span class="fc" id="L68">        } catch (RuntimeException e) {</span>
+<span class="fc" id="L69">            log.warn(&quot;[{}] unified search: chunk-store failed: {}&quot;, corrId, e.getMessage());</span>
+<span class="fc" id="L70">        }</span>
+
+        // 2) Note-store (Obsidian + memory notes): semantic-first, keyword fallback
+<span class="fc" id="L73">        String noteMode = &quot;none&quot;;</span>
+        try {
+            // Roadmap — honour the same B2 local-only/sensitive flags already
+            // threaded through SearchRequest for the chunk-store, so
+            // finance/health-scoped notes (always local-only, see
+            // MemoryNoteService#resolvePrivacy) never reach an external LLM
+            // via this unified/RAG context-assembly endpoint.
+<span class="fc" id="L80">            MemoryNoteService.NoteSearchResult nr = noteService.searchUnified(</span>
+<span class="fc" id="L81">                    request.getQuery(), topK, request.isIncludeLocalOnly(), request.isIncludeSensitive());</span>
+<span class="fc" id="L82">            noteMode = nr.mode();</span>
+<span class="fc bfc" id="L83" title="All 2 branches covered.">            for (MemoryNoteEntity n : nr.notes()) {</span>
+<span class="fc" id="L84">                Map&lt;String, Object&gt; m = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">                m.put(&quot;source&quot;, n.getVaultRelativePath() != null ? &quot;obsidian&quot; : &quot;memory&quot;);</span>
+<span class="fc" id="L86">                m.put(&quot;id&quot;, n.getMemoryId());</span>
+<span class="fc" id="L87">                m.put(&quot;title&quot;, n.getTitle());</span>
+<span class="fc" id="L88">                m.put(&quot;path&quot;, n.getVaultRelativePath());</span>
+<span class="fc" id="L89">                m.put(&quot;category&quot;, String.valueOf(n.getCategory()));</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">                String body = n.getBody() == null ? &quot;&quot; : n.getBody();</span>
+<span class="fc bfc" id="L91" title="All 2 branches covered.">                m.put(&quot;snippet&quot;, body.length() &gt; 160 ? body.substring(0, 160) : body);</span>
+<span class="fc" id="L92">                m.put(&quot;createdAt&quot;, String.valueOf(n.getCreatedAt()));</span>
+<span class="fc" id="L93">                results.add(m);</span>
+<span class="fc" id="L94">            }</span>
+<span class="fc" id="L95">        } catch (RuntimeException e) {</span>
+<span class="fc" id="L96">            log.warn(&quot;[{}] unified search: note-store failed: {}&quot;, corrId, e.getMessage());</span>
+<span class="fc" id="L97">        }</span>
+
+<span class="fc" id="L99">        Map&lt;String, Object&gt; out = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L100">        out.put(&quot;query&quot;, request.getQuery());</span>
+<span class="fc" id="L101">        out.put(&quot;count&quot;, results.size());</span>
+<span class="fc" id="L102">        out.put(&quot;retrievalMode&quot;, retrievalMode);</span>
+<span class="fc" id="L103">        out.put(&quot;noteSearchMode&quot;, noteMode);</span>
+<span class="fc" id="L104">        out.put(&quot;results&quot;, results);</span>
+<span class="fc" id="L105">        return out;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

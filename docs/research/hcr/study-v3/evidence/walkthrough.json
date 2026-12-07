@@ -1,0 +1,14 @@
+{
+  "executor": "AI coding agent; no human participant",
+  "measurement": "time.monotonic wall time",
+  "scope": "after environment setup: import three sources, actual model indexing, fresh Hybrid query, JSON export",
+  "elapsed_seconds": 6.707653081044555,
+  "target_seconds": 300,
+  "target_met": true,
+  "import": {
+    "imported_or_updated": 3,
+    "unchanged": 0
+  },
+  "search_status": "success",
+  "output": "evidence/walkthrough-export.json"
+}

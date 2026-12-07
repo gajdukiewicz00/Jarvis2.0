@@ -1,0 +1,4 @@
+# Generated experimental artifacts retain original numerical/source bytes.
+runs/** -whitespace linguist-generated=true
+evidence/** -whitespace linguist-generated=true
+data/** -whitespace linguist-generated=true

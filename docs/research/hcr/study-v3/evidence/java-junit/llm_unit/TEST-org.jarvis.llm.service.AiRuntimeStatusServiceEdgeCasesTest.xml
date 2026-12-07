@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.062" tests="13" errors="0" skipped="0" failures="0">
+  <testcase name="degradedTopLevelStatusWhenLlmBackendUnavailable" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.014">
+    </testcase>
+  <testcase name="gpuReadinessMarkedUnavailableWhenGpuNotDetectedDespiteFile" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.011">
+    </testcase>
+  <testcase name="configuredDevicePathHonorsExplicitCudaSettingWhenGpuLayersNonZero" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.002">
+    </testcase>
+  <testcase name="invalidStringDiagnosticYieldsNullGpuLayers" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.012">
+    </testcase>
+  <testcase name="configuredDevicePathResolvesToCudaForAutoWithGpuLayers" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.002">
+    </testcase>
+  <testcase name="gpuReadinessMarkedErrorOnUnparseableFile" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.003">
+    </testcase>
+  <testcase name="gpuReadinessMissingFilePathReturnsBaselinePayload" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.002">
+    </testcase>
+  <testcase name="gpuReadinessUnknownWhenNoStatusFileButGpuAvailable" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.001">
+    </testcase>
+  <testcase name="memoryReasonReportsDatabaseUnavailable" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.002">
+    </testcase>
+  <testcase name="gpuReadinessMarkedStaleOnPackageSpecMismatch" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.003">
+    </testcase>
+  <testcase name="memoryReasonReportsPgvectorUnavailable" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.001">
+    </testcase>
+  <testcase name="effectiveGpuLayersParsedFromStringDiagnostic" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.002">
+    </testcase>
+  <testcase name="gpuReadinessMarkedStaleOnModelPathMismatch" classname="org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest" time="0.001">
+    </testcase>
+</testsuite>

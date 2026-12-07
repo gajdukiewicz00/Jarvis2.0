@@ -1,0 +1,35 @@
+{
+  "status": "error",
+  "memory_id": "pilot-s03-m5",
+  "config_hash": "79b24a050376479da7a98f8ea66ba593cd51fb386fab1dbf8a439a70911a41c2",
+  "error_type": "provider_failure",
+  "at": "2026-12-06T16:57:56.754072+00:00",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 1297.4470555782318,
+      "validation_error": "Descriptions must have 1..8 whitespace-separated words",
+      "raw_response": "{\n  \"classifications\": [\n    \"Caldrin workspace archive PX003-K contains approved reading configuration\",\n    \"Offline drive stored north studio 102 cabinet drawer 3\",\n    \"Approved reading configuration saved offline drive\"\n  ]\n}",
+      "usage": {
+        "prompt": 132,
+        "completion": 53,
+        "total": 185
+      }
+    },
+    {
+      "attempt": 2,
+      "status": "error",
+      "error_type": "InvalidData",
+      "elapsed_ms": 1366.9078797101974,
+      "validation_error": "Descriptions must have 1..8 whitespace-separated words",
+      "raw_response": "{\n  \"classifications\": [\n    \"Caldrin workspace archive PX003-K contains approved reading configuration\",\n    \"Saved on offline drive in north studio 102 cabinet drawer 3\",\n    \"Approved reading configuration stored in physical location\"\n  ]\n}",
+      "usage": {
+        "prompt": 162,
+        "completion": 56,
+        "total": 218
+      }
+    }
+  ]
+}

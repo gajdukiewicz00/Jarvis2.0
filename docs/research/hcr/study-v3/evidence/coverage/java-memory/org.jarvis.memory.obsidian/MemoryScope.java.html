@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryScope.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryScope.java</span></div><h1>MemoryScope.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+/**
+ * Roadmap P1 #9 — typed memory scope.
+ *
+ * &lt;p&gt;Orthogonal to {@link MemoryCategory} (which drives Obsidian vault
+ * directory layout): {@code scope} classifies a note by ownership /
+ * lifecycle intent rather than by topic. Used for {@code GET
+ * /api/v1/memory/notes?scope=} filtering and the review/pending queue.&lt;/p&gt;
+ */
+<span class="fc" id="L11">public enum MemoryScope {</span>
+    /** Durable facts about the owner (name, preferences, relationships). */
+<span class="fc" id="L13">    USER_PROFILE,</span>
+    /** Scoped to a specific project or piece of work. */
+<span class="fc" id="L15">    PROJECT,</span>
+    /** Scoped to a single conversation/session; a natural TTL candidate. */
+<span class="fc" id="L17">    SESSION,</span>
+    /** Financial data — budgets, accounts, transactions. */
+<span class="fc" id="L19">    FINANCE,</span>
+    /** Health data — conditions, medications, appointments. */
+<span class="fc" id="L21">    HEALTH,</span>
+    /** Short-lived scratch memory; a natural TTL candidate. */
+<span class="fc" id="L23">    TEMPORARY;</span>
+
+    public static MemoryScope fromString(String raw) {
+<span class="fc bfc" id="L26" title="All 4 branches covered.">        if (raw == null || raw.isBlank()) {</span>
+<span class="fc" id="L27">            return USER_PROFILE;</span>
+        }
+        try {
+<span class="fc" id="L30">            return MemoryScope.valueOf(raw.trim().toUpperCase());</span>
+<span class="fc" id="L31">        } catch (IllegalArgumentException ex) {</span>
+<span class="fc" id="L32">            return USER_PROFILE;</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

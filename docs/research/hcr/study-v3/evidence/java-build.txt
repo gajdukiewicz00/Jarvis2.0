@@ -1,0 +1,559 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] jarvis-root                                                        [pom]
+[INFO] Jarvis Command Schema                                              [jar]
+[INFO] Jarvis Event Schema                                                [jar]
+[INFO] Jarvis Common                                                      [jar]
+[INFO] llm-service                                                        [jar]
+[INFO] Jarvis Memory Service                                              [jar]
+[INFO] 
+[INFO] -----------------------< org.jarvis:jarvis-root >-----------------------
+[INFO] Building jarvis-root 1.0.0                                         [1/6]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ jarvis-root ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/target/jacoco.exec
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ jarvis-root ---
+[INFO] Skipping JaCoCo execution due to missing execution data file.
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:integration-test (default) @ jarvis-root ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:verify (default) @ jarvis-root ---
+[INFO] 
+[INFO] ---------------------< org.jarvis:command-schema >----------------------
+[INFO] Building Jarvis Command Schema 1.0.0                               [2/6]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ command-schema ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ command-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/main/resources
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ command-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ command-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ command-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ command-schema ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.commands.CommandEnvelopeTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.381 s -- in org.jarvis.commands.CommandEnvelopeTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ command-schema ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/libs/command-schema/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Command Schema' with 18 classes
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ command-schema ---
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:integration-test (default) @ command-schema ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:verify (default) @ command-schema ---
+[INFO] 
+[INFO] ----------------------< org.jarvis:event-schema >-----------------------
+[INFO] Building Jarvis Event Schema 1.0.0                                 [3/6]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ event-schema ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ event-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/main/resources
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ event-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ event-schema ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ event-schema ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ event-schema ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.events.JarvisEventTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.408 s -- in org.jarvis.events.JarvisEventTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ event-schema ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/libs/event-schema/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Event Schema' with 5 classes
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ event-schema ---
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:integration-test (default) @ event-schema ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:verify (default) @ event-schema ---
+[INFO] 
+[INFO] ----------------------< org.jarvis:jarvis-common >----------------------
+[INFO] Building Jarvis Common 1.0.0                                       [4/6]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ jarvis-common ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ jarvis-common ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:compile (default-compile) @ jarvis-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ jarvis-common ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.11.0:testCompile (default-testCompile) @ jarvis-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ jarvis-common ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.common.JarvisCommonAutoConfigurationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.336 s -- in org.jarvis.common.JarvisCommonAutoConfigurationTest
+[INFO] Running org.jarvis.common.feign.ServiceFeignAutoConfigurationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.082 s -- in org.jarvis.common.feign.ServiceFeignAutoConfigurationTest
+[INFO] Running org.jarvis.common.security.GatewayAuthFilterTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.jarvis.common.security.GatewayAuthFilterTest
+[INFO] Running org.jarvis.common.security.ServiceJwtProviderTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in org.jarvis.common.security.ServiceJwtProviderTest
+[INFO] Running org.jarvis.common.security.BaseSecurityConfigTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.common.security.BaseSecurityConfigTest
+[INFO] Running org.jarvis.common.security.ServiceJwtFilterTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.jarvis.common.security.ServiceJwtFilterTest
+[INFO] Running org.jarvis.common.util.StringUtilsTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.common.util.StringUtilsTest
+[INFO] Running org.jarvis.common.logging.LogSanitizerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in org.jarvis.common.logging.LogSanitizerTest
+[INFO] Running org.jarvis.common.logging.PiiLoggingGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.jarvis.common.logging.PiiLoggingGuardTest
+[INFO] Running org.jarvis.common.filter.TracePropagationFilterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jarvis.common.filter.TracePropagationFilterTest
+[INFO] Running org.jarvis.common.eventbus.KafkaTopologyConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.common.eventbus.KafkaTopologyConfigTest
+[INFO] Running org.jarvis.common.eventbus.AuditPublisherTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.085 s -- in org.jarvis.common.eventbus.AuditPublisherTest
+[INFO] Running org.jarvis.common.messaging.RabbitTopologyConfigTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in org.jarvis.common.messaging.RabbitTopologyConfigTest
+[INFO] Running org.jarvis.common.safety.ToolPermissionPolicyTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.jarvis.common.safety.ToolPermissionPolicyTest
+[INFO] Running org.jarvis.common.safety.ToolPermissionTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.common.safety.ToolPermissionTest
+[INFO] Running org.jarvis.common.safety.SystemPanicStateTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.common.safety.SystemPanicStateTest
+[INFO] Running org.jarvis.common.ratelimit.RateLimitInterceptorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.046 s -- in org.jarvis.common.ratelimit.RateLimitInterceptorTest
+[INFO] Running org.jarvis.common.exception.BaseToolExceptionHandlerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in org.jarvis.common.exception.BaseToolExceptionHandlerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 104, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ jarvis-common ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/jarvis-common/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Common' with 23 classes
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ jarvis-common ---
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:integration-test (default) @ jarvis-common ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:verify (default) @ jarvis-common ---
+[INFO] 
+[INFO] -----------------------< org.jarvis:llm-service >-----------------------
+[INFO] Building llm-service 1.0.0                                         [5/6]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ llm-service ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/apps/llm-service/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ llm-service ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ llm-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ llm-service ---
+[INFO] skip non existing resourceDirectory /home/kwaqa/Jarvis/Jarvis2.0/apps/llm-service/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ llm-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ llm-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.llm.dto.ChatRequestDtoValidationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.392 s -- in org.jarvis.llm.dto.ChatRequestDtoValidationTest
+[INFO] Running org.jarvis.llm.orchestrator.ToolCallValidatorTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.240 s -- in org.jarvis.llm.orchestrator.ToolCallValidatorTest
+[INFO] Running org.jarvis.llm.orchestrator.dto.OrchestrationConfidenceTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.106 s -- in org.jarvis.llm.orchestrator.dto.OrchestrationConfidenceTest
+[INFO] Running org.jarvis.llm.orchestrator.ToolSchemaRegistryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.846 s -- in org.jarvis.llm.orchestrator.ToolSchemaRegistryTest
+[INFO] Running org.jarvis.llm.orchestrator.LlmOrchestratorServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.296 s -- in org.jarvis.llm.orchestrator.LlmOrchestratorServiceTest
+[INFO] Running org.jarvis.llm.orchestrator.SystemPromptProviderTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.llm.orchestrator.SystemPromptProviderTest
+[INFO] Running org.jarvis.llm.service.EmotionSelectorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.llm.service.EmotionSelectorTest
+[INFO] Running org.jarvis.llm.service.LlmServiceMemoryDegradationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.304 s -- in org.jarvis.llm.service.LlmServiceMemoryDegradationTest
+[INFO] Running org.jarvis.llm.service.LlmServiceContentionIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.230 s -- in org.jarvis.llm.service.LlmServiceContentionIntegrationTest
+[INFO] Running org.jarvis.llm.service.LlmAdmissionControllerEdgeCasesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jarvis.llm.service.LlmAdmissionControllerEdgeCasesTest
+[INFO] Running org.jarvis.llm.service.LlmServiceDialogTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in org.jarvis.llm.service.LlmServiceDialogTest
+[INFO] Running org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in org.jarvis.llm.service.AiRuntimeStatusServiceEdgeCasesTest
+[INFO] Running org.jarvis.llm.service.LlmServiceGoalContextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in org.jarvis.llm.service.LlmServiceGoalContextTest
+[INFO] Running org.jarvis.llm.service.TokenBudgetManagerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jarvis.llm.service.TokenBudgetManagerTest
+[INFO] Running org.jarvis.llm.service.LlmLifecycleManagerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in org.jarvis.llm.service.LlmLifecycleManagerTest
+[INFO] Running org.jarvis.llm.service.LlmHardeningRegressionTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.200 s -- in org.jarvis.llm.service.LlmHardeningRegressionTest
+[INFO] Running org.jarvis.llm.service.LlmConversationMemoryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in org.jarvis.llm.service.LlmConversationMemoryTest
+[INFO] Running org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest
+[INFO] Running org.jarvis.llm.service.LlmAdmissionControllerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.254 s -- in org.jarvis.llm.service.LlmAdmissionControllerTest
+[INFO] Running org.jarvis.llm.service.AiRuntimeStatusServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.llm.service.AiRuntimeStatusServiceTest
+[INFO] Running org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jarvis.llm.service.LlmConversationMemoryEdgeCasesTest
+[INFO] Running org.jarvis.llm.service.LlmMetricsTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in org.jarvis.llm.service.LlmMetricsTest
+[INFO] Running org.jarvis.llm.service.IntentClassifierTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.150 s -- in org.jarvis.llm.service.IntentClassifierTest
+[INFO] Running org.jarvis.llm.service.RussianLanguageEnforcerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jarvis.llm.service.RussianLanguageEnforcerTest
+[INFO] Running org.jarvis.llm.service.PersonalizedPromptBuilderTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.llm.service.PersonalizedPromptBuilderTest
+[INFO] Running org.jarvis.llm.config.LlmBackgroundExecutorTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jarvis.llm.config.LlmBackgroundExecutorTest
+[INFO] Running org.jarvis.llm.config.SecurityConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in org.jarvis.llm.config.SecurityConfigTest
+[INFO] Running org.jarvis.llm.config.LlmProviderConfigTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.076 s -- in org.jarvis.llm.config.LlmProviderConfigTest
+[INFO] Running org.jarvis.llm.config.ModelProfilePropertiesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.llm.config.ModelProfilePropertiesTest
+[INFO] Running org.jarvis.llm.config.RestClientConfigTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.127 s -- in org.jarvis.llm.config.RestClientConfigTest
+[INFO] Running org.jarvis.llm.config.LocalOnlyEnforcerTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jarvis.llm.config.LocalOnlyEnforcerTest
+[INFO] Running org.jarvis.llm.config.WebSocketConfigTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.158 s -- in org.jarvis.llm.config.WebSocketConfigTest
+[INFO] Running org.jarvis.llm.client.MockLlmProviderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jarvis.llm.client.MockLlmProviderTest
+[INFO] Running org.jarvis.llm.client.LlmClientBranchTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.548 s -- in org.jarvis.llm.client.LlmClientBranchTest
+[INFO] Running org.jarvis.llm.client.ExternalApiLlmProviderBranchTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in org.jarvis.llm.client.ExternalApiLlmProviderBranchTest
+[INFO] Running org.jarvis.llm.client.LlmClientTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.537 s -- in org.jarvis.llm.client.LlmClientTest
+[INFO] Running org.jarvis.llm.client.ExternalApiLlmProviderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in org.jarvis.llm.client.ExternalApiLlmProviderTest
+[INFO] Running org.jarvis.llm.client.MemoryClientTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in org.jarvis.llm.client.MemoryClientTest
+[INFO] Running org.jarvis.llm.client.UserProfileClientTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s -- in org.jarvis.llm.client.UserProfileClientTest
+[INFO] Running org.jarvis.llm.safety.UntrustedTextGuardTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.llm.safety.UntrustedTextGuardTest
+[INFO] Running org.jarvis.llm.controller.LlmChatSecurityIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.511 s -- in org.jarvis.llm.controller.LlmChatSecurityIntegrationTest
+[INFO] Running org.jarvis.llm.controller.LlmStreamControllerTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.196 s -- in org.jarvis.llm.controller.LlmStreamControllerTest
+[INFO] Running org.jarvis.llm.controller.LlmRestControllerGuardTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.llm.controller.LlmRestControllerGuardTest
+[INFO] Running org.jarvis.llm.controller.LlmWebSocketControllerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in org.jarvis.llm.controller.LlmWebSocketControllerTest
+[INFO] Running org.jarvis.llm.controller.LlmOrchestratorControllerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in org.jarvis.llm.controller.LlmOrchestratorControllerTest
+[INFO] Running org.jarvis.llm.controller.LlmRestControllerTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in org.jarvis.llm.controller.LlmRestControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 289, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ llm-service ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/llm-service/target/jacoco.exec
+[INFO] Analyzed bundle 'llm-service' with 69 classes
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ llm-service ---
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.3.13:repackage (repackage) @ llm-service ---
+[INFO] Replacing main artifact /home/kwaqa/Jarvis/Jarvis2.0/apps/llm-service/target/llm-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/kwaqa/Jarvis/Jarvis2.0/apps/llm-service/target/llm-service-1.0.0.jar.original
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:integration-test (default) @ llm-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:verify (default) @ llm-service ---
+[INFO] 
+[INFO] ---------------------< org.jarvis:memory-service >----------------------
+[INFO] Building Jarvis Memory Service 1.0.0                               [6/6]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (jacoco-prepare-agent) @ memory-service ---
+[INFO] argLine set to -javaagent:/home/kwaqa/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ memory-service ---
+[INFO] Copying 12 resources from src/main/resources to target/classes
+[INFO] Copying 2 resources from ../../scripts/hcr to target/classes/hcr
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ memory-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ memory-service ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ memory-service ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ memory-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.memory.hcr.HcrExceptionHandlerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.101 s -- in org.jarvis.memory.hcr.HcrExceptionHandlerTest
+[INFO] Running org.jarvis.memory.hcr.HcrServiceTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.944 s -- in org.jarvis.memory.hcr.HcrServiceTest
+[INFO] Running org.jarvis.memory.hcr.HcrEmbeddingsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in org.jarvis.memory.hcr.HcrEmbeddingsTest
+[INFO] Running org.jarvis.memory.hcr.ClassificationClientTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.598 s -- in org.jarvis.memory.hcr.ClassificationClientTest
+[INFO] Running org.jarvis.memory.hcr.HcrRankingTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in org.jarvis.memory.hcr.HcrRankingTest
+[INFO] Running org.jarvis.memory.service.MemoryServicePrivacyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jarvis.memory.service.MemoryServicePrivacyTest
+[INFO] Running org.jarvis.memory.service.ChunkingServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in org.jarvis.memory.service.ChunkingServiceTest
+[INFO] Running org.jarvis.memory.service.MemoryIngestServiceTransactionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.919 s -- in org.jarvis.memory.service.MemoryIngestServiceTransactionTest
+[INFO] Running org.jarvis.memory.service.MemoryServiceNoteRetrievalTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.134 s -- in org.jarvis.memory.service.MemoryServiceNoteRetrievalTest
+[INFO] Running org.jarvis.memory.service.ChunkingServiceForceSplitTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.jarvis.memory.service.ChunkingServiceForceSplitTest
+[INFO] Running org.jarvis.memory.service.MemoryServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in org.jarvis.memory.service.MemoryServiceTest
+[INFO] Running org.jarvis.memory.service.MemoryDependencyStatusServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.157 s -- in org.jarvis.memory.service.MemoryDependencyStatusServiceTest
+[INFO] Running org.jarvis.memory.service.EmbeddingClientTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.712 s -- in org.jarvis.memory.service.EmbeddingClientTest
+[INFO] Running org.jarvis.memory.service.MemoryIngestServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in org.jarvis.memory.service.MemoryIngestServiceTest
+[INFO] Running org.jarvis.memory.config.SecurityConfigTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in org.jarvis.memory.config.SecurityConfigTest
+[INFO] Running org.jarvis.memory.config.PgvectorHealthIndicatorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.memory.config.PgvectorHealthIndicatorTest
+[INFO] Running org.jarvis.memory.config.AsyncConfigTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in org.jarvis.memory.config.AsyncConfigTest
+[INFO] Running org.jarvis.memory.audit.MemorySearchAuditServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in org.jarvis.memory.audit.MemorySearchAuditServiceTest
+[INFO] Running org.jarvis.memory.audit.JarvisLoopJournalerTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in org.jarvis.memory.audit.JarvisLoopJournalerTest
+[INFO] Running org.jarvis.memory.audit.AuditEventConsumerTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s -- in org.jarvis.memory.audit.AuditEventConsumerTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryForgetServiceTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in org.jarvis.memory.obsidian.MemoryForgetServiceTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryEmbeddingClientTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in org.jarvis.memory.obsidian.MemoryEmbeddingClientTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryExportServiceTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in org.jarvis.memory.obsidian.MemoryExportServiceTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceSemanticSearchStatusFilterTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.050 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceSemanticSearchStatusFilterTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceExtraTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.018 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceExtraTest
+[INFO] Running org.jarvis.memory.obsidian.ImportConflictModeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.memory.obsidian.ImportConflictModeTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryExpiryCleanupServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in org.jarvis.memory.obsidian.MemoryExpiryCleanupServiceTest
+[INFO] Running org.jarvis.memory.obsidian.ObsidianMarkdownRendererTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in org.jarvis.memory.obsidian.ObsidianMarkdownRendererTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryForgetByQueryTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.memory.obsidian.MemoryForgetByQueryTest
+[INFO] Running org.jarvis.memory.obsidian.ObsidianVaultWriterTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in org.jarvis.memory.obsidian.ObsidianVaultWriterTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceHybridSearchTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceHybridSearchTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteMergeDuplicatePrivacyGuardTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.memory.obsidian.MemoryNoteMergeDuplicatePrivacyGuardTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteRepositoryQueryLiteralTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in org.jarvis.memory.obsidian.MemoryNoteRepositoryQueryLiteralTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.memory.obsidian.MemoryNoteServiceTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteControllerTest
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in org.jarvis.memory.obsidian.MemoryNoteControllerTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in org.jarvis.memory.obsidian.MemoryNoteDedupTtlScopeTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryScopeTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.memory.obsidian.MemoryScopeTest
+[INFO] Running org.jarvis.memory.obsidian.WhyRememberedResponseTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.jarvis.memory.obsidian.WhyRememberedResponseTest
+[INFO] Running org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in org.jarvis.memory.obsidian.MemoryNotePinAndScopeTest
+[INFO] Running org.jarvis.memory.cv.ScreenContextPersistenceServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in org.jarvis.memory.cv.ScreenContextPersistenceServiceTest
+[INFO] Running org.jarvis.memory.cv.ScreenContextEventDeserializationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.jarvis.memory.cv.ScreenContextEventDeserializationTest
+[INFO] Running org.jarvis.memory.controller.MemoryControllerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.098 s -- in org.jarvis.memory.controller.MemoryControllerTest
+[INFO] Running org.jarvis.memory.controller.GlobalExceptionHandlerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in org.jarvis.memory.controller.GlobalExceptionHandlerTest
+[INFO] Running org.jarvis.memory.controller.ToolMemoryControllerNegativeWebSliceTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.203 s -- in org.jarvis.memory.controller.ToolMemoryControllerNegativeWebSliceTest
+[INFO] Running org.jarvis.memory.controller.UnifiedSearchControllerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in org.jarvis.memory.controller.UnifiedSearchControllerTest
+[INFO] Running org.jarvis.memory.controller.MemoryControllerSecurityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.261 s -- in org.jarvis.memory.controller.MemoryControllerSecurityTest
+[INFO] Running org.jarvis.memory.controller.ToolMemoryControllerSecurityTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.211 s -- in org.jarvis.memory.controller.ToolMemoryControllerSecurityTest
+[INFO] Running org.jarvis.memory.retrieval.ReciprocalRankFusionTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.jarvis.memory.retrieval.ReciprocalRankFusionTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 313, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (jacoco-report) @ memory-service ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Memory Service' with 89 classes
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ memory-service ---
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.3.13:repackage (repackage) @ memory-service ---
+[INFO] Replacing main artifact /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/memory-service-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/memory-service-1.0.0.jar.original
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:integration-test (default) @ memory-service ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.jarvis.memory.hcr.HcrApiIntegrationTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.85 s -- in org.jarvis.memory.hcr.HcrApiIntegrationTest
+[INFO] Running org.jarvis.memory.service.MemoryServiceStartupFailureTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.215 s -- in org.jarvis.memory.service.MemoryServiceStartupFailureTest
+[INFO] Running org.jarvis.memory.service.MemoryServicePgvectorIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.300 s -- in org.jarvis.memory.service.MemoryServicePgvectorIntegrationTest
+[INFO] Running org.jarvis.memory.service.MemoryServiceSharedSchemaStartupTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.766 s -- in org.jarvis.memory.service.MemoryServiceSharedSchemaStartupTest
+[INFO] Running org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.030 s -- in org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (stage3-report) @ memory-service ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Memory Service' with 22 classes
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:check (stage3-coverage-check) @ memory-service ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[INFO] Analyzed bundle 'memory-service' with 22 classes
+[INFO] All coverage checks have been met.
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (stage3-module-report) @ memory-service ---
+[INFO] Loading execution data file /home/kwaqa/Jarvis/Jarvis2.0/apps/memory-service/target/jacoco.exec
+[INFO] Analyzed bundle 'Jarvis Memory Service' with 89 classes
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.2.5:verify (default) @ memory-service ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for jarvis-root 1.0.0:
+[INFO] 
+[INFO] jarvis-root ........................................ SUCCESS [  0.238 s]
+[INFO] Jarvis Command Schema .............................. SUCCESS [  1.733 s]
+[INFO] Jarvis Event Schema ................................ SUCCESS [  1.269 s]
+[INFO] Jarvis Common ...................................... SUCCESS [  1.948 s]
+[INFO] llm-service ........................................ SUCCESS [  9.621 s]
+[INFO] Jarvis Memory Service .............................. SUCCESS [ 47.632 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:02 min
+[INFO] Finished at: 2026-12-06T22:59:21+01:00
+[INFO] ------------------------------------------------------------------------

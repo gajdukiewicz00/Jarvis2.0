@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryDependencyStatusService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.service</a> &gt; <span class="el_source">MemoryDependencyStatusService.java</span></div><h1>MemoryDependencyStatusService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.service;
+
+import lombok.Builder;
+import lombok.RequiredArgsConstructor;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class MemoryDependencyStatusService {
+
+    private final JdbcTemplate jdbcTemplate;
+    private final EmbeddingClient embeddingClient;
+
+    public DependencyStatus checkDependencies() {
+<span class="fc" id="L16">        boolean databaseUp = checkDatabase();</span>
+<span class="fc bfc" id="L17" title="All 4 branches covered.">        boolean pgvectorAvailable = databaseUp &amp;&amp; checkPgvector();</span>
+<span class="fc" id="L18">        EmbeddingClient.EmbeddingServiceHealth embeddingHealth = embeddingClient.getHealth();</span>
+<span class="fc" id="L19">        boolean embeddingUp = embeddingHealth.healthy();</span>
+
+<span class="fc bfc" id="L21" title="All 6 branches covered.">        String overallStatus = databaseUp &amp;&amp; pgvectorAvailable &amp;&amp; embeddingUp ? &quot;healthy&quot; : &quot;degraded&quot;;</span>
+<span class="fc" id="L22">        return DependencyStatus.builder()</span>
+<span class="fc" id="L23">                .status(overallStatus)</span>
+<span class="fc bfc" id="L24" title="All 2 branches covered.">                .database(databaseUp ? &quot;up&quot; : &quot;down&quot;)</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">                .pgvector(pgvectorAvailable ? &quot;available&quot; : &quot;missing&quot;)</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">                .embeddingService(embeddingUp ? &quot;up&quot; : &quot;down&quot;)</span>
+<span class="fc" id="L27">                .embeddingModel(embeddingHealth.modelName())</span>
+<span class="fc" id="L28">                .embeddingDimension(embeddingHealth.dimension())</span>
+<span class="fc" id="L29">                .embeddingError(embeddingHealth.error())</span>
+<span class="fc" id="L30">                .build();</span>
+    }
+
+    public void verifyOrThrow() {
+<span class="fc" id="L34">        DependencyStatus status = checkDependencies();</span>
+<span class="pc bpc" id="L35" title="1 of 6 branches missed.">        if (!&quot;up&quot;.equals(status.database()) || !&quot;available&quot;.equals(status.pgvector()) || !&quot;up&quot;.equals(status.embeddingService())) {</span>
+<span class="fc" id="L36">            throw new IllegalStateException(</span>
+<span class="fc" id="L37">                    &quot;memory-service dependencies are not ready: database=&quot; + status.database()</span>
+<span class="fc" id="L38">                            + &quot;, pgvector=&quot; + status.pgvector()</span>
+<span class="fc" id="L39">                            + &quot;, embedding-service=&quot; + status.embeddingService()</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">                            + (status.embeddingError() == null ? &quot;&quot; : &quot; (&quot; + status.embeddingError() + &quot;)&quot;));</span>
+        }
+<span class="fc" id="L42">    }</span>
+
+    private boolean checkDatabase() {
+        try {
+<span class="fc" id="L46">            Integer value = jdbcTemplate.queryForObject(&quot;select 1&quot;, Integer.class);</span>
+<span class="pc bpc" id="L47" title="1 of 4 branches missed.">            return value != null &amp;&amp; value == 1;</span>
+<span class="fc" id="L48">        } catch (RuntimeException ex) {</span>
+<span class="fc" id="L49">            return false;</span>
+        }
+    }
+
+    private boolean checkPgvector() {
+        try {
+<span class="fc" id="L55">            Boolean exists = jdbcTemplate.queryForObject(</span>
+                    &quot;select exists (select 1 from pg_extension where extname = 'vector')&quot;,
+                    Boolean.class);
+<span class="fc" id="L58">            return Boolean.TRUE.equals(exists);</span>
+<span class="fc" id="L59">        } catch (RuntimeException ex) {</span>
+<span class="fc" id="L60">            return false;</span>
+        }
+    }
+
+    @Builder
+<span class="fc" id="L65">    public record DependencyStatus(</span>
+            String status,
+            String database,
+            String pgvector,
+            String embeddingService,
+            String embeddingModel,
+            Integer embeddingDimension,
+            String embeddingError) {
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

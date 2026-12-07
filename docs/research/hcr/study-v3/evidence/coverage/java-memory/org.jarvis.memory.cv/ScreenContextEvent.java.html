@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ScreenContextEvent.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.cv</a> &gt; <span class="el_source">ScreenContextEvent.java</span></div><h1>ScreenContextEvent.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.cv;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Inbound shape of a {@code jarvis.cv.screen_context.created} event, as
+ * produced by vision-security-service's {@code ScreenContextResult}. Only the
+ * fields memory-service persists are modelled; everything else is ignored so
+ * the contract can evolve without breaking this consumer.
+ */
+@JsonIgnoreProperties(ignoreUnknown = true)
+<span class="fc" id="L16">public record ScreenContextEvent(</span>
+        String userId,
+        Instant capturedAt,
+        long durationMs,
+        String screenshotPath,
+        String displayServer,
+        String activeWindowTitle,
+        String activeProcessName,
+        List&lt;String&gt; semanticTags,
+        List&lt;Map&lt;String, Object&gt;&gt; uiElements,
+        List&lt;Map&lt;String, Object&gt;&gt; objects,
+        Analysis analysis,
+        boolean success,
+        String error
+) {
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+<span class="fc" id="L33">    public record Analysis(</span>
+            String ocrText,
+            List&lt;Map&lt;String, Object&gt;&gt; blocks,
+            String engine,
+            String language
+    ) {
+    }
+
+    public String ocrText() {
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        return analysis == null ? null : analysis.ocrText();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

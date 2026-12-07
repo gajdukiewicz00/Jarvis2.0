@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-failsafe-plugin/xsd/failsafe-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="23.853" tests="24" errors="0" skipped="0" failures="0">
+  <testcase name="aggregatesBeforeLimitAndChecksAllNinePairsWithHandCalculatedCosine" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.493">
+    </testcase>
+  <testcase name="validatesRequests(String)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.282">
+    </testcase>
+  <testcase name="validatesRequests(String)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.018" />
+  <testcase name="validatesRequests(String)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.02" />
+  <testcase name="validatesRequests(String)[4]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.02" />
+  <testcase name="validatesRequests(String)[5]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.02" />
+  <testcase name="validatesRequests(String)[6]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.017" />
+  <testcase name="validatesRequests(String)[7]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.016" />
+  <testcase name="validatesRequests(String)[8]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.015" />
+  <testcase name="validatesWriteBodiesAndMissingRecords" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.122" />
+  <testcase name="emptyResultsAndOwnershipIsolation(Mode)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.299" />
+  <testcase name="emptyResultsAndOwnershipIsolation(Mode)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.524" />
+  <testcase name="emptyResultsAndOwnershipIsolation(Mode)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.628" />
+  <testcase name="rollsBackOnDatabaseFailureAndReturnsSafe503" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="1.193" />
+  <testcase name="searchesViaRealHttpAndPgvectorAndPreservesOriginals(Mode)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.358" />
+  <testcase name="searchesViaRealHttpAndPgvectorAndPreservesOriginals(Mode)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.468" />
+  <testcase name="searchesViaRealHttpAndPgvectorAndPreservesOriginals(Mode)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.506" />
+  <testcase name="failedGenerationOrEmbeddingCannotPartiallyUpdateMemory" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="1.296" />
+  <testcase name="updatesReplaceRepresentationsAndRejectStaleWriters" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.718" />
+  <testcase name="rejectsMissingForgedAndExpiredServiceTokens" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.037" />
+  <testcase name="repositoryChecksConcurrentVersionAndMissingRecord" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.075" />
+  <testcase name="apiMatchesAllFrozenPilotRankings(Mode)[1]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="0.903" />
+  <testcase name="apiMatchesAllFrozenPilotRankings(Mode)[2]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="2.281" />
+  <testcase name="apiMatchesAllFrozenPilotRankings(Mode)[3]" classname="org.jarvis.memory.hcr.HcrApiIntegrationTest" time="2.934" />
+</testsuite>

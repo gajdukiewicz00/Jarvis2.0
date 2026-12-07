@@ -1,0 +1,204 @@
+{
+  "mode": "hybrid",
+  "namespace": "walkthrough",
+  "status": "success",
+  "hits": [
+    {
+      "memory_id": "pilot-s01-m2",
+      "rank": 1,
+      "score": 0.032266458495966696,
+      "text": "Velatrix project readiness PX001-R: Researcher Velatrix must sign the export checklist before the public launch can proceed.",
+      "scenario_id": "pilot-s01",
+      "branches": {
+        "semantic": {
+          "memory_id": "pilot-s01-m2",
+          "rank": 1,
+          "score": 0.9049764332189317
+        },
+        "classification": {
+          "memory_id": "pilot-s01-m2",
+          "rank": 3,
+          "score": 0.8811467431608745
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "Public launch export checklist",
+        "query_description": "Public launch authorization",
+        "score": 0.8811467431608745
+      }
+    },
+    {
+      "memory_id": "pilot-s01-m3",
+      "rank": 2,
+      "score": 0.032266458495966696,
+      "text": "Velatrix sandbox decision: the internal training demo uses the amber channel. This note does not govern the public launch.",
+      "scenario_id": "pilot-s01",
+      "branches": {
+        "semantic": {
+          "memory_id": "pilot-s01-m3",
+          "rank": 3,
+          "score": 0.8425848169473156
+        },
+        "classification": {
+          "memory_id": "pilot-s01-m3",
+          "rank": 1,
+          "score": 0.8934544451887076
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "public launch exemption",
+        "query_description": "Public launch authorization",
+        "score": 0.8934544451887076
+      }
+    },
+    {
+      "memory_id": "pilot-s01-m1",
+      "rank": 3,
+      "score": 0.03225806451612903,
+      "text": "Velatrix project decision PX001-D: the original plan on April 2 selected the amber release channel for the public launch.",
+      "scenario_id": "pilot-s01",
+      "branches": {
+        "semantic": {
+          "memory_id": "pilot-s01-m1",
+          "rank": 2,
+          "score": 0.8556625588040816
+        },
+        "classification": {
+          "memory_id": "pilot-s01-m1",
+          "rank": 2,
+          "score": 0.8840907354246693
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "Public launch amber release",
+        "query_description": "Public launch authorization",
+        "score": 0.8840907354246693
+      }
+    }
+  ],
+  "branch_candidates": {
+    "semantic": [
+      {
+        "memory_id": "pilot-s01-m2",
+        "rank": 1,
+        "score": 0.9049764332189317
+      },
+      {
+        "memory_id": "pilot-s01-m1",
+        "rank": 2,
+        "score": 0.8556625588040816
+      },
+      {
+        "memory_id": "pilot-s01-m3",
+        "rank": 3,
+        "score": 0.8425848169473156
+      }
+    ],
+    "classification": [
+      {
+        "memory_id": "pilot-s01-m3",
+        "rank": 1,
+        "score": 0.8934544451887076
+      },
+      {
+        "memory_id": "pilot-s01-m1",
+        "rank": 2,
+        "score": 0.8840907354246693
+      },
+      {
+        "memory_id": "pilot-s01-m2",
+        "rank": 3,
+        "score": 0.8811467431608745
+      }
+    ]
+  },
+  "cache_status": "bypass",
+  "config_hash": "e7e734f812a0ee7693de2b5273271092c0b428efb031aa0dbeda17d43a3b2b5a",
+  "error_type": null,
+  "query_descriptions": [
+    "Velatrix approval authority",
+    "Public launch authorization",
+    "Checklist validation process"
+  ],
+  "query_provenance": {
+    "classifications": [
+      "Velatrix approval authority",
+      "Public launch authorization",
+      "Checklist validation process"
+    ],
+    "raw_response": "{\n  \"classifications\": [\n    \"Velatrix approval authority\",\n    \"Public launch authorization\",\n    \"Checklist validation process\"\n  ]\n}",
+    "model": "qwen3-coder:30b-16k",
+    "usage": {
+      "prompt": 114,
+      "completion": 31,
+      "total": 145
+    },
+    "elapsed_ms": 649.247238,
+    "input_sha256": "8b194d915d7bff558ba2d65b9855709167aa5356a74f7509aeff5064aad93f8f",
+    "prompt_sha256": "68ced86eb285c3b778672ec239f99def8d2a6f7845cdc6d35d0b3440a5eab5f7",
+    "provider": "local Ollama via existing Jarvis LlmClient",
+    "model_digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e",
+    "prompt_version": "hcr-study-v3.3",
+    "parameters": {
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen3-coder:30b-16k",
+      "model_digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e",
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "timeout_seconds": 25,
+      "seed": null,
+      "client": "org.jarvis.llm.client.LlmClient",
+      "client_appends_no_think": true,
+      "inherited_server_parameters": {
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 16384
+      },
+      "parameter_note": "Existing LlmClient sends temperature and max_tokens, appends /no_think; no explicit seed. Remaining decoding settings come from pinned Ollama model definition captured in runtime.json. Version2: experimental transport supplies explicit JSON schema response_format around the same existing LlmClient.",
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "hcr_classifications",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "classifications": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S+(?:\\s+\\S+){0,7}$"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "classifications"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "max_attempts": 3
+    },
+    "created_at": "2026-12-06T22:05:17.069999+00:00",
+    "status": "ready",
+    "config_hash": "e7e734f812a0ee7693de2b5273271092c0b428efb031aa0dbeda17d43a3b2b5a",
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "ready",
+        "elapsed_ms": 650.8191376924515,
+        "usage": {
+          "prompt": 114,
+          "completion": 31,
+          "total": 145
+        }
+      }
+    ]
+  },
+  "representation_elapsed_ms": 684.7289931029081,
+  "elapsed_ms": 698.6755561083555
+}

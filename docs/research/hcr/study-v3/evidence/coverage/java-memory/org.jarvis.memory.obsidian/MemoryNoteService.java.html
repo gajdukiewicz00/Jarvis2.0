@@ -1,0 +1,712 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryNoteService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.obsidian</a> &gt; <span class="el_source">MemoryNoteService.java</span></div><h1>MemoryNoteService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.obsidian;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.common.eventbus.AuditPublisher;
+import org.jarvis.events.AuditEventType;
+import org.jarvis.memory.exception.DuplicateMemoryException;
+import org.jarvis.memory.service.MemoryService;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Phase 9 — orchestrates the three-layer memory write:
+ * Postgres → Obsidian Markdown → pgvector embedding → audit.
+ *
+ * &lt;p&gt;Postgres is committed first so an Obsidian / embedding-service
+ * outage cannot leave Jarvis without a record of the user's action.
+ * The vault write and embedding compute happen after the row is saved
+ * and update the same row in-place.&lt;/p&gt;
+ */
+<span class="fc" id="L30">@Slf4j</span>
+@Service
+public class MemoryNoteService {
+
+    private final MemoryNoteRepository repository;
+    private final ObsidianVaultWriter vaultWriter;
+    private final ObsidianMarkdownRenderer renderer;
+    private final MemoryEmbeddingClient embeddingClient;
+    private final ObjectProvider&lt;AuditPublisher&gt; auditProvider;
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private org.springframework.jdbc.core.JdbcTemplate jdbcTemplate;
+
+    // Roadmap P1 #9 — optional field-injected config, same pattern as jdbcTemplate
+    // above. Kept out of the constructor so existing test call sites (which build
+    // this service with 5 positional args) are unaffected; falls back to
+    // property-class defaults when not wired by Spring.
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private MemoryDedupProperties dedupProperties;
+
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private MemoryReviewProperties reviewProperties;
+
+    // Roadmap #16 — same optional field-injection pattern as dedupProperties/reviewProperties
+    // above, so the existing 5-positional-arg test call sites stay unaffected.
+    @org.springframework.beans.factory.annotation.Autowired(required = false)
+    private MemoryMetrics metrics;
+
+    private MemoryDedupProperties effectiveDedupProperties() {
+<span class="fc bfc" id="L62" title="All 2 branches covered.">        return dedupProperties != null ? dedupProperties : new MemoryDedupProperties();</span>
+    }
+
+    private MemoryReviewProperties effectiveReviewProperties() {
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">        return reviewProperties != null ? reviewProperties : new MemoryReviewProperties();</span>
+    }
+
+    private MemoryMetrics effectiveMetrics() {
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">        return metrics != null ? metrics : new MemoryMetrics(new io.micrometer.core.instrument.simple.SimpleMeterRegistry());</span>
+    }
+
+    private static String str(Object o) {
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        return o == null ? null : o.toString();</span>
+    }
+
+    public MemoryNoteService(MemoryNoteRepository repository,
+                             ObsidianVaultWriter vaultWriter,
+                             ObsidianMarkdownRenderer renderer,
+                             MemoryEmbeddingClient embeddingClient,
+<span class="fc" id="L81">                             ObjectProvider&lt;AuditPublisher&gt; auditProvider) {</span>
+<span class="fc" id="L82">        this.repository = repository;</span>
+<span class="fc" id="L83">        this.vaultWriter = vaultWriter;</span>
+<span class="fc" id="L84">        this.renderer = renderer;</span>
+<span class="fc" id="L85">        this.embeddingClient = embeddingClient;</span>
+<span class="fc" id="L86">        this.auditProvider = auditProvider;</span>
+<span class="fc" id="L87">    }</span>
+
+    @Transactional
+    public MemoryNoteEntity write(MemoryNoteRequest request) {
+<span class="fc" id="L91">        return writeWithOutcome(request).note();</span>
+    }
+
+    /**
+     * Result of {@link #writeWithOutcome}: the note that now represents this
+     * write, plus whether it was folded into an already-existing near-duplicate
+     * (see {@link MemoryDedupProperties}) rather than created fresh.
+     */
+<span class="fc" id="L99">    public record WriteOutcome(MemoryNoteEntity note, boolean merged) {}</span>
+
+    /**
+     * Same write path as {@link #write}, but also reports whether the request
+     * was merged into an existing near-duplicate note. Used by bulk import
+     * ({@link MemoryExportService}) to report created-vs-merged counts.
+     */
+    @Transactional
+    public WriteOutcome writeWithOutcome(MemoryNoteRequest request) {
+<span class="fc" id="L108">        return writeWithOutcome(request, false);</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — same as {@link #writeWithOutcome(MemoryNoteRequest)}, but
+     * lets a caller skip the ingest-time content-hash dedup check. Used by
+     * {@link MemoryExportService}'s &quot;keep both&quot; import-conflict resolution,
+     * which must guarantee a distinct new note even when its content is
+     * identical to an already-existing one (the exact case ordinary dedup
+     * exists to collapse).
+     */
+    @Transactional
+    public WriteOutcome writeWithOutcome(MemoryNoteRequest request, boolean bypassDedup) {
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        if (request == null) {</span>
+<span class="fc" id="L122">            throw new IllegalArgumentException(&quot;request is required&quot;);</span>
+        }
+<span class="pc bpc" id="L124" title="1 of 4 branches missed.">        if (request.getTitle() == null || request.getTitle().isBlank()) {</span>
+<span class="fc" id="L125">            throw new IllegalArgumentException(&quot;title is required&quot;);</span>
+        }
+        // Upsert for Obsidian-indexed notes: the indexer sends a stable
+        // &quot;obsidian:&lt;vault-path&gt;&quot; source. Reindexing the same file must UPDATE the
+        // existing row (and re-embed) instead of creating a duplicate every run.
+        // Explicit manual notes (source &quot;jarvis&quot;/null) are unaffected.
+<span class="fc" id="L131">        String src = request.getSource();</span>
+<span class="pc bpc" id="L132" title="1 of 6 branches missed.">        if ((request.getMemoryId() == null || request.getMemoryId().isBlank())</span>
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">                &amp;&amp; src != null &amp;&amp; src.startsWith(&quot;obsidian:&quot;)) {</span>
+<span class="fc" id="L134">            MemoryNoteEntity existing =</span>
+<span class="fc" id="L135">                    repository.findFirstBySourceOrderByCreatedAtDesc(src).orElse(null);</span>
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">            if (existing != null) {</span>
+<span class="fc" id="L137">                return new WriteOutcome(update(existing.getMemoryId(), request), false);</span>
+            }
+        }
+
+        // Roadmap P1 #9 — ingest-time dedup: a same-content ACTIVE note already
+        // present is either merged into (default) or rejected outright, instead
+        // of silently accumulating copies of the same fact.
+<span class="fc" id="L144">        String contentHash = computeContentHash(request.getTitle(), request.getBody());</span>
+<span class="fc" id="L145">        MemoryDedupProperties dedup = effectiveDedupProperties();</span>
+<span class="pc bpc" id="L146" title="1 of 6 branches missed.">        if (!bypassDedup &amp;&amp; dedup.isEnabled() &amp;&amp; dedup.getStrategy() != MemoryDedupProperties.DedupStrategy.NONE) {</span>
+<span class="fc" id="L147">            MemoryNoteEntity duplicate = repository</span>
+<span class="fc" id="L148">                    .findFirstByContentHashAndStatusOrderByCreatedAtDesc(contentHash, &quot;ACTIVE&quot;)</span>
+<span class="fc" id="L149">                    .orElse(null);</span>
+<span class="fc bfc" id="L150" title="All 2 branches covered.">            if (duplicate != null) {</span>
+<span class="fc bfc" id="L151" title="All 2 branches covered.">                if (dedup.getStrategy() == MemoryDedupProperties.DedupStrategy.REJECT) {</span>
+<span class="fc" id="L152">                    effectiveMetrics().dedupRejected();</span>
+<span class="fc" id="L153">                    throw new DuplicateMemoryException(duplicate.getMemoryId());</span>
+                }
+<span class="fc" id="L155">                return new WriteOutcome(mergeDuplicate(duplicate, request), true);</span>
+            }
+        }
+
+<span class="fc bfc" id="L159" title="All 2 branches covered.">        MemoryCategory category = request.getCategory() == null</span>
+<span class="fc" id="L160">                ? MemoryCategory.PROJECTS : request.getCategory();</span>
+<span class="fc bfc" id="L161" title="All 2 branches covered.">        MemoryScope scope = request.getScope() == null ? MemoryScope.USER_PROFILE : request.getScope();</span>
+<span class="fc" id="L162">        Instant now = Instant.now();</span>
+<span class="pc bpc" id="L163" title="1 of 4 branches missed.">        String memoryId = (request.getMemoryId() == null || request.getMemoryId().isBlank())</span>
+<span class="fc" id="L164">                ? MemoryNoteEntity.newMemoryId() : request.getMemoryId();</span>
+        // Resolved once so the persisted row and the Obsidian frontmatter never
+        // disagree about a finance/health note's privacy.
+<span class="fc" id="L167">        String privacy = resolvePrivacy(scope, request.getPrivacy());</span>
+
+<span class="fc" id="L169">        MemoryNoteEntity note = MemoryNoteEntity.builder()</span>
+<span class="fc" id="L170">                .memoryId(memoryId)</span>
+<span class="fc" id="L171">                .category(category.name())</span>
+<span class="fc" id="L172">                .scope(scope.name())</span>
+<span class="fc" id="L173">                .title(request.getTitle().trim())</span>
+<span class="fc" id="L174">                .summary(request.getSummary())</span>
+<span class="fc" id="L175">                .body(request.getBody())</span>
+<span class="fc bfc" id="L176" title="All 2 branches covered.">                .source(request.getSource() == null ? &quot;jarvis&quot; : request.getSource())</span>
+<span class="fc" id="L177">                .privacy(privacy)</span>
+<span class="fc" id="L178">                .status(&quot;ACTIVE&quot;)</span>
+<span class="fc" id="L179">                .confidence(request.getConfidence())</span>
+<span class="fc" id="L180">                .contentHash(contentHash)</span>
+<span class="fc" id="L181">                .expiresAt(resolveExpiresAt(request, now))</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">                .tags(request.getTags() == null ? new java.util.ArrayList&lt;&gt;() : new java.util.ArrayList&lt;&gt;(request.getTags()))</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">                .linkedEntities(request.getLinkedEntities() == null ? new java.util.ArrayList&lt;&gt;() : new java.util.ArrayList&lt;&gt;(request.getLinkedEntities()))</span>
+<span class="fc" id="L184">                .createdAt(now)</span>
+<span class="fc" id="L185">                .updatedAt(now)</span>
+<span class="fc" id="L186">                .frontmatter(initialFrontmatter(memoryId, category, now,</span>
+<span class="fc" id="L187">                        request.getSource(), privacy, request.getTags(),</span>
+<span class="fc" id="L188">                        request.getLinkedEntities(), request.getConfidence()))</span>
+<span class="fc" id="L189">                .build();</span>
+
+<span class="fc" id="L191">        note = repository.save(note);</span>
+
+<span class="fc" id="L193">        String relativePath = vaultWriter.write(note);</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">        if (relativePath != null) {</span>
+<span class="fc" id="L195">            note.setVaultRelativePath(relativePath);</span>
+<span class="fc" id="L196">            note.getFrontmatter().put(&quot;vault_relative_path&quot;, relativePath);</span>
+        }
+<span class="fc" id="L198">        note.setEmbedding(embeddingClient.embed(buildEmbeddingInput(note)));</span>
+<span class="fc" id="L199">        note.setUpdatedAt(Instant.now());</span>
+<span class="fc" id="L200">        note = repository.save(note);</span>
+
+<span class="fc" id="L202">        emitAudit(AuditEventType.MEMORY_WRITTEN, note,</span>
+<span class="fc" id="L203">                Map.of(&quot;category&quot;, note.getCategory(),</span>
+<span class="fc bfc" id="L204" title="All 2 branches covered.">                       &quot;vaultPath&quot;, note.getVaultRelativePath() == null ? &quot;&quot; : note.getVaultRelativePath(),</span>
+<span class="fc bfc" id="L205" title="All 2 branches covered.">                       &quot;embedded&quot;, note.getEmbedding() != null));</span>
+<span class="fc" id="L206">        return new WriteOutcome(note, false);</span>
+    }
+
+    /**
+     * Folds an incoming write into an already-existing content-identical note:
+     * unions tags/linked-entities, keeps the higher confidence, refreshes TTL
+     * when the request specifies one, and bumps {@code updatedAt}. Does not
+     * re-write the vault file or re-embed — the title/body are unchanged by
+     * definition (that's what made it a dedup hit).
+     */
+    private MemoryNoteEntity mergeDuplicate(MemoryNoteEntity existing, MemoryNoteRequest request) {
+<span class="pc bpc" id="L217" title="1 of 4 branches missed.">        if (request.getTags() != null &amp;&amp; !request.getTags().isEmpty()) {</span>
+<span class="fc" id="L218">            LinkedHashSet&lt;String&gt; merged = new LinkedHashSet&lt;&gt;(existing.tagList());</span>
+<span class="fc" id="L219">            merged.addAll(request.getTags());</span>
+<span class="fc" id="L220">            existing.setTags(new java.util.ArrayList&lt;&gt;(merged));</span>
+        }
+<span class="pc bpc" id="L222" title="1 of 4 branches missed.">        if (request.getLinkedEntities() != null &amp;&amp; !request.getLinkedEntities().isEmpty()) {</span>
+<span class="fc" id="L223">            LinkedHashSet&lt;String&gt; merged = new LinkedHashSet&lt;&gt;(existing.linkedEntityList());</span>
+<span class="fc" id="L224">            merged.addAll(request.getLinkedEntities());</span>
+<span class="fc" id="L225">            existing.setLinkedEntities(new java.util.ArrayList&lt;&gt;(merged));</span>
+        }
+<span class="fc bfc" id="L227" title="All 2 branches covered.">        if (request.getConfidence() != null</span>
+<span class="pc bpc" id="L228" title="1 of 2 branches missed.">                &amp;&amp; (existing.getConfidence() == null</span>
+<span class="fc bfc" id="L229" title="All 2 branches covered.">                    || request.getConfidence().compareTo(existing.getConfidence()) &gt; 0)) {</span>
+<span class="fc" id="L230">            existing.setConfidence(request.getConfidence());</span>
+        }
+        // Roadmap — dedup must not bypass the finance/health local-only privacy
+        // guard: re-resolve the effective scope (incoming request, else whatever
+        // the existing note already had) and re-apply the same guard used by
+        // update()/changeScope(), so a resubmission that reclassifies a note as
+        // FINANCE/HEALTH cannot silently keep an overly-permissive privacy value.
+<span class="fc bfc" id="L237" title="All 2 branches covered.">        MemoryScope effectiveScope = request.getScope() != null</span>
+<span class="fc" id="L238">                ? request.getScope() : MemoryScope.fromString(existing.getScope());</span>
+<span class="fc bfc" id="L239" title="All 2 branches covered.">        if (isSensitiveScope(effectiveScope)) {</span>
+<span class="fc" id="L240">            existing.setScope(effectiveScope.name());</span>
+<span class="fc" id="L241">            existing.setPrivacy(&quot;local-only&quot;);</span>
+<span class="pc bpc" id="L242" title="1 of 4 branches missed.">        } else if (request.getScope() != null || request.getPrivacy() != null) {</span>
+<span class="fc" id="L243">            existing.setScope(effectiveScope.name());</span>
+<span class="fc" id="L244">            existing.setPrivacy(resolvePrivacy(effectiveScope, request.getPrivacy()));</span>
+        }
+<span class="fc" id="L246">        Instant now = Instant.now();</span>
+<span class="fc" id="L247">        Instant requestedExpiry = resolveExpiresAt(request, now);</span>
+<span class="pc bpc" id="L248" title="1 of 2 branches missed.">        if (requestedExpiry != null) {</span>
+<span class="nc" id="L249">            existing.setExpiresAt(requestedExpiry);</span>
+        }
+<span class="fc" id="L251">        existing.setUpdatedAt(now);</span>
+<span class="pc bpc" id="L252" title="1 of 2 branches missed.">        if (existing.getFrontmatter() != null) {</span>
+<span class="fc" id="L253">            existing.getFrontmatter().put(&quot;dedup_merged_at&quot;, now.toString());</span>
+        }
+<span class="fc" id="L255">        existing = repository.save(existing);</span>
+<span class="fc" id="L256">        emitAudit(AuditEventType.MEMORY_WRITTEN, existing,</span>
+<span class="fc" id="L257">                Map.of(&quot;category&quot;, existing.getCategory(), &quot;merged&quot;, true));</span>
+<span class="fc" id="L258">        return existing;</span>
+    }
+
+    /** Explicit {@code expiresAt} wins; otherwise derive from {@code ttlSeconds}; else no TTL. */
+    private static Instant resolveExpiresAt(MemoryNoteRequest request, Instant now) {
+<span class="fc bfc" id="L263" title="All 2 branches covered.">        if (request.getExpiresAt() != null) {</span>
+<span class="fc" id="L264">            return request.getExpiresAt();</span>
+        }
+<span class="pc bpc" id="L266" title="1 of 4 branches missed.">        if (request.getTtlSeconds() != null &amp;&amp; request.getTtlSeconds() &gt; 0) {</span>
+<span class="fc" id="L267">            return now.plusSeconds(request.getTtlSeconds());</span>
+        }
+<span class="fc" id="L269">        return null;</span>
+    }
+
+    /**
+     * Roadmap — finance/health notes are inherently sensitive: their privacy
+     * is always forced to {@code local-only} regardless of what the caller
+     * requested, so a downstream consumer can reliably keep them away from an
+     * external LLM via {@link MemoryService#privacyAllowed} (see
+     * {@link #searchUnified(String, int, boolean, boolean)}).
+     */
+    static boolean isSensitiveScope(MemoryScope scope) {
+<span class="fc bfc" id="L280" title="All 4 branches covered.">        return scope == MemoryScope.FINANCE || scope == MemoryScope.HEALTH;</span>
+    }
+
+    private static String resolvePrivacy(MemoryScope scope, String requestedPrivacy) {
+<span class="fc bfc" id="L284" title="All 2 branches covered.">        if (isSensitiveScope(scope)) {</span>
+<span class="fc" id="L285">            return &quot;local-only&quot;;</span>
+        }
+<span class="fc bfc" id="L287" title="All 2 branches covered.">        return requestedPrivacy == null ? &quot;local-only&quot; : requestedPrivacy;</span>
+    }
+
+    /**
+     * SHA-256 over normalized title+body — stable regardless of whitespace/case
+     * drift. Package-private (not {@code private}) so {@link MemoryExportService}
+     * can reuse it for import-time conflict detection instead of duplicating the
+     * hashing scheme.
+     */
+    static String computeContentHash(String title, String body) {
+<span class="fc" id="L297">        String normalized = normalize(title) + &quot;&quot; + normalize(body);</span>
+        try {
+<span class="fc" id="L299">            java.security.MessageDigest digest = java.security.MessageDigest.getInstance(&quot;SHA-256&quot;);</span>
+<span class="fc" id="L300">            byte[] hash = digest.digest(normalized.getBytes(java.nio.charset.StandardCharsets.UTF_8));</span>
+<span class="fc" id="L301">            StringBuilder sb = new StringBuilder(hash.length * 2);</span>
+<span class="fc bfc" id="L302" title="All 2 branches covered.">            for (byte b : hash) {</span>
+<span class="fc" id="L303">                sb.append(String.format(&quot;%02x&quot;, b));</span>
+            }
+<span class="fc" id="L305">            return sb.toString();</span>
+<span class="nc" id="L306">        } catch (java.security.NoSuchAlgorithmException e) {</span>
+<span class="nc" id="L307">            throw new IllegalStateException(&quot;SHA-256 unavailable&quot;, e);</span>
+        }
+    }
+
+    private static String normalize(String s) {
+<span class="fc bfc" id="L312" title="All 2 branches covered.">        if (s == null) {</span>
+<span class="fc" id="L313">            return &quot;&quot;;</span>
+        }
+<span class="fc" id="L315">        return s.trim().toLowerCase(java.util.Locale.ROOT).replaceAll(&quot;\\s+&quot;, &quot; &quot;);</span>
+    }
+
+    public MemoryNoteEntity get(String memoryId) {
+<span class="fc" id="L319">        return repository.findById(memoryId).orElse(null);</span>
+    }
+
+    public List&lt;MemoryNoteEntity&gt; list(MemoryCategory category, int limit) {
+<span class="fc" id="L323">        int safeLimit = Math.min(Math.max(limit, 1), 500);</span>
+<span class="fc bfc" id="L324" title="All 2 branches covered.">        String categoryStr = category == null ? null : category.name();</span>
+<span class="fc" id="L325">        return repository.search(categoryStr, &quot;ACTIVE&quot;,</span>
+<span class="fc" id="L326">                org.springframework.data.domain.PageRequest.of(0, safeLimit));</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — category+scope aware listing, backing
+     * {@code GET /api/v1/memory/notes?category=&amp;scope=}. Additive alongside
+     * {@link #list(MemoryCategory, int)}.
+     */
+    public List&lt;MemoryNoteEntity&gt; list(MemoryCategory category, MemoryScope scope, int limit) {
+<span class="fc" id="L335">        int safeLimit = Math.min(Math.max(limit, 1), 500);</span>
+<span class="pc bpc" id="L336" title="1 of 2 branches missed.">        String categoryStr = category == null ? null : category.name();</span>
+<span class="pc bpc" id="L337" title="1 of 2 branches missed.">        String scopeStr = scope == null ? null : scope.name();</span>
+<span class="fc" id="L338">        return repository.searchByCategoryAndScope(categoryStr, scopeStr, &quot;ACTIVE&quot;,</span>
+<span class="fc" id="L339">                org.springframework.data.domain.PageRequest.of(0, safeLimit));</span>
+    }
+
+    /**
+     * Roadmap P1 #9 — the &quot;memory review / pending&quot; queue: ACTIVE notes whose
+     * confidence is missing or below {@code jarvis.memory.review.pending-confidence-threshold}.
+     * Backs {@code GET /api/v1/memory/notes/pending}.
+     */
+    public List&lt;MemoryNoteEntity&gt; pendingReview(MemoryScope scope, int limit) {
+<span class="fc" id="L348">        int safeLimit = Math.min(Math.max(limit, 1), 500);</span>
+<span class="fc bfc" id="L349" title="All 2 branches covered.">        String scopeStr = scope == null ? null : scope.name();</span>
+<span class="fc" id="L350">        return repository.findPendingReview(scopeStr, effectiveReviewProperties().getPendingConfidenceThreshold(),</span>
+<span class="fc" id="L351">                org.springframework.data.domain.PageRequest.of(0, safeLimit));</span>
+    }
+
+    /** Result of {@link #searchUnified}: the notes plus the mode actually used. */
+<span class="fc" id="L355">    public record NoteSearchResult(List&lt;MemoryNoteEntity&gt; notes, String mode) {</span>
+    }
+
+    /**
+     * Semantic-first note search: embed the query and rank notes by pgvector cosine
+     * distance; fall back to keyword (title/body LIKE) if embeddings are unavailable
+     * or return nothing. Lets Obsidian notes be found even without exact keywords.
+     */
+    public NoteSearchResult searchUnified(String query, int topK) {
+<span class="fc" id="L364">        int k = Math.min(Math.max(topK, 1), 50);</span>
+<span class="fc" id="L365">        List&lt;MemoryNoteEntity&gt; semantic = semanticNoteHits(query, k);</span>
+<span class="fc bfc" id="L366" title="All 2 branches covered.">        if (!semantic.isEmpty()) {</span>
+<span class="fc" id="L367">            return new NoteSearchResult(semantic, &quot;semantic&quot;);</span>
+        }
+<span class="fc" id="L369">        return new NoteSearchResult(</span>
+<span class="fc" id="L370">                repository.searchByText(query, org.springframework.data.domain.PageRequest.of(0, k)),</span>
+                &quot;keyword&quot;);
+    }
+
+    /**
+     * Semantic pgvector pass over the note-store. Embeds the query and returns the
+     * nearest ACTIVE notes by cosine distance, or an empty list when embeddings are
+     * unavailable / nothing is within threshold. Shared by {@link #searchUnified}
+     * and {@link #searchHybrid} so both use one code path (and one privacy-complete
+     * projection).
+     *
+     * &lt;p&gt;Plain JDBC via {@link org.springframework.jdbc.core.JdbcTemplate} — the
+     * Hibernate native-query path throws &quot;No results were returned&quot; for this
+     * pgvector query on this driver. The embedding column itself is never read
+     * back; {@code privacy}/{@code status}/{@code scope} ARE now projected so the
+     * downstream B2 privacy filter (see {@link #searchHybrid}) can actually enforce
+     * on semantic hits — previously those columns were absent, so
+     * {@code getPrivacy()} was null and every local-only note slipped through.&lt;/p&gt;
+     */
+    private List&lt;MemoryNoteEntity&gt; semanticNoteHits(String query, int k) {
+        try {
+<span class="fc" id="L391">            float[] qv = embeddingClient.embed(query);</span>
+<span class="fc bfc" id="L392" title="All 2 branches covered.">            log.info(&quot;searchUnified diag: query='{}' qvLen={}&quot;, query, qv == null ? -1 : qv.length);</span>
+<span class="fc bfc" id="L393" title="All 6 branches covered.">            if (qv != null &amp;&amp; qv.length &gt; 0 &amp;&amp; jdbcTemplate != null) {</span>
+<span class="fc" id="L394">                StringBuilder sb = new StringBuilder(&quot;[&quot;);</span>
+<span class="fc bfc" id="L395" title="All 2 branches covered.">                for (int i = 0; i &lt; qv.length; i++) {</span>
+<span class="fc bfc" id="L396" title="All 2 branches covered.">                    if (i &gt; 0) {</span>
+<span class="fc" id="L397">                        sb.append(',');</span>
+                    }
+<span class="fc" id="L399">                    sb.append(qv[i]);</span>
+                }
+<span class="fc" id="L401">                sb.append(']');</span>
+                // Roadmap #11 — pinned notes rank ahead of non-pinned ones even in
+                // semantic search; &quot;pinned&quot; need not be SELECTed to be ORDERed by.
+<span class="fc" id="L404">                String sql = &quot;SELECT memory_id, title, category, body, vault_relative_path, created_at,&quot;</span>
+                        + &quot; privacy, scope, status&quot;
+                        + &quot; FROM memory_notes WHERE embedding IS NOT NULL&quot;
+                        + &quot; AND (status IS NULL OR status &lt;&gt; 'DELETED')&quot;
+                        + &quot; AND (embedding &lt;=&gt; CAST(? AS vector)) &lt;= ?&quot;
+                        + &quot; ORDER BY pinned DESC, embedding &lt;=&gt; CAST(? AS vector) LIMIT &quot; + k;
+<span class="fc" id="L410">                List&lt;java.util.Map&lt;String, Object&gt;&gt; rows =</span>
+<span class="fc" id="L411">                        jdbcTemplate.queryForList(sql, sb.toString(), 0.75, sb.toString());</span>
+<span class="fc bfc" id="L412" title="All 2 branches covered.">                if (!rows.isEmpty()) {</span>
+<span class="fc" id="L413">                    List&lt;MemoryNoteEntity&gt; notes = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L414" title="All 2 branches covered.">                    for (java.util.Map&lt;String, Object&gt; r : rows) {</span>
+<span class="fc" id="L415">                        MemoryNoteEntity n = new MemoryNoteEntity();</span>
+<span class="fc" id="L416">                        n.setMemoryId(str(r.get(&quot;memory_id&quot;)));</span>
+<span class="fc" id="L417">                        n.setTitle(str(r.get(&quot;title&quot;)));</span>
+<span class="fc" id="L418">                        n.setCategory(str(r.get(&quot;category&quot;)));</span>
+<span class="fc" id="L419">                        n.setBody(str(r.get(&quot;body&quot;)));</span>
+<span class="fc" id="L420">                        n.setVaultRelativePath(str(r.get(&quot;vault_relative_path&quot;)));</span>
+<span class="fc" id="L421">                        n.setPrivacy(str(r.get(&quot;privacy&quot;)));</span>
+<span class="fc" id="L422">                        n.setScope(str(r.get(&quot;scope&quot;)));</span>
+<span class="fc" id="L423">                        n.setStatus(str(r.get(&quot;status&quot;)));</span>
+<span class="fc" id="L424">                        Object ts = r.get(&quot;created_at&quot;);</span>
+<span class="fc bfc" id="L425" title="All 2 branches covered.">                        if (ts instanceof java.sql.Timestamp t) {</span>
+<span class="fc" id="L426">                            n.setCreatedAt(t.toInstant());</span>
+<span class="pc bpc" id="L427" title="1 of 2 branches missed.">                        } else if (ts instanceof java.time.Instant inst) {</span>
+<span class="fc" id="L428">                            n.setCreatedAt(inst);</span>
+                        }
+<span class="fc" id="L430">                        notes.add(n);</span>
+<span class="fc" id="L431">                    }</span>
+<span class="fc" id="L432">                    return notes;</span>
+                }
+            }
+<span class="fc" id="L435">        } catch (RuntimeException e) {</span>
+<span class="fc" id="L436">            log.warn(&quot;note semantic search failed, falling back to keyword: {}&quot;, e.getMessage());</span>
+<span class="fc" id="L437">        }</span>
+<span class="fc" id="L438">        return List.of();</span>
+    }
+
+    /**
+     * Roadmap — privacy-aware variant of {@link #searchUnified(String, int)}.
+     * Mirrors {@link MemoryService}'s B2 chunk-store filter: when the caller
+     * cannot receive {@code local-only} / {@code sensitive} content (e.g. the
+     * active provider is a remote/external LLM), matching notes flagged that
+     * way are dropped from the result set. Finance/health-scoped notes are
+     * always {@code local-only} (see {@link #resolvePrivacy}), so this is the
+     * guard that keeps them from reaching an external LLM through unified
+     * search / RAG context assembly.
+     */
+    public NoteSearchResult searchUnified(String query, int topK, boolean includeLocalOnly, boolean includeSensitive) {
+<span class="fc" id="L452">        NoteSearchResult raw = searchUnified(query, topK);</span>
+<span class="fc" id="L453">        List&lt;MemoryNoteEntity&gt; filtered = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L454" title="All 2 branches covered.">        for (MemoryNoteEntity candidate : raw.notes()) {</span>
+<span class="fc bfc" id="L455" title="All 2 branches covered.">            if (MemoryService.privacyAllowed(candidate.getPrivacy(), includeLocalOnly, includeSensitive)) {</span>
+<span class="fc" id="L456">                filtered.add(candidate);</span>
+            }
+<span class="fc" id="L458">        }</span>
+<span class="fc" id="L459">        return new NoteSearchResult(List.copyOf(filtered), raw.mode());</span>
+    }
+
+    /**
+     * Gate 8 — TRUE hybrid note retrieval: runs the semantic (pgvector) pass and
+     * the keyword (title/body ILIKE) pass &lt;em&gt;independently&lt;/em&gt; and fuses their
+     * rankings with {@link org.jarvis.memory.retrieval.ReciprocalRankFusion RRF}.
+     *
+     * &lt;p&gt;Unlike {@link #searchUnified}, which uses keyword only as a fallback when
+     * the semantic pass is empty, this method always considers both signals. That
+     * is what lifts cross-lingual / paraphrase recall: the multilingual embedding
+     * catches &quot;what time does the elephant dance&quot; ↔ &quot;the purple elephant dances at
+     * 17:42&quot; (and its ru/pl paraphrases), while the keyword pass anchors exact
+     * tokens the embedding model may rank low across languages (e.g. {@code 17:42}).
+     * Neither signal alone is reliable; their reciprocal-rank fusion is.&lt;/p&gt;
+     *
+     * &lt;p&gt;Privacy is enforced with the exact same B2 semantics as the chunk-store
+     * ({@link MemoryService#privacyAllowed}); {@code local-only} / {@code sensitive}
+     * notes are dropped unless the caller is permitted to receive them. Results are
+     * de-duplicated by {@code memoryId} and capped at {@code topK}.&lt;/p&gt;
+     *
+     * @return the fused, privacy-filtered notes plus the mode actually exercised
+     *         ({@code hybrid} when both signals contributed, else
+     *         {@code semantic} / {@code keyword} / {@code none})
+     */
+    public NoteSearchResult searchHybrid(String query, int topK,
+                                         boolean includeLocalOnly, boolean includeSensitive) {
+<span class="fc" id="L486">        int k = Math.min(Math.max(topK, 1), 50);</span>
+<span class="fc" id="L487">        List&lt;MemoryNoteEntity&gt; semantic = semanticNoteHits(query, k);</span>
+<span class="fc" id="L488">        List&lt;MemoryNoteEntity&gt; keyword =</span>
+<span class="fc" id="L489">                repository.searchByText(query, org.springframework.data.domain.PageRequest.of(0, k));</span>
+
+<span class="fc" id="L491">        Map&lt;String, MemoryNoteEntity&gt; byId = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L492">        List&lt;String&gt; semanticIds = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L493" title="All 2 branches covered.">        for (MemoryNoteEntity n : semantic) {</span>
+<span class="pc bpc" id="L494" title="1 of 2 branches missed.">            if (n.getMemoryId() != null) {</span>
+<span class="fc" id="L495">                byId.putIfAbsent(n.getMemoryId(), n);</span>
+<span class="fc" id="L496">                semanticIds.add(n.getMemoryId());</span>
+            }
+<span class="fc" id="L498">        }</span>
+<span class="fc" id="L499">        List&lt;String&gt; keywordIds = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L500" title="All 2 branches covered.">        for (MemoryNoteEntity n : keyword) {</span>
+<span class="pc bpc" id="L501" title="1 of 2 branches missed.">            if (n.getMemoryId() != null) {</span>
+<span class="fc" id="L502">                byId.putIfAbsent(n.getMemoryId(), n);</span>
+<span class="fc" id="L503">                keywordIds.add(n.getMemoryId());</span>
+            }
+<span class="fc" id="L505">        }</span>
+
+<span class="fc" id="L507">        List&lt;String&gt; fused = org.jarvis.memory.retrieval.ReciprocalRankFusion.fuse(</span>
+                org.jarvis.memory.retrieval.ReciprocalRankFusion.DEFAULT_K,
+<span class="fc" id="L509">                List.of(semanticIds, keywordIds));</span>
+
+<span class="fc" id="L511">        List&lt;MemoryNoteEntity&gt; ordered = new java.util.ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L512" title="All 2 branches covered.">        for (String id : fused) {</span>
+<span class="fc" id="L513">            MemoryNoteEntity n = byId.get(id);</span>
+<span class="pc bpc" id="L514" title="1 of 2 branches missed.">            if (n == null) {</span>
+<span class="nc" id="L515">                continue;</span>
+            }
+<span class="fc bfc" id="L517" title="All 2 branches covered.">            if (MemoryService.privacyAllowed(n.getPrivacy(), includeLocalOnly, includeSensitive)) {</span>
+<span class="fc" id="L518">                ordered.add(n);</span>
+            }
+<span class="pc bpc" id="L520" title="1 of 2 branches missed.">            if (ordered.size() &gt;= k) {</span>
+<span class="nc" id="L521">                break;</span>
+            }
+<span class="fc" id="L523">        }</span>
+<span class="fc" id="L524">        return new NoteSearchResult(List.copyOf(ordered),</span>
+<span class="fc bfc" id="L525" title="All 4 branches covered.">                hybridMode(!semanticIds.isEmpty(), !keywordIds.isEmpty()));</span>
+    }
+
+    private static String hybridMode(boolean semantic, boolean keyword) {
+<span class="fc bfc" id="L529" title="All 4 branches covered.">        if (semantic &amp;&amp; keyword) {</span>
+<span class="fc" id="L530">            return &quot;hybrid&quot;;</span>
+        }
+<span class="fc bfc" id="L532" title="All 2 branches covered.">        if (semantic) {</span>
+<span class="fc" id="L533">            return &quot;semantic&quot;;</span>
+        }
+<span class="fc bfc" id="L535" title="All 2 branches covered.">        if (keyword) {</span>
+<span class="fc" id="L536">            return &quot;keyword&quot;;</span>
+        }
+<span class="fc" id="L538">        return &quot;none&quot;;</span>
+    }
+
+    /** Edit an existing note in place (only non-null fields are applied), then re-embed. */
+    @Transactional
+    public MemoryNoteEntity update(String memoryId, MemoryNoteRequest request) {
+<span class="fc" id="L544">        MemoryNoteEntity note = repository.findById(memoryId).orElse(null);</span>
+<span class="fc bfc" id="L545" title="All 2 branches covered.">        if (note == null) {</span>
+<span class="fc" id="L546">            return null;</span>
+        }
+<span class="fc bfc" id="L548" title="All 4 branches covered.">        if (request.getTitle() != null &amp;&amp; !request.getTitle().isBlank()) {</span>
+<span class="fc" id="L549">            note.setTitle(request.getTitle().trim());</span>
+        }
+<span class="fc bfc" id="L551" title="All 2 branches covered.">        if (request.getSummary() != null) {</span>
+<span class="fc" id="L552">            note.setSummary(request.getSummary());</span>
+        }
+<span class="fc bfc" id="L554" title="All 2 branches covered.">        if (request.getBody() != null) {</span>
+<span class="fc" id="L555">            note.setBody(request.getBody());</span>
+        }
+<span class="fc bfc" id="L557" title="All 2 branches covered.">        if (request.getCategory() != null) {</span>
+<span class="fc" id="L558">            note.setCategory(request.getCategory().name());</span>
+        }
+<span class="fc bfc" id="L560" title="All 2 branches covered.">        if (request.getTags() != null) {</span>
+<span class="fc" id="L561">            note.setTags(new java.util.ArrayList&lt;&gt;(request.getTags()));</span>
+        }
+<span class="fc bfc" id="L563" title="All 2 branches covered.">        if (request.getScope() != null) {</span>
+<span class="fc" id="L564">            note.setScope(request.getScope().name());</span>
+        }
+        // Roadmap — re-assert the finance/health local-only guard on every edit,
+        // whether this request just changed the scope or the note already had a
+        // sensitive scope from an earlier write.
+<span class="fc bfc" id="L569" title="All 2 branches covered.">        if (isSensitiveScope(MemoryScope.fromString(note.getScope()))) {</span>
+<span class="fc" id="L570">            note.setPrivacy(&quot;local-only&quot;);</span>
+        }
+<span class="fc" id="L572">        Instant requestedExpiry = resolveExpiresAt(request, Instant.now());</span>
+<span class="fc bfc" id="L573" title="All 2 branches covered.">        if (requestedExpiry != null) {</span>
+<span class="fc" id="L574">            note.setExpiresAt(requestedExpiry);</span>
+        }
+<span class="fc" id="L576">        note.setUpdatedAt(Instant.now());</span>
+<span class="fc" id="L577">        note = repository.save(note);</span>
+<span class="fc" id="L578">        String relativePath = vaultWriter.write(note);</span>
+<span class="fc bfc" id="L579" title="All 2 branches covered.">        if (relativePath != null) {</span>
+<span class="fc" id="L580">            note.setVaultRelativePath(relativePath);</span>
+        }
+<span class="fc" id="L582">        note.setEmbedding(embeddingClient.embed(buildEmbeddingInput(note)));</span>
+<span class="fc" id="L583">        note = repository.save(note);</span>
+<span class="fc" id="L584">        emitAudit(AuditEventType.MEMORY_WRITTEN, note,</span>
+<span class="fc" id="L585">                Map.of(&quot;category&quot;, note.getCategory(), &quot;updated&quot;, true));</span>
+<span class="fc" id="L586">        return note;</span>
+    }
+
+    /**
+     * Roadmap #11 — mark/unmark a note as pinned. Pinned notes are excluded from
+     * {@link MemoryExpiryCleanupService}'s TTL sweep (see {@link
+     * MemoryNoteRepository#findByStatusAndExpiresAtBeforeAndPinnedFalse}) and
+     * ranked ahead of non-pinned notes in list/keyword/semantic search. Backs a
+     * voice &quot;pin this&quot; / &quot;unpin this&quot; command. Does not touch the vault mirror or
+     * re-embed — pin state is UI/voice metadata, not part of the note's content
+     * (same &quot;state change without a vault rewrite&quot; precedent as {@link
+     * #mergeDuplicate}).
+     *
+     * @return the updated note, or {@code null} if {@code memoryId} does not exist
+     */
+    @Transactional
+    public MemoryNoteEntity setPinned(String memoryId, boolean pinned) {
+<span class="fc" id="L603">        MemoryNoteEntity note = repository.findById(memoryId).orElse(null);</span>
+<span class="fc bfc" id="L604" title="All 2 branches covered.">        if (note == null) {</span>
+<span class="fc" id="L605">            return null;</span>
+        }
+<span class="fc" id="L607">        note.setPinned(pinned);</span>
+<span class="fc" id="L608">        note.setUpdatedAt(Instant.now());</span>
+<span class="fc" id="L609">        note = repository.save(note);</span>
+<span class="fc" id="L610">        emitAudit(AuditEventType.MEMORY_WRITTEN, note,</span>
+<span class="fc" id="L611">                Map.of(&quot;category&quot;, note.getCategory(), &quot;pinned&quot;, pinned));</span>
+<span class="fc" id="L612">        return note;</span>
+    }
+
+    /**
+     * Roadmap #11 — dedicated &quot;change scope&quot; operation (voice: &quot;move this to
+     * &amp;lt;scope&amp;gt;&quot;), distinct from the general {@link #update} PUT: only touches
+     * {@code scope} (and the privacy consequence below), never title/body/tags.
+     * Re-applies the finance/health local-only privacy guard from wave 4 (see
+     * {@link #isSensitiveScope}) exactly like {@link #update} does, so a note
+     * moved into {@code FINANCE}/{@code HEALTH} is forced back to {@code
+     * local-only} even if it previously had a more permissive privacy value.
+     *
+     * @return the updated note, or {@code null} if {@code memoryId} does not exist
+     * @throws IllegalArgumentException if {@code newScope} is {@code null}
+     */
+    @Transactional
+    public MemoryNoteEntity changeScope(String memoryId, MemoryScope newScope) {
+<span class="fc bfc" id="L629" title="All 2 branches covered.">        if (newScope == null) {</span>
+<span class="fc" id="L630">            throw new IllegalArgumentException(&quot;scope is required&quot;);</span>
+        }
+<span class="fc" id="L632">        MemoryNoteEntity note = repository.findById(memoryId).orElse(null);</span>
+<span class="fc bfc" id="L633" title="All 2 branches covered.">        if (note == null) {</span>
+<span class="fc" id="L634">            return null;</span>
+        }
+<span class="fc" id="L636">        note.setScope(newScope.name());</span>
+<span class="fc bfc" id="L637" title="All 2 branches covered.">        if (isSensitiveScope(newScope)) {</span>
+<span class="fc" id="L638">            note.setPrivacy(&quot;local-only&quot;);</span>
+        }
+<span class="pc bpc" id="L640" title="1 of 2 branches missed.">        if (note.getFrontmatter() != null) {</span>
+<span class="fc" id="L641">            note.getFrontmatter().put(&quot;privacy&quot;, note.getPrivacy());</span>
+        }
+<span class="fc" id="L643">        note.setUpdatedAt(Instant.now());</span>
+<span class="fc" id="L644">        note = repository.save(note);</span>
+<span class="fc" id="L645">        String relativePath = vaultWriter.write(note);</span>
+<span class="fc bfc" id="L646" title="All 2 branches covered.">        if (relativePath != null) {</span>
+<span class="fc" id="L647">            note.setVaultRelativePath(relativePath);</span>
+        }
+<span class="fc" id="L649">        note = repository.save(note);</span>
+<span class="fc" id="L650">        emitAudit(AuditEventType.MEMORY_WRITTEN, note,</span>
+<span class="fc" id="L651">                Map.of(&quot;category&quot;, note.getCategory(), &quot;scopeChanged&quot;, true, &quot;newScope&quot;, newScope.name()));</span>
+<span class="fc" id="L652">        return note;</span>
+    }
+
+    /** All active notes for this user — used by the data-export endpoint. */
+    public List&lt;MemoryNoteEntity&gt; exportAll() {
+<span class="fc" id="L657">        return repository.search(null, &quot;ACTIVE&quot;,</span>
+<span class="fc" id="L658">                org.springframework.data.domain.PageRequest.of(0, 500));</span>
+    }
+
+    /** Roadmap P1 #9 — scope-filtered variant of {@link #exportAll()}. */
+    public List&lt;MemoryNoteEntity&gt; exportAll(MemoryScope scope) {
+<span class="fc bfc" id="L663" title="All 2 branches covered.">        if (scope == null) {</span>
+<span class="fc" id="L664">            return exportAll();</span>
+        }
+<span class="fc" id="L666">        return repository.searchByCategoryAndScope(null, scope.name(), &quot;ACTIVE&quot;,</span>
+<span class="fc" id="L667">                org.springframework.data.domain.PageRequest.of(0, 500));</span>
+    }
+
+    private void emitAudit(AuditEventType type, MemoryNoteEntity note,
+                           Map&lt;String, Object&gt; payload) {
+<span class="fc" id="L672">        AuditPublisher publisher = auditProvider.getIfAvailable();</span>
+<span class="fc bfc" id="L673" title="All 2 branches covered.">        if (publisher == null) return;</span>
+<span class="fc" id="L674">        publisher.audit(type, null, null, null, note.getMemoryId(), payload);</span>
+<span class="fc" id="L675">    }</span>
+
+    /**
+     * Build the embedding input — title gets priority, then summary,
+     * then body. Capped at ~2k chars to keep embedding latency bounded.
+     */
+    private String buildEmbeddingInput(MemoryNoteEntity note) {
+<span class="fc" id="L682">        StringBuilder sb = new StringBuilder();</span>
+<span class="pc bpc" id="L683" title="1 of 2 branches missed.">        if (note.getTitle() != null) sb.append(note.getTitle()).append(&quot;\n&quot;);</span>
+<span class="fc bfc" id="L684" title="All 2 branches covered.">        if (note.getSummary() != null) sb.append(note.getSummary()).append(&quot;\n&quot;);</span>
+<span class="fc bfc" id="L685" title="All 2 branches covered.">        if (note.getBody() != null) sb.append(note.getBody());</span>
+<span class="pc bpc" id="L686" title="1 of 2 branches missed.">        if (sb.length() &gt; 2048) sb.setLength(2048);</span>
+<span class="fc" id="L687">        return sb.toString();</span>
+    }
+
+    private Map&lt;String, Object&gt; initialFrontmatter(String memoryId,
+                                                   MemoryCategory category,
+                                                   Instant createdAt,
+                                                   String source,
+                                                   String privacy,
+                                                   List&lt;String&gt; tags,
+                                                   List&lt;String&gt; linkedEntities,
+                                                   java.math.BigDecimal confidence) {
+<span class="fc" id="L698">        LinkedHashMap&lt;String, Object&gt; fm = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L699">        fm.put(&quot;type&quot;, &quot;memory&quot;);</span>
+<span class="fc" id="L700">        fm.put(&quot;memory_id&quot;, memoryId);</span>
+<span class="fc" id="L701">        fm.put(&quot;category&quot;, category.name());</span>
+<span class="fc bfc" id="L702" title="All 2 branches covered.">        fm.put(&quot;source&quot;, source == null ? &quot;jarvis&quot; : source);</span>
+<span class="fc" id="L703">        fm.put(&quot;created_at&quot;, createdAt.toString());</span>
+<span class="pc bpc" id="L704" title="1 of 2 branches missed.">        fm.put(&quot;privacy&quot;, privacy == null ? &quot;local-only&quot; : privacy);</span>
+<span class="fc bfc" id="L705" title="All 2 branches covered.">        fm.put(&quot;tags&quot;, tags == null ? List.of() : tags);</span>
+<span class="fc bfc" id="L706" title="All 2 branches covered.">        fm.put(&quot;linked_entities&quot;, linkedEntities == null ? List.of() : linkedEntities);</span>
+<span class="fc bfc" id="L707" title="All 2 branches covered.">        if (confidence != null) fm.put(&quot;confidence&quot;, confidence.toPlainString());</span>
+<span class="fc" id="L708">        fm.put(&quot;status&quot;, &quot;active&quot;);</span>
+<span class="fc" id="L709">        return fm;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

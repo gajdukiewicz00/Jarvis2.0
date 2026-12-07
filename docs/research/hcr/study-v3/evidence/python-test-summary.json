@@ -1,0 +1,24 @@
+{
+  "study": {
+    "tests": 79,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "coverage": {
+      "covered": 775,
+      "total": 1042,
+      "percent": 74.37619961612285
+    }
+  },
+  "all_hcr": {
+    "tests": 136,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "coverage": {
+      "covered": 1557,
+      "total": 1951,
+      "percent": 79.80522808815992
+    }
+  }
+}

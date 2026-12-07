@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClassificationClient.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.hcr</a> &gt; <span class="el_source">ClassificationClient.java</span></div><h1>ClassificationClient.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.hcr;
+
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationFeature;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.*;
+
+/** Thin transport to the existing local model, with the research prompts and grammar. */
+@Component
+public class ClassificationClient {
+    private final RestClient client;
+    private final String model;
+    private final JsonNode prompts;
+    private final JsonNode protocol;
+<span class="fc" id="L24">    private final ObjectMapper json = new ObjectMapper().enable(JsonParser.Feature.STRICT_DUPLICATE_DETECTION)</span>
+<span class="fc" id="L25">            .enable(DeserializationFeature.FAIL_ON_TRAILING_TOKENS);</span>
+
+    public ClassificationClient(@Value(&quot;${memory.hcr.llm-url:http://127.0.0.1:11434}&quot;) String url,
+                                @Value(&quot;${memory.hcr.model:qwen3-coder:30b-16k}&quot;) String model,
+<span class="fc" id="L29">                                @Value(&quot;${memory.hcr.timeout-ms:300000}&quot;) long timeoutMs) throws IOException {</span>
+<span class="fc" id="L30">        var factory = new SimpleClientHttpRequestFactory();</span>
+<span class="fc" id="L31">        factory.setConnectTimeout(Duration.ofSeconds(5));</span>
+<span class="fc" id="L32">        factory.setReadTimeout(Duration.ofMillis(timeoutMs));</span>
+<span class="fc" id="L33">        this.client = RestClient.builder().baseUrl(url).requestFactory(factory).build();</span>
+<span class="fc" id="L34">        this.model = model;</span>
+<span class="fc" id="L35">        try (var input = new ClassPathResource(&quot;hcr/prompts.json&quot;).getInputStream()) { prompts = json.readTree(input); }</span>
+<span class="fc" id="L36">        try (var input = new ClassPathResource(&quot;hcr/protocol.json&quot;).getInputStream()) { protocol = json.readTree(input); }</span>
+<span class="fc" id="L37">    }</span>
+
+    public List&lt;String&gt; classify(String text, boolean query) {
+        String response;
+        try {
+<span class="fc" id="L42">            response = client.post().uri(&quot;/v1/chat/completions&quot;).body(Map.of(</span>
+<span class="fc" id="L43">                    &quot;model&quot;, model, &quot;temperature&quot;, 0, &quot;max_tokens&quot;, 256, &quot;stream&quot;, false,</span>
+<span class="fc bfc" id="L44" title="All 2 branches covered.">                    &quot;messages&quot;, List.of(Map.of(&quot;role&quot;, &quot;system&quot;, &quot;content&quot;, prompts.path(query ? &quot;query&quot; : &quot;memory&quot;).asText()),</span>
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">                            Map.of(&quot;role&quot;, &quot;user&quot;, &quot;content&quot;, text.contains(&quot;/no_think&quot;) ? text : text + &quot; /no_think&quot;)),</span>
+<span class="fc" id="L46">                    &quot;response_format&quot;, protocol.path(&quot;generation&quot;).path(&quot;response_format&quot;)))</span>
+<span class="fc" id="L47">                    .retrieve().body(String.class);</span>
+<span class="fc" id="L48">        } catch (RestClientException e) { throw HcrException.unavailable(&quot;Classification provider&quot;); }</span>
+        try {
+<span class="fc" id="L50">            JsonNode envelope = json.readTree(response);</span>
+<span class="fc bfc" id="L51" title="All 2 branches covered.">            if (!model.equals(envelope.path(&quot;model&quot;).asText())) { throw HcrException.invalidModelOutput(); }</span>
+<span class="fc" id="L52">            JsonNode content = envelope.path(&quot;choices&quot;).path(0).path(&quot;message&quot;).path(&quot;content&quot;);</span>
+<span class="pc bpc" id="L53" title="1 of 2 branches missed.">            if (!content.isTextual()) { throw HcrException.invalidModelOutput(); }</span>
+<span class="fc" id="L54">            JsonNode payload = json.readTree(content.textValue());</span>
+<span class="pc bpc" id="L55" title="1 of 6 branches missed.">            if (!payload.isObject() || payload.size() != 1 || !payload.has(&quot;classifications&quot;)) {</span>
+<span class="fc" id="L56">                throw HcrException.invalidModelOutput();</span>
+            }
+<span class="fc" id="L58">            JsonNode values = payload.get(&quot;classifications&quot;);</span>
+<span class="fc bfc" id="L59" title="All 4 branches covered.">            if (!values.isArray() || values.size() != 3) { throw HcrException.invalidModelOutput(); }</span>
+<span class="fc" id="L60">            List&lt;String&gt; result = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">            for (JsonNode value : values) {</span>
+<span class="fc bfc" id="L62" title="All 4 branches covered.">                if (!value.isTextual() || value.textValue().isBlank()) { throw HcrException.invalidModelOutput(); }</span>
+<span class="fc" id="L63">                result.add(value.textValue().strip());</span>
+<span class="fc" id="L64">            }</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">            if (new HashSet&lt;&gt;(result).size() != 3) { throw HcrException.invalidModelOutput(); }</span>
+<span class="fc" id="L66">            return List.copyOf(result);</span>
+<span class="fc" id="L67">        } catch (HcrException e) { throw e; }</span>
+<span class="fc" id="L68">        catch (Exception e) { throw HcrException.invalidModelOutput(); }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

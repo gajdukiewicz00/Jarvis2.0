@@ -1,0 +1,150 @@
+{
+  "isolation_checks": [
+    {
+      "case": 1,
+      "operation": "semantic",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 2,
+      "operation": "classification",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 3,
+      "operation": "hybrid",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 4,
+      "operation": "evidence",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 5,
+      "operation": "delete",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 6,
+      "operation": "query_cache",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 7,
+      "operation": "result_cache",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 8,
+      "operation": "semantic",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 9,
+      "operation": "classification",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 10,
+      "operation": "hybrid",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 11,
+      "operation": "evidence",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 12,
+      "operation": "delete",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 13,
+      "operation": "query_cache",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 14,
+      "operation": "result_cache",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 15,
+      "operation": "semantic",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 16,
+      "operation": "classification",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 17,
+      "operation": "hybrid",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 18,
+      "operation": "evidence",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 19,
+      "operation": "delete",
+      "status": "PASS",
+      "result": "forbidden"
+    },
+    {
+      "case": 20,
+      "operation": "query_cache",
+      "status": "PASS",
+      "result": "forbidden"
+    }
+  ],
+  "negative_checks": 20,
+  "leaks": 0,
+  "same_id_in_two_namespaces": "distinct originals and caches verified",
+  "models": "real frozen pilot E5 vectors and Ollama descriptions",
+  "deletion": {
+    "memory_id": "shared-id",
+    "namespace": "checks_a",
+    "status": "deleted",
+    "active_derivatives_remaining": 0,
+    "elapsed_ms": 1.104407012462616,
+    "exports_and_backups": "not erased; separate retention policy applies"
+  },
+  "remaining_rows": {
+    "conversation_message": 0,
+    "hcr_memory": 0,
+    "memory_chunk": 0,
+    "hcr_classification": 0,
+    "study_record": 0,
+    "study_cache": 0
+  },
+  "post_delete_searches": {
+    "semantic": [],
+    "classification": [],
+    "hybrid": []
+  },
+  "snapshot_invalidated": true
+}

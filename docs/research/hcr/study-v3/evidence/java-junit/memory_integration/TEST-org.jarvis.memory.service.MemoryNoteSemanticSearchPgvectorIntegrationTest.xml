@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-failsafe-plugin/xsd/failsafe-test-report-3.0.xsd" version="3.0" name="org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest" time="4.03" tests="2" errors="0" skipped="0" failures="0">
+  <testcase name="savedNoteIsFoundBySemanticParaphraseCrossLingual" classname="org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest" time="1.279">
+    </testcase>
+  <testcase name="localOnlyNoteExcludedForRemoteProvider" classname="org.jarvis.memory.service.MemoryNoteSemanticSearchPgvectorIntegrationTest" time="1.023">
+    </testcase>
+</testsuite>

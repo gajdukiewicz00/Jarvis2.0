@@ -1,0 +1,422 @@
+{
+  "mode": "hybrid",
+  "namespace": "main",
+  "status": "success",
+  "hits": [
+    {
+      "memory_id": "main-s01-m5",
+      "rank": 1,
+      "score": 0.03278688524590164,
+      "text": "Aster project archive MX001-K: the signed launch checklist is kept in the south room 100 cabinet, drawer 1.",
+      "scenario_id": "main-s01",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s01-m5",
+          "rank": 1,
+          "score": 0.9085136381234671
+        },
+        "classification": {
+          "memory_id": "main-s01-m5",
+          "rank": 1,
+          "score": 0.9314032278772321
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032278772321
+      }
+    },
+    {
+      "memory_id": "main-s08-m5",
+      "rank": 2,
+      "score": 0.030776515151515152,
+      "text": "Hazel project archive MX008-K: the signed launch checklist is kept in the south room 107 cabinet, drawer 2.",
+      "scenario_id": "main-s08",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s08-m5",
+          "rank": 6,
+          "score": 0.8688290793401567
+        },
+        "classification": {
+          "memory_id": "main-s08-m5",
+          "rank": 4,
+          "score": 0.9314032278772321
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032278772321
+      }
+    },
+    {
+      "memory_id": "main-s06-m5",
+      "rank": 3,
+      "score": 0.03057889822595705,
+      "text": "Fennel project archive MX006-K: the signed launch checklist is kept in the south room 105 cabinet, drawer 3.",
+      "scenario_id": "main-s06",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s06-m5",
+          "rank": 8,
+          "score": 0.8642218789922086
+        },
+        "classification": {
+          "memory_id": "main-s06-m5",
+          "rank": 3,
+          "score": 0.9314032278772321
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032278772321
+      }
+    },
+    {
+      "memory_id": "main-s03-m5",
+      "rank": 4,
+      "score": 0.03021353930031804,
+      "text": "Cobalt project archive MX003-K: the signed launch checklist is kept in the south room 102 cabinet, drawer 3.",
+      "scenario_id": "main-s03",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s03-m5",
+          "rank": 11,
+          "score": 0.8588903630441226
+        },
+        "classification": {
+          "memory_id": "main-s03-m5",
+          "rank": 2,
+          "score": 0.9314032278772321
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "signed launch checklist storage",
+        "query_description": "Launch checklist storage",
+        "score": 0.9314032278772321
+      }
+    },
+    {
+      "memory_id": "main-s10-m5",
+      "rank": 5,
+      "score": 0.030117753623188408,
+      "text": "Juniper project archive MX010-K: the signed launch checklist is kept in the south room 109 cabinet, drawer 1.",
+      "scenario_id": "main-s10",
+      "branches": {
+        "semantic": {
+          "memory_id": "main-s10-m5",
+          "rank": 4,
+          "score": 0.8711128311686036
+        },
+        "classification": {
+          "memory_id": "main-s10-m5",
+          "rank": 9,
+          "score": 0.8959479990036504
+        }
+      },
+      "matched_descriptions": {
+        "memory_description": "signed documentation archive",
+        "query_description": "Signed document repository",
+        "score": 0.8959479990036504
+      }
+    }
+  ],
+  "branch_candidates": {
+    "semantic": [
+      {
+        "memory_id": "main-s01-m5",
+        "rank": 1,
+        "score": 0.9085136381234671
+      },
+      {
+        "memory_id": "main-s01-m6",
+        "rank": 2,
+        "score": 0.8819474648268557
+      },
+      {
+        "memory_id": "main-s01-m2",
+        "rank": 3,
+        "score": 0.8813555382066324
+      },
+      {
+        "memory_id": "main-s10-m5",
+        "rank": 4,
+        "score": 0.8711128311686036
+      },
+      {
+        "memory_id": "main-s02-m5",
+        "rank": 5,
+        "score": 0.8691158450703805
+      },
+      {
+        "memory_id": "main-s08-m5",
+        "rank": 6,
+        "score": 0.8688290793401567
+      },
+      {
+        "memory_id": "main-s05-m5",
+        "rank": 7,
+        "score": 0.8669816930901011
+      },
+      {
+        "memory_id": "main-s06-m5",
+        "rank": 8,
+        "score": 0.8642218789922086
+      },
+      {
+        "memory_id": "main-s09-m5",
+        "rank": 9,
+        "score": 0.863904390814773
+      },
+      {
+        "memory_id": "main-s04-m5",
+        "rank": 10,
+        "score": 0.8622055896153007
+      },
+      {
+        "memory_id": "main-s03-m5",
+        "rank": 11,
+        "score": 0.8588903630441226
+      },
+      {
+        "memory_id": "main-s07-m5",
+        "rank": 12,
+        "score": 0.8585768426312913
+      },
+      {
+        "memory_id": "main-s10-m6",
+        "rank": 13,
+        "score": 0.8323274554620778
+      },
+      {
+        "memory_id": "main-s02-m2",
+        "rank": 14,
+        "score": 0.831169734527486
+      },
+      {
+        "memory_id": "main-s08-m2",
+        "rank": 15,
+        "score": 0.8311134081415306
+      },
+      {
+        "memory_id": "main-s02-m6",
+        "rank": 16,
+        "score": 0.8307146035773034
+      },
+      {
+        "memory_id": "main-s08-m6",
+        "rank": 17,
+        "score": 0.8303225737617881
+      },
+      {
+        "memory_id": "main-s10-m2",
+        "rank": 18,
+        "score": 0.8296985727728279
+      },
+      {
+        "memory_id": "main-s01-m1",
+        "rank": 19,
+        "score": 0.828788374996535
+      },
+      {
+        "memory_id": "main-s06-m6",
+        "rank": 20,
+        "score": 0.8274725984085936
+      }
+    ],
+    "classification": [
+      {
+        "memory_id": "main-s01-m5",
+        "rank": 1,
+        "score": 0.9314032278772321
+      },
+      {
+        "memory_id": "main-s03-m5",
+        "rank": 2,
+        "score": 0.9314032278772321
+      },
+      {
+        "memory_id": "main-s06-m5",
+        "rank": 3,
+        "score": 0.9314032278772321
+      },
+      {
+        "memory_id": "main-s08-m5",
+        "rank": 4,
+        "score": 0.9314032278772321
+      },
+      {
+        "memory_id": "main-s09-m5",
+        "rank": 5,
+        "score": 0.9314032278772321
+      },
+      {
+        "memory_id": "main-s04-m5",
+        "rank": 6,
+        "score": 0.8975099982315319
+      },
+      {
+        "memory_id": "main-s07-m5",
+        "rank": 7,
+        "score": 0.8975099982315319
+      },
+      {
+        "memory_id": "main-s02-m5",
+        "rank": 8,
+        "score": 0.8959479990036504
+      },
+      {
+        "memory_id": "main-s10-m5",
+        "rank": 9,
+        "score": 0.8959479990036504
+      },
+      {
+        "memory_id": "main-s41-m5",
+        "rank": 10,
+        "score": 0.8935707807540957
+      },
+      {
+        "memory_id": "main-s44-m5",
+        "rank": 11,
+        "score": 0.8935707807540957
+      },
+      {
+        "memory_id": "main-s45-m5",
+        "rank": 12,
+        "score": 0.8935707807540957
+      },
+      {
+        "memory_id": "main-s48-m5",
+        "rank": 13,
+        "score": 0.8935707807540957
+      },
+      {
+        "memory_id": "main-s50-m5",
+        "rank": 14,
+        "score": 0.8935707807540957
+      },
+      {
+        "memory_id": "main-s01-m2",
+        "rank": 15,
+        "score": 0.8748560100965488
+      },
+      {
+        "memory_id": "main-s05-m5",
+        "rank": 16,
+        "score": 0.8704131322852906
+      },
+      {
+        "memory_id": "main-s41-m2",
+        "rank": 17,
+        "score": 0.8657463352982598
+      },
+      {
+        "memory_id": "main-s50-m2",
+        "rank": 18,
+        "score": 0.8588302815657701
+      },
+      {
+        "memory_id": "main-s43-m2",
+        "rank": 19,
+        "score": 0.8578187908042213
+      },
+      {
+        "memory_id": "main-s33-m6",
+        "rank": 20,
+        "score": 0.8562239408493042
+      }
+    ]
+  },
+  "cache_status": "miss",
+  "config_hash": "e7e734f812a0ee7693de2b5273271092c0b428efb031aa0dbeda17d43a3b2b5a",
+  "error_type": null,
+  "query_descriptions": [
+    "Aster project documentation",
+    "Launch checklist storage",
+    "Signed document repository"
+  ],
+  "query_provenance": {
+    "classifications": [
+      "Aster project documentation",
+      "Launch checklist storage",
+      "Signed document repository"
+    ],
+    "raw_response": "{\n  \"classifications\": [\n    \"Aster project documentation\",\n    \"Launch checklist storage\",\n    \"Signed document repository\"\n  ]\n}",
+    "model": "qwen3-coder:30b-16k",
+    "usage": {
+      "prompt": 114,
+      "completion": 30,
+      "total": 144
+    },
+    "elapsed_ms": 581.863406,
+    "input_sha256": "7b51f07c631ceb2c7c22e1faa373c6f615fca9ed3b9a7e2e02f7f20f6cd1bf00",
+    "prompt_sha256": "68ced86eb285c3b778672ec239f99def8d2a6f7845cdc6d35d0b3440a5eab5f7",
+    "provider": "local Ollama via existing Jarvis LlmClient",
+    "model_digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e",
+    "prompt_version": "hcr-study-v3.3",
+    "parameters": {
+      "base_url": "http://127.0.0.1:11434",
+      "model": "qwen3-coder:30b-16k",
+      "model_digest": "e97f2035e1a9b0f93f8a5440ddda8b037a7cf2f1efd7f3434e803d006261103e",
+      "temperature": 0.0,
+      "max_tokens": 256,
+      "timeout_seconds": 25,
+      "seed": null,
+      "client": "org.jarvis.llm.client.LlmClient",
+      "client_appends_no_think": true,
+      "inherited_server_parameters": {
+        "top_p": 0.8,
+        "top_k": 20,
+        "repeat_penalty": 1.05,
+        "num_ctx": 16384
+      },
+      "parameter_note": "Existing LlmClient sends temperature and max_tokens, appends /no_think; no explicit seed. Remaining decoding settings come from pinned Ollama model definition captured in runtime.json. Version2: experimental transport supplies explicit JSON schema response_format around the same existing LlmClient.",
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "hcr_classifications",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "classifications": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^\\S+(?:\\s+\\S+){0,7}$"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "classifications"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "max_attempts": 3
+    },
+    "created_at": "2026-12-06T22:17:16.272949+00:00",
+    "status": "ready",
+    "config_hash": "e7e734f812a0ee7693de2b5273271092c0b428efb031aa0dbeda17d43a3b2b5a",
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "ready",
+        "elapsed_ms": 803.8728637620807,
+        "usage": {
+          "prompt": 114,
+          "completion": 30,
+          "total": 144
+        }
+      }
+    ]
+  },
+  "representation_elapsed_ms": 3542.8258143365383,
+  "elapsed_ms": 3577.525201253593
+}

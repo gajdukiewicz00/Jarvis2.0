@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemorySearchAuditService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.audit</a> &gt; <span class="el_source">MemorySearchAuditService.java</span></div><h1>MemorySearchAuditService.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.audit;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.memory.dto.SearchRequest;
+import org.jarvis.memory.dto.SearchResponse;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DataAccessException;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Instant;
+import java.util.HexFormat;
+import java.util.List;
+
+/**
+ * Records one row in {@code memory_search_audit} per /memory/search call.
+ *
+ * &lt;p&gt;Failures are intentionally swallowed: the search response must never
+ * be degraded by the audit path. The contract is &quot;best-effort&quot;.&lt;/p&gt;
+ *
+ * &lt;p&gt;The query body is hashed (SHA-256) and only optionally excerpted, gated
+ * by {@code logging.pii.allowQuerySnippet}. No note bodies are stored —
+ * only chunk ids and (in a future patch) note paths.&lt;/p&gt;
+ */
+<span class="fc" id="L30">@Slf4j</span>
+@Service
+@RequiredArgsConstructor
+public class MemorySearchAuditService {
+
+    private final MemorySearchAuditRepository repository;
+
+    @Value(&quot;${logging.pii.allowQuerySnippet:false}&quot;)
+    private boolean allowQuerySnippet;
+
+    @Value(&quot;${logging.pii.querySnippetMaxLength:32}&quot;)
+    private int querySnippetMaxLength;
+
+    /**
+     * Persist one audit row. Runs in a new transaction so a search-time
+     * commit failure does not roll back the search itself, and so an
+     * audit failure cannot trigger a re-throw of {@code TransactionSystemException}
+     * upward.
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    public void record(SearchRequest request,
+                       SearchResponse response,
+                       String selectedModel,
+                       boolean rerankUsed,
+                       String correlationId) {
+        try {
+<span class="fc" id="L56">            String queryHash = sha256Hex(request.getQuery());</span>
+<span class="fc" id="L57">            String excerpt = excerptOrNull(request.getQuery());</span>
+<span class="fc bfc" id="L58" title="All 2 branches covered.">            List&lt;String&gt; chunkIds = response.getChunks() == null</span>
+<span class="fc" id="L59">                    ? List.of()</span>
+<span class="fc" id="L60">                    : response.getChunks().stream()</span>
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">                            .map(c -&gt; c.getId() == null ? null : c.getId().toString())</span>
+<span class="fc" id="L62">                            .filter(java.util.Objects::nonNull)</span>
+<span class="fc" id="L63">                            .toList();</span>
+
+<span class="fc" id="L65">            MemorySearchAuditEntity row = MemorySearchAuditEntity.builder()</span>
+<span class="fc" id="L66">                    .userId(request.getUserId())</span>
+<span class="fc" id="L67">                    .queryHash(queryHash)</span>
+<span class="fc" id="L68">                    .queryExcerpt(excerpt)</span>
+<span class="fc" id="L69">                    .selectedModel(selectedModel)</span>
+<span class="fc" id="L70">                    .retrievalMode(safe(response.getRetrievalMode(), &quot;unknown&quot;))</span>
+<span class="fc" id="L71">                    .rerankUsed(rerankUsed)</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">                    .topK(request.getTopK() &gt; 0 ? request.getTopK() : 0)</span>
+<span class="fc bfc" id="L73" title="All 2 branches covered.">                    .resultCount(response.getChunks() == null ? 0 : response.getChunks().size())</span>
+<span class="fc" id="L74">                    .retrievedNotePaths(List.of())</span>
+<span class="fc" id="L75">                    .retrievedChunkIds(chunkIds)</span>
+<span class="fc" id="L76">                    .processingTimeMs(toIntOrNull(response.getProcessingTimeMs()))</span>
+<span class="fc" id="L77">                    .correlationId(correlationId)</span>
+<span class="fc" id="L78">                    .createdAt(Instant.now())</span>
+<span class="fc" id="L79">                    .build();</span>
+
+<span class="fc" id="L81">            repository.save(row);</span>
+<span class="fc" id="L82">        } catch (DataAccessException ex) {</span>
+<span class="fc" id="L83">            log.warn(&quot;[{}] memory_search_audit insert failed: {}&quot;, correlationId, ex.getMessage());</span>
+<span class="fc" id="L84">        } catch (RuntimeException ex) {</span>
+<span class="fc" id="L85">            log.warn(&quot;[{}] memory_search_audit unexpected error: {}&quot;, correlationId, ex.getMessage(), ex);</span>
+<span class="fc" id="L86">        }</span>
+<span class="fc" id="L87">    }</span>
+
+    private String excerptOrNull(String query) {
+<span class="pc bpc" id="L90" title="2 of 6 branches missed.">        if (!allowQuerySnippet || query == null || query.isBlank()) {</span>
+<span class="fc" id="L91">            return null;</span>
+        }
+<span class="fc" id="L93">        int max = Math.max(0, querySnippetMaxLength);</span>
+<span class="fc bfc" id="L94" title="All 2 branches covered.">        if (max == 0) {</span>
+<span class="fc" id="L95">            return null;</span>
+        }
+<span class="pc bpc" id="L97" title="1 of 2 branches missed.">        return query.length() &lt;= max ? query : query.substring(0, max);</span>
+    }
+
+    static String sha256Hex(String input) {
+        try {
+<span class="fc" id="L102">            MessageDigest digest = MessageDigest.getInstance(&quot;SHA-256&quot;);</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">            byte[] bytes = digest.digest((input == null ? &quot;&quot; : input).getBytes(StandardCharsets.UTF_8));</span>
+<span class="fc" id="L104">            return HexFormat.of().formatHex(bytes);</span>
+<span class="nc" id="L105">        } catch (NoSuchAlgorithmException ex) {</span>
+<span class="nc" id="L106">            throw new IllegalStateException(&quot;SHA-256 unavailable&quot;, ex);</span>
+        }
+    }
+
+    private static String safe(String value, String fallback) {
+<span class="pc bpc" id="L111" title="1 of 4 branches missed.">        return value == null || value.isBlank() ? fallback : value;</span>
+    }
+
+    private static Integer toIntOrNull(long value) {
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">        if (value &lt; 0) {</span>
+<span class="nc" id="L116">            return null;</span>
+        }
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">        return value &gt; Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) value;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

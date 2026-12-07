@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ScreenContextProperties.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.cv</a> &gt; <span class="el_source">ScreenContextProperties.java</span></div><h1>ScreenContextProperties.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.cv;
+
+import lombok.Getter;
+import lombok.Setter;
+import org.jarvis.events.EventTopics;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+/**
+ * Configuration for the CV screen-context memory consumer
+ * ({@code jarvis.memory.cv.*}).
+ */
+@Getter
+@Setter
+@ConfigurationProperties(prefix = &quot;jarvis.memory.cv&quot;)
+<span class="fc" id="L15">public class ScreenContextProperties {</span>
+
+    /** Master switch for the screen-context Kafka consumer. */
+<span class="fc" id="L18">    private boolean enabled = true;</span>
+
+    /** Topic to consume. Shared constant with the producer. */
+<span class="fc" id="L21">    private String topic = EventTopics.CV_SCREEN_CONTEXT;</span>
+
+    /** Consumer group id (separate from the audit projector group). */
+<span class="fc" id="L24">    private String consumerGroup = &quot;cv-screen-context-projector&quot;;</span>
+
+    /**
+     * Persist the raw screenshot bytes when the file referenced by the event
+     * is readable by this process. In a clustered deployment the consumer pod
+     * usually cannot read the producer host's file, so bytes stay null and
+     * only the path is kept. Default true for the local same-host runtime.
+     */
+<span class="fc" id="L32">    private boolean storeRawScreenshot = true;</span>
+
+    /** Hard cap on stored screenshot size (bytes). Larger files store path only. */
+<span class="fc" id="L35">    private long maxScreenshotBytes = 8L * 1024 * 1024;</span>
+
+    /**
+     * Embed the OCR text into pgvector for later semantic recall. Requires a
+     * reachable local embedding-service; failures degrade gracefully (the row
+     * is still persisted with a null embedding).
+     */
+<span class="fc" id="L42">    private boolean embed = true;</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

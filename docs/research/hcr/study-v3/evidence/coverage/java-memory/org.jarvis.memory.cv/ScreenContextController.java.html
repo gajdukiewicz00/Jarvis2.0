@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ScreenContextController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.cv</a> &gt; <span class="el_source">ScreenContextController.java</span></div><h1>ScreenContextController.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.cv;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Read API for persisted CV screen-context observations.
+ *
+ * &lt;ul&gt;
+ *   &lt;li&gt;{@code GET /api/v1/memory/cv/screen-context/recent?userId=&amp;limit=}
+ *       — recent observations, newest first (no raw image bytes).&lt;/li&gt;
+ *   &lt;li&gt;{@code GET /api/v1/memory/cv/screen-context/{id}} — single row metadata.&lt;/li&gt;
+ * &lt;/ul&gt;
+ *
+ * Auth is enforced at the api-gateway edge.
+ */
+@RestController
+@RequestMapping(&quot;/api/v1/memory/cv/screen-context&quot;)
+@RequiredArgsConstructor
+public class ScreenContextController {
+
+    private static final int MAX_LIMIT = 200;
+
+    private final ScreenContextObservationRepository repository;
+
+    @GetMapping(&quot;/recent&quot;)
+    public List&lt;ScreenContextView&gt; recent(
+            @RequestParam(required = false) String userId,
+            @RequestParam(required = false, defaultValue = &quot;20&quot;) int limit) {
+<span class="nc" id="L41">        int capped = Math.max(1, Math.min(limit, MAX_LIMIT));</span>
+<span class="nc" id="L42">        return repository.findRecent(userId, PageRequest.of(0, capped))</span>
+<span class="nc" id="L43">                .stream().map(ScreenContextView::of).toList();</span>
+    }
+
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;ScreenContextView&gt; byId(@PathVariable UUID id) {
+<span class="nc" id="L48">        return repository.findById(id)</span>
+<span class="nc" id="L49">                .map(ScreenContextView::of)</span>
+<span class="nc" id="L50">                .map(ResponseEntity::ok)</span>
+<span class="nc" id="L51">                .orElseGet(() -&gt; ResponseEntity.notFound().build());</span>
+    }
+
+    /** Projection that never exposes raw screenshot bytes over the wire. */
+<span class="nc" id="L55">    public record ScreenContextView(</span>
+            UUID id,
+            String userId,
+            Instant capturedAt,
+            Instant receivedAt,
+            String displayServer,
+            String activeWindowTitle,
+            String activeProcessName,
+            List&lt;String&gt; semanticTags,
+            String ocrText,
+            List&lt;Map&lt;String, Object&gt;&gt; uiElements,
+            List&lt;Map&lt;String, Object&gt;&gt; objects,
+            String screenshotPath,
+            boolean hasScreenshotBytes,
+            boolean hasEmbedding,
+            String engine,
+            boolean success
+    ) {
+        static ScreenContextView of(ScreenContextObservationEntity e) {
+<span class="nc" id="L74">            return new ScreenContextView(</span>
+<span class="nc" id="L75">                    e.getId(), e.getUserId(), e.getCapturedAt(), e.getReceivedAt(),</span>
+<span class="nc" id="L76">                    e.getDisplayServer(), e.getActiveWindowTitle(), e.getActiveProcessName(),</span>
+<span class="nc" id="L77">                    e.getSemanticTags(), e.getOcrText(), e.getUiElements(), e.getObjects(),</span>
+<span class="nc" id="L78">                    e.getScreenshotPath(),</span>
+<span class="nc bnc" id="L79" title="All 4 branches missed.">                    e.getScreenshotBytes() != null &amp;&amp; e.getScreenshotBytes().length &gt; 0,</span>
+<span class="nc bnc" id="L80" title="All 4 branches missed.">                    e.getEmbedding() != null &amp;&amp; e.getEmbedding().length &gt; 0,</span>
+<span class="nc" id="L81">                    e.getEngine(), e.isSuccess());</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

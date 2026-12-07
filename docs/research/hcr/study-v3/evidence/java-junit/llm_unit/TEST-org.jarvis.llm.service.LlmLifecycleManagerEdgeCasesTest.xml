@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest" time="0.007" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="onApplicationReadyWithLlmDisabledStaysDown" classname="org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest" time="0.0" />
+  <testcase name="onApplicationReadyWithHealthyBackendReachesReady" classname="org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest" time="0.001">
+    </testcase>
+  <testcase name="refreshStateWithMemoryEnabledAndHealthyMemoryReachesReady" classname="org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest" time="0.001">
+    </testcase>
+  <testcase name="refreshStateWithUnavailableBackendUsesFallbackReason" classname="org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest" time="0.001">
+    </testcase>
+  <testcase name="refreshStateSwallowsHealthCheckException" classname="org.jarvis.llm.service.LlmLifecycleManagerEdgeCasesTest" time="0.001">
+    </testcase>
+</testsuite>

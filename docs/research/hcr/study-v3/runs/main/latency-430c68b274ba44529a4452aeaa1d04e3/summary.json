@@ -1,0 +1,112 @@
+{
+  "environment": {
+    "at": "2026-12-06T22:15:54.450291+00:00",
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.39",
+    "python": "3.10.20",
+    "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  20\nOn-line CPU(s) list:                     0-19\nVendor ID:                               GenuineIntel\nModel name:                              12th Gen Intel(R) Core(TM) i7-12700KF\nCPU family:                              6\nModel:                                   151\nThread(s) per core:                      2\nCore(s) per socket:                      12\nSocket(s):                               1\nStepping:                                2\nCPU(s) scaling MHz:                      83%\nCPU max MHz:                             5000.0000\nCPU min MHz:                             800.0000\nBogoMIPS:                                7219.20\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize arch_lbr ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nL1d cache:                               512 KiB (12 instances)\nL1i cache:                               512 KiB (12 instances)\nL2 cache:                                12 MiB (9 instances)\nL3 cache:                                25 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-19\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Mitigation; IBPB before exit to userspace",
+    "gpu": "NVIDIA GeForce RTX 5070, 12227 MiB, 595.84",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-24.04.1-Ubuntu)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-24.04.1-Ubuntu, mixed mode, sharing)",
+    "packages": {
+      "torch": "2.6.0+cpu",
+      "transformers": "4.57.6",
+      "sentence-transformers": "2.3.1",
+      "numpy": "1.26.4",
+      "psycopg": "3.2.12",
+      "pytest": "8.3.5",
+      "huggingface-hub": "0.36.2"
+    },
+    "postgresql": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "pgvector": "0.8.6",
+    "network": "all generation and DB connections use loopback; embedding weights cached locally",
+    "concurrency": 1,
+    "provider_billing": "local unpaid inference; electricity cost not measured",
+    "commit": "0c2402afd536f2a6fdf3d1c213fbe1f42ab358b8",
+    "branch": "diploma/hcr-main-study-v3"
+  },
+  "scope": "fresh end-to-end generation, actual E5 encoding, SQL and source resolution; warm weights; query/result/text-embedding caches disabled",
+  "modes": {
+    "semantic": {
+      "attempts": 300,
+      "successes": 300,
+      "failures": 0,
+      "p50_seconds": 0.02761355321854353,
+      "p95_seconds": 0.03231952451169491,
+      "maximum_seconds": 0.05013739038258791,
+      "p95_target_met": true,
+      "quality_including_failures": {
+        "queries": 300,
+        "failures": 0,
+        "hit_at_5": 0.9,
+        "recall_at_5": 0.8449999999999996,
+        "mrr_at_5": 0.8475000000000001,
+        "all_sources_count": 231
+      }
+    },
+    "classification": {
+      "attempts": 300,
+      "successes": 300,
+      "failures": 0,
+      "p50_seconds": 0.6924527357332408,
+      "p95_seconds": 0.8583665128797295,
+      "maximum_seconds": 1.1072621466591954,
+      "p95_target_met": true,
+      "quality_including_failures": {
+        "queries": 300,
+        "failures": 0,
+        "hit_at_5": 0.49,
+        "recall_at_5": 0.42,
+        "mrr_at_5": 0.3087777777777779,
+        "all_sources_count": 105
+      }
+    },
+    "hybrid": {
+      "attempts": 300,
+      "successes": 300,
+      "failures": 0,
+      "p50_seconds": 0.6362418052740395,
+      "p95_seconds": 0.794709825096652,
+      "maximum_seconds": 1.0530988201498985,
+      "p95_target_met": true,
+      "quality_including_failures": {
+        "queries": 300,
+        "failures": 0,
+        "hit_at_5": 0.7333333333333333,
+        "recall_at_5": 0.6394444444444445,
+        "mrr_at_5": 0.5971111111111111,
+        "all_sources_count": 162
+      }
+    }
+  },
+  "cache_policy": {
+    "recorded_at": "2026-12-06T22:08:57.338765+00:00",
+    "purpose": "NFR01 fresh query measurement; separate from frozen quality comparison",
+    "adapter_source_sha256": "8403746d044bbc6860738c88aa18406f9791e4260ba1364cdb6820db59dfe988",
+    "frozen_quality_source_sha256": {
+      "apps/embedding-service-py/app/embedder.py": "675cb56c1bd235a29b198fdb3cc3b55e223f0f34f0b3ca8c5040c867f0c543a0",
+      "apps/llm-service/src/main/java/org/jarvis/llm/client/LlmClient.java": "5d82f561e5d9b97af67e5eea0756e45ef2143273f3525db3c4134b0e2af05e28",
+      "apps/memory-service/src/main/java/org/jarvis/memory/service/ChunkingService.java": "b832c38b9170934a0d176761aec90aefef54d92bb4f9c7b22dbb27040af00903",
+      "scripts/hcr/JarvisBridge.java": "5e56fb22af861e7214d5db84c7c11b6b6879b48b45515a72c71ea67aede5cbe0",
+      "scripts/hcr/adapter.py": "a10dd2ec8ef099a49fe301f91106590f070cd8a10477278291b531e9b0bfa70a",
+      "scripts/hcr/classification.py": "437368584b3b57c577380cf05c85583c27b8046c3461aabea9dee3b17f672ef9",
+      "scripts/hcr/ranking.py": "8e083fad68b22b9c7eee94a4aa34b33a094b590f24f665e7b458fda719a7a32c",
+      "scripts/hcr/schema.sql": "8beb3456bd78f7a0918e77580047c34ebb35a7323f4ccc28e36e56bdfa0f710f",
+      "scripts/hcr/study/__init__.py": "0456ed25d986d14e705f679c26a8f3d6f81fe603f5fdfa19b0902bb9933424a1",
+      "scripts/hcr/study/cli.py": "502e8fd320aea60bebe2e8f62154fe46bb00b009e97d69d6e77a6fe1921ac3a0",
+      "scripts/hcr/study/core.py": "1b76982c259d139faadfe60cb61bf4a86dfbb22f522b4833b81b12a7cf12387c",
+      "scripts/hcr/study/dataset.py": "a304b8f41d955595558dce776748ee74362948836a9b1fb5beb69f9529535aa5",
+      "scripts/hcr/study/engine.py": "fb8338fd5e2cf65b576e8425ebcf38f52e059465d129fefe4d3fb4f2331f6131",
+      "scripts/hcr/study/local_setup.py": "56281f166030a6ce31543200c37476084677eabe865e77e45a7c1e19f6ff636b",
+      "scripts/hcr/study/protocol.json": "5b6dbb90f77ea4fe4f5dbed24b309f532f802611554d044f2e38df0dbe808619",
+      "scripts/hcr/study/schema.sql": "4a3d9ceedac6356f9d2ef139973d4a2257cfc3c61b34ca2b07388bb9d4fb3a24",
+      "scripts/hcr/study/statistics.py": "58a678fe3d092ccb09ed00747305cf68abe9fd32e7c115254d7a0776585886ce",
+      "scripts/hcr/study/store.py": "f471f0a067ada6738e75701c1b7a3fbe4065a3e885e3b4409b47ce0a5a1dac32"
+    },
+    "query_and_result_caches": "bypassed",
+    "embedding_text_LRU": "cleared before EVERY embedding batch",
+    "model_weights": "warm, retained in memory",
+    "provider_calls": "actual local Ollama calls; no saved descriptions",
+    "concurrency": 1,
+    "scheduled_requests": 900,
+    "correction": "Earlier partial timing attempt bypassed application caches but retained the E5 text LRU; excluded from NFR01."
+  }
+}

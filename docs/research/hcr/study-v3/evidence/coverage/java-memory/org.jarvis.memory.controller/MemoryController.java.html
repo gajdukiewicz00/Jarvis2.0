@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MemoryController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Jarvis Memory Service</a> &gt; <a href="index.source.html" class="el_package">org.jarvis.memory.controller</a> &gt; <span class="el_source">MemoryController.java</span></div><h1>MemoryController.java</h1><pre class="source lang-java linenums">package org.jarvis.memory.controller;
+
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.jarvis.common.logging.LogSanitizer;
+import org.jarvis.memory.dto.*;
+import org.jarvis.memory.service.MemoryDependencyStatusService;
+import org.jarvis.memory.service.MemoryService;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * REST API for memory operations
+ */
+<span class="fc" id="L24">@Slf4j</span>
+@RestController
+// Dual base path: internal callers use /memory/*, the api-gateway forwards the
+// full /api/v1/memory/* path unchanged — both must resolve to this controller.
+@RequestMapping({&quot;/memory&quot;, &quot;/api/v1/memory&quot;})
+@RequiredArgsConstructor
+public class MemoryController {
+
+    private final MemoryService memoryService;
+    private final MemoryDependencyStatusService dependencyStatusService;
+
+    @Value(&quot;${logging.pii.enabled:true}&quot;)
+    private boolean piiLoggingEnabled = true;
+
+    @Value(&quot;${logging.pii.allowQuerySnippet:false}&quot;)
+    private boolean piiAllowQuerySnippet = false;
+
+    @Value(&quot;${logging.pii.querySnippetMaxLength:32}&quot;)
+    private int piiQuerySnippetMaxLength = 32;
+
+    /**
+     * Ingest messages into memory
+     * 
+     * POST /memory/ingest
+     */
+    @PostMapping(&quot;/ingest&quot;)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; ingest(
+            @Valid @RequestBody IngestRequest request,
+            @RequestHeader(value = &quot;X-Correlation-ID&quot;, required = false) String correlationId) {
+        
+<span class="fc" id="L54">        String userId = requireUserId();</span>
+<span class="fc" id="L55">        request.setUserId(userId);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        String corrId = correlationId != null ? correlationId : UUID.randomUUID().toString().substring(0, 8);</span>
+<span class="fc" id="L57">        LogSanitizer sanitizer = logSanitizer();</span>
+        
+<span class="fc" id="L59">        log.info(&quot;[{}] POST /memory/ingest: userId={}, sessionId={}, messages={}&quot;,</span>
+                corrId,
+<span class="fc" id="L61">                sanitizer.sanitizeId(userId),</span>
+<span class="fc" id="L62">                sanitizer.sanitizeId(request.getSessionId()),</span>
+<span class="fc" id="L63">                request.getMessages().size());</span>
+        
+<span class="fc" id="L65">        long startTime = System.currentTimeMillis();</span>
+        
+<span class="fc" id="L67">        memoryService.ingest(request, corrId);</span>
+        
+<span class="fc" id="L69">        long elapsed = System.currentTimeMillis() - startTime;</span>
+        
+<span class="fc" id="L71">        return ResponseEntity.ok(Map.of(</span>
+                &quot;status&quot;, &quot;ok&quot;,
+<span class="fc" id="L73">                &quot;messagesIngested&quot;, request.getMessages().size(),</span>
+<span class="fc" id="L74">                &quot;processingTimeMs&quot;, elapsed</span>
+        ));
+    }
+
+    /**
+     * Ingest messages asynchronously (fire-and-forget)
+     * 
+     * POST /memory/ingest/async
+     */
+    @PostMapping(&quot;/ingest/async&quot;)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; ingestAsync(
+            @Valid @RequestBody IngestRequest request,
+            @RequestHeader(value = &quot;X-Correlation-ID&quot;, required = false) String correlationId) {
+        
+<span class="fc" id="L88">        String userId = requireUserId();</span>
+<span class="fc" id="L89">        request.setUserId(userId);</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">        String corrId = correlationId != null ? correlationId : UUID.randomUUID().toString().substring(0, 8);</span>
+<span class="fc" id="L91">        LogSanitizer sanitizer = logSanitizer();</span>
+        
+<span class="fc" id="L93">        log.info(&quot;[{}] POST /memory/ingest/async: userId={}, sessionId={}&quot;,</span>
+                corrId,
+<span class="fc" id="L95">                sanitizer.sanitizeId(userId),</span>
+<span class="fc" id="L96">                sanitizer.sanitizeId(request.getSessionId()));</span>
+        
+<span class="fc" id="L98">        memoryService.ingestAsync(request, corrId);</span>
+        
+<span class="fc" id="L100">        return ResponseEntity.accepted().body(Map.of(</span>
+                &quot;status&quot;, &quot;accepted&quot;,
+                &quot;correlationId&quot;, corrId
+        ));
+    }
+
+    /**
+     * Search memory for relevant context
+     * 
+     * POST /memory/search
+     */
+    @PostMapping(&quot;/search&quot;)
+    public ResponseEntity&lt;SearchResponse&gt; search(
+            @Valid @RequestBody SearchRequest request,
+            @RequestHeader(value = &quot;X-Correlation-ID&quot;, required = false) String correlationId) {
+        
+<span class="fc" id="L116">        String userId = requireUserId();</span>
+<span class="fc" id="L117">        request.setUserId(userId);</span>
+<span class="pc bpc" id="L118" title="1 of 2 branches missed.">        String corrId = correlationId != null ? correlationId : UUID.randomUUID().toString().substring(0, 8);</span>
+<span class="fc" id="L119">        LogSanitizer sanitizer = logSanitizer();</span>
+        
+<span class="fc" id="L121">        log.info(&quot;[{}] POST /memory/search: userId={}, query='{}', topK={}&quot;,</span>
+                corrId,
+<span class="fc" id="L123">                sanitizer.sanitizeId(userId),</span>
+<span class="fc" id="L124">                sanitizer.sanitizeText(request.getQuery()),</span>
+<span class="fc" id="L125">                request.getTopK());</span>
+        
+<span class="fc" id="L127">        SearchResponse response = memoryService.search(request, corrId);</span>
+        
+<span class="fc" id="L129">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Generate or update session summary
+     * 
+     * POST /memory/summarize-session
+     */
+    @PostMapping(&quot;/summarize-session&quot;)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; summarizeSession(
+            @Valid @RequestBody SummarizeRequest request,
+            @RequestHeader(value = &quot;X-Correlation-ID&quot;, required = false) String correlationId) {
+        
+<span class="fc" id="L142">        String userId = requireUserId();</span>
+<span class="fc" id="L143">        request.setUserId(userId);</span>
+<span class="pc bpc" id="L144" title="1 of 2 branches missed.">        String corrId = correlationId != null ? correlationId : UUID.randomUUID().toString().substring(0, 8);</span>
+<span class="fc" id="L145">        LogSanitizer sanitizer = logSanitizer();</span>
+        
+<span class="fc" id="L147">        log.info(&quot;[{}] POST /memory/summarize-session: sessionId={}, userId={}&quot;,</span>
+                corrId,
+<span class="fc" id="L149">                sanitizer.sanitizeId(request.getSessionId()),</span>
+<span class="fc" id="L150">                sanitizer.sanitizeId(userId));</span>
+        
+<span class="fc" id="L152">        long startTime = System.currentTimeMillis();</span>
+        
+<span class="fc" id="L154">        memoryService.summarizeSession(request, corrId);</span>
+        
+<span class="fc" id="L156">        long elapsed = System.currentTimeMillis() - startTime;</span>
+        
+<span class="fc" id="L158">        return ResponseEntity.ok(Map.of(</span>
+                &quot;status&quot;, &quot;ok&quot;,
+<span class="fc" id="L160">                &quot;sessionId&quot;, request.getSessionId(),</span>
+<span class="fc" id="L161">                &quot;processingTimeMs&quot;, elapsed</span>
+        ));
+    }
+
+    /**
+     * Health check with embedding service status
+     * 
+     * GET /memory/health
+     */
+    @GetMapping(&quot;/health&quot;)
+    public ResponseEntity&lt;Map&lt;String, Object&gt;&gt; health() {
+<span class="fc" id="L172">        MemoryDependencyStatusService.DependencyStatus status = dependencyStatusService.checkDependencies();</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        HttpStatus httpStatus = &quot;healthy&quot;.equals(status.status()) ? HttpStatus.OK : HttpStatus.SERVICE_UNAVAILABLE;</span>
+<span class="fc" id="L174">        return ResponseEntity.status(httpStatus).body(Map.of(</span>
+<span class="fc" id="L175">                &quot;status&quot;, status.status(),</span>
+<span class="fc" id="L176">                &quot;database&quot;, status.database(),</span>
+<span class="fc" id="L177">                &quot;pgvector&quot;, status.pgvector(),</span>
+<span class="fc" id="L178">                &quot;embeddingService&quot;, status.embeddingService(),</span>
+<span class="fc bfc" id="L179" title="All 2 branches covered.">                &quot;embeddingModel&quot;, status.embeddingModel() == null ? &quot;unknown&quot; : status.embeddingModel(),</span>
+<span class="fc bfc" id="L180" title="All 2 branches covered.">                &quot;embeddingDimension&quot;, status.embeddingDimension() == null ? 0 : status.embeddingDimension(),</span>
+<span class="fc bfc" id="L181" title="All 2 branches covered.">                &quot;embeddingError&quot;, status.embeddingError() == null ? &quot;&quot; : status.embeddingError()</span>
+        ));
+    }
+
+    private String requireUserId() {
+<span class="fc" id="L186">        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();</span>
+<span class="fc bfc" id="L187" title="All 4 branches covered.">        if (authentication == null || !authentication.isAuthenticated()) {</span>
+<span class="fc" id="L188">            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, &quot;Missing authentication&quot;);</span>
+        }
+<span class="fc" id="L190">        return authentication.getName();</span>
+    }
+
+    private LogSanitizer logSanitizer() {
+<span class="fc" id="L194">        return new LogSanitizer(piiLoggingEnabled, piiAllowQuerySnippet, piiQuerySnippetMaxLength);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

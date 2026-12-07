@@ -1,0 +1,11 @@
+{
+  "run_id": "rerun-848d7caa80c94ca4a33ac4fe51780756",
+  "at": "2026-12-06T22:05:09.473727+00:00",
+  "frozen_manifest_hash": "ae3bd684425a1d5772d9c6c5d722f926fae301c6681e9061ab6340472e75a16d",
+  "query_mode_records_per_repeat": 300,
+  "repetitions": 3,
+  "exact_cached_repeatability": true,
+  "elapsed_scope": "frozen query representations + exact SQL + source resolution + cache write",
+  "source_integrity": true,
+  "human_review": "pending; quality conclusions preliminary"
+}

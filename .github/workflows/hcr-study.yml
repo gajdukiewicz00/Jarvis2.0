@@ -39,10 +39,19 @@ jobs:
           --cov=scripts/hcr/study --cov-config=scripts/hcr/study/coverage.ini
           --cov-report=term-missing --cov-report=html --cov-report=xml
           --junitxml=target/hcr-study/tests.xml
+      - name: Restore frozen real-model main vectors and execute 300 query-mode records
+        env:
+          HCR_STUDY_DSN: ${{ env.HCR_TEST_DSN }}
+        run: |
+          export HCR_NAMESPACE_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')"
+          python -m scripts.hcr.study.replay --namespace main
+          python -m scripts.hcr.study.cli evaluate --namespace main
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: hcr-study-tests-and-coverage
-          path: target/hcr-study/
+          path: |
+            target/hcr-study/
+            docs/research/hcr/study-v3/runs/main/evaluate-*/
           if-no-files-found: error
           retention-days: 30

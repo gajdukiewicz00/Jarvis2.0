@@ -1,0 +1,233 @@
+{
+  "verified_at": "2026-12-07T06:49:49.007377+00:00",
+  "artifact_commit": "964b2b2483ec22dcb08b9d9743b6ec81dcda2665",
+  "study": {
+    "conclusion": "success",
+    "createdAt": "2026-12-07T06:46:30Z",
+    "databaseId": 47766445564,
+    "headSha": "964b2b2483ec22dcb08b9d9743b6ec81dcda2665",
+    "jobs": [
+      {
+        "completedAt": "2026-12-07T06:47:40Z",
+        "conclusion": "success",
+        "databaseId": 146452596594,
+        "name": "study",
+        "startedAt": "2026-12-07T06:46:33Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run python -m pip install -r scripts/stage3/requirements-test.txt",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Unit and real PostgreSQL integration tests; entire study code coverage >=70%",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Restore frozen real-model main vectors and execute 300 query-mode records",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 14,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 15,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers",
+            "number": 16,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/gajdukiewicz00/Jarvis2.0/actions/runs/47766445564/job/146452596594"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-07T06:47:41Z",
+    "url": "https://github.com/gajdukiewicz00/Jarvis2.0/actions/runs/47766445564"
+  },
+  "stage3": {
+    "conclusion": "success",
+    "createdAt": "2026-12-07T06:46:30Z",
+    "databaseId": 47766445570,
+    "headSha": "964b2b2483ec22dcb08b9d9743b6ec81dcda2665",
+    "jobs": [
+      {
+        "completedAt": "2026-12-07T06:49:03Z",
+        "conclusion": "success",
+        "databaseId": 146452596754,
+        "name": "Three-mode API, pgvector, specification and coverage",
+        "startedAt": "2026-12-07T06:46:32Z",
+        "status": "completed",
+        "steps": [
+          {
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Initialize containers",
+            "number": 2,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 3,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-java@v4",
+            "number": 4,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Run actions/setup-python@v5",
+            "number": 5,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Install test and specification tools",
+            "number": 6,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Build and test existing backend, real pgvector API and Java coverage >=70%",
+            "number": 7,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Build existing Java research bridge",
+            "number": 8,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Test existing Python algorithms, SQL replay and Python coverage >=70%",
+            "number": 9,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Validate OpenAPI, examples and implemented routes",
+            "number": 10,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Enforce executed tests and summarize evidence",
+            "number": 11,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Upload actual test and coverage reports",
+            "number": 12,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@v5",
+            "number": 21,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/setup-java@v4",
+            "number": 22,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 23,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Stop containers",
+            "number": 24,
+            "status": "completed"
+          },
+          {
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 25,
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/gajdukiewicz00/Jarvis2.0/actions/runs/47766445570/job/146452596754"
+      }
+    ],
+    "status": "completed",
+    "updatedAt": "2026-12-07T06:49:04Z",
+    "url": "https://github.com/gajdukiewicz00/Jarvis2.0/actions/runs/47766445570"
+  },
+  "replay_comparison": {
+    "run_id": 47766445564,
+    "commit": "964b2b2483ec22dcb08b9d9743b6ec81dcda2665",
+    "ci_result_directory": "evaluate-46b9a1624cf04446a183a375c55c8c65",
+    "query_mode_records": 300,
+    "same_ids_and_ranks": true,
+    "same_metrics": true,
+    "maximum_score_difference": 0.0,
+    "scope": "GitHub Ubuntu runner; restore frozen real model vectors into PostgreSQL and execute all main searches; no live generation in CI"
+  },
+  "note": "Successful CI at the commit containing the complete experiment. A following metadata-only commit records this evidence without changing production code or frozen data."
+}

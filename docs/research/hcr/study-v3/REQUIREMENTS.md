@@ -31,6 +31,6 @@ PASS means an executed check exists within the stated experimental scope. PARTIA
 | NFR10 visible timeout/provider/data/index failures | Error status/type/mode/elapsed, no fallback | Provider doubles, real-DB missing table/trigger failures, validation tests | JUnit tests; retained failed pilot attempts; successful quality requests are distinct from empty/error cases | PASS |
 | Tests/build/regressions | Existing Maven stack plus new study tests | Scoped Maven verify; 136 Python cases | `VERIFICATION.md`: 768 listed non-overlapping passes, no failures/skips | PASS scoped; desktop not reclassified |
 | Coverage ≥70% | pytest-cov / existing JaCoCo | Enforced gates | New study 74.38%; all HCR Python 79.81%; historical Java HCR scope 98.65% | PASS stated scopes |
-| CI | Existing Stage 3 plus `hcr-study.yml` | Actual GitHub Actions | Code CI metadata and final artifact-run metadata under `evidence/` | PASS executed code checks; final SHA evidence recorded separately |
+| CI | Existing Stage 3 plus `hcr-study.yml` | Actual GitHub Actions | Code CI metadata and final artifact-run metadata under `evidence/` | PASS: 964b2b2 study/Stage3 CI, including 300-row exact replay; evidence/ci-final.json |
 
 Open items: independent human relevance/faithfulness review; the unavailable defense-preparation DOCX; external validity beyond this synthetic template-based dataset. Negative quality goals must remain visible in the defense. Existing data/model/ranking parameters must not be tuned against these main results; any follow-up is a new, separately versioned experiment.

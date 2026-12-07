@@ -1,0 +1,10 @@
+{
+  "run_id": 47766445564,
+  "commit": "964b2b2483ec22dcb08b9d9743b6ec81dcda2665",
+  "ci_result_directory": "evaluate-46b9a1624cf04446a183a375c55c8c65",
+  "query_mode_records": 300,
+  "same_ids_and_ranks": true,
+  "same_metrics": true,
+  "maximum_score_difference": 0.0,
+  "scope": "GitHub Ubuntu runner; restore frozen real model vectors into PostgreSQL and execute all main searches; no live generation in CI"
+}

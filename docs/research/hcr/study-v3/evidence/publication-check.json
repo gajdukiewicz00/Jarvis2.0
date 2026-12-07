@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-07T06:47:49.747489+00:00",
+  "commit": "964b2b2483ec22dcb08b9d9743b6ec81dcda2665",
+  "checks": [
+    {
+      "path": "docs/research/hcr/study-v3/README.md",
+      "url": "https://raw.githubusercontent.com/gajdukiewicz00/Jarvis2.0/964b2b2483ec22dcb08b9d9743b6ec81dcda2665/docs/research/hcr/study-v3/README.md",
+      "http_status": 200,
+      "sha256": "95d5889a01f84c8344c5db2b96353e51ca07f52992752ca3687da2a9654a420b",
+      "matches_git_blob": true,
+      "authentication": "none"
+    },
+    {
+      "path": "docs/research/hcr/study-v3/runs/main/frozen-manifest.json",
+      "url": "https://raw.githubusercontent.com/gajdukiewicz00/Jarvis2.0/964b2b2483ec22dcb08b9d9743b6ec81dcda2665/docs/research/hcr/study-v3/runs/main/frozen-manifest.json",
+      "http_status": 200,
+      "sha256": "79bf65d733a88b6bb81e38132804ffa0cb1900bd28191f7ecd5399037822ada3",
+      "matches_git_blob": true,
+      "authentication": "none"
+    },
+    {
+      "path": "docs/research/hcr/study-v3/FINAL_REPORT_RU.md",
+      "url": "https://raw.githubusercontent.com/gajdukiewicz00/Jarvis2.0/964b2b2483ec22dcb08b9d9743b6ec81dcda2665/docs/research/hcr/study-v3/FINAL_REPORT_RU.md",
+      "http_status": 200,
+      "sha256": "1c4763ed8e7e0f6045ec39aaceba17524bfdbd90153dc7f4b2be0f0dabe22f3b",
+      "matches_git_blob": true,
+      "authentication": "none"
+    }
+  ]
+}

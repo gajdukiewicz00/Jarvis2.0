@@ -1,7 +1,7 @@
 # Experimental research report
 
-**Development and Experimental Evaluation of a Retrieval Method for AI Assistant Long Term Memory Based on Hypothetical Semantic Classifications.**  
-Author: Denis Hajdukiewicz. Supervisor: Natalia Fishchukova.  
+**Development and Experimental Evaluation of a Retrieval Method for AI Assistant Long Term Memory Based on Hypothetical Semantic Classifications.**
+Author: Denis Hajdukiewicz. Supervisor: Natalia Fishchukova.
 Study: v3, executed 6 December 2026. **Preliminary pending independent human review of synthetic labels and description faithfulness.**
 
 ## Finding

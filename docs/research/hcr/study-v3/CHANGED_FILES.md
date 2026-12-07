@@ -1,6 +1,6 @@
 # Changed files
 
-Base: `80198d2e1071fafe503bde633e6ca91112c6d455`. Only this study and its necessary workflow/documentation are listed; unrelated working-tree changes are excluded.
+Base: `80198d2e1071fafe503bde633e6ca91112c6d455`. Only study changes are listed; unrelated working-tree changes are excluded.
 
 ## Source and infrastructure
 
@@ -28,9 +28,7 @@ Base: `80198d2e1071fafe503bde633e6ca91112c6d455`. Only this study and its necess
 - `scripts/hcr/study/test_workflow.py`
 - `scripts/hcr/study/verify_runtime.py`
 
-## Documentation, datasets, model representations and actual evidence
-
-1082 files, including preserved pilot drafts and the explicitly excluded partial latency run.
+## Documentation, synthetic data and generated evidence
 
 - `docs/research/hcr/study-v3/.gitattributes`
 - `docs/research/hcr/study-v3/ARCHITECTURE.md`
@@ -56,8 +54,16 @@ Base: `80198d2e1071fafe503bde633e6ca91112c6d455`. Only this study and its necess
 - `docs/research/hcr/study-v3/evidence/all-python-tests.txt`
 - `docs/research/hcr/study-v3/evidence/all-python-tests.xml`
 - `docs/research/hcr/study-v3/evidence/cached-latency.json`
+- `docs/research/hcr/study-v3/evidence/ci-final.json`
+- `docs/research/hcr/study-v3/evidence/ci-replay-comparison.json`
+- `docs/research/hcr/study-v3/evidence/ci-replay/queries-1.csv`
+- `docs/research/hcr/study-v3/evidence/ci-replay/queries-1.json`
+- `docs/research/hcr/study-v3/evidence/ci-replay/run.json`
+- `docs/research/hcr/study-v3/evidence/ci-replay/summary.json`
 - `docs/research/hcr/study-v3/evidence/ci-stage3-code.json`
 - `docs/research/hcr/study-v3/evidence/ci-study-code.json`
+- `docs/research/hcr/study-v3/evidence/ci-study-coverage.xml`
+- `docs/research/hcr/study-v3/evidence/ci-study-tests.xml`
 - `docs/research/hcr/study-v3/evidence/coverage/java-diploma/index.html`
 - `docs/research/hcr/study-v3/evidence/coverage/java-diploma/jacoco-resources/branchfc.gif`
 - `docs/research/hcr/study-v3/evidence/coverage/java-diploma/jacoco-resources/branchnc.gif`
@@ -489,6 +495,7 @@ Base: `80198d2e1071fafe503bde633e6ca91112c6d455`. Only this study and its necess
 - `docs/research/hcr/study-v3/evidence/java-test-summary.json`
 - `docs/research/hcr/study-v3/evidence/model-and-image.json`
 - `docs/research/hcr/study-v3/evidence/preregistration.json`
+- `docs/research/hcr/study-v3/evidence/publication-check.json`
 - `docs/research/hcr/study-v3/evidence/python-dependencies.json`
 - `docs/research/hcr/study-v3/evidence/python-test-summary.json`
 - `docs/research/hcr/study-v3/evidence/runtime-checks.json`
